@@ -1,0 +1,164 @@
+[
+  {
+    "id": "usdcad-h4-bearish-reversal-in-play-1st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCAD H4 | Bearish reversal in play",
+    "title_tr": "USDCAD H4 | Ayı piyasası dönüşü devrede",
+    "content_en": "Title: USDCAD H4 | Bearish reversal in play Type: Bearish reversal Preference: The price is reacting off the pivot at 1.4286, an overlap resistance that aligns with the 50% Fibonacci retracement. A reversal from this level could lead the price toward the 1st suppor...",
+    "content_tr": "Başlık: USDCAD H4 | Ayı piyasası dönüşü devrede Tür: Ayı piyasası dönüşü Tercih: Fiyat, %50 Fibonacci geri çekilmesiyle hizalanan bir çakışma direnci olan 1.4286'daki pivot noktasından tepki veriyor. Bu seviyeden bir geri dönüş, fiyatı 1. destek seviyesine doğru yönlendirebilir...",
+    "url": "https://www.tickmill.com/blog/usdcad-h4-bearish-reversal-in-play-1st-december-2026",
+    "published_at": "Tue, 01 Dec 2026 11:31:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793367+00:00",
+    "translation_hash": "",
+    "yorum": "USDCAD paritesinde ayı piyasası dönüş sinyalleri, Kanada doları lehine bir güçlenmeye işaret ediyor. Bu durum, ABD dolarının diğer majör para birimleri karşısında genel bir zayıflama eğilimine girebileceğini düşündürebilir. Yatırımcılar, paritedeki düşüş potansiyelini göz önünde bulundurarak pozisyonlarını ayarlayabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USDCAD",
+        "isim": "ABD Doları / Kanada Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat, 1.4286'daki pivot direncinden tepki vererek ayı piyasası dönüşü sinyali veriyor ve %50 Fibonacci geri çekilmesiyle hizalanıyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-01T05:42:35.799512+00:00"
+  },
+  {
+    "id": "xauusd-h4-bullish-bounce-at-pullback-support-1st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAUUSD H4 | Bullish bounce at pullback support",
+    "title_tr": "XAUUSD H4 | Geri çekilme desteğinde boğa sıçraması",
+    "content_en": "Title: XAUUSD H4 | Bullish bounce at pullback support Type: Bullish bounce Preference: The price is falling toward the pivot at 3,588.95, a pullback support that aligns with the 50% Fibonacci retracement. A bounce from this level could lead the price toward the 1st...",
+    "content_tr": "Başlık: XAUUSD H4 | Geri çekilme desteğinde boğa sıçraması Tip: Boğa sıçraması Tercih: Fiyat, %50 Fibonacci geri çekilmesiyle hizalanan 3.588,95 seviyesindeki pivot noktasına, bir geri çekilme desteğine doğru düşüyor. Bu seviyeden bir sıçrama, fiyatı ilk...",
+    "url": "https://www.tickmill.com/blog/xauusd-h4-bullish-bounce-at-pullback-support-1st-december-2026",
+    "published_at": "Tue, 01 Dec 2026 11:35:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793389+00:00",
+    "translation_hash": "",
+    "yorum": "Bu analiz, XAUUSD'de (Altın) geri çekilme desteğinden bir boğa sıçraması beklemektedir. Belirtilen pivot seviyesinin tutunması durumunda, altın fiyatlarında kısa vadeli bir yükseliş potansiyeli bulunmaktadır. Bu durum, piyasada alım yönlü bir hareketliliğe işaret edebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "XAUUSD",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Fiyatın %50 Fibonacci geri çekilme seviyesindeki geri çekilme desteğinden boğa sıçraması bekleniyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-01T05:42:47.150994+00:00"
+  },
+  {
+    "id": "eurusd-h4-bullish-continuation-setup-1st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURUSD H4 | Bullish continuation setup",
+    "title_tr": "EURUSD H4 | Boğa devamı kurulumu",
+    "content_en": "Title: EURUSD H4 | Bullish continuation setup Type: Bearish reversal Preference: The price is rising toward the pivot at 1.0937, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 1.0820, a pullback support. Alternativ...",
+    "content_tr": "Başlık: EURUSD H4 | Boğa devamı kurulumu. Tip: Ayı dönüşü. Tercih: Fiyat, bir geri çekilme direnci olan 1.0937'deki pivot noktasına doğru yükseliyor. Bu seviyeden bir geri dönüş, fiyatı bir geri çekilme desteği olan 1.0820'deki ilk desteğe doğru yönlendirebilir. Alternatif...",
+    "url": "https://www.tickmill.com/blog/eurusd-h4-bullish-continuation-setup-1st-december-2026",
+    "published_at": "Tue, 01 Dec 2026 11:25:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793401+00:00",
+    "translation_hash": "",
+    "yorum": "EURUSD'nin önemli bir direnç seviyesine yaklaştığı belirtiliyor. Bu seviyeden bir geri dönüş beklenmesi, paritede kısa vadeli bir düşüş potansiyeline işaret ediyor ve yatırımcıların satış fırsatlarını değerlendirebileceğini gösteriyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "EURUSD",
+        "isim": "Euro/Dolar",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın 1.0937 direncinden geri dönerek 1.0820 desteğine düşmesi bekleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-01T05:42:57.872977+00:00"
+  },
+  {
+    "id": "nzdusd-h1-rising-toward-pullback-resistance-1st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "NZDUSD H1 | Rising toward pullback resistance",
+    "title_tr": "NZDUSD H1 | Geri çekilme direncine doğru yükseliyor",
+    "content_en": "Title: NZDUSD H1 | Rising toward pullback resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 0.5454, pullback resistance that aligns with the 50% Fibonacci retracement. A reversal from this level could lead the price toward the 1s...",
+    "content_tr": "Başlık: NZDUSD H1 | Geri çekilme direncine doğru yükseliyor. Tip: Ayı piyasası dönüşü. Tercih: Fiyat, %50 Fibonacci geri çekilmesiyle uyumlu olan 0.5454 seviyesindeki pivot, yani geri çekilme direncine doğru yükseliyor. Bu seviyeden bir geri dönüş, fiyatı 1'lere doğru yönlendirebilir...",
+    "url": "https://www.tickmill.com/blog/nzdusd-h1-rising-toward-pullback-resistance-1st-december-2026",
+    "published_at": "Tue, 01 Dec 2026 11:38:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793413+00:00",
+    "translation_hash": "",
+    "yorum": "NZDUSD paritesinde 0.5454 seviyesindeki dirençten bir ayı piyasası dönüşü bekleniyor. Bu durum, paritenin kısa vadede aşağı yönlü bir hareket sergileyebileceğine işaret ediyor ve yatırımcıların satış fırsatlarını değerlendirebileceğini gösteriyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "NZDUSD",
+        "isim": "Yeni Zelanda Doları / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat, %50 Fibonacci geri çekilmesiyle uyumlu olan 0.5454 seviyesindeki geri çekilme direncine doğru yükseliyor ve bu seviyeden bir ayı piyasası dönüşü bekleniyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-01T05:43:09.249700+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-301126",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 30/11/26",
+    "title_tr": "S&P500 Günlük Hareket Alanları ve Fiyat Hedefleri 30/11/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 30/11/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P500 Günlük Hareket Alanları ve Fiyat Hedefleri 30/11/26 ***NAKİT US500 EŞDEĞER SEVİYELERİ İÇİN ES1!(Z SÖZLEŞME SEVİYELERİ) KULLANILMIŞTIR, FARK PUANINI ÇIKARIN*** AYLIK-HAFTALIK & GÜNLÜK SEVİYELER AYLIK BOĞA AYI BÖLGESİ 7075/7100 AYLIK OPEX DİRENÇ 7593 DESTEK 6929 ARALIK OPEX ALIM W...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-301126",
+    "published_at": "Mon, 30 Nov 2026 08:25:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793431+00:00",
+    "translation_hash": "",
+    "yorum": "Makale, S&P500 için önemli günlük, haftalık ve aylık teknik seviyeleri belirtmektedir. Özellikle boğa/ayı bölgesi ve OPEX direnç/destek seviyeleri, piyasada kısa vadeli yön tayini için kritik referans noktaları sunmaktadır. Bu seviyeler, yatırımcıların alım satım kararlarında etkili olabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500 Vadeli İşlemleri",
+        "yon": "NÖTR",
+        "gerekce": "Makale, S&P500 (ES) için aylık boğa/ayı bölgesi, direnç ve destek seviyelerini belirterek teknik bir çerçeve sunmaktadır. Ancak mevcut fiyatın bu seviyelere göre konumu belirtilmediği için net bir yön tayini yapılamamaktadır.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-01T05:43:25.316150+00:00"
+  },
+  {
+    "id": "gbpusd-h4-bearish-momentum-to-continue-30th-november-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPUSD H4 | Bearish momentum to continue",
+    "title_tr": "GBPUSD H4 | Ayı piyasası momentumu devam edecek",
+    "content_en": "Title: GBPUSD H4 | Bearish momentum to continue Type: Bearish reversal Preference: The price is rising toward the pivot at 1.3153, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 1.3044, a pullback support. Alternati...",
+    "content_tr": "Başlık: GBPUSD H4 | Ayı piyasası momentumu devam edecek. Tip: Ayı piyasası dönüşü. Tercih: Fiyat, geri çekilme direnci olan 1.3153 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden bir geri dönüş, fiyatı geri çekilme desteği olan 1.3044 seviyesindeki ilk desteğe doğru yönlendirebilir. Alternati...",
+    "url": "https://www.tickmill.com/blog/gbpusd-h4-bearish-momentum-to-continue-30th-november-2026",
+    "published_at": "Mon, 30 Nov 2026 11:01:00 +0000",
+    "fetched_at": "2026-12-01T05:42:26.793452+00:00",
+    "translation_hash": "",
+    "yorum": "Makale, GBPUSD paritesinde düşüş eğiliminin devam edeceğini öngörüyor. Fiyatın önemli bir direnç seviyesinden geri dönerek destek noktalarına gerilemesi bekleniyor. Bu durum, paritede kısa vadede satış baskısının artabileceğine işaret ediyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın 1.3153 direncinden geri dönerek 1.3044 desteğine gerilemesi bekleniyor, ayı piyasası momentumu devam ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-01T05:43:34.947877+00:00"
+  }
+]
