@@ -1,0 +1,84 @@
+[
+  {
+    "id": "institutional-insights-pictet-sp500-global-indicies-technical-views",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: Pictet SP500 & Global Indicies Technical Views",
+    "title_tr": "Kurumsal Görüşler: Pictet SP500 ve Küresel Endeksler Teknik Görünümleri",
+    "content_en": "PICTET TRADING STRATEGY BRIEFING: PTS TECHNICAL VIEWS ON GLOBAL EQUITY INDICES — RELIEF RALLY APPROACHES 7,350–7,494 CONFLUENCE RESISTANCEFollowing a sharp pullback from the 7,845 peak, global equities have staged a broad relief rally, with US breadth improving via...",
+    "content_tr": "PICTET TİCARET STRATEJİSİ BRİFİNGİ: KÜRESEL HİSSE SENEDİ ENDEKSLERİ ÜZERİNE PTS TEKNİK GÖRÜŞLERİ — RAHATLAMA RALLİSİ 7.350–7.494 BİRLEŞİM DİRENCİNE YAKLAŞIYOR. 7.845 zirvesinden keskin bir geri çekilmenin ardından, küresel hisse senetleri geniş bir rahatlama rallisi sergiledi ve ABD piyasa genişliği iyileşti...",
+    "url": "https://www.tickmill.com/blog/institutional-insights-pictet-sp500-global-indicies-technical-views",
+    "published_at": "Tue, 01 Dec 2026 14:00:00 +0000",
+    "fetched_at": "2026-12-01T13:47:15.162867+00:00",
+    "translation_hash": "",
+    "yorum": "Küresel hisse senedi piyasalarında gözlemlenen rahatlama rallisi, önemli bir direnç seviyesine yaklaşıyor. Bu durum, piyasaların kısa vadeli yükselişin ardından bir konsolidasyon veya yön belirleme sürecine girebileceğini işaret ediyor. Yatırımcılar, direnç seviyelerindeki tepkileri yakından izlemelidir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senetlerinde gözlemlenen rahatlama rallisi ve ABD piyasa genişliğindeki iyileşme, endeksi direnç seviyelerine yaklaştırıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senetlerinde gözlemlenen rahatlama rallisi ve ABD piyasa genişliğindeki iyileşme, endeksi direnç seviyelerine yaklaştırıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "RTY",
+        "isim": "Russell 2000 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senetlerinde gözlemlenen rahatlama rallisi ve ABD piyasa genişliğindeki iyileşme, endeksi direnç seviyelerine yaklaştırıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senetlerinde gözlemlenen rahatlama rallisi ve ABD piyasa genişliğindeki iyileşme, endeksi direnç seviyelerine yaklaştırıyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-01T13:47:27.814551+00:00"
+  },
+  {
+    "id": "institutional-insights-ubs-sales-trading-derivatives-briefing-spx-gold",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: UBS SALES & TRADING DERIVATIVES BRIEFING SPX & GOLD",
+    "title_tr": "Kurumsal İçgörüler: UBS Satış ve Ticaret Türevleri Brifingi SPX & Altın",
+    "content_en": "UBS SALES & TRADING DERIVATIVES BRIEFING: YEAR-END REBOUND PLAYS, SPX DOWNSIDE HEDGES, GOLD DE-CORRELATION & FORWARD VOLATILITYFollowing the 12% S&P 500 drawdown from October 6 to November 20 and the subsequent relief bounce, UBS Sales and Trading outli...",
+    "content_tr": "UBS Satış ve Ticaret Türevleri Brifingi: Yıl Sonu Toparlanma Oyunları, SPX Düşüş Riskine Karşı Korunma, Altın De-korelasyonu ve İleri Volatilite. 6 Ekim - 20 Kasım tarihleri arasında S&P 500'deki %12'lik düşüş ve ardından gelen rahatlama sıçraması sonrasında, UBS Satış ve Ticaret...",
+    "url": "https://www.tickmill.com/blog/institutional-insights-ubs-sales-trading-derivatives-briefing-spx-gold",
+    "published_at": "Tue, 01 Dec 2026 14:27:00 +0000",
+    "fetched_at": "2026-12-01T13:47:15.162925+00:00",
+    "translation_hash": "",
+    "yorum": "Makale, S&P 500'deki son düşüşün ardından yıl sonuna doğru bir toparlanma beklentisini ve düşüş riskine karşı korunma stratejilerini ele alıyor. Altının ise hisse senetlerinden bağımsız hareket etme potansiyeline dikkat çekiliyor. Genel olarak piyasada bir miktar iyimserlik ve temkinli bir yaklaşım bir arada bulunuyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "SPX500",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "%12'lik düşüş sonrası rahatlama sıçraması ve yıl sonu toparlanma beklentileri vurgulanıyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "NÖTR",
+        "gerekce": "Hisse senetlerinden bağımsız hareket etme potansiyeli (de-korelasyon) vurgulanmış, ancak net bir yön belirtilmemiş.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-01T13:47:40.464458+00:00"
+  }
+]
