@@ -1,0 +1,172 @@
+[
+  {
+    "id": "dollar-softens-from-fresh-ytd-highs",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Dollar Softens From Fresh YTD Highs",
+    "title_tr": "Dolar Yılın Yeni Zirvelerinden Gevşiyor",
+    "content_en": "US Data On WatchThe US Dollar is a touch softer through early European trading on Tuesday following a breakout to fresh YTD highs in the Dollar Index yesterday. Focus this week is on the latest US labour market update and the JOLTS job openings number later today w...",
+    "content_tr": "ABD Verileri Göz Önünde ABD Doları, Dolar Endeksi'nin dün yılın yeni zirvelerine çıkmasının ardından Salı günü erken Avrupa işlemlerinde bir miktar gevşedi. Bu haftanın odak noktası, en son ABD işgücü piyasası güncellemesi ve bugün açıklanacak JOLTS iş ilanları sayısı...",
+    "url": "https://www.tickmill.com/blog/dollar-softens-from-fresh-ytd-highs",
+    "published_at": "Tue, 01 Dec 2026 09:38:00 +0000",
+    "fetched_at": "2026-12-01T12:47:17.920180+00:00",
+    "translation_hash": "",
+    "yorum": "Doların yılın zirvelerinden hafif gevşemesi, ABD işgücü piyasası verileri öncesinde piyasalarda temkinli bir bekleyişe işaret ediyor. Açıklanacak veriler, Fed'in faiz politikası beklentilerini etkileyerek döviz ve emtia piyasalarında kısa vadeli yön belirleyici olacaktır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "AŞAĞI",
+        "gerekce": "Dolar Endeksi, yılın yeni zirvelerinden hafif bir gevşeme gösteriyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "YUKARI",
+        "gerekce": "Doların gevşemesi, Euro gibi diğer majör para birimlerini destekleyebilir.",
+        "skor": 0.55
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Zayıflayan dolar, dolar bazlı emtiaların fiyatlarını olumlu etkileyebilir.",
+        "skor": 0.55
+      }
+    ],
+    "translated_at": "2026-12-01T12:47:31.184024+00:00"
+  },
+  {
+    "id": "daily-market-outlook-december-1-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 1, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 1 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 1, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - AI Bid Holds Ahead of December Data DelugeGlobal equity markets entered the final month of 2026 on a constructive footing, extending their lat...",
+    "content_tr": "Günlük Piyasa Görünümü, 1 Aralık 2026 Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group Munnelly'nin Makro Mesajı - Yapay Zeka Teklifi Aralık Veri Yağmuru Öncesinde Tutunuyor Küresel hisse senedi piyasaları, 2026'nın son ayına yapıcı bir zeminde girdi ve son dönemdeki yükselişlerini sürdürdü...",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-1-2026",
+    "published_at": "Tue, 01 Dec 2026 10:02:00 +0000",
+    "fetched_at": "2026-12-01T12:47:17.920229+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar, yapay zeka odaklı alımların desteğiyle Aralık ayına olumlu bir başlangıç yaptı. Ancak, ay boyunca açıklanacak yoğun veri akışı, bu olumlu havayı test edebilir ve oynaklığı artırabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Vadeli İşlemleri",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka odaklı alımların küresel hisse senedi piyasalarını desteklemesi ve ayın yapıcı bir başlangıç yapması.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 Vadeli İşlemleri",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka odaklı alımların teknoloji ağırlıklı piyasaları özellikle desteklemesi ve ayın yapıcı bir başlangıç yapması.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones Vadeli İşlemleri",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka odaklı alımların küresel hisse senedi piyasalarını desteklemesi ve ayın yapıcı bir başlangıç yapması.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "RTY",
+        "isim": "Russell 2000 Vadeli İşlemleri",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senedi piyasalarındaki genel yapıcı havanın küçük ölçekli şirketleri de desteklemesi.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-01T12:47:44.482481+00:00"
+  },
+  {
+    "id": "institutional-insights-goldman-sachs-sp500-positioning-key-levels-11226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: Goldman Sachs SP500 Positioning & Key Levels 1/12/26",
+    "title_tr": "Kurumsal İçgörüler: Goldman Sachs SP500 Konumlandırması ve Anahtar Seviyeler 12/01/26",
+    "content_en": "GOLDMAN SACHS POSITIONING & KEY LEVELS BRIEFING: CTA SUPPLY TAPERS AFTER -$64B SELL WAVE; HF NET LEVERAGE AT 2ND PERCENTILE AS SPX EYES 7,517 PIVOTGoldman Sachs’ consolidated positioning monitor confirms a major inflection point entering December: after systema...",
+    "content_tr": "GOLDMAN SACHS KONUMLANDIRMA VE ANAHTAR SEVİYELER BİLGİLENDİRMESİ: CTA ARZI 64 Milyar Dolarlık SATIŞ DALGASININ ARDINDAN AZALIYOR; HF NET KALDIRAÇ ORANI %2'LİK DİLİMDEYKEN SPX 7.517 PİVOT SEVİYESİNİ GÖZLÜYOR. Goldman Sachs'ın konsolide konumlandırma monitörü, Aralık ayına girerken önemli bir dönüm noktasını doğruluyor: sistemik...",
+    "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-sp500-positioning-key-levels-11226",
+    "published_at": "Tue, 01 Dec 2026 10:42:00 +0000",
+    "fetched_at": "2026-12-01T12:47:17.920281+00:00",
+    "translation_hash": "",
+    "yorum": "Goldman Sachs'ın analizi, büyük bir satış dalgasının ardından CTA'ların satış baskısının azaldığını ve hedge fonlarının kaldıraç oranlarının oldukça düşük seviyelerde olduğunu gösteriyor. Bu durum, piyasada bir dönüm noktasına işaret ederek SPX500 için potansiyel bir toparlanma veya yukarı yönlü hareket alanı sunabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "SPX500",
+        "isim": "S&P 500 Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "CTA satış dalgasının azalması ve hedge fonlarının düşük kaldıraç oranları, endekste yukarı yönlü bir potansiyel veya toparlanma alanı olduğunu gösteriyor. 7.517 seviyesi önemli bir pivot noktası.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-01T12:47:56.641825+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-11226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 1/12/26",
+    "title_tr": "S&P500 Günlük Hareket Alanları ve Fiyat Hedefleri 1/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 1/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL WA...",
+    "content_tr": "S&P500 Günlük Hareket Alanları ve Fiyat Hedefleri 1/12/26 ***NAKİT US500 EŞDEĞER SEVİYELERİ İÇİN ES1!(Z VADELİ SÖZLEŞME SEVİYELERİ) KULLANILMAKTADIR, FARK PUANINI ÇIKARIN*** AYLIK-HAFTALIK & GÜNLÜK SEVİYELER AYLIK BOĞA AYI BÖLGESİ 7075/7100 AYLIK OPEX DİRENÇ 7593 DESTEK 6929 ARALIK OPEX ALIM BEK...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-11226",
+    "published_at": "Tue, 01 Dec 2026 08:32:00 +0000",
+    "fetched_at": "2026-12-01T12:47:17.920308+00:00",
+    "translation_hash": "",
+    "yorum": "Makale, S&P500 vadeli işlemleri için belirli günlük, haftalık ve aylık teknik seviyeleri (destek, direnç, boğa/ayı bölgesi) sunmaktadır. Bu seviyeler, kısa vadeli işlem stratejileri için önemli referans noktaları sağlayarak piyasa katılımcılarına yön göstermeyi amaçlamaktadır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500 Vadeli İşlemleri",
+        "yon": "NÖTR",
+        "gerekce": "Makale, S&P500 vadeli işlemleri için aylık boğa/ayı bölgesi (7075/7100), direnç (7593) ve destek (6929) seviyeleri belirleyerek kısa vadeli hareket alanlarını sunmaktadır. Belirli bir yön belirtmek yerine, fiyatın bu seviyelere göre hareketini izlemeyi önermektedir.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-01T12:48:08.933182+00:00"
+  },
+  {
+    "id": "record-monthly-outflows-from-bitcoin-etfs",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Record Monthly Outflows From Bitcoin ETFs",
+    "title_tr": "Bitcoin ETF'lerinden Rekor Aylık Çıkışlar",
+    "content_en": "Record Institutional SellingBitcoin bulls are fighting to hold onto support today with price back above the $59,380 level for now. This has been a key floor the market this year with four major tests held so far. However, sentiment remains weak and risks of a fresh...",
+    "content_tr": "Kurumsal Satışlarda Rekor Bitcoin boğaları bugün destek seviyesini korumak için mücadele ediyor ve fiyat şimdilik 59.380 dolar seviyesinin üzerinde kalmayı başardı. Bu seviye, bu yıl piyasa için önemli bir taban oldu ve şimdiye kadar dört büyük testten başarıyla geçti. Ancak, piyasa duyarlılığı zayıf kalmaya devam ediyor ve yeni bir düşüş riski...",
+    "url": "https://www.tickmill.com/blog/record-monthly-outflows-from-bitcoin-etfs",
+    "published_at": "Tue, 01 Dec 2026 10:04:00 +0000",
+    "fetched_at": "2026-12-01T12:47:17.920327+00:00",
+    "translation_hash": "",
+    "yorum": "Bitcoin ETF'lerinden rekor çıkışlar ve kurumsal satışlar, kripto piyasasında genel bir zayıflığa işaret ediyor. Bitcoin'in kritik destek seviyesini koruma mücadelesi, yatırımcıların temkinli olmasını gerektiriyor ve aşağı yönlü risklerin devam ettiğini gösteriyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "BTCUSD",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Kurumsal satışlar ve ETF'lerden rekor çıkışlar, zayıf piyasa duyarlılığına ve aşağı yönlü risklere işaret ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-01T12:48:18.097176+00:00"
+  }
+]
