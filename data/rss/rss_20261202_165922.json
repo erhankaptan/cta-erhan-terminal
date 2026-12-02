@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-extends-rally-to-fresh-two-week-highs-as-mining-oil-and-takeover-buzz-offset-homebuilder-slump",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Extends Rally to Fresh Two-Week Highs as Mining, Oil, and Takeover Buzz Offset Homebuilder Slump",
+    "title_tr": "FTSE, Madencilik, Petrol ve Satın Alma Söylentileriyle İki Haftanın En Yüksek Seviyelerine Yükseldi",
+    "content_en": "FTSE Extends Rally to Fresh Two-Week Highs as Mining, Oil, and Takeover Buzz Offset Homebuilder SlumpLondon's benchmark FTSE 100 extended its December winning streak on Wednesday, climbing roughly 0.6% to 0.8% into the 10,850–10,870 range from Tuesday’s close ...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, Çarşamba günü Aralık ayındaki kazanç serisini sürdürerek salı günkü kapanışa göre yaklaşık %0,6 ile %0,8 arasında bir yükselişle 10.850–10.870 aralığına tırmandı. Bu yükselişte madencilik ve petrol hisselerindeki güçlü seyir ile şirket birleşme ve satın alma haberleri etkili olurken, konut üreticilerindeki düşüş bu ivmeyi kısmen sınırladı.",
+    "url": "https://www.tickmill.com/blog/ftse-extends-rally-to-fresh-two-week-highs-as-mining-oil-and-takeover-buzz-offset-homebuilder-slump",
+    "published_at": "Wed, 02 Dec 2026 16:32:00 +0000",
+    "fetched_at": "2026-12-02T16:59:22.865101+00:00",
+    "translation_hash": "",
+    "yorum": "Avrupa hisse senedi piyasalarında madencilik ve enerji sektörlerinin öncülüğünde pozitif bir hava hakim. Bu durum genel risk iştahını desteklemektedir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "YUKARI",
+        "gerekce": "Madencilik ve petrol hisselerindeki alımlarla iki haftanın zirvesine ulaştı.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-02T16:59:24.726321+00:00"
+  }
+]
