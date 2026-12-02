@@ -1,0 +1,314 @@
+[
+  {
+    "id": "sp500-daily-action-areas-price-targets-21226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 2/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.02.2026",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 2/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL WA...",
+    "content_tr": "S&P 500 günlük işlem bölgeleri ve fiyat hedefleri (12.02.2026). Nakit US500 eşdeğer seviyeleri için ES1! (Z sözleşme seviyeleri) alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa ayı bölgesi 7075/7100. Aylık OPEX direnç 7593, destek 6929.",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-21226",
+    "published_at": "Wed, 02 Dec 2026 08:55:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753292+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasada aylık ve haftalık kritik eşikler takip edilirken, boğa ve ayı bölgeleri arasındaki denge yön arayışını sürdürüyor. Önemli destek ve direnç seviyeleri kısa vadeli dalgalanmalar için referans teşkil ediyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Aylık boğa-ayı bölgesi ve kritik direnç seviyeleri arasında yatay seyir.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:35.581141+00:00"
+  },
+  {
+    "id": "gbpnzd-h4-bullish-bounce-in-play-2nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPNZD H4 | Bullish bounce in play",
+    "title_tr": "GBPNZD H4 | Yükseliş tepkisi devrede",
+    "content_en": "Title: GBPNZD H4 | Bullish bounce in play Type: Bullish bounce Preference: The price has bounced off the pivot at 2.3966, pullback support. A rise from this level could lead the price toward the 1st resistance at 2.4153, a pullback resistance. Alternative Scenario:...",
+    "content_tr": "Başlık: GBPNZD H4 | Yükseliş tepkisi devrede. Tür: Yükseliş tepkisi. Tercih: Fiyat, geri çekilme desteği olan 2.3966 pivot seviyesinden yukarı tepki verdi. Bu seviyeden yaşanabilecek bir yükseliş, fiyatı ilk direnç seviyesi olan ve geri çekilme direnci konumundaki 2.4153'e taşıyabilir. Alternatif Senaryo:...",
+    "url": "https://www.tickmill.com/blog/gbpnzd-h4-bullish-bounce-in-play-2nd-december-2026",
+    "published_at": "Wed, 02 Dec 2026 11:29:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753316+00:00",
+    "translation_hash": "",
+    "yorum": "GBPNZD paritesi destek seviyesinden yukarı yönlü bir toparlanma çabası içinde. Bu durum teknik olarak kısa vadeli alım fırsatları yaratabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "YUKARI",
+        "gerekce": "Sterlin çapraz kurundaki güçlü duruş genel sterlin hassasiyetini olumlu etkiliyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:39.789977+00:00"
+  },
+  {
+    "id": "daily-market-outlook-december-2-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 2, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 2 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 2, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - AI Rally Tests Gamma Flip Against 5% Yields And Senate ScrutinyGlobal equity markets pushed higher on Tuesday, though the artificial intellige...",
+    "content_tr": "Günlük Piyasa Görünümü, 2 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Grubu. Munnelly'nin Makro Notu - Yapay Zeka Rallisi, %5 Tahvil Getirileri ve Senato Denetimi Karşısında Gama Dönüşünü Test Ediyor. Küresel hisse senedi piyasaları salı günü yükseliş kaydetti, ancak yapay zeka sektörü baskı altında kaldı.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-2-2026",
+    "published_at": "Wed, 02 Dec 2026 09:52:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753333+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar yapay zeka rallisi ve tahvil getirileri gibi kritik makro faktörlerin etkisi altında temkinli bir iyimserlik sergiliyor. Yatırımcılar volatilite risklerine karşı pozisyonlarını güncelliyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Küresel hisse senedi piyasalarındaki genel yukarı yönlü hareketleri destekliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "ABD 10 Yıllık Tahvil",
+        "yon": "AŞAĞI",
+        "gerekce": "%5 getiri seviyeleri piyasada baskı yaratmaya devam ediyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:44.007597+00:00"
+  },
+  {
+    "id": "institutional-fx-insights-goldman-sachs-fx-trading-desk-view-21226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional FX Insights: Goldman Sachs FX Trading Desk View 2/12/26",
+    "title_tr": "Kurumsal Döviz Piyasası İçgörüleri: Goldman Sachs FX İşlem Masası Görünümü",
+    "content_en": "GOLDMAN SACHS G10 FX TRADING BRIEFING: MACRO-AGNOSTIC DOLLAR FLOWS, EUR/USD 1.12 YEAR-END REVERSAL SETUP & JPY UNDERPERFORMANCE DRIVERSGoldman Sachs G10 FX Trading highlights that recent currency price action has become heavily detached from day-to-day macro fu...",
+    "content_tr": "Goldman Sachs G10 FX işlem özeti, son döviz fiyat hareketlerinin günlük makroekonomik temellerden büyük ölçüde ayrıştığını ve makro bağımsız dolar akışlarının ön plana çıktığını vurguluyor. EUR/USD paritesinde yıl sonu 1.12 seviyesine yönelik tersine dönüş senaryosu öne çıkarken, JPY tarafındaki zayıflığın ardındaki temel sürücüler inceleniyor.",
+    "url": "https://www.tickmill.com/blog/institutional-fx-insights-goldman-sachs-fx-trading-desk-view-21226",
+    "published_at": "Wed, 02 Dec 2026 14:54:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753350+00:00",
+    "translation_hash": "",
+    "yorum": "Dolar akışlarının makro verilerden bağımsız hareket etmesi döviz piyasalarında oynaklığı artırabilir. EUR/USD ve JPY üzerindeki baskılar parite bazlı ayrışmaları hızlandıracaktır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "YUKARI",
+        "gerekce": "Yıl sonu 1.12 seviyesine yönelik tersine dönüş kurulumu potansiyel yukarı yönlü hareketi destekliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "6J",
+        "isim": "Japon Yeni",
+        "yon": "AŞAĞI",
+        "gerekce": "Japon Yenindeki zayıflama eğiliminin ve düşük performans sürücülerinin devam etmesi bekleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:48.659371+00:00"
+  },
+  {
+    "id": "copper-rebound-in-focus-on-wednesday",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Copper Rebound In Focus On Wednesday",
+    "title_tr": "Çarşamba Günü Bakırın Toparlanması Odakta",
+    "content_en": "Copper ReboundingThough still stuck in a block of consolidation at the foot of the recent declines, copper prices are rising again today with the futures market back above the 5.5990 level today after recovering off the 5.2705 level. The move higher comes amidst th...",
+    "content_tr": "Bakır Toparlanıyor: Son düşüşlerin dibindeki konsolidasyon bloğunda sıkışmış olmasına rağmen, bakır fiyatları bugün yeniden yükseliyor. Vadeli işlem piyasası, 5.2705 seviyesinden toparlandıktan sonra bugün yeniden 5.5990 seviyesinin üzerine çıktı. Bu yukarı yönlü hareket...",
+    "url": "https://www.tickmill.com/blog/copper-rebound-in-focus-on-wednesday",
+    "published_at": "Wed, 02 Dec 2026 10:32:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753363+00:00",
+    "translation_hash": "",
+    "yorum": "Bakır fiyatlarındaki bu teknik toparlanma, endüstriyel talep beklentilerini canlı tutarken piyasada kısa vadeli alım iştahını artırabilir. Bu durum genel risk iştahını olumlu desteklemektedir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "HG",
+        "isim": "Bakır",
+        "yon": "YUKARI",
+        "gerekce": "Fiyatların 5.2705 desteğinden dönerek 5.5990 seviyesinin üzerine çıkması kısa vadeli toparlanmayı işaret ediyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:53.079150+00:00"
+  },
+  {
+    "id": "vix-term-structure-trading-playbook",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Vix Term Structure & Trading Playbook",
+    "title_tr": "VIX Vadeli Eğrisi ve İşlem Stratejisi Kılavuzu",
+    "content_en": "VIX Term-Structure Normalisation (VIX ÷ VIX3M: 1.16 → 0.93) & Actionable Trading PlaybookLive Market Alignment (Dec 2, 2026): Following Tuesday's close, spot S&P 500 (SPX) settled at 7,404.20 (+0.81%), having rallied +7.15% (+493.81 points) off the Nov...",
+    "content_tr": "VIX Vadeli Eğrisi Normalleşmesi (VIX ÷ VIX3M: 1.16'dan 0.93'e) ve Uygulanabilir İşlem Kılavuzu. Canlı Piyasa Uyumu (2 Aralık 2026): Salı günkü kapanışın ardından S&P 500 (SPX) spot endeksi 7.404,20 seviyesinden (%+0,81) kapandı ve Kasım ayındaki dip seviyelerinden itibaren %+7,15 (+493,81 puan) ralli yaptı.",
+    "url": "https://www.tickmill.com/blog/vix-term-structure-trading-playbook",
+    "published_at": "Wed, 02 Dec 2026 14:18:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753385+00:00",
+    "translation_hash": "",
+    "yorum": "VIX vadeli eğrisindeki normalleşme ve S&P 500'deki güçlü yükseliş, piyasalarda risk iştahının arttığını göstermektedir. Bu durum endekslerde yukarı yönlü hareketi desteklerken güvenli liman varlıklarında baskı yaratabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "S&P 500 spot endeksindeki güçlü ralli ve VIX eğrisindeki normalleşme endeks vadelilerini destekliyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NQ",
+        "isim": "E-mini Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Artan risk iştahı ve genel piyasa rallisi teknoloji ağırlıklı endekse olumlu yansıyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-02T14:59:57.411906+00:00"
+  },
+  {
+    "id": "crude-higher-as-shipping-attacks-increase",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Crude Higher As Shipping Attacks Increase",
+    "title_tr": "Nakliye Saldırıları Artarken Ham Petrol Yükseldi",
+    "content_en": "Crude Higher MidweekCrude prices continue to rebound higher as we move through the middle of the week. The resurgence comes amidst fresh focus on increasing shipping attacks in the Gulf region and the Strait of Hormuz in particular. Oil prices had been lower last m...",
+    "content_tr": "Ham petrol fiyatları haftanın ortasında toparlanmaya devam ediyor. Bu yeniden yükseliş, özellikle Körfez bölgesinde ve Hürmüz Boğazı'nda artan nakliye saldırılarına odaklanan yeni gelişmelerin ortasında gerçekleşti. Geçtiğimiz ay petrol fiyatları düşüş eğilimindeydi...",
+    "url": "https://www.tickmill.com/blog/crude-higher-as-shipping-attacks-increase",
+    "published_at": "Wed, 02 Dec 2026 10:01:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753398+00:00",
+    "translation_hash": "",
+    "yorum": "Orta Doğu'daki nakliye rotalarına yönelik artan saldırılar, arz endişelerini tetikleyerek petrol fiyatlarında yukarı yönlü hareketi destekliyor. Bu durum enerji piyasalarında oynaklığın sürmesine neden olabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol",
+        "yon": "YUKARI",
+        "gerekce": "Artan nakliye saldırıları arz endişelerini artırarak fiyatları yukarı itiyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-02T15:00:01.666921+00:00"
+  },
+  {
+    "id": "dollar-hits-fresh-highs-ahead-of-adp-release",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Dollar Hits Fresh Highs Ahead of ADP Release",
+    "title_tr": "Dolar, ADP Verisi Öncesinde Yeni Yüksek Seviyelere Ulaştı",
+    "content_en": "Dollar Rally ContinuesThe US Dollar is pushing higher ahead of today’s keenly awaited ADP employment data after a strong showing in yesterday’s labour market release. US JOLTS job openings soared to 7.71 million from 7.53 million prior, well above the weaker 7.43 m...",
+    "content_tr": "Dolar Rallisi Devam Ediyor. ABD Doları, dün açıklanan güçlü istihdam verisinin ardından bugün merakla beklenen ADP istihdam verisi öncesinde yukarı yönlü hareketini sürdürüyor. ABD JOLTS açık iş pozisyonları, önceki 7,53 milyondan 7,71 milyona yükselerek 7,43 milyonluk zayıf beklentinin oldukça üzerine çıktı.",
+    "url": "https://www.tickmill.com/blog/dollar-hits-fresh-highs-ahead-of-adp-release",
+    "published_at": "Wed, 02 Dec 2026 09:40:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753416+00:00",
+    "translation_hash": "",
+    "yorum": "Güçlü gelen JOLTS verisi ve Dolar'daki yukarı yönlü ivme, değerli metaller ve majör dövizler üzerinde baskı oluşturuyor. Piyasalar, açıklanacak ADP istihdam verisine odaklanmış durumda.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen ABD Doları karşısında baskı altında kalıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Dolar endeksindeki yükseliş altın fiyatlarını aşağı çekiyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "EURUSD",
+        "isim": "EURUSD",
+        "yon": "AŞAĞI",
+        "gerekce": "Doların güçlenmesi paritede düşüşe neden oluyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "DXY",
+        "isim": "DXY",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü istihdam verileri Dolar endeksini yukarı taşıyor.",
+        "skor": 0.9
+      }
+    ],
+    "translated_at": "2026-12-02T15:00:06.408820+00:00"
+  },
+  {
+    "id": "gbpusd-h1-potential-bearish-reversal-2nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPUSD H1 | Potential bearish reversal",
+    "title_tr": "GBPUSD H1 | Potansiyel düşüş yönlü dönüş",
+    "content_en": "Title: GBPUSD H1 | Potential bearish reversal Type: Bearish reversal Preference: The price is rising toward the pivot at 1.3034, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 1.2966, a pullback support that aligns ...",
+    "content_tr": "Başlık: GBPUSD H1 | Potansiyel düşüş yönlü dönüş Türü: Düşüş yönlü dönüş Tercih: Fiyat, bir geri çekilme direnci olan 1.3034 seviyesindeki pivota doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı ... seviyesine taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/gbpusd-h1-potential-bearish-reversal-2nd-december-2026",
+    "published_at": "Wed, 02 Dec 2026 11:24:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753429+00:00",
+    "translation_hash": "",
+    "yorum": "GBPUSD paritesi pivot direnç seviyesine yaklaşırken aşağı yönlü bir dönüş sinyali veriyor. Bu durum kısa vadeli satış baskısını artırabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "1.3034 direncinden olası düşüş yönlü dönüş beklentisi.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-02T15:00:10.596578+00:00"
+  },
+  {
+    "id": "eurusd-h4-bearish-reversal-at-pullback-resistance-2nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURUSD H4 | Bearish reversal at pullback resistance",
+    "title_tr": "EURUSD H4 | Geri çekilme direncinde düşüş yönlü dönüş",
+    "content_en": "Title: EURUSD H4 | Bearish reversal at pullback resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 1.0884, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 1.0820, a pullback suppor...",
+    "content_tr": "Başlık: EURUSD H4 | Geri çekilme direncinde düşüş yönlü dönüş. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, geri çekilme direnci konumundaki 1.0884 pivot seviyesine doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı geri çekilme desteği olan 1.0820 seviyesindeki ilk desteğe doğru sürükleyebilir.",
+    "url": "https://www.tickmill.com/blog/eurusd-h4-bearish-reversal-at-pullback-resistance-2nd-december-2026",
+    "published_at": "Wed, 02 Dec 2026 11:17:00 +0000",
+    "fetched_at": "2026-12-02T14:59:33.753443+00:00",
+    "translation_hash": "",
+    "yorum": "Parite kritik direnç bölgesine yaklaşırken, bu seviyeden gelebilecek olası satışlar kısa vadede aşağı yönlü baskı yaratabilir. Teknik olarak direnç testinin ardından ilk destek seviyesi hedeflenebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "EURUSD",
+        "isim": "Euro/Dolar",
+        "yon": "AŞAĞI",
+        "gerekce": "1.0884 direncinden düşüş yönlü dönüş bekleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-02T15:00:14.823007+00:00"
+  }
+]
