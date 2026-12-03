@@ -1,0 +1,321 @@
+[
+  {
+    "id": "daily-market-outlook-december-3-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 3, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 3 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 3, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Nvidia Senate Scrutiny Tests 5% Yield Ceiling Ahead Of US PayrollsGlobal equity markets entered Thursday in a cautious rotational stance as ar...",
+    "content_tr": "Günlük Piyasa Görünümü, 3 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group. Munnelly'nin Makro Notu - Nvidia'nın Senato İncelemesi ve ABD Tarım Dışı İstihdam Verileri Öncesinde %5 Tahvil Faizi Sınırı Test Ediliyor. Küresel hisse senedi piyasaları, temkinli bir rotasyon havasıyla Perşembe gününe giriş yaptı.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-3-2026",
+    "published_at": "Thu, 03 Dec 2026 09:06:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967299+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar, ABD tarım dışı istihdam verileri ve teknoloji sektörüne yönelik düzenleyici incelemeler öncesinde temkinli bir seyir izliyor. Tahvil faizlerindeki hareketlilik varlık fiyatları üzerinde baskı yaratabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Senato incelemesi hisse üzerinde baskı yaratıyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-03T13:57:43.575920+00:00"
+  },
+  {
+    "id": "gbpaud-h4-potential-bearish-drop-3rd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPAUD H4 | Potential bearish drop",
+    "title_tr": "GBPAUD H4 | Potansiyel düşüş eğilimi",
+    "content_en": "Title: GBPAUD H4 | Potential bearish drop Type: Bearish reversal Preference: The price is rising toward the pivot at 1.9661, an overlap resistance. A reversal from this level could lead the price toward the 1st support at 1.9495, a pullback support that aligns with...",
+    "content_tr": "Başlık: GBPAUD H4 | Potansiyel düşüş eğilimi. Tür: Ayı yönlü dönüş. Tercih: Fiyat, örtüşen direnç seviyesi olan 1.9661'deki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek olası bir dönüş, fiyatı... seviyesindeki 1. desteğe doğru çekebilir.",
+    "url": "https://www.tickmill.com/blog/gbpaud-h4-potential-bearish-drop-3rd-december-2026",
+    "published_at": "Thu, 03 Dec 2026 10:51:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967324+00:00",
+    "translation_hash": "",
+    "yorum": "GBPAUD paritesinde 1.9661 direnç bölgesinden bir aşağı yönlü dönüş bekleniyor. Bu durum parite genelinde kısa vadeli bir satış baskısı yaratabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini",
+        "yon": "AŞAĞI",
+        "gerekce": "GBPAUD çapraz kurunda direnç bölgesinden beklenen düşüş eğilimi.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "6A",
+        "isim": "Avustralya Doları",
+        "yon": "YUKARI",
+        "gerekce": "Paritedeki düşüş beklentisi AUD lehine değer kazancı potansiyeli taşır.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-03T13:57:47.858626+00:00"
+  },
+  {
+    "id": "dollar-breaks-out-again-ahead-of-nfp-tomorrow",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Dollar Breaks Out Again Ahead of NFP Tomorrow",
+    "title_tr": "Yarınki NFP Verisi Öncesi Dolar Yeniden Yükselişte",
+    "content_en": "Dollar Rally ContinuesThe US Dollar is continuing to push higher today ahead of tomorrow’s all-important NFP release. Yesterday, the ADP private employment figure came in at 76k. While slightly below the 80k the market was looking for, the figure was above the prio...",
+    "content_tr": "Dolar Rulosu Devam Ediyor. ABD Doları, yarın açıklanacak kritik tarım dışı istihdam (NFP) verisi öncesinde bugün yukarı yönlü hareketini sürdürüyor. Dün açıklanan ADP özel sektör istihdam verisi 76 bin olarak gerçekleşti. Piyasa beklentisi olan 80 binin biraz altında kalmasına rağmen, bu rakam önceki döneme kıyasla güçlü bir duruş sergiledi ve yatırımcıların dolara olan talebini canlı tuttu.",
+    "url": "https://www.tickmill.com/blog/dollar-breaks-out-again-ahead-of-nfp-tomorrow",
+    "published_at": "Thu, 03 Dec 2026 09:31:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967340+00:00",
+    "translation_hash": "",
+    "yorum": "Güçlenen ABD Doları, küresel piyasalarda risk iştahını baskılarken döviz ve emtia cephesinde sert fiyatlamalara yol açıyor. Yarınki istihdam verisi öncesinde piyasalarda dalgalanmanın artması bekleniyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Kritik istihdam verisi öncesi artan dolar talebi endeksi yukarı taşıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen dolar ve tahvil getirileri altın fiyatları üzerinde baskı yaratıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "AŞAĞI",
+        "gerekce": "ABD Doları'ndaki genel güçlenme pariteyi aşağı çekiyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-03T13:57:52.831523+00:00"
+  },
+  {
+    "id": "bitcoin-collapses-as-ai-threat-flagged",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Bitcoin Collapses As AI-Threat Flagged",
+    "title_tr": "Yapay Zeka Tehdidi İşaret Edilirken Bitcoin Çöküyor",
+    "content_en": "Fresh Lows for BTCBitcoin prices are on watch today as the futures market plunges to fresh lows for the year, now at its weakest level since summer 2024. The move comes amidst a soaring US Dollar in response to increasingly hawkish Fed expectations which have fuell...",
+    "content_tr": "Bitcoin Fiyatlarında Yeni Diple Bitcoin fiyatları bugün yakından izleniyor; vadeli işlem piyasası yılın en düşük seviyelerine gerileyerek 2024 yazından bu yana en zayıf noktasına ulaştı. Bu hamle, artan şahin Fed beklentileri doğrultusunda yükselen ABD Doları eşliğinde gerçekleşti ve...",
+    "url": "https://www.tickmill.com/blog/bitcoin-collapses-as-ai-threat-flagged",
+    "published_at": "Thu, 03 Dec 2026 10:23:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967355+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in şahin duruşu ve güçlenen dolar, kripto piyasalarında sert satışları tetikledi. Yapay zeka tehdit algısı da riskli varlıklar üzerindeki baskıyı artırıyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "BTCUSD",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Yılın en düşük seviyelerine gerileyerek sert bir düşüş yaşadı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Şahin Fed beklentileriyle birlikte yükseliş gösteriyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-03T13:57:57.002178+00:00"
+  },
+  {
+    "id": "december-sp-500-trajectory-fed-hike-decembers-vs-historical-analogues",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "December S&P 500 Trajectory: Fed-Hike Decembers vs. Historical Analogues",
+    "title_tr": "Aralık S&P 500 Seyri: Fed Faiz Artırımlı Aralıklar ve Tarihsel Analoglar",
+    "content_en": "December S&P 500 Trajectory: Fed-Hike Decembers vs. Historical AnaloguesChart Scope: S&P 500 percentage path measured from the November close (+0%, anchored to Nov 30, 2026 at 7,344.73) through January 5, plotted against ES futures price levels on the right...",
+    "content_tr": "Aralık ayı S&P 500 seyri, Kasım kapanışından Ocak ortasına kadar olan yüzde değişimini ve ES vadeli işlem fiyat seviyelerini incelemektedir. Piyasa analizi, Fed'in faiz artırım döngülerinin Aralık ayı performansına etkilerini ve tarihsel benzerliklerini değerlendiriyor.",
+    "url": "https://www.tickmill.com/blog/december-sp-500-trajectory-fed-hike-decembers-vs-historical-analogues",
+    "published_at": "Thu, 03 Dec 2026 09:58:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967376+00:00",
+    "translation_hash": "",
+    "yorum": "Tarihsel analoglar ve Fed beklentileri, endeks üzerindeki volatiliteyi artırabilir. Genel piyasa görünümü belirsizliğini koruyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Kasım kapanışından Ocak ayına kadar olan fiyat seviyeleri tarihsel analoglarla karşılaştırılıyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:01.469440+00:00"
+  },
+  {
+    "id": "institutional-insights-goldman-sachs-chart-of-the-day-systematic-unwind-meets-systematic-rewind",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: GOLDMAN SACHS CHART OF THE DAY: \"SYSTEMATIC UNWIND MEETS SYSTEMATIC REWIND\"",
+    "title_tr": "Kurumsal İçgörüler: Goldman Sachs Günün Grafiği: 'Sistematik Çözülme, Sistematik Geri Sarma ile Buluşuyor'",
+    "content_en": "GOLDMAN SACHS CHART OF THE DAY: \"SYSTEMATIC UNWIND MEETS SYSTEMATIC REWIND\" — $270B DE-RISKING SETS UP +$170B REPURCHASE WAVEFollowing one of the largest systematic equity unwinds of the past five years—totaling approximately -$270 billion of global equit...",
+    "content_tr": "GOLDMAN SACHS GÜNÜN GRAFİĞİ: 'SİSTEMATİK ÇÖZÜLME, SİSTEMATİK GERİ SARMA İLE BULUŞUYOR' — 270 Milyar Dolarlık Risk Azaltma, +170 Milyar Dolarlık Geri Alım Dalgasını Tetikliyor. Son beş yılın en büyük sistematik hisse senedi çözülmelerinden birinin ardından —küresel hisse senetlerinde yaklaşık -270 milyar dolarlık bir düşüş— piyasa, güçlü bir toparlanma ve geri alım dalgasına hazırlanıyor.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-chart-of-the-day-systematic-unwind-meets-systematic-rewind",
+    "published_at": "Thu, 03 Dec 2026 09:15:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967391+00:00",
+    "translation_hash": "",
+    "yorum": "Küresel piyasalarda yaşanan büyük ölçekli risk azaltma sürecinin ardından gelecek olan milyarlarca dolarlık hisse geri alım dalgası, endeksler üzerinde yukarı yönlü bir baskı oluşturabilir. Bu durum, genel risk iştahını toparlayarak piyasalarda pozitif bir fiyatlamayı tetikleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Büyük çaplı geri alım dalgası S&P 500 endeksine alım getirecektir.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Risk iştahının geri gelmesi teknoloji ağırlıklı endeksi destekleyecektir.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:06.226217+00:00"
+  },
+  {
+    "id": "usdjpy-h4-pullback-before-the-next-rally-3rd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDJPY H4 | Pullback before the next rally",
+    "title_tr": "USDJPY H4 | Sonraki Yükseliş Öncesi Geri Çekilme",
+    "content_en": "Title: USDJPY H4 | Pullback before the next rally Type: Bullish bounce Preference: The price is falling toward the pivot at 160.20, a pullback support slightly above the 50% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resist...",
+    "content_tr": "Başlık: USDJPY H4 | Sonraki yükseliş öncesi geri çekilme. Tür: Yükseliş tepkisi. Tercih: Fiyat, %50 Fibonacci düzeltmesinin hemen üzerindeki bir geri çekilme desteği olan 160.20 seviyesindeki pivot noktasına doğru düşüyor. Bu seviyeden yaşanabilecek bir tepki alımı, fiyatı ilk dirence doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdjpy-h4-pullback-before-the-next-rally-3rd-december-2026",
+    "published_at": "Thu, 03 Dec 2026 10:33:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967404+00:00",
+    "translation_hash": "",
+    "yorum": "USDJPY paritesinde teknik görünüm yükseliş yönünü koruyor. 160.20 desteğinden gelebilecek olası alımlar yeni bir yukarı hareketi tetikleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDJPY",
+        "isim": "USDJPY",
+        "yon": "YUKARI",
+        "gerekce": "160.20 desteğinden yükseliş tepkisi bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:10.575885+00:00"
+  },
+  {
+    "id": "gbpjpy-h4-sellers-defending-key-resistance-3rd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPJPY H4 | Sellers defending key resistance",
+    "title_tr": "GBPJPY H4 | Satıcılar kritik direnci savunuyor",
+    "content_en": "Title: GBPJPY H4 | Sellers defending key resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 209.44, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 207.98, a pullback support. Alter...",
+    "content_tr": "Başlık: GBPJPY H4 | Satıcılar kritik direnci savunuyor\nTür: Düşüş yönlü dönüş (Bearish reversal)\nTercih: Fiyat, geri çekilme direnci konumundaki 209.44 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden olası bir dönüş, fiyatı geri çekilme desteği olan 207.98 seviyesindeki ilk desteğe doğru sürükleyebilir.",
+    "url": "https://www.tickmill.com/blog/gbpjpy-h4-sellers-defending-key-resistance-3rd-december-2026",
+    "published_at": "Thu, 03 Dec 2026 10:42:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967420+00:00",
+    "translation_hash": "",
+    "yorum": "GBPJPY paritesi kritik direnç bölgesine yaklaşırken satış baskısıyla karşılaşabilir. Bu durum paritede kısa vadeli bir geri çekilme hareketini tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GBPJPY",
+        "isim": "İngiliz Sterlini / Japon Yeni",
+        "yon": "AŞAĞI",
+        "gerekce": "Kritik direnç seviyesinden olası düşüş yönlü dönüş bekleniyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "Paritedeki genel zayıflama beklentisiyle paralel hareket.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "6J",
+        "isim": "Japon Yeni Vadeli",
+        "yon": "YUKARI",
+        "gerekce": "GBP/JPY çapraz kurundaki olası düşüş yeni güç kazandırabilir.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:14.980857+00:00"
+  },
+  {
+    "id": "xauusd-h4-sellers-remain-in-control-3rd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAUUSD H4 | Sellers remain in control",
+    "title_tr": "XAUUSD H4 | Satıcılar kontrolde kalmaya devam ediyor",
+    "content_en": "Title: XAUUSD H4 | Sellers remain in controlType: Bearish reversal Preference: The price is rising toward the pivot at 3,729.05, a pullback resistance that aligns with the 61.8% Fibonacci projection. A reversal from this level could lead the price toward the 1st su...",
+    "content_tr": "Başlık: XAUUSD H4 | Satıcılar kontrolde kalmaya devam ediyor. Tür: Ayı yönlü dönüş. Tercih: Fiyat, %61.8 Fibonacci projeksiyonu ile uyumlu bir geri çekilme direnci olan 3,729.05 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek olası bir dönüş, fiyatı ilk destek seviyesine doğru çekebilir.",
+    "url": "https://www.tickmill.com/blog/xauusd-h4-sellers-remain-in-control-3rd-december-2026",
+    "published_at": "Thu, 03 Dec 2026 10:47:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967433+00:00",
+    "translation_hash": "",
+    "yorum": "Altın fiyatlarında kısa vadeli yükselişler direnç seviyelerinde satış baskısıyla karşılaşabilir. Satıcıların üstünlüğü koruması aşağı yönlü senaryoları öne çıkarıyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Kritik direnç bölgesinden gelebilecek olası satış baskısı aşağı yönlü hareketi destekliyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:19.154923+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-31226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 3/12/26",
+    "title_tr": "S&P500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 3/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 3/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL WA...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 3/12/26. Nakit US500 eşdeğer seviyeleri için ES1! (Z sözleşme seviyeleri) alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa ayı bölgesi 7075/7100. Aylık OPEX direnç 7593, destek 6929. Aralık OPEX çağrı duvarı...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-31226",
+    "published_at": "Thu, 03 Dec 2026 08:33:00 +0000",
+    "fetched_at": "2026-12-03T13:57:41.967451+00:00",
+    "translation_hash": "",
+    "yorum": "S&P500 endeksi kritik aylık boğa-ayı bölgesinde işlem görüyor ve bu durum piyasanın yönü açısından belirsizlik yaratıyor. Belirtilen destek ve direnç seviyelerinin kırılması kısa vadeli trendin belirlenmesinde kritik rol oynayacaktır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Kritik boğa-ayı bölgesi ve direnç seviyeleri arasında yatay seyir riski taşıyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-03T13:58:23.626824+00:00"
+  }
+]
