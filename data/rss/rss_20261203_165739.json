@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-record-levels-as-industrials-upbeat-services-pmi-outweigh-ex-dividend-drag",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Record Levels as Industrials & Upbeat Services PMI Outweigh Ex-Dividend Drag",
+    "title_tr": "Endüstriyel Hisseler ve Güçlü Hizmetler PMI Verisi Temettü Baskısını Aşarken FTSE Rekor Seviyelerde",
+    "content_en": "FTSE Record Levels as Industrials & Upbeat Services PMI Outweigh Ex-Dividend DragLondon's benchmark FTSE 100 posted a modest uptick on Thursday, hovering in the 10,925–10,950 range to consolidate Wednesday’s landmark record close of 10,924.10—its first new...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, Çarşamba günü ulaştığı 1.092,410'luk tarihi rekor kapanışı konsolide etmek üzere Perşembe günü hafif bir yükseliş kaydetti ve 10.925–10.950 aralığında seyretti.",
+    "url": "https://www.tickmill.com/blog/ftse-record-levels-as-industrials-upbeat-services-pmi-outweigh-ex-dividend-drag",
+    "published_at": "Thu, 03 Dec 2026 17:26:00 +0000",
+    "fetched_at": "2026-12-03T16:57:39.586142+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere piyasalarında güçlü gelen hizmetler PMI verisi ve endüstriyel hisselerdeki alımlar, temettü düşüşlerinin yarattığı baskıyı telafi ederek endeksleri destekliyor. Genel risk iştahı olumlu seyretmeye devam ediyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü PMI verileri ve endüstriyel hisseler endeksi rekor seviyelerde tutuyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-03T16:57:41.404515+00:00"
+  }
+]
