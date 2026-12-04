@@ -1,0 +1,239 @@
+[
+  {
+    "id": "sp500-daily-action-areas-price-targets-41226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 4/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.04.2026",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 4/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL WA...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.04.2026. Nakit US500 eşdeğer seviyeleri için ES1! (Z vadeli işlem) seviyeleri alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa/ayı bölgesi 7075/7100. Aylık vadeli işlem opsiyon vade sonu direnci 7593, destek 6929.",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-41226",
+    "published_at": "Fri, 04 Dec 2026 08:22:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.367941+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için kritik boğa-ayı bölgesi ve direnç seviyeleri piyasanın yön arayışında olduğunu gösteriyor. Teknik seviyeler yakından izlenmelidir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Aylık boğa-ayı bölgesi ve direnç seviyeleri arasında yatay seyir beklentisi.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "SPX500",
+        "isim": "S&P 500 Nakit",
+        "yon": "NÖTR",
+        "gerekce": "Belirtilen kritik eşik seviyeleri test ediliyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:11.202246+00:00"
+  },
+  {
+    "id": "xauusd-h4-can-gold-push-higher-from-here-4th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAUUSD H4 | Can gold push higher from here",
+    "title_tr": "XAUUSD H4 | Altın buradan daha yukarı çıkabilir mi?",
+    "content_en": "Title: XAUUSD H4 | Can gold push higher from here? Type: Bullish bounce Preference: The price is falling toward the pivot at 3,670.37, a pullback support that aligns with the 50% Fibonacci retracement and the 78.6% Fibonacci projection. A bounce from this level cou...",
+    "content_tr": "Başlık: XAUUSD H4 | Altın buradan daha yukarı çıkabilir mi? Tür: Yükseliş tepkisi Tercih: Fiyat, %50 Fibonacci düzeltmesi ve %78.6 Fibonacci projeksiyonu ile uyumlu bir geri çekilme desteği olan 3.670,37'deki pivot seviyesine doğru düşüyor. Bu seviyeden yaşanacak bir tepki...",
+    "url": "https://www.tickmill.com/blog/xauusd-h4-can-gold-push-higher-from-here-4th-december-2026",
+    "published_at": "Fri, 04 Dec 2026 11:26:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.367970+00:00",
+    "translation_hash": "",
+    "yorum": "Altın fiyatları kritik destek seviyelerine doğru geri çekilmektedir. Bu bölgelerden gelebilecek olası alım tepkileri piyasada yukarı yönlü hareketleri yeniden tetikleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Fibonacci destek seviyelerinden olası yukarı yönlü tepki bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:15.294654+00:00"
+  },
+  {
+    "id": "dollar-soaring-ahead-of-todays-nfp-release",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Dollar Soaring Ahead of Today's NFP Release",
+    "title_tr": "Bugünkü NFP Açıklaması Öncesinde Dolar Hızla Yükseliyor",
+    "content_en": "NFP in FocusThe US Dollar is soaring higher ahead of the keenly awaited November jobs report due this afternoon. The DXY has gained around 1.2% this week, breaking out to its highest levels since early 2025 as hawkish Fed expectations continue to drive the rally. ...",
+    "content_tr": "Tarım Dışı İstihdam (NFP) Odakta: ABD Doları, bugün öğleden sonra açıklanacak olan merakla beklenen Kasım ayı istihdam raporu öncesinde yukarı yönlü sert bir tırmanışta. DXY, şahin Fed beklentilerinin ralliyi desteklemeye devam etmesiyle bu hafta yaklaşık %1,2 değer kazanarak 2025'in başlarından bu yana en yüksek seviyelerine ulaştı ve yukarı yönlü kırılım gerçekleştirdi.",
+    "url": "https://www.tickmill.com/blog/dollar-soaring-ahead-of-todays-nfp-release",
+    "published_at": "Fri, 04 Dec 2026 09:44:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.367994+00:00",
+    "translation_hash": "",
+    "yorum": "Güçlü gelen dolar rallisi, piyasalarda risk iştahını baskılarken değerli metaller ve emtialar üzerinde aşağı yönlü baskı oluşturuyor. NFP verisi sonrası volatilitenin artması bekleniyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Şahin Fed beklentileri ve NFP öncesi güçlü talep ile dolar zirveye ulaştı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen ABD Doları ve artan tahvil getirileri altın fiyatlarını baskılıyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:19.692018+00:00"
+  },
+  {
+    "id": "crude-sliding-amidst-fresh-usd-upside",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Crude Sliding Amidst Fresh USD Upside",
+    "title_tr": "Güçlenen ABD Doları Ortasında Petrol Geriliyor",
+    "content_en": "US Dollar Weighing on CrudeCrude prices are continuing to slide lower today, weighed on by a stronger US Dollar and a bearish inventories report from the EIA midweek. Elevated tensions in the Middle East continue to underpin prices with uncertainty around ongoing s...",
+    "content_tr": "ABD Doları Ham Petrolü Baskılıyor. Ham petrol fiyatları, güçlenen ABD Doları ve hafta ortasında EIA'dan gelen düşüş eğilimli stok raporunun etkisiyle bugün düşüşünü sürdürüyor. Orta Doğu'daki yüksek tansiyon, devam eden belirsizliklerle birlikte fiyatları desteklemeye devam ediyor...",
+    "url": "https://www.tickmill.com/blog/crude-sliding-amidst-fresh-usd-upside",
+    "published_at": "Fri, 04 Dec 2026 10:46:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.368014+00:00",
+    "translation_hash": "",
+    "yorum": "Güçlenen dolar ve zayıf stok verileri petrol üzerinde baskı yaratıyor, ancak Orta Doğu'daki jeopolitik riskler düşüşü sınırlayan temel faktörler arasında yer alıyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen ABD Doları ve olumsuz stok raporu fiyatları baskılıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DXY",
+        "isim": "ABD Doları Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Doların güçlenmesi emtia fiyatları üzerinde baskı oluşturuyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:23.989117+00:00"
+  },
+  {
+    "id": "nzdusd-h4-sellers-taking-control-4th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "NZDUSD H4 | Sellers taking control",
+    "title_tr": "NZDUSD H4 | Satıcılar kontrolü ele alıyor",
+    "content_en": "Title: NZDUSD H4 | Sellers taking control Type: Bearish reversal Preference: The price has rejected off the pivot at 0.5395, a pullback resistance. A drop from this level could lead the price toward the 1st support at 0.5374, a support level at the 100% Fibonacci e...",
+    "content_tr": "Başlık: NZDUSD H4 | Satıcılar kontrolü ele alıyor. Tür: Ayı piyasası dönüşü. Tercih: Fiyat, bir geri çekilme direnci olan 0.5395 pivot seviyesinden reddedildi. Bu seviyeden yaşanabilecek bir düşüş, fiyatı %100 Fibonacci uzatmasındaki 0.5374 seviyesindeki ilk desteğe doğru sürükleyebilir.",
+    "url": "https://www.tickmill.com/blog/nzdusd-h4-sellers-taking-control-4th-december-2026",
+    "published_at": "Fri, 04 Dec 2026 11:28:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.368033+00:00",
+    "translation_hash": "",
+    "yorum": "Parite kritik pivot direncinden dönüş sinyali verdi. Satıcıların baskıyı artırmasıyla kısa vadede aşağı yönlü hareketin devam etmesi bekleniyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "NZDUSD",
+        "isim": "NZDUSD",
+        "yon": "AŞAĞI",
+        "gerekce": "0.5395 pivot direncinin çalışmasıyla satıcılar baskı kurdu.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:28.203140+00:00"
+  },
+  {
+    "id": "institutional-insights-goldman-sachs-spx-options-flows-update-41226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights Goldman Sachs SPX Options Flows Update 4/12/26",
+    "title_tr": "Kurumsal İçgörüler Goldman Sachs SPX Opsiyon Akışları Güncellemesi 4/12/26",
+    "content_en": "INSTITUTIONAL DERIVATIVES & FLOW ANALYSIS: DECODING THE DECEMBER 3, 2026 GOLDMAN SACHS OPTIONS PRINTSThe institutional options prints recorded on Thursday, December 3 reveal a highly deliberate calendar and skew barbell positioned directly around the upcoming m...",
+    "content_tr": "KURUMSAL TÜREVLER VE AKIŞ ANALİZİ: 3 ARALIK 2026 GOLDMAN SACHS OPSİYON BASKILARININ ÇÖZÜMLENMESİ Perşembe, 3 Aralık'ta kaydedilen kurumsal opsiyon baskıları, önümüzdeki dönemin etrafında doğrudan konumlandırılmış son derece kasıtlı bir takvim ve eğim çubuğu (barbell) ortaya koymaktadır...",
+    "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-spx-options-flows-update-41226",
+    "published_at": "Fri, 04 Dec 2026 08:31:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.368053+00:00",
+    "translation_hash": "",
+    "yorum": "Goldman Sachs'ın opsiyon akışları analizi, piyasalarda belirli bir vade ve eğim stratejisine işaret ediyor. Bu durum, endeksler üzerinde dönemsel volatilite beklentilerini artırabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "SPX opsiyon akışları dengeli bir görünüm sunuyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:32.437329+00:00"
+  },
+  {
+    "id": "gbpusd-h4-potential-upside-recovery-ahead-4th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPUSD H4 | Potential upside recovery ahead",
+    "title_tr": "GBPUSD H4 | Olası yukarı yönlü toparlanma bekleniyor",
+    "content_en": "Title: GBPUSD H4 | Potential upside recovery ahead Type: Bullish bounce Preference: The price is falling toward the pivot at 1.2952, a pullback support that aligns with the 145% Fibonacci extension. A bounce from this level could lead the price toward the 1st resi...",
+    "content_tr": "Başlık: GBPUSD H4 | Olası yukarı yönlü toparlanma bekleniyor. Tür: Yükseliş tepkisi. Tercih: Fiyat, %145 Fibonacci uzantısıyla uyumlu bir geri çekilme desteği olan 1.2952 seviyesindeki pivot noktasına doğru düşüyor. Bu seviyeden yaşanacak bir tepki, fiyatı direnç seviyelerine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/gbpusd-h4-potential-upside-recovery-ahead-4th-december-2026",
+    "published_at": "Fri, 04 Dec 2026 11:17:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.368070+00:00",
+    "translation_hash": "",
+    "yorum": "Parite, kritik destek seviyelerine yaklaşırken kısa vadeli bir yukarı yönlü tepki verme potansiyeli taşıyor. Bu durum teknik alıcılar için fırsat yaratabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "YUKARI",
+        "gerekce": "1.2952 destek seviyesinden olası yukarı yönlü tepki bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:36.534376+00:00"
+  },
+  {
+    "id": "usdchf-h4-bullish-momentum-to-extend-4th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCHF H4 | Bullish momentum to extend",
+    "title_tr": "USDCHF H4 | Yükseliş momentumu devam edecek",
+    "content_en": "Title: USDCHF H4 | Bullish momentum to extend Type: Bullish bounce Preference: The price is falling toward the pivot at 0.8438, a pullback support that aligns with the 23.6% and the 38.2% Fibonacci retracement and the 61.8% Fibonacci projection. A bounce from this ...",
+    "content_tr": "Tür: Yükseliş tepkisi. Tercih: Fiyat, %23.6 ve %38.2 Fibonacci düzeltme seviyeleri ile %61.8 Fibonacci projeksiyonuyla uyumlu bir geri çekilme desteği olan 0.8438 pivot seviyesine doğru düşüyor. Buradan yaşanacak bir tepki alımı...",
+    "url": "https://www.tickmill.com/blog/usdchf-h4-bullish-momentum-to-extend-4th-december-2026",
+    "published_at": "Fri, 04 Dec 2026 11:23:00 +0000",
+    "fetched_at": "2026-12-04T11:17:09.368090+00:00",
+    "translation_hash": "",
+    "yorum": "USDCHF paritesinde 0.8438 pivot desteğinden yukarı yönlü bir tepki bekleniyor. Bu durum kısa vadede yukarı yönlü momentumun süreceğine işaret ediyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDCHF",
+        "isim": "Amerikan Doları / İsviçre Frangı",
+        "yon": "YUKARI",
+        "gerekce": "0.8438 pivot desteğinden beklenen yükseliş tepkisi",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-04T11:17:40.631498+00:00"
+  }
+]
