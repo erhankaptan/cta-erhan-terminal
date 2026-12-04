@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-breaches-historic-11000-milestone-on-global-anti-tech-rotation",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Breaches Historic 11,000 Milestone on Global Anti-Tech Rotation",
+    "title_tr": "FTSE, Küresel Teknoloji Karşıtı Rotasyonla Tarihi 11.000 Eşiğini Aştı",
+    "content_en": "FTSE Breaches Historic 11,000 Milestone on Global Anti-Tech RotationLondon's benchmark FTSE 100 shattered the 11,000-point psychological milestone for the very first time on Friday, December 4, 2026, capping off a record-setting week with a third consecutive a...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, 4 Aralık 2026 Cuma günü ilk kez 11.000 puanlık psikolojik eşiği aşarak rekorlarla dolu bir haftayı art arda üçüncü kez kapattı.",
+    "url": "https://www.tickmill.com/blog/ftse-breaches-historic-11000-milestone-on-global-anti-tech-rotation",
+    "published_at": "Fri, 04 Dec 2026 17:15:00 +0000",
+    "fetched_at": "2026-12-04T17:07:27.030156+00:00",
+    "translation_hash": "",
+    "yorum": "Küresel piyasalarda teknoloji hisselerinden çıkış ve geleneksel endekslere yönelim, İngiltere borsasında tarihi bir rekora yol açtı. Bu durum genel risk iştahını desteklerken endeksler üzerinde yukarı yönlü bir etki yaratmaktadır.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "UK100",
+        "yon": "YUKARI",
+        "gerekce": "Tarihi 11.000 puan eşiğinin aşılması ve güçlü alımlar nedeniyle.",
+        "skor": 0.9
+      }
+    ],
+    "translated_at": "2026-12-04T17:07:29.018427+00:00"
+  }
+]
