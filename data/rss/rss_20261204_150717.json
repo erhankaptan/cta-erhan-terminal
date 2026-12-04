@@ -1,0 +1,29 @@
+[
+  {
+    "id": "institutional-inisghts-bofa-flowshow-41226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Inisghts: BofA FlowShow 4/12/26",
+    "title_tr": "Kurumsal İçgörüler: BofA FlowShow 12.04.2026",
+    "content_en": "BOFA GLOBAL RESEARCH BRIEFING: THE FLOW SHOW — \"A SWARM OF HIKES\"Michael Hartnett warns that hard-landing risks remain underpriced as US 10-year real rates approach 3.0% (currently 2.9%)—the historical threshold that popped the 1990 Nikkei (>4%), the 2...",
+    "content_tr": "BOFA KÜRESEL ARAŞTIRMA BİLGİLENDİRMESİ: AKIŞ GÖSTERİSİ — \"BİR FAİZ ARTIRIMI SÜRÜSÜ\" Michael Hartnett, ABD 10 yıllık reel faiz oranları %3,0'e yaklaşırken (şu anda %2,9) sert iniş risklerinin düşük fiyatlanmaya devam ettiği konusunda uyarıyor. Bu oran, 1990'da Nikkei'yi patlatan tarihi eşiktir.",
+    "url": "https://www.tickmill.com/blog/institutional-inisghts-bofa-flowshow-41226",
+    "published_at": "Fri, 04 Dec 2026 15:03:00 +0000",
+    "fetched_at": "2026-12-04T15:07:17.831892+00:00",
+    "translation_hash": "",
+    "yorum": "ABD 10 yıllık reel faizlerinin %3 kritik eşiğine yaklaşması, küresel piyasalarda sert iniş risklerini artırıyor. Bu durum riskli varlıklar üzerinde baskı yaratırken güvenli liman talebini ve faiz hassasiyetini öne çıkarıyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "US10Y",
+        "isim": "ABD 10 Yıllık Tahvil Faizi",
+        "yon": "YUKARI",
+        "gerekce": "Reel faizlerin %3 seviyesine yaklaşması yukarı yönlü baskıyı artırıyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-04T15:07:19.641400+00:00"
+  }
+]
