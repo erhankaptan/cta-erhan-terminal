@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-holds-steady-near-11k-highs-as-energy-surge-and-housebuilder-bounce-offset-defense-profit-taking",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Holds Steady Near 11K Highs as Energy Surge and Housebuilder Bounce Offset Defense Profit-Taking",
+    "title_tr": "Enerji Sıçraması ve Konut İştirakleri Toparlanması Savunma Kâr Realizasyonunu Dengeledikçe FTSE 11K Zirvelerine Yakın Seviyede İstikrarını Koruyor",
+    "content_en": "FTSE Holds Steady Near 11K Highs as Energy Surge and Housebuilder Bounce Offset Defence Profit-TakingLondon's benchmark FTSE 100 opened the new week in a quiet, consolidative fashion, trading modestly firmer around the 10,990–11,000 mark following Friday’s rec...",
+    "content_tr": "Londra'nın kıstas endeksi FTSE 100, Cuma günkü kapanışın ardından 10.990-11.000 aralığında hafif bir yükselişle ve sakin, konsolide bir görünümle yeni haftaya başladı.",
+    "url": "https://www.tickmill.com/blog/ftse-holds-steady-near-11k-highs-as-energy-surge-and-housebuilder-bounce-offset-defense-profit-taking",
+    "published_at": "Mon, 07 Dec 2026 16:55:00 +0000",
+    "fetched_at": "2026-12-07T16:54:33.547034+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere piyasalarında enerji hisseleri ve konut sektörü toparlanmayı desteklerken, savunma sektöründeki kâr realizasyonları endeksin 11.000 puan civarında yatay seyretmesine neden oluyor. Genel olarak piyasa temkinli ancak dirençli bir görünüm sergiliyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "NÖTR",
+        "gerekce": "11.000 puan seviyelerinde yatay konsolidasyon ve dengeli piyasa hareketleri.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-07T16:54:35.590090+00:00"
+  }
+]
