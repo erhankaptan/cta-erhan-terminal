@@ -1242,7 +1242,7 @@ with tab_pano:
             # sources/merkez_cot_loader.py tarafindan o haftaya ozel
             # (kendi onceki haftasiyla) hesaplanip saklaniyor -- burada yeni
             # bir hesap UYDURULMUYOR, sadece gecmis kayitlardan okunuyor.
-            st.markdown("##### 📈 Spread Haftalık Trend (Leveraged Funds / Managed Money)")
+            st.markdown('<h5 style="color:#30D5C8;">📈 Spread Haftalık Trend (Leveraged Funds / Managed Money)</h5>', unsafe_allow_html=True)
             # EKLENDI (2026-12-08, Reis talebi -- Futures Only/Combined
             # secimi): MERKEZ artik urun kategorisine gore (Endeks->
             # Combined, Emtia/Enerji/Metal/Tahvil->Futures Only) dogru
@@ -1279,13 +1279,13 @@ with tab_pano:
                     else:
                         _arrow, _acolor = "▼", "#FF3B3B"
                     _chips.append(
-                        f'<span style="color:#DDD;">{_rdate}: <b style="color:#FFF;">{_sv:,.0f}</b> '
-                        f'<span style="color:{_acolor};font-weight:900;">{_arrow}</span></span>'
+                        f'<span style="color:#DDD;font-size:14px;">{_rdate}: <b style="color:#FFF;font-size:22px;">{_sv:,.0f}</b> '
+                        f'<span style="color:{_acolor};font-weight:900;font-size:20px;">{_arrow}</span></span>'
                     )
                 st.markdown(
                     '<div style="display:flex;flex-wrap:wrap;gap:16px;background:#0a0a0a;'
-                    'border:1px solid #1E4FA8;border-radius:4px;padding:8px 12px;margin:6px 0;'
-                    'font-size:13px;">'
+                    'border:1px solid #1E4FA8;border-radius:4px;padding:10px 14px;margin:6px 0;'
+                    'align-items:center;">'
                     + " &nbsp;|&nbsp; ".join(_chips) + "</div>",
                     unsafe_allow_html=True,
                 )
@@ -1312,33 +1312,38 @@ with tab_pano:
                     else:
                         _arrow, _acolor = "→", "#CCCCCC"
                     _pct_chips.append(
-                        f'<span style="color:#DDD;">{_rdate}: '
-                        f'<span style="color:{_acolor};font-weight:800;">{_pct:+.2f}% {_arrow}</span></span>'
+                        f'<span style="color:#DDD;font-size:14px;">{_rdate}: '
+                        f'<span style="color:{_acolor};font-weight:800;font-size:20px;">{_pct:+.2f}% {_arrow}</span></span>'
                     )
                 st.markdown(
                     '<div style="display:flex;flex-wrap:wrap;gap:16px;background:#0a0a0a;'
-                    'border:1px solid #1E4FA8;border-radius:4px;padding:8px 12px;margin:0 0 6px 0;'
-                    'font-size:13px;">'
+                    'border:1px solid #1E4FA8;border-radius:4px;padding:10px 14px;margin:0 0 6px 0;'
+                    'align-items:center;">'
                     + " &nbsp;|&nbsp; ".join(_pct_chips) + "</div>",
                     unsafe_allow_html=True,
                 )
-                st.caption(
-                    "ℹ️ Buradaki sayı (ör. 54.705), Leveraged Funds/Managed Money sınıfının o haftaki "
-                    "CFTC COT raporunda bildirdiği SPREAD kontrat sayısıdır — aynı tacirin aynı anda "
-                    "tuttuğu offsetting (dengeleyici) long+short pozisyon adedi. Yön ya da dolar "
-                    "değeri değil, sadece kaç kontratın \"spread\" pozisyonunda tutulduğunu gösterir. "
-                    "Alttaki yüzde, bu sayının bir önceki haftaya göre değişim oranıdır."
-                )
-                st.caption(
-                    "ℹ️ Spread'in kendisi yönsüz bir ölçüdür (aynı tacirin aynı anda tuttuğu "
-                    "offsetting long+short — \"kararsız para\"). Artışı/azalışı TEK BAŞINA fiyatın "
-                    "yönünü göstermez — mevcut Net/OI yönüne ne kadar GÜVENİLMESİ gerektiğini "
-                    "(conviction çarpanı) belirler: spread sert değişiyorsa net/OI'nin işaret ettiği "
-                    "yön daha \"taze\"/güçlü sayılır (yukarıdaki COT Skoruna Katkı ve conviction "
-                    "değerlerine yansır). Net neredeyse sabitken Open Interest hızla artıyorsa "
-                    "(İKİ YÖNLÜ SIKIŞMA senaryosu) bu, henüz yönsüz ama potansiyel bir kırılımın "
-                    "habercisi olarak işaretlenir."
-                )
+                # DEGISTIRILDI (2026-12-08, Reis talebi -- "yazilari detay
+                # sayfasina gizle, rakamlari buyult"): bu iki aciklama metni
+                # SILINMEDI, sadece Pano'da yaptigimiz gibi bir "Detay"
+                # expander'ina tasindi; rakam kutucuklari yukarida buyutuldu.
+                with st.expander("📋 Detay (Spread Haftalık Trend açıklaması)", expanded=False):
+                    st.caption(
+                        "ℹ️ Buradaki sayı (ör. 54.705), Leveraged Funds/Managed Money sınıfının o haftaki "
+                        "CFTC COT raporunda bildirdiği SPREAD kontrat sayısıdır — aynı tacirin aynı anda "
+                        "tuttuğu offsetting (dengeleyici) long+short pozisyon adedi. Yön ya da dolar "
+                        "değeri değil, sadece kaç kontratın \"spread\" pozisyonunda tutulduğunu gösterir. "
+                        "Alttaki yüzde, bu sayının bir önceki haftaya göre değişim oranıdır."
+                    )
+                    st.caption(
+                        "ℹ️ Spread'in kendisi yönsüz bir ölçüdür (aynı tacirin aynı anda tuttuğu "
+                        "offsetting long+short — \"kararsız para\"). Artışı/azalışı TEK BAŞINA fiyatın "
+                        "yönünü göstermez — mevcut Net/OI yönüne ne kadar GÜVENİLMESİ gerektiğini "
+                        "(conviction çarpanı) belirler: spread sert değişiyorsa net/OI'nin işaret ettiği "
+                        "yön daha \"taze\"/güçlü sayılır (yukarıdaki COT Skoruna Katkı ve conviction "
+                        "değerlerine yansır). Net neredeyse sabitken Open Interest hızla artıyorsa "
+                        "(İKİ YÖNLÜ SIKIŞMA senaryosu) bu, henüz yönsüz ama potansiyel bir kırılımın "
+                        "habercisi olarak işaretlenir."
+                    )
 
             # EKLENDI (2026-12-08, Reis'in ucuncu COT-Spread metni --
             # "eksikleri eksiksiz uygula, metine sadik kal" talebi):
@@ -1349,7 +1354,7 @@ with tab_pano:
             # konulacagi Reis'le AYRICA kararlastirilacak -- simdilik hepsi
             # TEK, acikca etiketlenmis bir blokta, mevcut Spread/Net-OI
             # gostergesinin hemen altinda, kolayca tasinabilir sekilde.
-            st.markdown("##### 🔬 Gelişmiş Spread Analizi — Pano")
+            st.markdown('<h5 style="color:#30D5C8;">🔬 Gelişmiş Spread Analizi — Pano</h5>', unsafe_allow_html=True)
             if not spread_interp or spread_interp.get("spread_score") is None:
                 st.caption("❔ Veri Yok — bu bölüm için yeterli spread verisi yok.")
             else:
@@ -1489,7 +1494,7 @@ with tab_pano:
 
                     st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Henüz bağlanmadı — bu terminale GEX verisi akmıyor, CBOE/GEX terminaliyle kablolama kararı bekliyor.")
 
-            st.markdown("##### Kategori Detayları")
+            st.markdown('<h5 style="color:#30D5C8;">Kategori Detayları</h5>', unsafe_allow_html=True)
             if report_type == "TFF":
                 cat_order = ["DEALER_INTERMEDIARY", "ASSET_MANAGER", "LEVERAGED_FUNDS", "OTHER_REPORTABLES", "NON_REPORTABLE"]
             else:
