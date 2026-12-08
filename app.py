@@ -696,6 +696,23 @@ if _merkez_health_banner:
 # sonraki GERCEK rerun zaten sifirlayacak). st_autorefresh paketi YOKSA (eski
 # ortam), eskisi gibi reload() CAGRILMAYA DEVAM EDER -- flas doner ama
 # yenileme OZELLIGI hicbir ortamda bozulmaz.
+# EKLENEN (2026-12-08, Reis'in "yenilemede KARAR MOTORU kismi bir kac
+# saniyeligine silikleşiyor, COT dahil degil, bu olmasin" talebi):
+# calculate_signal() her cagrildiginda created_at'i O ANKI saate yaziyor --
+# altindaki COT/Radar/Tickmill/Trend skorlari DEGISMESE BILE, bu tek saat
+# damgasi her 60sn'lik otomatik yenilemede degistigi icin Streamlit bu
+# blogu "degisti" sanip yeniden ciziyor (COT RAPORU boyle bir canli saat
+# icermedigi icin etkilenmiyor). Asil veri zaten 30dk'da bir (sync) ve
+# haftada bir (COT) yenilendigi icin, buradaki 5 dakikalik onbellek YENI
+# bir esik/karar DEGIL -- mevcut CTA_ERHAN_SYNC_INTERVAL_MIN=30 kadansindan
+# acikca daha kisa, veri asla bu kadar gecikmeyle gosterilmeyecek, sadece
+# ayni veri icin her 60sn'de bir gereksiz "silikles-yeniden ciz" onleniyor.
+@st.cache_data(ttl=300, show_spinner=False)
+def _cached_calculate_signal(product: str):
+    from core.signal_engine import calculate_signal as _calc
+    return _calc(product)
+
+
 if HAS_AUTOREFRESH:
     st_autorefresh(interval=60_000, key="cta_erhan_full_page_autorefresh")
 else:
@@ -1033,8 +1050,8 @@ with tab_pano:
         )
 
         try:
-            from core.signal_engine import calculate_signal, MAJOR_PRODUCTS
-            _sig = calculate_signal(selected_product)
+            from core.signal_engine import MAJOR_PRODUCTS
+            _sig = _cached_calculate_signal(selected_product)
 
             # LOG
             try:
