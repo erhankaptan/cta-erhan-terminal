@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-consolidates-near-record-territory-as-mining-and-financial-strength-offsets-retail-and-tobacco-drag",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Consolidates Near Record Territory as Mining and Financial Strength Offsets Retail and Tobacco Drag",
+    "title_tr": "Madencilik ve Finans Sektörlerinin Gücü, Perakende ve Tütün Baskısını Dengeledikçe FTSE Rekor Seviyelere Yakın Konsolide Oluyor",
+    "content_en": "FTSE Consolidates Near Record Territory as Mining and Financial Strength Offsets Retail and Tobacco DragLondon's benchmark FTSE 100 consolidated near record highs on Tuesday, hovering slightly lower in the 10,970–10,980 range after briefly touching a fresh all...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, Salı günü rekor seviyelere yakın konsolide oldu; kısa süreliğine yeni bir zirveye dokunduktan sonra 10.970-10.980 aralığında hafif bir düşüşle seyretti.",
+    "url": "https://www.tickmill.com/blog/ftse-consolidates-near-record-territory-as-mining-and-financial-strength-offsets-retail-and-tobacco-drag",
+    "published_at": "Tue, 08 Dec 2026 15:29:00 +0000",
+    "fetched_at": "2026-12-08T16:49:35.559868+00:00",
+    "translation_hash": "",
+    "yorum": "Madencilik ve finans hisselerindeki güçlü görünüm endeksi desteklerken, perakende ve tütün sektörlerindeki zayıflık kısa vadeli bir yatay seyre yol açtı. Genel piyasa hissiyatı dengeli ancak temkinli bir iyimserlik barındırıyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "NÖTR",
+        "gerekce": "Rekor seviyelere yakın konsolidasyon ve yatay seyir.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-08T16:49:37.109889+00:00"
+  }
+]
