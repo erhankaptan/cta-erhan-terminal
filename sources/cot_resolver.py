@@ -94,3 +94,58 @@ def get_cot_evidence_rows(product: str) -> List[Dict[str, Any]]:
 
     rows.sort(key=lambda r: r["report_date"])
     return rows
+
+
+# EKLENDI (2026-12-08, Reis talebi -- "Spread Yığılması/Pile-Up" ekstremitesi):
+# get_cot_evidence_rows() ile AYNI kalip (evidence_pool'dan oku, bozuk/eksik
+# satiri sessizce atla) -- SADECE net yerine spread alanini okur. Yeni bir
+# tekillestirme/secim kurali UYDURULMADI, PRIMARY_BY_TYPE (cot_interpreter.py)
+# ile AYNI birincil kategori (Leveraged Funds/Managed Money) kullanilir,
+# cunku metnin spread analizinin tamami zaten bu sinif uzerinden kuruluyor
+# (bkz. compute_spread_signal).
+def get_cot_spread_rows(product: str, report_type: str = "TFF") -> List[Dict[str, Any]]:
+    """Urunun TUM COT evidence kayitlarinda, birincil sinifin (Leveraged
+    Funds/Managed Money) SPREAD degerini, rapor tarihine gore ESKIDEN-
+    YENIYE sirali dondurur. Her satir: {report_date, spread, open_interest}.
+    Spread alani o haftada yoksa (None), o satir atlanir -- sahte 0
+    URETILMEZ."""
+    from sources.evidence_pool import global_evidence_pool
+    from sources.cot_interpreter import PRIMARY_BY_TYPE
+
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+
+    evs = [
+        e for e in global_evidence_pool.get_evidence_for_product(product)
+        if e.get("source_type") == "COT"
+    ]
+    rows: List[Dict[str, Any]] = []
+    for e in evs:
+        meta = e.get("metadata") or {}
+        if not isinstance(meta, dict):
+            continue
+        categories = meta.get("categories")
+        if not isinstance(categories, dict) or not categories:
+            continue
+        cat = categories.get(primary_cat) or {}
+        spread_raw = cat.get("spread")
+        if spread_raw is None:
+            continue
+        try:
+            spread = float(spread_raw)
+        except (TypeError, ValueError):
+            continue
+
+        report_date = meta.get("report_date") or e.get("published_at") or ""
+        if not report_date:
+            continue
+        oi_raw = meta.get("open_interest")
+        oi = _safe_float(oi_raw) if oi_raw not in (None, "") else None
+
+        rows.append({
+            "report_date": report_date,
+            "spread": spread,
+            "open_interest": oi,
+        })
+
+    rows.sort(key=lambda r: r["report_date"])
+    return rows
