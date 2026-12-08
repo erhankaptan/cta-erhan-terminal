@@ -138,7 +138,7 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
     bunlari kullanabilsin.
     """
     out = {"score": 0.0, "momentum": "SABIT", "consensus": "BILINMIYOR",
-           "non_reportable": "YOK"}
+           "non_reportable": "YOK", "spread_interpreter": {}, "score_source": "VERI_YOK"}
     try:
         from sources.evidence_pool import global_evidence_pool
         evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
@@ -165,6 +165,17 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
         out["momentum"] = interp.get("momentum", "SABIT")
         out["consensus"] = interp.get("consensus", "BILINMIYOR")
         out["non_reportable"] = interp.get("non_reportable", "YOK")
+
+        # DUZELTME (2026-12-07, Reis'in acik talimati: "karar motorunda cot
+        # raporlari tarafindan gelen veriye en cok katkiyi spread/leveraged
+        # veya managed money bolumunden gelen sonuc yapsin"): spread_interpreter
+        # (bkz. sources/cot_spread_interpreter.py) -- Leveraged Funds/Managed
+        # Money'nin spread + Net/OI senaryosundan turetilen skor -- artik COT
+        # skorunun BIRINCIL kaynagi. Veri yoksa (eski hafta, eksik alan) asla
+        # uydurma deger kullanilmiyor, asagidaki eski net/OI yontemine
+        # FAIL-CLOSED dusuluyor.
+        spread_interp = meta.get("spread_interpreter") or {}
+        out["spread_interpreter"] = spread_interp
 
         # Fallback zinciri
         primary = interp.get("primary_category", "LEVERAGED_FUNDS")
@@ -213,10 +224,21 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
         # (composite-score yasagi, CTA Terminal'deki LOCKED kuralla ayni
         # disiplin).
         oi = _safe_float(meta.get("open_interest"))
+        legacy_score: float
         if oi and oi > 0:
-            out["score"] = max(-1.0, min(1.0, net / oi))
+            legacy_score = max(-1.0, min(1.0, net / oi))
         else:
-            out["score"] = max(-1.0, min(1.0, net / 200000.0))
+            legacy_score = max(-1.0, min(1.0, net / 200000.0))
+
+        spread_score = spread_interp.get("spread_score")
+        if spread_score is not None:
+            out["score"] = max(-1.0, min(1.0, float(spread_score)))
+            out["score_source"] = "SPREAD_NET_OI"
+        else:
+            # Spread/Net-OI verisi eksik (ornek: ilk hafta, OI yok) --
+            # fail-closed: eski net/OI yontemine sessizce geri dus.
+            out["score"] = legacy_score
+            out["score_source"] = "LEGACY_NET_OI"
 
         return out
     except Exception:
@@ -226,6 +248,17 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
 def get_cot_score(product: str) -> float:
     """COT skoru -1..+1 (LEVERAGED_FUNDS / MANAGED_MONEY net'inden)."""
     return _get_cot_data(product)["score"]
+
+
+def get_cot_spread_info(product: str) -> Dict[str, Any]:
+    """COT RAPORU panelindeki yeni spread/Net-OI gostergesi icin: skorun
+    hangi kaynaktan (SPREAD_NET_OI / LEGACY_NET_OI) geldigi + tum ayrinti.
+    Hicbir zaman exception firlatmaz, veri yoksa bos/None alanlar doner."""
+    data = _get_cot_data(product)
+    return {
+        "score_source": data.get("score_source", "VERI_YOK"),
+        **(data.get("spread_interpreter") or {}),
+    }
 
 
 def get_cot_extremity_info(product: str) -> Dict[str, Any]:
@@ -680,6 +713,7 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
 
     cot_score = get_cot_score(product)
     cot_momentum = get_cot_momentum(product)
+    cot_spread_info = get_cot_spread_info(product)
     radar_score = get_radar_score(product)
     tickmill_score = get_tickmill_score(product)
     trend_data = get_trend_data(product)
@@ -750,6 +784,7 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         "confidence": confidence,
         "cot_score": round(cot_score, 4),
         "cot_momentum": cot_momentum,
+        "cot_spread_info": cot_spread_info,
         "radar_score": round(radar_score, 4),
         "tickmill_score": round(tickmill_score, 4),
         "trend_score": round(trend_score, 4),

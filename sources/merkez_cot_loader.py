@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from sources.evidence_pool import global_evidence_pool
 from sources.cot_interpreter import interpret
+from sources.cot_spread_interpreter import compute_spread_signal
 
 # CTA Terminali'nin (ayrı bir terminal, C:\cta_terminal\) ürettiği dosya --
 # terminaller-arası bağımlılık. Docker'da CTA_ERHAN_MERKEZ_COT_EXPORT_PATH
@@ -58,6 +59,11 @@ def load_merkez_snapshot(path=None) -> int:
             continue
 
         report_type = entry.get("report_type", "TFF")
+        # EKLENDI (2026-12-08, Reis talebi -- Futures Only/Combined secimi):
+        # MERKEZ'in export'una yeni yazmaya basladigi alan, sadece okunup
+        # metadata'ya tasiniyor -- hicbir secim/hesap burada YAPILMAZ (secim
+        # zaten MERKEZ tarafinda, cftc_adapter.py'de yapildi).
+        report_variant = entry.get("report_variant", "FUTURES_ONLY")
         market_name = entry.get("market_and_exchange_names", "")
 
         # DUZELTME (2026-11-12, Reis'in "COT ekstremite/gercek yuzdelik
@@ -86,8 +92,34 @@ def load_merkez_snapshot(path=None) -> int:
             oi = _safe_get(obs, "open_interest", default=entry.get("open_interest"))
 
             interp = interpret(categories, report_type=report_type, prev_categories=prev_categories)
+            # EKLENDI (2026-12-08, Reis'in "boyle mi olmasi lazimdi" bulgusu
+            # sonrasi): app.py'nin "Spread / Net-OI Gostergesi" ve "Spread
+            # Haftalik Trend" bolumleri metadata["spread_interpreter"]
+            # anahtarini okuyor, ama bu anahtar hic yazilmiyordu -- her iki
+            # bolum de her zaman "Veri Yok" gosteriyordu. sources/
+            # cot_spread_interpreter.py zaten bu hesabi yapan fonksiyonu
+            # (compute_spread_signal) icerdigi icin burada YENI bir
+            # esik/format UYDURULMUYOR, sadece zaten var olan prev_categories/
+            # oi ile cagriliyor.
+            oi_prev = _safe_get(prev_obs, "open_interest") if prev_obs else None
+            # GENISLETME (2026-12-08, Reis'in ucuncu COT-Spread metni --
+            # "eksikleri eksiksiz uygula" talebi): product/report_date artik
+            # veriliyor ki cot_spread_interpreter.py icindeki 8 yeni analiz
+            # (grup odagi, duygu analizi, spread-to-net trendi, roll-over
+            # baglami, whale kontrolu, unwinding siniflandirmasi, 0DTE
+            # stratejisi, spread ekstremitesi) de HESAPLANSIN -- eskiden bu
+            # iki parametre verilmedigi icin o alanlar hep bos kaliyordu.
+            spread_interp = compute_spread_signal(
+                categories,
+                report_type=report_type,
+                prev_categories=prev_categories,
+                oi_now=oi,
+                oi_prev=oi_prev,
+                product=code,
+                report_date=as_of,
+            )
 
-            lines = [f"CFTC {report_type} | {code} | {as_of}"]
+            lines = [f"CFTC {report_type}/{report_variant} | {code} | {as_of}"]
             if market_name:
                 lines.append(f"Market: {market_name}")
             lines.append(f"Open Interest: {oi}")
@@ -102,10 +134,12 @@ def load_merkez_snapshot(path=None) -> int:
             metadata = {
                 "report_date": as_of,
                 "report_type": report_type,
+                "report_variant": report_variant,
                 "market": market_name,
                 "open_interest": oi,
                 "categories": categories,
                 "interpreter": interp,
+                "spread_interpreter": spread_interp,
                 "cta_proxy": {
                     "long": primary_data.get("long", 0),
                     "short": primary_data.get("short", 0),
