@@ -1,0 +1,36 @@
+[
+  {
+    "id": "gold-recovery-stable-ahead-of-fomc",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Gold Recovery Stable Ahead of FOMC",
+    "title_tr": "FOMC Öncesi Altın Toparlanması İstikrarlı",
+    "content_en": "FOMC in FocusGold prices have been recovering ahead of the December FOMC meeting tomorrow, helped by the pullback we’ve seen in USD. Friday’s softer-than-forecast US jobs data saw USD correcting lower as traders scaled back Fed tightening expectations a touch, allo...",
+    "content_tr": "Yarınki Aralık FOMC toplantısı öncesinde altın fiyatları, Dolar'daki geri çekilmenin de yardımıyla toparlanma gösteriyor. Cuma günü beklentilerden zayıf gelen ABD istihdam verileri, trader'ların Fed'in sıkılaşma beklentilerini hafifçe azaltmasıyla Dolar'ın aşağı yönlü düzeltme yapmasına neden oldu...",
+    "url": "https://www.tickmill.com/blog/gold-recovery-stable-ahead-of-fomc",
+    "published_at": "Tue, 08 Dec 2026 10:41:00 +0000",
+    "fetched_at": "2026-12-08T11:48:37.134446+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in faiz artırım beklentilerinin zayıflaması ve Dolar'daki geri çekilme altın fiyatlarını desteklemektedir. FOMC toplantısı öncesinde piyasada temkinli bir iyimserlik hakimdir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Zayıflayan ABD istihdam verileri ve Dolar'daki geri çekilme altın fiyatlarını yukarı taşıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "AŞAĞI",
+        "gerekce": "Beklentilerden zayıf gelen istihdam verileri sonrası Fed beklentilerinin törpülenmesi Dolar'ı baskılıyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-08T11:48:39.040205+00:00"
+  }
+]
