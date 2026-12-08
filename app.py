@@ -1349,61 +1349,145 @@ with tab_pano:
             # konulacagi Reis'le AYRICA kararlastirilacak -- simdilik hepsi
             # TEK, acikca etiketlenmis bir blokta, mevcut Spread/Net-OI
             # gostergesinin hemen altinda, kolayca tasinabilir sekilde.
-            st.markdown("##### 🔬 Gelişmiş Spread Analizi (metin bazlı)")
+            st.markdown("##### 🔬 Gelişmiş Spread Analizi — Pano")
             if not spread_interp or spread_interp.get("spread_score") is None:
                 st.caption("❔ Veri Yok — bu bölüm için yeterli spread verisi yok.")
             else:
+                # EKLENDI (2026-12-08, Reis'in "rakama dokecek bir pano"
+                # talebi): asagidaki metrik kutucuklari, ZATEN hesaplanmis
+                # olan ayni sozluklerden (group_focus/sentiment_check/
+                # spread_to_net/rollover_context/whale_check/
+                # unwinding_classification/spread_extremity/
+                # zero_dte_strategy) okunuyor -- hicbir yeni esik/sayi
+                # UYDURULMADI, sadece zaten var olan rakamlar/etiketler
+                # kompakt kutucuklara tasindi. Tam metin aciklamalar
+                # asagidaki "Detay" expander'ina tasindi, SILINMEDI.
                 _gf = spread_interp.get("group_focus") or {}
-                if _gf:
-                    st.markdown("**Oyuncu Grubuna Göre Odak Yorumu**")
-                    _gf_order = [
-                        ("DEALER_INTERMEDIARY", "🏦 Dealer/Interm. (odak: Trader Sayısı)"),
-                        ("ASSET_MANAGER", "💼 Asset Manager (odak: OI Yüzdesi)"),
-                        ("LEVERAGED_FUNDS", "🎯 Leveraged Funds (odak: Pozisyon & Değişim)"),
-                    ]
-                    for _gk, _glabel in _gf_order:
-                        _g = _gf.get(_gk) or {}
-                        _gy = _g.get("yorum")
-                        if _gy and _gy != "Veri Yok":
-                            st.caption(f"**{_glabel}:** {_gy}")
+                _d = _gf.get("DEALER_INTERMEDIARY") or {}
+                _am = _gf.get("ASSET_MANAGER") or {}
+                _lf = _gf.get("LEVERAGED_FUNDS") or {}
+
+                def _fmt_num(v, suffix=""):
+                    return f"{v:,.0f}{suffix}" if v is not None else "Veri Yok"
+
+                def _fmt_delta(v, suffix=""):
+                    return f"{v:+,.0f}{suffix}" if v is not None else None
+
+                def _fmt_pct(v):
+                    return f"%{v * 100:.1f}" if v is not None else "Veri Yok"
+
+                row1 = st.columns(3)
+                row1[0].metric(
+                    "🏦 Dealer/Interm. (Trader Sayısı)",
+                    _fmt_num(_d.get("traders_spread_now")),
+                    _fmt_delta(_d.get("traders_spread_change")),
+                )
+                row1[1].metric(
+                    "💼 Asset Manager (Spread/OI %)",
+                    _fmt_pct(_am.get("pct_of_oi_now")),
+                    _am.get("trend") if _am.get("trend") not in (None, "VERI_YOK") else None,
+                )
+                row1[2].metric(
+                    "🎯 Leveraged Funds (Spread)",
+                    _fmt_num(_lf.get("spread_now")),
+                    _fmt_delta(_lf.get("spread_change")),
+                )
 
                 _sent = spread_interp.get("sentiment_check") or {}
-                if _sent.get("sentiment") and _sent["sentiment"] != "VERI_YOK":
-                    _sent_icon = {"YONLU_TAAHHUT": "➡️", "KARARSIZ": "🌀", "DENGELI": "⚖️"}.get(_sent["sentiment"], "ℹ️")
-                    st.caption(f"{_sent_icon} **Duygu Analizi:** {_sent.get('yorum', '')}")
-
                 _s2n = spread_interp.get("spread_to_net") or {}
-                if _s2n.get("trend") and _s2n["trend"] != "VERI_YOK":
-                    st.caption(f"📐 **Spread/Net Oranı ({_s2n.get('ratio')}):** {_s2n.get('yorum', '')}")
-
                 _roll = spread_interp.get("rollover_context") or {}
-                if _roll.get("in_rollover_window") is not None:
-                    st.caption(f"📅 **Vade/Roll-Over:** {_roll.get('yorum', '')}")
+                _sent_label = {
+                    "YONLU_TAAHHUT": "Yönlü Taahhüt", "KARARSIZ": "Kararsız", "DENGELI": "Dengeli",
+                }.get(_sent.get("sentiment"), "Veri Yok")
+                _roll_val = {True: "Vade Sonu (Evet)", False: "Vade Dışı"}.get(_roll.get("in_rollover_window"), "Veri Yok")
+
+                row2 = st.columns(3)
+                row2[0].metric(
+                    "🧭 Duygu Analizi",
+                    _sent_label,
+                    (f"Spread {_fmt_pct(_sent.get('spread_norm'))} / Net {_fmt_pct(_sent.get('net_norm'))}"
+                     if _sent.get("sentiment") not in (None, "VERI_YOK") else None),
+                )
+                row2[1].metric(
+                    "📐 Spread/Net Oranı",
+                    f"{_s2n['ratio']}" if _s2n.get("ratio") is not None else "Veri Yok",
+                    _s2n.get("trend") if _s2n.get("trend") not in (None, "VERI_YOK") else None,
+                )
+                row2[2].metric("📅 Vade/Roll-Over", _roll_val)
 
                 _whale = spread_interp.get("whale_check") or {}
-                if _whale.get("whale_warning"):
-                    st.warning(f"🐋 **Whale Stratejisi Uyarısı:** {_whale.get('yorum', '')}")
-
                 _unwind = spread_interp.get("unwinding_classification") or {}
-                if _unwind.get("classification") not in (None, "VERI_YOK", "UNWIND_YOK"):
-                    st.caption(f"🌊 **Spread Unwinding:** {_unwind.get('yorum', '')}")
-
                 _ext = spread_interp.get("spread_extremity") or {}
-                if _ext.get("status") == "OK":
-                    st.caption(
-                        f"🗜️ **Spread Yığılması (Pile-Up):** %{_ext['spread_extremity_level']:.0f} "
-                        f"(son {_ext['weeks_available']} hafta içindeki yüzdelik dilim — kendi tarihine göre ne kadar ekstrem)."
-                    )
-                else:
-                    st.caption(f"🗜️ **Spread Yığılması (Pile-Up):** ⏳ Oluşuyor ({_ext.get('weeks_available', 0)}/4 hafta).")
+                _unwind_label = {
+                    "AGRESIF_AYI_PIYASASI": "Agresif Ayı", "KISA_KAPATMA_PANIK": "Kısa Kapatma/Panik",
+                    "BELIRSIZ_AZALMA": "Belirsiz Azalma", "UNWIND_YOK": "Unwind Yok",
+                }.get(_unwind.get("classification"), "Veri Yok")
+
+                row3 = st.columns(3)
+                row3[0].metric(
+                    "🐋 Whale Uyarısı",
+                    "VAR ⚠️" if _whale.get("whale_warning") else ("Yok" if _whale.get("status") != "VERI_YOK" else "Veri Yok"),
+                )
+                row3[1].metric("🌊 Spread Unwinding", _unwind_label)
+                row3[2].metric(
+                    "🗜️ Spread Yığılması (Pile-Up)",
+                    f"%{_ext['spread_extremity_level']:.0f}" if _ext.get("status") == "OK" else f"{_ext.get('weeks_available', 0)}/4 hafta",
+                )
 
                 _dte = spread_interp.get("zero_dte_strategy") or {}
-                if _dte.get("strategy") and _dte["strategy"] not in ("VERI_YOK", "NOTR"):
-                    st.caption(
-                        f"⚡ **0DTE Altın Kural ({_dte.get('piyasa_karakteri', '')}):** {_dte.get('oneri', '')}"
-                    )
+                _dte_label = {
+                    "FIYATLA_UYUMSUZ": "Short (Fiyatla Uyumsuz)", "HIZLA_AZALAN": "Breakout/Momentum",
+                    "YUKSEK_ARTAN": "Reversal",
+                }.get(_dte.get("strategy"), "Veri Yok")
 
-                st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Henüz bağlanmadı — bu terminale GEX verisi akmıyor, CBOE/GEX terminaliyle kablolama kararı bekliyor.")
+                row4 = st.columns(2)
+                row4[0].metric("⚡ 0DTE Altın Kural", _dte_label)
+                row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
+
+                with st.expander("📋 Detay (metin açıklamaları)", expanded=False):
+                    if _gf:
+                        st.markdown("**Oyuncu Grubuna Göre Odak Yorumu**")
+                        _gf_order = [
+                            ("DEALER_INTERMEDIARY", "🏦 Dealer/Interm. (odak: Trader Sayısı)"),
+                            ("ASSET_MANAGER", "💼 Asset Manager (odak: OI Yüzdesi)"),
+                            ("LEVERAGED_FUNDS", "🎯 Leveraged Funds (odak: Pozisyon & Değişim)"),
+                        ]
+                        for _gk, _glabel in _gf_order:
+                            _g = _gf.get(_gk) or {}
+                            _gy = _g.get("yorum")
+                            if _gy and _gy != "Veri Yok":
+                                st.caption(f"**{_glabel}:** {_gy}")
+
+                    if _sent.get("sentiment") and _sent["sentiment"] != "VERI_YOK":
+                        _sent_icon = {"YONLU_TAAHHUT": "➡️", "KARARSIZ": "🌀", "DENGELI": "⚖️"}.get(_sent["sentiment"], "ℹ️")
+                        st.caption(f"{_sent_icon} **Duygu Analizi:** {_sent.get('yorum', '')}")
+
+                    if _s2n.get("trend") and _s2n["trend"] != "VERI_YOK":
+                        st.caption(f"📐 **Spread/Net Oranı ({_s2n.get('ratio')}):** {_s2n.get('yorum', '')}")
+
+                    if _roll.get("in_rollover_window") is not None:
+                        st.caption(f"📅 **Vade/Roll-Over:** {_roll.get('yorum', '')}")
+
+                    if _whale.get("whale_warning"):
+                        st.warning(f"🐋 **Whale Stratejisi Uyarısı:** {_whale.get('yorum', '')}")
+
+                    if _unwind.get("classification") not in (None, "VERI_YOK", "UNWIND_YOK"):
+                        st.caption(f"🌊 **Spread Unwinding:** {_unwind.get('yorum', '')}")
+
+                    if _ext.get("status") == "OK":
+                        st.caption(
+                            f"🗜️ **Spread Yığılması (Pile-Up):** %{_ext['spread_extremity_level']:.0f} "
+                            f"(son {_ext['weeks_available']} hafta içindeki yüzdelik dilim — kendi tarihine göre ne kadar ekstrem)."
+                        )
+                    else:
+                        st.caption(f"🗜️ **Spread Yığılması (Pile-Up):** ⏳ Oluşuyor ({_ext.get('weeks_available', 0)}/4 hafta).")
+
+                    if _dte.get("strategy") and _dte["strategy"] not in ("VERI_YOK", "NOTR"):
+                        st.caption(
+                            f"⚡ **0DTE Altın Kural ({_dte.get('piyasa_karakteri', '')}):** {_dte.get('oneri', '')}"
+                        )
+
+                    st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Henüz bağlanmadı — bu terminale GEX verisi akmıyor, CBOE/GEX terminaliyle kablolama kararı bekliyor.")
 
             st.markdown("##### Kategori Detayları")
             if report_type == "TFF":
