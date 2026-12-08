@@ -179,10 +179,6 @@ def load_merkez_snapshot(path=None) -> int:
     return added
 
 
-if __name__ == "__main__":
-    load_merkez_snapshot()
-
-
 def _write_to_evidences_table(code, as_of, report_type, market_name, categories, interp, content, oi):
     """Radar (synthesis) icin evidences tablosuna da yaz."""
     import sqlite3
@@ -235,3 +231,7 @@ def _write_to_evidences_table(code, as_of, report_type, market_name, categories,
         conn.commit()
     finally:
         conn.close()
+
+
+if __name__ == "__main__":
+    load_merkez_snapshot()
