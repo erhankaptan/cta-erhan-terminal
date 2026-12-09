@@ -1,0 +1,473 @@
+[
+  {
+    "tweet_id": "2128038075737514030",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: 🕊️ Adiós a Warren Buffett a los 96 años. Nvidia sube un 3% y el bono a 10 años vuelve al 5%. Las claves del día 👉 @misterpuertas https://www.bisontrade.com/blog/riesgos-del-rebote-wall-street/",
+    "images": [
+      "https://pbs.twimg.com/card_img/2128038076190441472/l6cfxofT?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250301+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "%3'lük yükseliş momentumu ve kurumsal akış uyumu ile long fırsatı sunuyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10 Yıllık Tahvil",
+        "yon": "YUKARI",
+        "gerekce": "Bono faizinin %5'e dönmesiyle kurumsal para akışı yakından izlenmeli.",
+        "skor": 0.6
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet metninde geçen Nvidia ve 10 yıllık tahvil verileri, CTA kurallarına göre piyasadaki hareketliliği ve kurumsal yönelimleri yansıtmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2127894010899447864",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street al alza: SPX +0,51%, NDX +1,69%, Dow +0,22%, Russell +0,54%. NVIDIA fue el eje del día, con su CEO compareciendo ante la Cámara de Representantes y el Gobierno estadounidense planteándose seriamente entrar como accionista. Sus acciones saltaron un 3%. La cesta de acciones de Broad AI ha recuperado casi un 20% desde los mínimos del 25 de noviembre, pero aún se encuentra por debajo del nivel en el que cotizaba cuando Jensen Huang renunció. El NDX fue el índice con mejor desempeño del día, con una subida de casi el 2%, mientras que el Dow fue el más rezagado, aunque todos los principales índices estadounidenses cerraron en positivo. El NDX ha subido más de un 10% desde los mínimos previos al Día de Acción de Gracias, mientras que el Dow acumula seis sesiones consecutivas de subidas, con una revalorización del 6% desde los mínimos del 20 de noviembre. El SPX repuntó por encima de su media móvil de 200 días, mientras que el NDX sigue por debajo. No obstante, ambos han superado sus primeros niveles clave. El posicionamiento en futuros del VIX ha pasado de mínimos históricos a máximos de varios años. A medida que la volatilidad continúa desplomándose, prevemos que los inversores se desharán de las posiciones largas en volatilidad adquiridas recientemente, lo que podría acelerar la caída de la volatilidad y generar flujos de compra en renta variable. Los gestores de activos comenzaron octubre con un posicionamiento corto récord en futuros del VIX. Hasta aquí el miedo a una desaceleración económica... Los datos publicados hoy no invitan a seguir pensando en ese escenario. Una subida de 50 puntos básicos en diciembre vuelve a estar sobre la mesa. Los rendimientos de los bonos del Tesoro estadounidense han subido por tercer día consecutivo, con el tramo intermedio de la curva registrando las mayores subidas de rentabilidad durante la sesión, de alrededor de 10 puntos básicos, frente a los 8 puntos básicos de los extremos. El rendimiento del bono a 10 años volvió a dispararse por encima del 5,00%, alcanzando el 5,05%, 25 puntos básicos por encima de los mínimos previos al Día de Acción de Gracias. El dólar también recuperó las pérdidas del día y terminó subiendo un 0,3%, suponiendo un lastre para el oro y la plata. Bitcoin apenas subió un 1%, mientras que el petróleo repuntó un 4%. A medida que se disipan los temores a una desaceleración económica, la escalada de las tensiones geopolíticas gana protagonismo.",
+    "images": [],
+    "analyzed_at": "2026-12-09T23:16:37.250365+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX %0,51 yükseldi, 200 günlük hareketli ortalamanın üzerine çıktı ve kritik seviyeleri aştı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "YUKARI",
+        "gerekce": "Günün en iyi performansını gösteren NDX, %1,69 artışla dip seviyelerden %10'dan fazla yükseldi.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones Industrial Average",
+        "yon": "YUKARI",
+        "gerekce": "Dow %0,22 arttı ve 6 seanslık aralıksız yükselişle dip seviyelerden %6 prim yaptı.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "RTY",
+        "isim": "Russell 2000 Index",
+        "yon": "YUKARI",
+        "gerekce": "Russell %0,54 artışla Wall Street kapanışındaki genel pozitif havaya eşlik etti.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "CEO'nun Temsilciler Meclisi konuşması ve hükümetin ortaklık/hissedar olma planıyla %3 sıçradı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Volatilite çökerken, yatırımcıların uzun vadeli VIX pozisyonlarını tasfiye etmesi bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street endeksleri pozitif kapatırken, NDX ve SPX kritik eşikleri aştı. Nvidia öncülüğündeki yapay zeka sepeti toparlanıyor ve VIX volatilitesindeki düşüş hisse senedi alımlarını tetikliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128378714283012173",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 3 DE DICIEMBRE – SPX: los 7.400 siguen siendo la primera barrera y la volatilidad se comprime antes del NFP y la Fed. https://jjmontoya.substack.com/p/morning-note-3-de-diciembre-spx-los?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró ayer en 7.401 puntos, acompañado de una nueva compresión de volatilidad a lo largo de toda la curva. VIX: cerca de 18 puntos (−5%). VVIX: 87 puntos (−3%). Volatilidad implícita a strikes fijos: descenso generalizado de aproximadamente un punto de volatilidad en los distintos vencimientos. En el momento de escribir estas líneas, el SPX retrocede alrededor de un 0,10%, hasta los 7.395 puntos, mientras que el VIX cotiza en torno a 18,2. La compresión de volatilidad durante las últimas dos semanas ha sido extraordinaria. El futuro de diciembre del VIX ha pasado de cerrar en 28,46 el 20 de noviembre a situarse por debajo de 19, una caída superior a nueve puntos de volatilidad en menos de diez sesiones. Buena parte del temor que observábamos hace dos semanas parece haberse disipado. Sin embargo, todavía tenemos por delante tres acontecimientos importantes: Hoy, jueves 3 de diciembre: comparecencia pública de Jensen Huang, CEO de Nvidia. Viernes 4 de diciembre: informe de empleo estadounidense (NFP). Miércoles 9 de diciembre: decisión de política monetaria de la Reserva Federal. El mapa de gamma permanece sin cambios y el SPX continúa prácticamente sobre su Gamma Flip de 7.400. Las principales referencias son: 7.400: Gamma Flip y primera resistencia. 7.500: principal resistencia de cara a la Fed, con una importante concentración de gamma positiva. 7.350: Volatility Trigger y primera referencia inferior. 7.300: Put Wall. 7.250: última referencia defensiva relevante, donde continúan abiertas grandes posiciones de puts vendidas por los dealers con vencimiento en diciembre. Desde los 7.395 puntos actuales, las opciones descuentan un movimiento aproximado de ±50 puntos (±0,68%), equivalente a un rango orientativo de 7.345–7.445 puntos. 👉 Mi lectura: el escenario continúa siendo constructivo, pero después de una compresión tan intensa de volatilidad y con varios acontecimientos importantes por delante, no descartaría una fase de consolidación. Recuperar y consolidar los 7.400 sería la primera señal de fortaleza, mientras que los 7.500 podrían actuar como la principal barrera alcista hasta la reunión de la Fed.",
+    "images": [
+      "https://pbs.twimg.com/media/HYmEWk8WEAEfs8k.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250390+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Fiyat 7.395 seviyesinde ve 7.400 Gamma Flip direncinde sıkıştı; NFP ve Fed öncesi volatilite daralıyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp",
+        "yon": "YUKARI",
+        "gerekce": "Jensen Huang'ın bugün yapacağı açıklama kurumsal beklentileri ve yapay zeka akışını destekliyor.",
+        "skor": 0.6
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.400 gamma flip direnci yakınında nötr seyrediyor. NFP ve Fed kararları öncesi piyasada volatilite sıkışması hakim.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128259457964482767",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 👉 Video YouTube - La Fed podría ayudar a aliviar las tensiones de liquidez. - Wall Street ante un empuje sistemático de compras. https://youtu.be/0PR5oEuh3WM",
+    "images": [
+      "https://pbs.twimg.com/media/HYkYdviW8AA-FIT.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250411+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street genelinde sistematik alım baskısı ve Fed likidite rahatlaması beklentisi long yönlü akışı destekliyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Fed'in likidite baskılarını hafifletme potansiyeli ve Wall Street'teki sistematik alım baskısı risk piyasalarında yukarı yönlü akışı desteklemektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2128516755039633638",
+    "username": "misterpuertas",
+    "text": "Hace dos semanas @rtomasbolsa y yo decidimos grabar un episodio del podcast sobre la filosofía de inversión de Buffett. Lamentablemente falleció el martes. Que este episodio sirva de homenaje. Buffett vs Lynch a las 20:00 en el canal de Fivo&Naxi: https://www.youtube.com/@fivoynaxipodcast",
+    "images": [
+      "https://pbs.twimg.com/amplify_video_thumb/2128516046122360832/img/s6paMjIBAkP7V2rQ.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250426+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde ve görselde herhangi bir finansal varlık, tablo veya CTA verisi bulunmamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2128487917374828842",
+    "username": "misterpuertas",
+    "text": "RT @Axel_Mnvn: Aquí os dejo el paso a paso de lo que ha sucedido. Las reacciones más grandes vienen debido a las declaraciones del CEO de…",
+    "images": [],
+    "analyzed_at": "2026-12-09T23:16:37.250442+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni bir CEO açıklamasına atıfta bulunmakta olup, belirli bir finansal varlık veya CTA pano verisi içermemektedir.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2128447360581640322",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/5zL45nIdtsGMUrhIXzrbqY?si=ZNVhB356Tk-XBH7QcmBULg&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2128447356727132160/_-Y-GDTa?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250458+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni ve görsel sadece bir podcast/Spotify bağlantısı ve faiz oranlarına (SOFR ve Federal Oran) ilişkin genel makro grafik içermektedir. Wayne Enterprise kurallarına göre taranabilir net bir vadeli işlem veya CTA varlık akışı bulunmadığından varlık çıkarılamamıştır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2128444685676839415",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Bitcoin, adiós.",
+    "images": [
+      "https://pbs.twimg.com/media/HYnBGgMXoAA4_d0.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250476+00:00",
+    "varliklar": [
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Tweet ve görselde açıkça düşüş ve veda sinyali veriliyor; net akış negatif.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet ve görselde Bitcoin için olumsuz bir tablo çizilmektedir. Kurumsal net akış ve piyasa algısı düşüşü destekliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128407681740218527",
+    "username": "misterpuertas",
+    "text": "Los gigantes tecnológicos aceleran la transición hacia la criptografía poscuántica. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle han emitido una declaración conjunta respaldando las directrices del Gobierno estadounidense para adoptar algoritmos resistentes a la computación cuántica y acelerar su implementación lo antes posible en todo internet. El riesgo es que un ordenador cuántico suficientemente avanzado pueda romper algoritmos como RSA y ECC, que actualmente protegen las comunicaciones digitales, las transacciones financieras y la información confidencial. De hecho, los ciberdelincuentes podrían estar recopilando información cifrada hoy para descifrarla en el futuro, una práctica conocida como Harvest Now, Decrypt Later. Lo significativo es la coordinación y la urgencia con la que las mayores tecnológicas del mundo están impulsando esta transición, que afecta a prácticamente toda la infraestructura digital mundial. Esto no significa que ya se haya conseguido romper la criptografía actual, pero sí que la industria considera necesario acelerar las medidas preventivas.",
+    "images": [
+      "https://pbs.twimg.com/media/HYmffmIXsAAER9L.png"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250498+00:00",
+    "varliklar": [
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon",
+        "yon": "NÖTR",
+        "gerekce": "Post-kuantum kriptografi ortak bildirisi, akış verisi eksik.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AAPL",
+        "isim": "Apple",
+        "yon": "NÖTR",
+        "gerekce": "Post-kuantum kriptografi ortak bildirisi, akış verisi eksik.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GOOGL",
+        "isim": "Google",
+        "yon": "NÖTR",
+        "gerekce": "Post-kuantum kriptografi ortak bildirisi, akış verisi eksik.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "NÖTR",
+        "gerekce": "Post-kuantum kriptografi ortak bildirisi, akış verisi eksik.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle",
+        "yon": "NÖTR",
+        "gerekce": "Post-kuantum kriptografi ortak bildirisi, akış verisi eksik.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Teknoloji devlerinin post-kuantum kriptografi geçiş bildirisi yayımlanmıştır; CTA net akış verisi olmadığı için piyasa yönü nötrdür.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2128254845555753159",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street mixto: SPX -0,04%, NDX -0,57%, Dow +0,63%, Russell +0,55%. Tras un inicio volátil, el Dow Jones logró su séptimo día consecutivo de ganancias, mientras que el NDX se quedó rezagado. La debilidad del sector tecnológico destacó en una sesión por lo demás tranquila, con el rango intradiario del SPX en su nivel más bajo en más de un mes. La amplitud fue muy positiva y ayudó a que el SPX cerrara prácticamente plano, manteniendo los 7.400 puntos. Además, la volatilidad siguió cayendo y los diferenciales de crédito continuaron reduciéndose (positivamente). En general, los bonos se mantuvieron muy tranquilos, con un rango intradiario de 4 puntos básicos y cerrando prácticamente sin cambios. Las probabilidades de una subida de tipos de interés en enero aumentaron ligeramente, mientras que los rendimientos reales a 2 años continuaron disparándose hasta alcanzar nuevos máximos del ciclo. El dólar siguió la tendencia de los bonos, sin experimentar cambios significativos durante la jornada. El oro logró recuperar algo de terreno, mientras que Bitcoin siguió mostrando debilidad. Los precios del petróleo cerraron con una ligera subida, pero lejos de los máximos del día, ya que los datos sobre la oferta atenuaron los temores geopolíticos.",
+    "images": [],
+    "analyzed_at": "2026-12-09T23:16:37.250528+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "SPX -0,04% ile yatay kapandı, 7.400 puan korunuyor, dar intradiyari aralık ve pozitif genişlik.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "NDX -0,57% geriledi, teknoloji sektöründeki zayıflık endeksi baskıladı.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "Dow +0,63% yükselerek üst üste yedinci kazanç gününü elde etti.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Russell +0,55% artışla olumlu bir performans sergiledi.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Altın zemin kazanarak kayıplarının bir kısmını telafi etmeyi başardı.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Bitcoin zayıf görünümünü sürdürmeye devam etti.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "CL",
+        "isim": "Crude Oil",
+        "yon": "YUKARI",
+        "gerekce": "Petrol fiyatları hafif artışla kapandı ancak zirveden uzakta.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street, Dow ve Russell öncülüğünde yükselirken teknoloji (NDX) zayıf kaldı; emtialarda altın toparlanırken Bitcoin zayıf seyretti.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2128565179583451320",
+    "username": "misterpuertas",
+    "text": "👉 Nuevo podcast de Fivo&Naxi En este episodio junto a @rtomasbolsa repasamos y enfrenamos las filosofías de inversión de Buffett y Lynch, dos grandes inversores que batieron al mercado. https://youtu.be/osQdnmoj-bU",
+    "images": [
+      "https://pbs.twimg.com/media/HYoO52WXEAA00LQ.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250544+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Paylaşılan tweet ve görsel bir yatırım podcast'i duyurusu içermekte olup, herhangi bir finansal varlık, CTA panosu verisi veya piyasa akış kuralı içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2128625704392970381",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - La amenaza criptográfica se lleva por delante a Bitcoin, reflejando un problema de seguridad mucho mayor. - Sólidos datos económicos antes de las subidas de tipos. - Wall Street aguanta niveles y la ciberseguridad se dispara. https://youtu.be/Fdit9mt18WM",
+    "images": [
+      "https://pbs.twimg.com/media/HYplBcXWIAAkbc0.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250560+00:00",
+    "varliklar": [
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat düşerken (-%60) crypto tehdidi ve satış baskısı baskın. Net flow zayıf, stop hunt beklenmeli.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "SPX",
+        "isim": "Wall Street",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street seviyelerini koruyor, kurumsal akış dirençli duruyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Bitcoin tarafında kripto tehdidiyle sert düşüş ve likidite temizliği sinyali görülürken, Wall Street seviyelerini korumaktadır.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2128620231119540291",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street mixto en una sesión de menos a más: SPX +0,06%, NDX +0,89%, Dow -0,20% y Russell -0,09%. La sesión empezó muy turbulenta tras las amenazas criptográficas. Aun así, la renta variable logró resistir, con el NDX subiendo casi un 1% durante buena parte de la sesión, gracias al subidón de la ciberseguridad. La racha ganadora de siete días del Dow Jones terminó hoy. NVDA cerró en números rojos, pero se recuperó de sus mínimos iniciales mientras Jensen respondía en el Senado. Mientras tanto, el SPX recuperó la media de 200 perdida en la apertura y los 7.400 puntos, cotizando ahora en terreno de gamma positiva, es decir, con el mercado más dispuesto a amortiguar los golpes inesperados. Al cierre, los rendimientos prácticamente volvieron a la normalidad, tras haber caído alrededor de 6 puntos básicos en su punto más bajo. Los rendimientos a 10 años llegaron a caer hasta el 5,00% antes de repuntar hasta el 5,09%. El dólar alcanzó nuevos máximos desde abril de 2025 y, pese a ello, las amenazas criptográficas ayudaron al oro a subir un 2%. Quien no se salvó y fue el más afectado fue Bitcoin, cayendo durante la sesión más del 12% y registrando uno de sus peores días de los últimos años, reflejando un problema de seguridad que iría mucho más allá de BTC. Mientras tanto, el precio del petróleo cayó un 3%, pese al aumento de las tensiones en el estrecho.",
+    "images": [],
+    "analyzed_at": "2026-12-09T23:16:37.250591+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX +0,06% yükseldi, 200 günlük hareketli ortalamayı ve 7.400 puanı geri kazanarak pozitif gamma bölgesine geçti.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Siber güvenlik sektörünün öncülüğünde seans boyunca güçlü kalarak %0,89 primle kapattı.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "-0,20% geriledi ve 7 günlük galibiyet serisi sona erdi.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Seansı hafif satıcılı ve zayıf bir görünümle -0,09% ile tamamladı.",
+        "skor": 0.45
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Güne düşüşle başlasa da Senato açıklamaları sonrası diplerden güçlü toparlanma sergiledi.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "US 10-Year Treasury Yield",
+        "yon": "NÖTR",
+        "gerekce": "%5,00 seviyelerine kadar geriledikten sonra toparlanarak %5,09 düzeyine döndü.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Nisan 2025'ten bu yana yeni zirvelere ulaşarak güçlü seyrini sürdürdü.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Kripto tehditleri ve güvenli liman talebiyle güçlü bir şekilde %2 oranında yükseldi.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Güvenlik endişeleri ve kripto tehditleri nedeniyle %12'den fazla sert düşüş yaşadı.",
+        "skor": 0.1
+      },
+      {
+        "sembol": "CL",
+        "isim": "Crude Oil",
+        "yon": "AŞAĞI",
+        "gerekce": "Bölgesel gerilimlere rağmen talep/piyasa baskısıyla %3 oranında değer kaybetti.",
+        "skor": 0.35
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street seansı karışık kapatırken; endeksler ve tahviller toparlanma çabasında, altın ve dolar güçlü, Bitcoin ve petrol ise sert baskı altındadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2128482413500371422",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 22 años de la curva del VIX en un vídeo: 10 pánicos y el de ahora, con los futuros del VIX día a día y el S&P 500 debajo. Cuando la curva sube con el plazo, el mercado está tranquilo. Si se da la vuelta y el primer mes cotiza por encima de los siguientes, hay miedo. Pasó en las 10 crisis anteriores y en la de ahora. 📌 COVID: VIX 82,69 al cierre, récord de la serie. El S&P cae un 33,9 % y vuelve a su máximo 4,9 meses después del suelo. 📌 Lehman: VIX 80,86 al cierre. El S&P cae un 56,8 % desde el máximo de 2007 y tarda 48,6 meses desde el suelo. 📌 Ahora: el VIX cierra en 35,89 el 20 de noviembre, el más alto desde abril de 2025. El S&P llega a caer un 11,6 % desde su máximo del 6 de octubre y a 1 de diciembre aún no lo ha recuperado. El pico del VIX mide cuánto miedo hubo, no cuánto dura la caída. En 2020 el VIX marcó récord y el S&P recuperó su máximo en menos de cinco meses desde el suelo. En 2022 el VIX no pasó de 36,45 al cierre y el S&P tardó 15,2 meses desde el suelo. Si lo veis, comentadlo aquí y en YouTube, os guste o no: cuanto más se comenta, a más gente le llega. ¿Cuál de estas crisis viviste con dinero dentro? 👇 🎥 Vídeo completo: https://youtu.be/STXeYBT6LxM #VIX #SpreadGreg",
+    "images": [
+      "https://pbs.twimg.com/amplify_video_thumb/2128482386019278848/img/Yh8d5Frb0h1teux3.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250610+00:00",
+    "varliklar": [
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "Piyasa panik eğrisi ve VIX vadeli kontratları yüksek korku seviyelerine işaret ediyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Tarihsel krizler ve düşüş trendleri doğrultusunda S&P 500 üzerinde baskı ve düzeltme sürüyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "VIX eğrisindeki tersine dönmeler ve panik dönemleri piyasada korkunun arttığını, S&P 500'ün ise baskı altında kaldığını gösteriyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128824305274245398",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 4 DICIEMBRE – SPX: aumenta la volatilidad antes del NFP, el Volatility Trigger sube a 7.400 y la Call Wall baja a 7.600. https://jjmontoya.substack.com/p/morning-note-4-diciembre-spx-aumenta?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX retrocede un 0,55%, hasta los 7.365 puntos, mientras que el VIX repunta alrededor de un 9%, hasta la zona de 20 puntos, a la espera del informe de empleo estadounidense (NFP). El índice terminó la sesión de ayer en 7.406 puntos, registrando su tercer cierre consecutivo alrededor de los 7.400. El comportamiento del complejo de volatilidad durante la sesión anterior fue relativamente estable: VIX: cierre cerca de 19 puntos, prácticamente sin cambios. VVIX: ligero repunte hasta 88 puntos. Volatilidad implícita a strikes fijos: aumento de dos puntos de volatilidad en el vencimiento de hoy, con escasas variaciones en los vencimientos posteriores. El mercado de opciones parece concentrar buena parte de la prima de incertidumbre en el dato de empleo de hoy. Por otra parte, el mapa de gamma presenta dos novedades especialmente importantes: El Volatility Trigger sube desde 7.350 hasta 7.400. La Call Wall desciende desde 8.100 hasta 7.600. El Gamma Flip y el Volatility Trigger coinciden ahora en los 7.400 puntos, convirtiendo esta zona en la principal referencia que vigilaré si el mercado consigue recuperarse tras el dato de empleo. Por abajo, la Put Wall permanece en 7.300, mientras que los 7.250 continúan siendo la referencia defensiva más importante por la gran concentración de puts vendidas por los dealers con vencimiento el 31 de diciembre. Desde los 7.365 puntos actuales, las opciones descuentan un movimiento aproximado de ±55 puntos (±0,75%), equivalente a un rango orientativo de 7.310–7.420 puntos. 👉 Mi lectura: el escenario se ha deteriorado ligeramente antes del NFP. El SPX vuelve a situarse por debajo del Gamma Flip y del nuevo Volatility Trigger, mientras la volatilidad repunta. Recuperar los 7.400 sería la primera señal de fortaleza. Por abajo, considero especialmente importante no perder los 7.300 y, sobre todo, los 7.250 puntos.",
+    "images": [
+      "https://pbs.twimg.com/media/HYsaPJwXwAAPxrK.jpg"
+    ],
+    "analyzed_at": "2026-12-09T23:16:37.250624+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "%0.55 düşüş ve VIX'in %9 artmasıyla NFP öncesi baskı altında, 7.400 kritik eşik.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "SPX NFP verisi öncesi %0.55 gerilerken VIX %9 sıçradı; 7.400 seviyesi kritik direnç/tetikleyici olarak takip ediliyor.",
+    "confidence": 0.8
+  }
+]
