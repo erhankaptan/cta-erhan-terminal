@@ -23,6 +23,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 DATA_DIR = PROJECT_ROOT / "data"
 SNAPSHOT_FILE = DATA_DIR / "snapshots" / "latest.json"
 RSS_DIR = DATA_DIR / "rss"
+EVIDENCE_DB_FILE = DATA_DIR / "evidence.db"
 
 # EKLEME (2026-12-09, Reis'in talimati): Tickmill'in zaten cevrilmis
 # (translate_rss.py tarafindan uretilen) makale yorumlari su ana kadar
@@ -371,15 +372,17 @@ def load_last_reported():
         return {}
 
 
-def save_last_reported(assets_summary, generated_at, tickmill_ids=None):
+def save_last_reported(assets_summary, generated_at, tickmill_ids=None, cot_state=None):
     """Bu raporu 'son gonderilen' olarak kaydeder -- bir sonraki rapor
     bununla kiyaslanacak. tickmill_ids: bu rapora kadar 'raporlandi'
-    sayilan Tickmill makale id'leri (degisenler kutusuyla ayni desen)."""
+    sayilan Tickmill makale id'leri. cot_state: her COT urunun son
+    raporlanan report_date'i (degisenler kutusuyla ayni desen)."""
     LAST_REPORTED_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": generated_at,
         "assets": assets_summary,
         "tickmill_ids": tickmill_ids or [],
+        "cot_state": cot_state or {},
     }
     LAST_REPORTED_FILE.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
@@ -523,6 +526,164 @@ def build_tickmill_box(prev_tickmill_ids, limit=TICKMILL_LIMIT):
     return lines, updated_ids
 
 
+def _read_latest_cot_per_product():
+    """data/evidence.db'den (fetch_cot.py tarafindan CFTC'den DOGRUDAN
+    doldurulur -- Reis'in makinesine bagimli degil) her COT urunu icin EN
+    YENI kaydi okur. FAIL-CLOSED: dosya yoksa/bozuksa/herhangi bir urun
+    okunamazsa sessizce atlar, exception asla disari sizmaz -- COT verisi
+    gecikse/gelmese bile rapor bundan etkilenmez."""
+    import sqlite3
+
+    results = {}
+    if not EVIDENCE_DB_FILE.exists():
+        return results
+    try:
+        conn = sqlite3.connect(str(EVIDENCE_DB_FILE))
+        conn.row_factory = sqlite3.Row
+        try:
+            rows = conn.execute(
+                "SELECT product, metadata_json, published_at FROM evidence "
+                "WHERE source_type = 'COT' ORDER BY published_at DESC"
+            ).fetchall()
+        finally:
+            conn.close()
+    except Exception:
+        return results
+
+    for row in rows:
+        code = (row["product"] or "").upper().strip()
+        if not code or code in results:
+            continue  # ORDER BY DESC sayesinde ilk gorulen = en yeni
+        try:
+            meta = json.loads(row["metadata_json"] or "{}")
+        except (TypeError, json.JSONDecodeError):
+            continue
+        results[code] = {
+            "report_date": meta.get("report_date") or row["published_at"],
+            "cot_yon": meta.get("cot_yon", "NOTR"),
+            "momentum": meta.get("momentum", "SABIT"),
+        }
+    return results
+
+
+def _cot_direction_and_stars(cot_yon, momentum):
+    """Yon+momentum -> (renkli ok, 5'lik yildiz sayisi). Reis'in talimati
+    (2026-12-09): guclu (momentum GUCLENIYOR) = 5 yildiz, zayif (SABIT/
+    ZAYIFLIYOR) = 1 yildiz -- COT'ta sadece 2 seviye (zayif/guclu) oldugu
+    icin bu, var olan ayrimin dogrudan gorsel cevirisi, yeni bir esik
+    DEGIL. Ok rengi _yesil()/_kirmizi() ile rapordaki diger renklerle ayni
+    mekanizmayi kullanir (email'de renkli, Telegram'da otomatik silinir)."""
+    if cot_yon == "YUKSELIS":
+        arrow = _yesil("🟢⬆️")
+        stars = 5 if momentum == "GUCLENIYOR" else 1
+    elif cot_yon == "DUSUS":
+        arrow = _kirmizi("🔴⬇️")
+        stars = 5 if momentum == "GUCLENIYOR" else 1
+    else:
+        arrow = "⚪➡️"
+        stars = 0
+    return arrow, stars
+
+
+def build_cot_box(prev_cot_state):
+    """Reis'in talimati (2026-12-09): COT haftada bir (CFTC Cuma gunu
+    yayinliyor) yenilenir -- bu kutu SADECE son rapordan beri report_date'i
+    DEGISEN urunleri gosterir (degisenler/Tickmill kutulariyla AYNI
+    felsefe). Hic degisen yoksa bolum TAMAMEN atlanir (fail-closed, bos
+    kutu basilmaz). COT verisi hic gelmemisse (ilk kurulum, CFTC o an
+    erisilemez) bu fonksiyon sessizce [] doner, rapor COT'suz devam eder
+    -- hicbir sey kilitlenmez/geciktirmez."""
+    try:
+        latest = _read_latest_cot_per_product()
+    except Exception:
+        return [], (prev_cot_state or {})
+
+    if not latest:
+        return [], (prev_cot_state or {})
+
+    prev_state = prev_cot_state or {}
+    changed = []
+    for code, info in latest.items():
+        prev_date = prev_state.get(code, {}).get("report_date")
+        if prev_date == info.get("report_date"):
+            continue  # bu urun icin zaten raporlanmis hafta, atla
+        changed.append((code, info))
+
+    if not changed:
+        return [], prev_state
+
+    changed.sort(key=lambda x: x[0])
+
+    lines = [f"📋 <b>COT (haftalık)</b> — {len(changed)} ürün güncellendi"]
+    for code, info in changed:
+        arrow, stars = _cot_direction_and_stars(info.get("cot_yon"), info.get("momentum"))
+        star_str = "⭐" * stars if stars else ""
+        lines.append(f"  • {_vurgu2(code)} {arrow} {star_str}".rstrip())
+    lines.append("")
+
+    updated_state = dict(prev_state)
+    for code, info in latest.items():
+        updated_state[code] = {"report_date": info.get("report_date")}
+
+    return lines, updated_state
+
+
+# ============================================================
+# KARAR MOTORU ENTEGRASYONU (2026-12-09, Reis'in talimati)
+# ============================================================
+# Raporun ana BULLISH/BEARISH/CONFLICT/NEUTRAL siniflandirmasi artik
+# SADECE Radar (haber) skoruna degil, gercek KARAR MOTORU'na
+# (core/signal_engine.py -- COT+Radar+Tickmill; Trend/CTA-Flow/Gamma
+# bulutta mevcut degil ama motor bunu zaten KENDI TASARIMINDA otomatik
+# disaride birakip 3 bilesene geri doner, bu Kökbörü'nün isi zaten)
+# dayaniyor.
+#
+# FAIL-CLOSED (Reis'in acik talimati: "sistem kilitlenmesin, veri
+# gelmedi/gecikme oldu rapor onsuz ciksin"): motor importu VE her urun
+# icin motor cagrisi AYRI AYRI try/except'e sarili. Import basarisizsa
+# TUM rapor eski (Radar-only) yonteme duser. Tek bir urun patlarsa
+# SADECE o urun eski yonteme duser -- rapor asla cokmez/gecikmez.
+try:
+    from core.signal_engine import calculate_signal as _karar_motoru_hesapla
+    KARAR_MOTORU_AVAILABLE = True
+except Exception as _km_import_err:
+    KARAR_MOTORU_AVAILABLE = False
+    _KARAR_MOTORU_IMPORT_ERROR = str(_km_import_err)
+
+
+def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight):
+    """Donus: (state, etkin_skor, motor_kullanildi_mi).
+
+    Hic Radar kaniti yoksa (eski INSUFFICIENT kurali) -- motor ne derse
+    desin degismez, INSUFFICIENT kalir. Motor kullanilamiyorsa (import
+    hatasi) veya bu urun icin patlarsa eski compute_state() yontemine
+    SESSIZCE duser."""
+    if evidence_count == 0 or (evidence_count == 1 and abs(score) < 0.05):
+        return "INSUFFICIENT", score, False
+
+    if not KARAR_MOTORU_AVAILABLE:
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+
+    try:
+        sig = _karar_motoru_hesapla(code)
+    except Exception:
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+
+    final_score = sig.get("final_score")
+    if final_score is None:
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+
+    if sig.get("is_conflict"):
+        return "CONFLICT", final_score, True
+
+    signal = sig.get("signal", "BEKLE")
+    if signal in ("GÜÇLÜ AL", "AL"):
+        return "BULLISH", final_score, True
+    if signal in ("GÜÇLÜ SAT", "SAT"):
+        return "BEARISH", final_score, True
+    return "NEUTRAL", final_score, True
+
+
 def build_message(snapshot):
     results = snapshot.get("results", {})
     if not results:
@@ -535,22 +696,30 @@ def build_message(snapshot):
     us_items = []
     asia_items = []
     current_assets = {}
+    _motor_kullanilan = 0
+    _motor_toplam_uygun = 0  # INSUFFICIENT olmayan, motor denenebilecek urun sayisi
 
     for code, r in results.items():
         score = soften(r.get("score", 0.0))
         ev_count = r.get("evidence_count", 0)
         bull_weight = r.get("bull_weight", 0.0) or 0.0
         bear_weight = r.get("bear_weight", 0.0) or 0.0
-        state = compute_state(score, ev_count, bull_weight, bear_weight)
+        state, eff_score, motor_kullanildi = _motor_tabanli_state(
+            code, score, ev_count, bull_weight, bear_weight
+        )
+        if not (ev_count == 0 or (ev_count == 1 and abs(score) < 0.05)):
+            _motor_toplam_uygun += 1
+            if motor_kullanildi:
+                _motor_kullanilan += 1
 
         current_assets[code] = {
             "state": state,
-            "score": score,
-            "stars": star_rating(score) if state in ("BULLISH", "BEARISH") else 0,
+            "score": eff_score,
+            "stars": star_rating(eff_score) if state in ("BULLISH", "BEARISH") else 0,
         }
 
         cat = categorize(code)
-        item = (code, score, state, bull_weight, bear_weight)
+        item = (code, eff_score, state, bull_weight, bear_weight)
 
         if cat == "us_stock":
             us_items.append(item)
@@ -593,6 +762,27 @@ def build_message(snapshot):
     tickmill_lines, updated_tickmill_ids = build_tickmill_box(prev_tickmill_ids)
     lines.extend(tickmill_lines)
 
+    # COT (HAFTALIK) -- Reis'in talimati (2026-12-09): CFTC'den dogrudan
+    # (fetch_cot.py), Reis'in makinesine bagimli degil, otonom.
+    prev_cot_state = prev_reported.get("cot_state", {})
+    cot_lines, updated_cot_state = build_cot_box(prev_cot_state)
+    lines.extend(cot_lines)
+
+    # KARAR MOTORU SEFFAFLIGI -- Reis'in talimati: "sistem kilitlenmesin,
+    # veri gelmedi/gecikme oldu rapor onsuz ciksin, onu belirtsin". Motor
+    # hic kullanilamadiysa (import hatasi) veya bazi urunlerde devreye
+    # giremediyse (COT/veri eksik) bunu aciklikla belirtiyoruz -- fabrikasyon
+    # yok, sadece durumu bildiriyoruz.
+    if not KARAR_MOTORU_AVAILABLE:
+        lines.append("⚠️ <b>Karar Motoru şu anda kullanılamıyor</b> — rapor sadece Radar (haber) skoruyla üretildi.")
+        lines.append("")
+    elif _motor_toplam_uygun > 0 and _motor_kullanilan < _motor_toplam_uygun:
+        lines.append(
+            f"ℹ️ Karar Motoru {_motor_kullanilan}/{_motor_toplam_uygun} üründe aktif "
+            f"(geri kalanda veri eksik/gecikmeli olduğu için geçici olarak sadece Radar kullanıldı)."
+        )
+        lines.append("")
+
     lines.append("🛡️ <b>Wayne Protokolü Notu:</b>")
     lines.append("• Çöp CTA Sinyalleri yok sayıldı.")
     lines.append("• Sığ saatlerde işlem açılmaz; Pzt/Salı seans açılışı ve Stop Hunt iğnesi beklenir.")
@@ -604,7 +794,7 @@ def build_message(snapshot):
     # (email/telegram) basarisiz olsa bile kaydedilir, amac mukemmel
     # teslimat degil, bir sonraki kiyasin DOGRU referans noktasina
     # sahip olmasi.
-    save_last_reported(current_assets, now_label, tickmill_ids=updated_tickmill_ids)
+    save_last_reported(current_assets, now_label, tickmill_ids=updated_tickmill_ids, cot_state=updated_cot_state)
 
     return "\n".join(lines)
 

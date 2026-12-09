@@ -46,6 +46,13 @@ jobs:
 
     env:
       PYTHONPATH: ${{ github.workspace }}
+      # EKLENEN (2026-12-09, Reis'in "sistem hicbir seye bagimli olmasin,
+      # otonom olsun" talimati): sources/evidence_pool.py'nin varsayilan
+      # DB yolu Reis'in Windows masaustune SABIT -- bu olmadan bulutta
+      # (Linux runner) COT fetch adimi yanlis/gecici bir yola yazar.
+      # repo-relative'e zorluyoruz (data/evidence.db, build_evidence_pool.py
+      # ile ayni yer).
+      CTA_ERHAN_PROJECT_ROOT: ${{ github.workspace }}
 
     steps:
       - name: Checkout repository
@@ -97,6 +104,15 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/translate_rss.py
+
+      # COT Çekimi (CFTC'den doğrudan, Reis'in makinesine bağımlı değil)
+      # EKLENEN (2026-12-09): her ürün kendi try/except'inde (fetch_cot.py
+      # içinde) + burada continue-on-error: true -- CFTC yavaş/erişilemez
+      # olsa bile pipeline ASLA durmaz, rapor COT'suz devam eder.
+      - name: Fetch COT from CFTC (direct, cloud-autonomous)
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python scripts/fetch_cot.py
 
       # Kanıt Havuzunu İnşa Et
       - name: Build evidence pool
