@@ -69,30 +69,67 @@ def save_state(state: dict):
         json.dump(state, f, ensure_ascii=False, indent=2)
 
 
-def get_working_instance() -> str:
-    for instance in NITTER_INSTANCES:
+# DUZELTME (2026-12-09, Reis'in talimati): ESKIDEN burada tek bir
+# get_working_instance() fonksiyonu vardi -- SADECE wayneterprises'in
+# feed'ini test ederek "calisan" bir mirror seciyordu ve o mirror'u
+# UCUNE de (Wayne + misterpuertas + JuanJesusMontoy) uyguluyordu. Wayne
+# o anda sessizse / rate-limit yemisse / o mirror'da cache'lenmemisse,
+# TUM mirror'lar "calismiyor" sayilip [FATAL] ile UC HESAP DA atlaniyordu
+# -- digerleri aktif tweet atiyor olsa bile. Reis'in acik talimati:
+# "terminalin gonderdigi e mail wayneye bagli olmayacak ... wayne durunca
+# neden digerleri dursun ki" -- sistem hicbir TEK hesaba/noktaya bagimli
+# olmayacak, otonom calisacak.
+#
+# YENI TASARIM: health-check hesap bazli degil, HER HESAP KENDI ICIN
+# bagimsiz calisir. Her hesap icin mirror listesi sirayla denenir, ilgili
+# hesabin feed'i o mirror'da basariyla (HTTP 200 + gecerli XML) donene
+# kadar. 0 tweet donmesi BASARISIZLIK sayilmaz (hesap gercekten sessiz
+# olabilir) -- sadece HTTP hatasi / timeout / XML parse hatasi basarisiz
+# sayilir ve bir sonraki mirror denenir. Bir hesap icin TUM mirror'lar
+# basarisiz olsa bile, DIGER hesaplar etkilenmez.
+
+def _try_fetch_from_instance(instance: str, username: str):
+    """Tek bir mirror'dan tek bir hesabi cekmeyi dener.
+    Donus: (basarili_mi: bool, tweets: list). 0 tweet = basarili (hesap
+    sessiz olabilir), sadece HTTP/parse hatasi basarisizliktir."""
+    try:
+        url = f"{instance}/{username}/rss"
+        response = requests.get(
+            url,
+            timeout=15,
+            headers={"User-Agent": "Mozilla/5.0 (CTA-Erhan-Terminal)"},
+        )
+        if response.status_code != 200:
+            print(f"    [SKIP] {instance}: HTTP {response.status_code}")
+            return False, []
+        if b"<rss" not in response.content[:500]:
+            print(f"    [SKIP] {instance}: RSS degil (muhtemelen hata sayfasi)")
+            return False, []
         try:
-            url = f"{instance}/wayneterprises/rss"
-            response = requests.get(
-                url,
-                timeout=10,
-                headers={"User-Agent": "Mozilla/5.0 (CTA-Erhan-Terminal)"},
-            )
-            if response.status_code == 200 and b"<rss" in response.content[:500]:
-                try:
-                    root = ET.fromstring(response.content)
-                    items = root.findall(".//item")
-                    if len(items) > 0:
-                        print(f"[OK] Çalışan instance: {instance} ({len(items)} item)")
-                        return instance
-                    else:
-                        print(f"[SKIP] {instance} çalışıyor ama 0 tweet")
-                except ET.ParseError:
-                    print(f"[SKIP] {instance} XML parse edilemedi")
-        except Exception as e:
-            print(f"[SKIP] {instance} hata: {type(e).__name__}")
-            continue
-    raise Exception("Hiçbir Nitter instance çalışmıyor!")
+            tweets = _parse_rss(response.content, username)
+        except ET.ParseError:
+            print(f"    [SKIP] {instance}: XML parse edilemedi")
+            return False, []
+        print(f"    [OK] {instance}: {len(tweets)} tweet")
+        return True, tweets
+    except Exception as e:
+        print(f"    [SKIP] {instance}: {type(e).__name__}")
+        return False, []
+
+
+def fetch_account_with_fallback(username: str):
+    """Bir hesabi, calisan ilk mirror bulunana kadar sirayla dener.
+    Donus: (basarili_mi: bool, tweets: list, kullanilan_instance: str|None).
+    Bu hesap icin TUM mirror'lar basarisiz olursa basarili_mi=False doner
+    ama exception FIRLATMAZ -- caller diger hesaplarla devam eder."""
+    print(f"[HESAP] {username}")
+    for instance in NITTER_INSTANCES:
+        ok, tweets = _try_fetch_from_instance(instance, username)
+        if ok:
+            return True, tweets, instance
+    print(f"  [FAIL] {username}: hicbir mirror'dan cekilemedi (bu calistirmada veri yok, "
+          f"digerleri etkilenmez)")
+    return False, [], None
 
 
 def clean_text(text: str) -> str:
@@ -111,63 +148,44 @@ def extract_images(description: str) -> list:
     return [url for url in urls if url]
 
 
-def fetch_rss(instance: str, username: str) -> list:
-    url = f"{instance}/{username}/rss"
-    print(f"[FETCH] {url}")
+def _parse_rss(content: bytes, username: str) -> list:
+    """RSS XML icerigini tweet listesine cevirir. Gecersiz XML icin
+    ET.ParseError FIRLATIR (caller bunu 'bu mirror basarisiz' olarak
+    yorumlar)."""
+    root = ET.fromstring(content)
+    items = root.findall(".//item")
 
-    try:
-        response = requests.get(
-            url,
-            timeout=20,
-            headers={"User-Agent": "Mozilla/5.0 (CTA-Erhan-Terminal)"},
-        )
+    tweets = []
+    for item in items:
+        title_elem = item.find("title")
+        title = title_elem.text if title_elem is not None else ""
 
-        if response.status_code != 200:
-            print(f"[FAIL] HTTP {response.status_code}")
-            return []
+        guid_elem = item.find("guid")
+        guid = guid_elem.text if guid_elem is not None else ""
 
-        root = ET.fromstring(response.content)
-        items = root.findall(".//item")
+        pubdate_elem = item.find("pubDate")
+        pub_date = pubdate_elem.text if pubdate_elem is not None else ""
 
-        tweets = []
-        for item in items:
-            title_elem = item.find("title")
-            title = title_elem.text if title_elem is not None else ""
+        link_elem = item.find("link")
+        link = link_elem.text if link_elem is not None else ""
 
-            guid_elem = item.find("guid")
-            guid = guid_elem.text if guid_elem is not None else ""
+        desc_elem = item.find("description")
+        description = desc_elem.text if desc_elem is not None else ""
 
-            pubdate_elem = item.find("pubDate")
-            pub_date = pubdate_elem.text if pubdate_elem is not None else ""
+        images = extract_images(description)
 
-            link_elem = item.find("link")
-            link = link_elem.text if link_elem is not None else ""
+        tweet = {
+            "id": guid,
+            "username": username,
+            "text": clean_text(title),
+            "url": link,
+            "published": pub_date,
+            "images": images,
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        tweets.append(tweet)
 
-            desc_elem = item.find("description")
-            description = desc_elem.text if desc_elem is not None else ""
-
-            images = extract_images(description)
-
-            tweet = {
-                "id": guid,
-                "username": username,
-                "text": clean_text(title),
-                "url": link,
-                "published": pub_date,
-                "images": images,
-                "collected_at": datetime.now(timezone.utc).isoformat(),
-            }
-            tweets.append(tweet)
-
-        print(f"[OK] {username}: {len(tweets)} tweet")
-        return tweets
-
-    except ET.ParseError as e:
-        print(f"[ERR] {username} XML parse: {e}")
-        return []
-    except Exception as e:
-        print(f"[ERR] {username}: {type(e).__name__}: {e}")
-        return []
+    return tweets
 
 
 def get_processed_ids(username: str, state: dict) -> set:
@@ -198,19 +216,25 @@ def main():
     ensure_dirs()
     state = load_state()
 
-    try:
-        instance = get_working_instance()
-    except Exception as e:
-        print(f"[FATAL] {e}")
-        return
-
     all_new_tweets = []
     total_fetched = 0
     total_new = 0
+    account_results = {}  # username -> (basarili_mi, kullanilan_instance)
 
+    # DUZELTME (2026-12-09): her hesap BAGIMSIZ cekilir -- biri (orn.
+    # Wayne) tum mirror'larda basarisiz olsa bile digerleri (misterpuertas,
+    # JuanJesusMontoy) normal sekilde cekilmeye devam eder. Tek bir hesabin
+    # basarisizligi artik asla butun calistirmayi durdurmaz.
     for username in TARGET_ACCOUNTS:
-        tweets = fetch_rss(instance, username)
+        ok, tweets, instance = fetch_account_with_fallback(username)
+        account_results[username] = (ok, instance)
         total_fetched += len(tweets)
+
+        if not ok:
+            # Bu hesap icin bu turda veri yok -- fail-closed: sessizce
+            # atlanir, diger hesaplari ETKILEMEZ.
+            time.sleep(1)
+            continue
 
         if not tweets:
             time.sleep(1)
@@ -243,7 +267,13 @@ def main():
     print("=" * 60)
     print(f"Toplam çekilen: {total_fetched}")
     print(f"Yeni: {total_new}")
-    print(f"Instance: {instance}")
+    for username, (ok, instance) in account_results.items():
+        durum = f"OK ({instance})" if ok else "VERI YOK (bu turda hicbir mirror calismadi)"
+        print(f"  {username}: {durum}")
+    basarisiz = [u for u, (ok, _) in account_results.items() if not ok]
+    if basarisiz:
+        print(f"[UYARI] Bu hesaplar icin veri cekilemedi: {', '.join(basarisiz)} "
+              f"-- digerleri etkilenmedi, pipeline normal devam ediyor.")
     print("=" * 60)
 
 

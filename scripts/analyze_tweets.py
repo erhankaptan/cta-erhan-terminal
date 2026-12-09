@@ -277,9 +277,15 @@ def main():
         )
 
         # 3. BATCH JOB BAŞLAT
+        # DUZELTME (2026-12-09, kok neden bulundu): google-genai SDK'sinda
+        # client.files.upload()'un dondurdugu types.File nesnesinin dosya
+        # kaynak adi `.name` alanindadir, `.file_name` DEGIL (bu alan sadece
+        # BatchJobDestination gibi farkli bir tipte var, File'da yok --
+        # onun icin her calistirmada "'File' object has no attribute
+        # 'file_name'" hatasiyla cokuyordu). `uploaded_file.name` dogrusu.
         batch_job = client.batches.create(
             model=MODEL_NAME,
-            src=uploaded_file.file_name,
+            src=uploaded_file.name,
             config={'display_name': 'cta_tweets_batch_job'}
         )
         print(f">>> Batch Job başarıyla başlatıldı! Job ID: {batch_job.name}")
@@ -300,8 +306,15 @@ def main():
             return
 
         # 5. SONUÇLARI İNDİR VE İŞLE
+        # DUZELTME (2026-12-09): ayni sebepten -- BatchJobDestination
+        # nesnesinde sonuc dosyasinin kaynak adi dogrudan `.file_name`
+        # alanindadir, `.file.name` (iç içe, var olmayan bir `.file`
+        # özelliği) DEGIL. Bu satir eskiden hic calismayan upload adimindan
+        # SONRA oldugu icin simdiye kadar hic tetiklenmemisti; upload
+        # duzeltilince burasi da gercek veriyle calisacagi icin simdi
+        # duzeltiyoruz.
         print(">>> Batch sonuçları indiriliyor...")
-        result_bytes = client.files.download(file=job_status.dest.file.name)
+        result_bytes = client.files.download(file=job_status.dest.file_name)
         result_lines = result_bytes.decode('utf-8').splitlines()
 
         results = []

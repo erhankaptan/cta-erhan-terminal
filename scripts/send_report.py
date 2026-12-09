@@ -15,12 +15,21 @@ import unicodedata
 import requests
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from datetime import datetime, timezone
 
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 DATA_DIR = PROJECT_ROOT / "data"
 SNAPSHOT_FILE = DATA_DIR / "snapshots" / "latest.json"
+RSS_DIR = DATA_DIR / "rss"
+
+# EKLEME (2026-12-09, Reis'in talimati): Tickmill'in zaten cevrilmis
+# (translate_rss.py tarafindan uretilen) makale yorumlari su ana kadar
+# SADECE terminal UI'inda ("TICKMILL YORUMLARI" paneli) gorunuyordu,
+# e-posta/telegram raporuna hic girmiyordu. Bir raporda en fazla kac
+# YENI makale gosterilsin -- Reis'in onayladigi sayi.
+TICKMILL_LIMIT = 10
 
 # DUZELTME (2026-11-18, Reis'in "0.156 gibi rakamlar kafa karistiriyor,
 # ne demek belli degil" bulgusu): bir onceki GERCEKTEN GONDERILMIS
@@ -362,11 +371,16 @@ def load_last_reported():
         return {}
 
 
-def save_last_reported(assets_summary, generated_at):
+def save_last_reported(assets_summary, generated_at, tickmill_ids=None):
     """Bu raporu 'son gonderilen' olarak kaydeder -- bir sonraki rapor
-    bununla kiyaslanacak."""
+    bununla kiyaslanacak. tickmill_ids: bu rapora kadar 'raporlandi'
+    sayilan Tickmill makale id'leri (degisenler kutusuyla ayni desen)."""
     LAST_REPORTED_FILE.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"generated_at": generated_at, "assets": assets_summary}
+    payload = {
+        "generated_at": generated_at,
+        "assets": assets_summary,
+        "tickmill_ids": tickmill_ids or [],
+    }
     LAST_REPORTED_FILE.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
@@ -419,6 +433,94 @@ def build_changes_box(prev, current_assets, now_label):
         box.append(f"  … ve {len(change_lines) - 8} değişiklik daha")
     box.append("")
     return box
+
+
+def _tickmill_direction_arrow(yon):
+    return {"YUKARI": "▲", "AŞAĞI": "▼"}.get((yon or "").upper(), "—")
+
+
+def _parse_pubdate(value):
+    """RFC822 (RSS pubDate) tarihini parse eder, basarisizsa None doner --
+    fail-closed: hatali/eksik tarih sıralamayı bozmasın diye en eskiye
+    (datetime.min) atilir, exception firlatilmaz."""
+    if not value:
+        return None
+    try:
+        return parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_all_tickmill_articles():
+    """data/rss/rss_*.json altinda biriken TUM cevrilmis (title_tr dolu)
+    Tickmill makalelerini id bazinda tekillestirerek dondurur (ayni makale
+    birden fazla rss_*.json dosyasinda gorunebilir -- fetch_rss.py her
+    calistirmada o anki RSS feed'in tamamini kaydediyor)."""
+    articles = {}
+    if not RSS_DIR.exists():
+        return []
+    for fp in sorted(RSS_DIR.glob("rss_*.json")):
+        try:
+            data = json.loads(fp.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        items = data if isinstance(data, list) else [data]
+        for item in items:
+            aid = item.get("id") or item.get("guid") or ""
+            if not aid or not item.get("title_tr"):
+                continue  # henuz cevrilmemis veya id'siz -- atla
+            articles[aid] = item
+    return list(articles.values())
+
+
+def build_tickmill_box(prev_tickmill_ids, limit=TICKMILL_LIMIT):
+    """Reis'in talimati (2026-12-09): Tickmill'in zaten cevrilmis makale
+    yorumlarini (su ana kadar SADECE terminal UI'inda gorunuyordu) rapora
+    da ekle. DEGISENLER KUTUSUYLA AYNI FELSEFE: sadece SON GONDERILEN
+    rapordan beri YENI eklenen makaleler gosterilir, zaten raporlanmis
+    olanlar tekrar basilmaz. Hic yeni makale yoksa bolum TAMAMEN atlanir
+    (fail-closed, bos kutu basilmaz). COT gibi sayisal/karmasik gostergeler
+    YOK -- sadece kisa baslik + yon oku + ilgili sembol(ler), Reis'in
+    "karisik olmasin" talimatina uygun.
+
+    Donus: (lines, guncellenmis_tickmill_ids) -- ikincisi save_last_reported'a
+    gecilir."""
+    all_articles = load_all_tickmill_articles()
+    if not all_articles:
+        return [], (prev_tickmill_ids or [])
+
+    prev_ids = set(prev_tickmill_ids or [])
+    new_articles = [a for a in all_articles if (a.get("id") or "") not in prev_ids]
+
+    if not new_articles:
+        return [], (prev_tickmill_ids or [])  # hepsi zaten raporlanmis
+
+    new_articles.sort(
+        key=lambda a: _parse_pubdate(a.get("published_at"))
+        or datetime.min.replace(tzinfo=timezone.utc),
+        reverse=True,
+    )
+
+    shown = new_articles[:limit]
+
+    lines = [f"📰 <b>TICKMILL YORUMLARI</b> ({len(shown)} yeni makale)"]
+    for a in shown:
+        arrow = _tickmill_direction_arrow(a.get("genel_yon"))
+        symbols = ", ".join(
+            v.get("sembol", "") for v in (a.get("varliklar") or []) if v.get("sembol")
+        )
+        tail = f" ({arrow} {symbols})" if symbols else f" ({arrow})"
+        lines.append(f"  • {a.get('title_tr', '') or a.get('title_en', '')}{tail}")
+    if len(new_articles) > limit:
+        lines.append(f"  … ve {len(new_articles) - limit} makale daha")
+    lines.append("")
+
+    # TUM yeni makaleleri (limit'i asanlar dahil) 'raporlandi' say -- yoksa
+    # limit asan fazlalik her raporda tekrar tekrar birikir. Sinirsiz
+    # buyumesin diye son 500 id ile sinirla (last_run.json'daki desenle ayni).
+    updated_ids = (list(prev_ids) + [a.get("id") for a in new_articles if a.get("id")])[-500:]
+
+    return lines, updated_ids
 
 
 def build_message(snapshot):
@@ -483,6 +585,14 @@ def build_message(snapshot):
 
     lines.append(f"📈 Toplam: <b>{total}</b> varlık")
     lines.append("")
+
+    # TICKMILL YORUMLARI -- Reis'in talimati (2026-12-09): COT kismi
+    # karmasik oldugu icin rapora girmiyor, ama Tickmill'in zaten cevrilmis
+    # makale yorumlari onemli ve rapora eklenmesi istendi.
+    prev_tickmill_ids = prev_reported.get("tickmill_ids", [])
+    tickmill_lines, updated_tickmill_ids = build_tickmill_box(prev_tickmill_ids)
+    lines.extend(tickmill_lines)
+
     lines.append("🛡️ <b>Wayne Protokolü Notu:</b>")
     lines.append("• Çöp CTA Sinyalleri yok sayıldı.")
     lines.append("• Sığ saatlerde işlem açılmaz; Pzt/Salı seans açılışı ve Stop Hunt iğnesi beklenir.")
@@ -494,7 +604,7 @@ def build_message(snapshot):
     # (email/telegram) basarisiz olsa bile kaydedilir, amac mukemmel
     # teslimat degil, bir sonraki kiyasin DOGRU referans noktasina
     # sahip olmasi.
-    save_last_reported(current_assets, now_label)
+    save_last_reported(current_assets, now_label, tickmill_ids=updated_tickmill_ids)
 
     return "\n".join(lines)
 
