@@ -651,17 +651,32 @@ except Exception as _km_import_err:
     _KARAR_MOTORU_IMPORT_ERROR = str(_km_import_err)
 
 
-def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight):
+def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight, cot_available_codes):
     """Donus: (state, etkin_skor, motor_kullanildi_mi).
 
     Hic Radar kaniti yoksa (eski INSUFFICIENT kurali) -- motor ne derse
     desin degismez, INSUFFICIENT kalir. Motor kullanilamiyorsa (import
     hatasi) veya bu urun icin patlarsa eski compute_state() yontemine
-    SESSIZCE duser."""
+    SESSIZCE duser.
+
+    DUZELTME (2026-12-09, Reis'in "NÖTR olması hiç karar üretmemesi ne işe
+    yarar" bulgusu uzerine): COT verisi OLMAYAN bir urun icin motoru HIC
+    CAGIRMIYORUZ. Sebep: core/signal_engine.py (terminalin kendi kodu,
+    DOKUNULMUYOR) COT'u "veri yok" ile "gercekten tam notr (skor 0.0)"
+    ayirt etmiyor -- ikisi de ayni sekilde COT agirligina (%50, Trend
+    yokken) 0.0 olarak giriyor, bu da skoru suni sekilde sifira cekip
+    NEUTRAL_FLOOR'un altinda birakiyor. COT verisi OLAN urunlerde motor
+    TAM gucuyle calisir (gercek COT+Radar+Tickmill karisimi); olmayanlarda
+    eski, saf Radar yontemine duseriz -- boylece COT eksikligi rapordaki
+    diger 100+ urunun yonunu bastirmiyor, terminalin kendi koduna hic
+    dokunulmadan."""
     if evidence_count == 0 or (evidence_count == 1 and abs(score) < 0.05):
         return "INSUFFICIENT", score, False
 
     if not KARAR_MOTORU_AVAILABLE:
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+
+    if code not in cot_available_codes:
         return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
 
     try:
@@ -673,15 +688,23 @@ def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight):
     if final_score is None:
         return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
 
+    # DUZELTME (2026-12-09, Reis'in acik talimati): motorun kendi
+    # classify_signal()'i guven (confidence) >= %55 olmadan HER ZAMAN
+    # BEKLE donduruyor -- bulutta COT henuz birikmedigi ve Tickmill coğu
+    # urunu kapsamadigi icin bu neredeyse TUM varliklari NOTR'e dusuruyordu
+    # (Reis: "notr olmasi hic karar uretmemesi ne ise yarar ki"). Reis'in
+    # talimatiyla: raporun KENDI siniflandirmasi confidence esigine degil,
+    # DOGRUDAN final_score'a dayanir -- Radar'in zaten kullandigi AYNI
+    # NEUTRAL_FLOOR (0.20) ve AYNI 5 bantli star_rating() ile (yeni bir
+    # esik icat edilmedi). Yani COT+Radar+Tickmill'in agirlikli bilesiminin
+    # YONU/BUYUKLUGU gercek sinyal; confidence % ayri bir "ne kadar
+    # guvenilir" bilgisi olarak sadece seffaflik notunda kalir.
     if sig.get("is_conflict"):
         return "CONFLICT", final_score, True
 
-    signal = sig.get("signal", "BEKLE")
-    if signal in ("GÜÇLÜ AL", "AL"):
-        return "BULLISH", final_score, True
-    if signal in ("GÜÇLÜ SAT", "SAT"):
-        return "BEARISH", final_score, True
-    return "NEUTRAL", final_score, True
+    if abs(final_score) < NEUTRAL_FLOOR:
+        return "NEUTRAL", final_score, True
+    return ("BULLISH" if final_score > 0 else "BEARISH"), final_score, True
 
 
 def build_message(snapshot):
@@ -697,7 +720,11 @@ def build_message(snapshot):
     asia_items = []
     current_assets = {}
     _motor_kullanilan = 0
-    _motor_toplam_uygun = 0  # INSUFFICIENT olmayan, motor denenebilecek urun sayisi
+    _motor_toplam_uygun = 0  # COT verisi olan, motor denenebilecek urun sayisi
+    try:
+        _cot_available_codes = set(_read_latest_cot_per_product().keys())
+    except Exception:
+        _cot_available_codes = set()
 
     for code, r in results.items():
         score = soften(r.get("score", 0.0))
@@ -705,9 +732,9 @@ def build_message(snapshot):
         bull_weight = r.get("bull_weight", 0.0) or 0.0
         bear_weight = r.get("bear_weight", 0.0) or 0.0
         state, eff_score, motor_kullanildi = _motor_tabanli_state(
-            code, score, ev_count, bull_weight, bear_weight
+            code, score, ev_count, bull_weight, bear_weight, _cot_available_codes
         )
-        if not (ev_count == 0 or (ev_count == 1 and abs(score) < 0.05)):
+        if code in _cot_available_codes and not (ev_count == 0 or (ev_count == 1 and abs(score) < 0.05)):
             _motor_toplam_uygun += 1
             if motor_kullanildi:
                 _motor_kullanilan += 1
@@ -776,11 +803,21 @@ def build_message(snapshot):
     if not KARAR_MOTORU_AVAILABLE:
         lines.append("⚠️ <b>Karar Motoru şu anda kullanılamıyor</b> — rapor sadece Radar (haber) skoruyla üretildi.")
         lines.append("")
-    elif _motor_toplam_uygun > 0 and _motor_kullanilan < _motor_toplam_uygun:
-        lines.append(
-            f"ℹ️ Karar Motoru {_motor_kullanilan}/{_motor_toplam_uygun} üründe aktif "
-            f"(geri kalanda veri eksik/gecikmeli olduğu için geçici olarak sadece Radar kullanıldı)."
-        )
+    elif _cot_available_codes:
+        if _motor_kullanilan < _motor_toplam_uygun:
+            lines.append(
+                f"ℹ️ Karar Motoru (COT+Radar+Tickmill) {_motor_kullanilan}/{_motor_toplam_uygun} üründe "
+                f"aktif çalıştı, geri kalanı geçici olarak Radar'a düştü. COT verisi olmayan diğer ürünler "
+                f"zaten Radar'a dayanıyor."
+            )
+        else:
+            lines.append(
+                f"ℹ️ Karar Motoru (COT+Radar+Tickmill) {_motor_kullanilan} üründe aktif çalıştı. "
+                f"COT verisi henüz olmayan diğer ürünler Radar'a dayanıyor (COT birikince genişleyecek)."
+            )
+        lines.append("")
+    else:
+        lines.append("ℹ️ Bu raporda henüz COT verisi yok — tüm ürünler Radar skoruna dayanıyor (COT birikince Karar Motoru devreye girecek).")
         lines.append("")
 
     lines.append("🛡️ <b>Wayne Protokolü Notu:</b>")
