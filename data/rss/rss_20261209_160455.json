@@ -1,0 +1,307 @@
+[
+  {
+    "id": "bitcoin-bouncing-back-ahead-of-the-fed",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Bitcoin Bouncing Back Ahead of The Fed",
+    "title_tr": "Fed Öncesi Bitcoin Toparlanıyor",
+    "content_en": "BTC Recovering Off LowsBitcoin prices are on watch today as traders await the December FOMC this evening. Following a record crash over the last week which saw Bitcoin futures prices hitting fresh lows for the year, the market has since bounced back and is stabilis...",
+    "content_tr": "BTC Düşük Seviyelerden Toparlanıyor. Bitcoin fiyatları, yatırımcıların bu akşamki Aralık ayı FOMC toplantısını beklediği şu günlerde yakın takipte. Geçtiğimiz hafta Bitcoin vadeli işlem fiyatlarının yılın yeni dip seviyelerini görmesine neden olan rekor çöküşün ardından, piyasa o zamandan beri toparlandı ve istikrar kazanıyor...",
+    "url": "https://www.tickmill.com/blog/bitcoin-bouncing-back-ahead-of-the-fed",
+    "published_at": "Wed, 09 Dec 2026 10:41:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620704+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in faiz kararı öncesinde kripto piyasalarında görülen bu toparlanma, yatırımcıların risk iştahını kısmen tazeledi. Karar sonrasında oluşacak volatilite, genel piyasa yönü açısından belirleyici olacaktır.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "BTCUSD",
+        "isim": "Bitcoin",
+        "yon": "YUKARI",
+        "gerekce": "Yılın dip seviyelerinden sonra toparlanma ve istikrar çabası görülüyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-09T16:04:57.742009+00:00"
+  },
+  {
+    "id": "daily-market-outlook-december-9-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 9, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 9 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 9, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Fed Dots And Nvidia Filing Test Fragile TapeGlobal equity markets entered Wednesday in a defensive crouch ahead of a pivotal double-header fea...",
+    "content_tr": "Günlük Piyasa Görünümü, 9 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group. Munnelly’nin Makro Notu - Fed 'Nokta Grafikleri' ve Nvidia Dosyalaması Kırılgan Piyasayı Test Ediyor. Küresel hisse senedi piyasaları Çarşamba gününe, kritik iki önemli gelişme öncesinde savunmacı bir duruşla girdi...",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-9-2026",
+    "published_at": "Wed, 09 Dec 2026 09:44:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620735+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar, Fed'in faiz patikası ve Nvidia'nın bilançosu gibi kritik makro ve şirket bazlı veriler öncesinde temkinli bir seyir izlemektedir. Bu durum risk iştahını baskılayarak varlık fiyatlarında volatiliteye yol açabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Şirket dosyalaması ve bilanço beklentileri piyasada test ediliyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:02.108860+00:00"
+  },
+  {
+    "id": "chfjpy-h4-bearish-reversal-at-pullback-resistance-9th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "CHFJPY H4 | Bearish reversal at pullback resistance",
+    "title_tr": "CHFJPY H4 | Geri çekilme direncinde düşüş yönlü dönüş",
+    "content_en": "Title: CHFJPY H4 | Bearish reversal at pullback resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 188.69, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 186.85, a support level a...",
+    "content_tr": "Başlık: CHFJPY H4 | Geri çekilme direncinde düşüş yönlü dönüş. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, bir geri çekilme direnci olan 188.69 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 1. destek seviyesi olan 186.85'e doğru hareket ettirebilir.",
+    "url": "https://www.tickmill.com/blog/chfjpy-h4-bearish-reversal-at-pullback-resistance-9th-december-2026",
+    "published_at": "Wed, 09 Dec 2026 12:07:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620755+00:00",
+    "translation_hash": "",
+    "yorum": "CHFJPY paritesi kritik direnç bölgesine yaklaşırken aşağı yönlü sinyaller veriyor. Bu durum, İsviçre Frangı lehine veya Japon Yeni hareketlerine bağlı olarak paritede satış baskısının artabileceğini gösteriyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6S",
+        "isim": "İsviçre Frangı",
+        "yon": "YUKARI",
+        "gerekce": "Paritedeki düşüş beklentisi Frangın güçlenebileceğine işaret ediyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "6J",
+        "isim": "Japon Yeni",
+        "yon": "YUKARI",
+        "gerekce": "Dirençten dönüş senaryosu Yeni lehine hareketleri tetikleyebilir.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:06.637303+00:00"
+  },
+  {
+    "id": "the-december-fomc-meeting-is-here",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "The December FOMC Meeting Is Here",
+    "title_tr": "Aralık FOMC Toplantısı Başlıyor",
+    "content_en": "FOMC Time!The US Dollar is on watch today as traders brace for the December FOMC. While a .25% hike is widely expected here (market pricing has been +95% for weeks), there is still some uncertainty around how hawkish the Fed will be in its forward guidance, particu...",
+    "content_tr": "FOMC Zamanı! Yatırımcılar Aralık FOMC toplantısına hazırlanırken bugün ABD Doları yakından izleniyor. %0.25'lik bir faiz artışı (piyasa fiyatlaması haftalardır %95'in üzerindeydi) genel olarak beklenirken, Fed'in gelecekteki yönlendirmelerinde ne kadar şahin olacağına dair hâlâ bazı belirsizlikler var...",
+    "url": "https://www.tickmill.com/blog/the-december-fomc-meeting-is-here",
+    "published_at": "Wed, 09 Dec 2026 09:45:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620776+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in Aralık ayı faiz kararı ve geleceğe yönelik mesajları piyasalarda oynaklığı artırabilir. Şahin bir ton doları desteklerken riskli varlıklar üzerinde baskı kurabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "NÖTR",
+        "gerekce": "FOMC kararı öncesi Euro/Dolar paritesinde denge arayışı sürüyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "NÖTR",
+        "gerekce": "Faiz kararı ve Fed tonu beklenirken altın fiyatları yatay seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Endeksi",
+        "yon": "NÖTR",
+        "gerekce": "Piyasalar kritik FOMC toplantısı öncesi temkinli ve yön arayışında.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:11.304897+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-91226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 9/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 9/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 9/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL WA...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 9/12/26. Nakit US500 eşdeğer seviyeleri için ES1!(Z kontrat seviyeleri) alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa/ayı bölgesi 7075/7100. Aylık opex direnç 7593, destek 6929. Aralık opex çağrı duvarı...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-91226",
+    "published_at": "Wed, 09 Dec 2026 08:26:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620802+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için kritik aylık ve haftalık seviyeler takip ediliyor. Boğa ve ayı bölgeleri piyasanın yönü açısından yakından izlenmelidir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Belirtilen boğa/ayı bölgeleri ve direnç seviyeleri yukarı yönlü potansiyele işaret ediyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:15.702595+00:00"
+  },
+  {
+    "id": "spx-gamma-positioning-dec-31-put-wall-update",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "SPX Gamma Positioning & Dec 31 Put Wall Update",
+    "title_tr": "SPX Gama Konumlandırması ve 31 Aralık Satım Opsiyonu Duvarı Güncellemesi",
+    "content_en": "...",
+    "content_tr": "Piyasa genelinde gamma seviyeleri, yılın son işlem günlerine girilirken kritik bir döneme işaret ediyor. SPX500 için büyük satım opsiyonu (put wall) seviyeleri, yatırımcıların olası aşağı yönlü hareketlere karşı korunma stratejilerini şekillendiriyor. Volatilite beklentileri ve opsiyon piyasasındaki yoğunlaşma, endeks üzerinde belirli bir baskı yaratırken, piyasa yapıcıların hedge pozisyonları fiyat hareketlerini dar bir bantta tutmaya çalışıyor. Yıl sonu likidite koşulları da göz önüne alındığında, bu teknik seviyelerin kırılması sert fiyat hareketlerini tetikleyebilir.",
+    "url": "https://www.tickmill.com/blog/spx-gamma-positioning-dec-31-put-wall-update",
+    "published_at": "Wed, 09 Dec 2026 14:58:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620812+00:00",
+    "translation_hash": "",
+    "yorum": "Mevcut gamma ve opsiyon duvarı seviyeleri, piyasada temkinli bir iyimserliğin hakim olduğunu gösteriyor. Yatırımcıların yıl sonu kapanışlarında dar bant hareketlerine ve potansiyel volatilite sıçramalarına karşı dikkatli olması gerekmektedir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Satım opsiyonu duvarları ve gamma seviyeleri endeksi baskılıyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:20.423235+00:00"
+  },
+  {
+    "id": "cadjpy-h4-falling-toward-pullback-support-9th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "CADJPY H4 | Falling toward pullback support",
+    "title_tr": "CADJPY H4 | Geri çekilme desteğine doğru düşüş",
+    "content_en": "Title: CADJPY H4 | Falling toward pullback support Type: Bullish bounce Preference: The price is falling toward the pivot at 111.84, a pullback support that aligns with the 50% Fibonacci retracement and the 100% Fibonacci projection. A bounce from this level could ...",
+    "content_tr": "Başlık: CADJPY H4 | Geri çekilme desteğine doğru yükseliş | Tür: Yükseliş tepkisi | Tercih: Fiyat, %50 Fibonacci düzeltmesi ve %100 Fibonacci projeksiyonu ile uyumlu olan 111.84 seviyesindeki pivot noktasına, yani bir geri çekilme desteğine doğru düşmektedir. Bu seviyeden yaşanabilecek bir tepki alımı yukarı yönlü hareketi tetikleyebilir.",
+    "url": "https://www.tickmill.com/blog/cadjpy-h4-falling-toward-pullback-support-9th-december-2026",
+    "published_at": "Wed, 09 Dec 2026 12:21:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620829+00:00",
+    "translation_hash": "",
+    "yorum": "Fiyatın önemli bir Fibonacci destek bölgesine yaklaşması, alıcılar için cazip bir risk-getiri oranı sunabilir. Bu seviyeden gelebilecek olası bir tepki, paritede yukarı yönlü yeni bir dalga başlatabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "6C",
+        "isim": "Kanada Doları / Japon Yeni",
+        "yon": "YUKARI",
+        "gerekce": "111.84 destek seviyesinden yükseliş tepkisi bekleniyor",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:24.796140+00:00"
+  },
+  {
+    "id": "institutional-insights-nomura-buyers-strike-nvda-overhang-vs-upside-peak-short-gamma",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: Nomura - BUYER'S STRIKE & NVDA OVERHANG VS. UPSIDE PEAK SHORT GAMMA",
+    "title_tr": "Kurumsal Görüşler: Nomura - Alıcı Grevi ve NVDA Baskısı ile Zirve Kısa Gama Yönü",
+    "content_en": "NOMURA CROSS-ASSET DERIVATIVES BRIEFING: \"THE MUCK\" — BUYER'S STRIKE & NVDA OVERHANG VS. UPSIDE PEAK SHORT GAMMA (~7,500), 0DTE VOL SUPPLY & DISPERSION RESUPPLYDate Context: Tuesday, December 8, 2026 (10:36 AM ET — Pre-Market Wednesday, Decem...",
+    "content_tr": "NOMURA ÇOKLU VARLIK TÜREVLERİ BİLGİLENDİRME RAPORU: 'THE MUCK' — ALICI GREVİ VE NVDA BASKISINA KARŞI YUKARI YÖNLÜ ZİRVE KISA GAMA (~7,500), 0DTE VOL ARZI VE DAĞILIM Yeniden İkmal Tarih Bağlamı: Salı, 8 Aralık 2026",
+    "url": "https://www.tickmill.com/blog/institutional-insights-nomura-buyers-strike-nvda-overhang-vs-upside-peak-short-gamma",
+    "published_at": "Wed, 09 Dec 2026 09:04:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620863+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasada alıcıların çekimser kalması ve opsiyon piyasasındaki kısa gama yapıları volatilitenin artabileceğine işaret ediyor. Büyük teknoloji hisselerindeki belirsizlikler genel risk iştahını baskılıyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Kısa gama seviyeleri ve alıcı eksikliği yön arayışını tetikliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NQ",
+        "isim": "E-mini Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Büyük teknoloji hisselerindeki baskı endekste zayıflık yaratıyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "NVIDIA",
+        "yon": "AŞAĞI",
+        "gerekce": "Hisse üzerindeki arz ve fiyat baskısı devam ediyor.",
+        "skor": 0.4
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:29.732584+00:00"
+  },
+  {
+    "id": "gbpnzd-h4-bullish-momentum-to-extend-9th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPNZD H4 | Bullish momentum to extend",
+    "title_tr": "GBPNZD H4 | Yükseliş momentumu devam edecek",
+    "content_en": "Title: GBPNZD H4 | Bullish momentum to extend Type: Bullish bounce Preference: The price is falling toward the pivot at 2.3966, an overlap support. A bounce from this level could lead the price toward the 1st resistance at 2.4153, a pullback resistance. Alternative...",
+    "content_tr": "Başlık: GBPNZD H4 | Yükseliş momentumu devam edecek. Tür: Yükseliş tepkisi. Tercih: Fiyat, bir örtüşme desteği olan 2.3966 seviyesindeki pivot noktasına doğru düşüyor. Bu seviyeden gerçekleşecek bir tepki, fiyatı ilk direnç olan 2.4153 seviyesindeki geri çekilme direncine doğru taşıyabilir. Alternatif senaryoda...",
+    "url": "https://www.tickmill.com/blog/gbpnzd-h4-bullish-momentum-to-extend-9th-december-2026",
+    "published_at": "Wed, 09 Dec 2026 12:13:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620881+00:00",
+    "translation_hash": "",
+    "yorum": "GBPNZD paritesinde teknik görünüm kısa vadede yukarı yönlü bir toparlanmayı destekliyor. Destek seviyesinden gelebilecek alımlar direnç seviyelerini hedefleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GBPNZD",
+        "isim": "GBPNZD",
+        "yon": "YUKARI",
+        "gerekce": "Destek seviyesinden yukarı yönlü tepki ve yükseliş momentumunun devamı bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:33.954038+00:00"
+  },
+  {
+    "id": "xauusd-h4-heading-toward-fib-confluence-9th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAUUSD H4 | Heading toward Fib confluence",
+    "title_tr": "XAUUSD H4 | Fibonacci Uyumuna Doğru İlerliyor",
+    "content_en": "Title: XAUUSD H4 | Heading toward Fib confluence Type: Bearish reversal Preference: The price is rising toward the pivot at 3,875.12, a pullback resistance that aligns with the 61.8% Fibonacci retracement, 61.8% Fibonacci projection, and the 161.8% Fibonacci extens...",
+    "content_tr": "Başlık: XAUUSD H4 | Fibonacci Uyumuna Doğru İlerliyor. Tür: Ayı yönlü dönüş. Tercih: Fiyat, %61.8 Fibonacci geri çekilmesi, %61.8 Fibonacci projeksiyonu ve %161.8 Fibonacci uzatması ile çakışan 3.875,12 seviyesindeki pivot direncine doğru yükseliyor.",
+    "url": "https://www.tickmill.com/blog/xauusd-h4-heading-toward-fib-confluence-9th-december-2026",
+    "published_at": "Wed, 09 Dec 2026 12:18:00 +0000",
+    "fetched_at": "2026-12-09T16:04:55.620898+00:00",
+    "translation_hash": "",
+    "yorum": "Altın fiyatları önemli bir Fibonacci direnç bölgesine yaklaşırken aşağı yönlü bir dönüş sinyali veriyor. Bu durum kısa vadeli satış baskısını artırabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın önemli Fibonacci direnç seviyelerine ulaşması ayı dönüşü beklentisini güçlendiriyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-09T16:05:38.061091+00:00"
+  }
+]

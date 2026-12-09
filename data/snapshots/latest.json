@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T02:20:02.161649+00:00",
-  "total_assets": 133,
+  "generated_at": "2026-12-09T16:05:42.411562+00:00",
+  "total_assets": 134,
   "state_counts": {
-    "INSUFFICIENT": 76,
+    "INSUFFICIENT": 77,
     "NEUTRAL": 27,
     "CONFLICT": 17,
     "BEARISH": 7,
@@ -26,7 +26,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1093 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.151801+00:00"
+      "generated_at": "2026-12-09T16:05:42.398855+00:00"
     },
     "1196 HK": {
       "asset_code": "1196 HK",
@@ -45,7 +45,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1196 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.151881+00:00"
+      "generated_at": "2026-12-09T16:05:42.398954+00:00"
     },
     "1299 HK": {
       "asset_code": "1299 HK",
@@ -66,7 +66,7 @@
         "x_2099252230914523469_1299 hk",
         "x_2101391122417541582_1299 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.151980+00:00"
+      "generated_at": "2026-12-09T16:05:42.399060+00:00"
     },
     "1347 HK": {
       "asset_code": "1347 HK",
@@ -85,7 +85,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1347 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152022+00:00"
+      "generated_at": "2026-12-09T16:05:42.399112+00:00"
     },
     "1801 HK": {
       "asset_code": "1801 HK",
@@ -104,7 +104,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1801 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152063+00:00"
+      "generated_at": "2026-12-09T16:05:42.399176+00:00"
     },
     "1810 HK": {
       "asset_code": "1810 HK",
@@ -125,7 +125,7 @@
         "x_2099252230914523469_1810 hk",
         "x_2101391122417541582_1810 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152113+00:00"
+      "generated_at": "2026-12-09T16:05:42.399239+00:00"
     },
     "1888 HK": {
       "asset_code": "1888 HK",
@@ -144,7 +144,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1888 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152153+00:00"
+      "generated_at": "2026-12-09T16:05:42.399288+00:00"
     },
     "189 HK": {
       "asset_code": "189 HK",
@@ -163,7 +163,7 @@
       "evidence_ids": [
         "x_2101391122417541582_189 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152198+00:00"
+      "generated_at": "2026-12-09T16:05:42.399351+00:00"
     },
     "2285 HK": {
       "asset_code": "2285 HK",
@@ -182,7 +182,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2285 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152237+00:00"
+      "generated_at": "2026-12-09T16:05:42.399399+00:00"
     },
     "2431 HK": {
       "asset_code": "2431 HK",
@@ -201,7 +201,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2431 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152276+00:00"
+      "generated_at": "2026-12-09T16:05:42.399444+00:00"
     },
     "2562 HK": {
       "asset_code": "2562 HK",
@@ -220,7 +220,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2562 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152314+00:00"
+      "generated_at": "2026-12-09T16:05:42.399490+00:00"
     },
     "2587 HK": {
       "asset_code": "2587 HK",
@@ -239,7 +239,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2587 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152353+00:00"
+      "generated_at": "2026-12-09T16:05:42.399535+00:00"
     },
     "2591 HK": {
       "asset_code": "2591 HK",
@@ -258,7 +258,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2591 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152391+00:00"
+      "generated_at": "2026-12-09T16:05:42.399580+00:00"
     },
     "2609 HK": {
       "asset_code": "2609 HK",
@@ -277,7 +277,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2609 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152428+00:00"
+      "generated_at": "2026-12-09T16:05:42.399626+00:00"
     },
     "2616 HK": {
       "asset_code": "2616 HK",
@@ -296,7 +296,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2616 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152466+00:00"
+      "generated_at": "2026-12-09T16:05:42.399671+00:00"
     },
     "2648 HK": {
       "asset_code": "2648 HK",
@@ -315,7 +315,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2648 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152503+00:00"
+      "generated_at": "2026-12-09T16:05:42.399718+00:00"
     },
     "2650 HK": {
       "asset_code": "2650 HK",
@@ -334,7 +334,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2650 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152541+00:00"
+      "generated_at": "2026-12-09T16:05:42.399764+00:00"
     },
     "2661 HK": {
       "asset_code": "2661 HK",
@@ -353,7 +353,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2661 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152577+00:00"
+      "generated_at": "2026-12-09T16:05:42.399808+00:00"
     },
     "2800 HK": {
       "asset_code": "2800 HK",
@@ -372,7 +372,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2800 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152614+00:00"
+      "generated_at": "2026-12-09T16:05:42.399853+00:00"
     },
     "3308 HK": {
       "asset_code": "3308 HK",
@@ -391,7 +391,7 @@
       "evidence_ids": [
         "x_2101391122417541582_3308 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152651+00:00"
+      "generated_at": "2026-12-09T16:05:42.399898+00:00"
     },
     "3808 HK": {
       "asset_code": "3808 HK",
@@ -410,7 +410,7 @@
       "evidence_ids": [
         "x_2101391122417541582_3808 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152688+00:00"
+      "generated_at": "2026-12-09T16:05:42.399943+00:00"
     },
     "639 HK": {
       "asset_code": "639 HK",
@@ -429,7 +429,7 @@
       "evidence_ids": [
         "x_2101391122417541582_639 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152729+00:00"
+      "generated_at": "2026-12-09T16:05:42.399997+00:00"
     },
     "6869 HK": {
       "asset_code": "6869 HK",
@@ -448,7 +448,7 @@
       "evidence_ids": [
         "x_2101391122417541582_6869 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.152767+00:00"
+      "generated_at": "2026-12-09T16:05:42.400044+00:00"
     },
     "6A": {
       "asset_code": "6A",
@@ -504,7 +504,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_3_6a",
         "rss_daily-market-outlook-november-6-2026_9_6a"
       ],
-      "generated_at": "2026-12-09T02:20:02.152884+00:00"
+      "generated_at": "2026-12-09T16:05:42.400206+00:00"
     },
     "6B": {
       "asset_code": "6B",
@@ -574,26 +574,26 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_2_6b",
         "rss_daily-market-outlook-november-6-2026_8_6b"
       ],
-      "generated_at": "2026-12-09T02:20:02.153022+00:00"
+      "generated_at": "2026-12-09T16:05:42.400373+00:00"
     },
     "6C": {
       "asset_code": "6C",
       "state": "NEUTRAL",
-      "score": -0.3,
-      "confidence": 45,
-      "uncertainty": 55,
-      "evidence_count": 30,
+      "score": -0.2581,
+      "confidence": 43,
+      "uncertainty": 57,
+      "evidence_count": 31,
       "source_type_count": 1,
-      "total_weight": 3.7128,
-      "bull_weight": 1.2376,
+      "total_weight": 3.8366,
+      "bull_weight": 1.3614,
       "bear_weight": 2.3514,
       "reasons": [
-        "Kanıt sayısı: 30",
+        "Kanıt sayısı: 31",
         "Kaynak türü: RSS",
-        "Yön skoru: -0.300",
-        "Yukarı ağırlık: 1.238",
+        "Yön skoru: -0.258",
+        "Yukarı ağırlık: 1.361",
         "Aşağı ağırlık: 2.351",
-        "Toplam ağırlık: 3.713"
+        "Toplam ağırlık: 3.837"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_5_6c",
@@ -602,6 +602,7 @@
         "rss_cadjpy-h1-bullish-bounce-at-pullback-support-14th-october-2026_0_6c",
         "rss_eurusd-lower-after-lagarde-comments_24_6c",
         "rss_usdjpy-hits-two-month-highs_12_6c",
+        "rss_cadjpy-h4-falling-toward-pullback-support-9th-december-2026_0_6c",
         "rss_daily-market-outlook-november-4-2026_10_6c",
         "rss_cadchf-h4-bearish-breakout-in-focus-22nd-september-2026_0_6c",
         "rss_eurcad-h4-bullish-bounce-in-play-17th-november-2026_1_6c",
@@ -627,26 +628,26 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_4_6c",
         "rss_daily-market-outlook-november-6-2026_10_6c"
       ],
-      "generated_at": "2026-12-09T02:20:02.153126+00:00"
+      "generated_at": "2026-12-09T16:05:42.400506+00:00"
     },
     "6E": {
       "asset_code": "6E",
       "state": "NEUTRAL",
-      "score": -0.2601,
+      "score": -0.2565,
       "confidence": 55,
       "uncertainty": 45,
-      "evidence_count": 71,
+      "evidence_count": 72,
       "source_type_count": 2,
-      "total_weight": 8.6982,
+      "total_weight": 8.822,
       "bull_weight": 2.9702,
       "bear_weight": 5.2329,
       "reasons": [
-        "Kanıt sayısı: 71",
+        "Kanıt sayısı: 72",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.260",
+        "Yön skoru: -0.256",
         "Yukarı ağırlık: 2.970",
         "Aşağı ağırlık: 5.233",
-        "Toplam ağırlık: 8.698"
+        "Toplam ağırlık: 8.822"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_6_6e",
@@ -658,6 +659,7 @@
         "rss_eurusd-lower-after-lagarde-comments_1_6e",
         "rss_usdjpy-hits-two-month-highs_8_6e",
         "rss_dollar-surges-higher-on-inflation-beat_1_6e",
+        "rss_the-december-fomc-meeting-is-here_0_6e",
         "rss_eurjpy-h4-bullish-momentum-to-continue-4th-november-2026_0_6e",
         "rss_dollar-plunges-on-us-midterms-blue-tsunami_0_6e",
         "rss_daily-market-outlook-november-4-2026_6_6e",
@@ -721,27 +723,27 @@
         "rss_daily-market-outlook-november-6-2026_6_6e",
         "x_2101386089537650838_6e"
       ],
-      "generated_at": "2026-12-09T02:20:02.153292+00:00"
+      "generated_at": "2026-12-09T16:05:42.400724+00:00"
     },
     "6J": {
       "asset_code": "6J",
       "state": "CONFLICT",
-      "score": -0.1346,
-      "confidence": 38,
-      "uncertainty": 62,
-      "evidence_count": 52,
+      "score": -0.1132,
+      "confidence": 37,
+      "uncertainty": 63,
+      "evidence_count": 53,
       "source_type_count": 1,
-      "total_weight": 6.4355,
-      "bull_weight": 2.7227,
+      "total_weight": 6.5593,
+      "bull_weight": 2.8465,
       "bear_weight": 3.589,
       "reasons": [
-        "Kanıt sayısı: 52",
+        "Kanıt sayısı: 53",
         "Kaynak türü: RSS",
-        "Yön skoru: -0.135",
-        "Yukarı ağırlık: 2.723",
+        "Yön skoru: -0.113",
+        "Yukarı ağırlık: 2.846",
         "Aşağı ağırlık: 3.589",
-        "Toplam ağırlık: 6.436",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.76)"
+        "Toplam ağırlık: 6.559",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.79)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_7_6j",
@@ -755,6 +757,7 @@
         "rss_daily-trade-setups-trading-us-cpi_4_6j",
         "rss_eurusd-lower-after-lagarde-comments_21_6j",
         "rss_usdjpy-hits-two-month-highs_9_6j",
+        "rss_chfjpy-h4-bearish-reversal-at-pullback-resistance-9th-december-2026_1_6j",
         "rss_eurjpy-h4-bullish-momentum-to-continue-4th-november-2026_1_6j",
         "rss_dollar-plunges-on-us-midterms-blue-tsunami_1_6j",
         "rss_daily-market-outlook-november-4-2026_7_6j",
@@ -797,27 +800,27 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_1_6j",
         "rss_daily-market-outlook-november-6-2026_7_6j"
       ],
-      "generated_at": "2026-12-09T02:20:02.153425+00:00"
+      "generated_at": "2026-12-09T16:05:42.400906+00:00"
     },
     "6S": {
       "asset_code": "6S",
       "state": "CONFLICT",
-      "score": 0.1,
-      "confidence": 36,
-      "uncertainty": 64,
-      "evidence_count": 30,
+      "score": 0.129,
+      "confidence": 37,
+      "uncertainty": 63,
+      "evidence_count": 31,
       "source_type_count": 1,
-      "total_weight": 3.7128,
-      "bull_weight": 1.9802,
+      "total_weight": 3.8366,
+      "bull_weight": 2.1039,
       "bear_weight": 1.6089,
       "reasons": [
-        "Kanıt sayısı: 30",
+        "Kanıt sayısı: 31",
         "Kaynak türü: RSS",
-        "Yön skoru: +0.100",
-        "Yukarı ağırlık: 1.980",
+        "Yön skoru: +0.129",
+        "Yukarı ağırlık: 2.104",
         "Aşağı ağırlık: 1.609",
-        "Toplam ağırlık: 3.713",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.81)"
+        "Toplam ağırlık: 3.837",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.76)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_6_6s",
@@ -825,6 +828,7 @@
         "rss_dollar-rally-hitting-fresh-highs_25_6s",
         "rss_eurusd-lower-after-lagarde-comments_25_6s",
         "rss_usdjpy-hits-two-month-highs_13_6s",
+        "rss_chfjpy-h4-bearish-reversal-at-pullback-resistance-9th-december-2026_0_6s",
         "rss_daily-market-outlook-november-4-2026_11_6s",
         "rss_cadchf-h4-bearish-breakout-in-focus-22nd-september-2026_1_6s",
         "rss_institutional-fx-insights-jpmorgan-jpy-thin-air_2_6s",
@@ -851,7 +855,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_5_6s",
         "rss_daily-market-outlook-november-6-2026_11_6s"
       ],
-      "generated_at": "2026-12-09T02:20:02.153527+00:00"
+      "generated_at": "2026-12-09T16:05:42.401042+00:00"
     },
     "700 HK": {
       "asset_code": "700 HK",
@@ -872,7 +876,7 @@
         "x_2099252230914523469_700 hk",
         "x_2101391122417541582_700 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153575+00:00"
+      "generated_at": "2026-12-09T16:05:42.401106+00:00"
     },
     "780 HK": {
       "asset_code": "780 HK",
@@ -891,7 +895,7 @@
       "evidence_ids": [
         "x_2101391122417541582_780 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153616+00:00"
+      "generated_at": "2026-12-09T16:05:42.401173+00:00"
     },
     "941 HK": {
       "asset_code": "941 HK",
@@ -910,7 +914,7 @@
       "evidence_ids": [
         "x_2101391122417541582_941 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153655+00:00"
+      "generated_at": "2026-12-09T16:05:42.401228+00:00"
     },
     "9678 HK": {
       "asset_code": "9678 HK",
@@ -929,7 +933,7 @@
       "evidence_ids": [
         "x_2101391122417541582_9678 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153693+00:00"
+      "generated_at": "2026-12-09T16:05:42.401273+00:00"
     },
     "981 HK": {
       "asset_code": "981 HK",
@@ -948,7 +952,7 @@
       "evidence_ids": [
         "x_2101391122417541582_981 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153732+00:00"
+      "generated_at": "2026-12-09T16:05:42.401328+00:00"
     },
     "9988 HK": {
       "asset_code": "9988 HK",
@@ -969,7 +973,7 @@
         "x_2099252230914523469_9988 hk",
         "x_2101391122417541582_9988 hk"
       ],
-      "generated_at": "2026-12-09T02:20:02.153773+00:00"
+      "generated_at": "2026-12-09T16:05:42.401379+00:00"
     },
     "AAPL": {
       "asset_code": "AAPL",
@@ -1003,7 +1007,7 @@
         "x_2099495801856917664_aapl",
         "x_2097758922023284832_aapl"
       ],
-      "generated_at": "2026-12-09T02:20:02.153836+00:00"
+      "generated_at": "2026-12-09T16:05:42.401461+00:00"
     },
     "AGI": {
       "asset_code": "AGI",
@@ -1022,7 +1026,7 @@
       "evidence_ids": [
         "x_2098088204415189100_agi"
       ],
-      "generated_at": "2026-12-09T02:20:02.153877+00:00"
+      "generated_at": "2026-12-09T16:05:42.401515+00:00"
     },
     "AMD": {
       "asset_code": "AMD",
@@ -1041,7 +1045,7 @@
       "evidence_ids": [
         "x_2100184704137748866_amd"
       ],
-      "generated_at": "2026-12-09T02:20:02.153925+00:00"
+      "generated_at": "2026-12-09T16:05:42.401567+00:00"
     },
     "AMZN": {
       "asset_code": "AMZN",
@@ -1074,7 +1078,7 @@
         "x_2100184704137748866_amzn",
         "x_2099495801856917664_amzn"
       ],
-      "generated_at": "2026-12-09T02:20:02.153989+00:00"
+      "generated_at": "2026-12-09T16:05:42.401643+00:00"
     },
     "ANT": {
       "asset_code": "ANT",
@@ -1093,7 +1097,7 @@
       "evidence_ids": [
         "x_2115009106595467727_ant"
       ],
-      "generated_at": "2026-12-09T02:20:02.154029+00:00"
+      "generated_at": "2026-12-09T16:05:42.401702+00:00"
     },
     "AUDUSD": {
       "asset_code": "AUDUSD",
@@ -1131,7 +1135,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_9_audusd",
         "rss_audusd-h4-bullish-rebound-for-the-aussie-25th-september-2026_0_audusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.154105+00:00"
+      "generated_at": "2026-12-09T16:05:42.401792+00:00"
     },
     "AVGO": {
       "asset_code": "AVGO",
@@ -1150,7 +1154,7 @@
       "evidence_ids": [
         "x_2100184704137748866_avgo"
       ],
-      "generated_at": "2026-12-09T02:20:02.154144+00:00"
+      "generated_at": "2026-12-09T16:05:42.401840+00:00"
     },
     "BABA": {
       "asset_code": "BABA",
@@ -1169,31 +1173,32 @@
       "evidence_ids": [
         "x_2099923632776724521_baba"
       ],
-      "generated_at": "2026-12-09T02:20:02.154182+00:00"
+      "generated_at": "2026-12-09T16:05:42.401886+00:00"
     },
     "BTCUSD": {
       "asset_code": "BTCUSD",
       "state": "CONFLICT",
-      "score": 0.1,
-      "confidence": 36,
-      "uncertainty": 64,
-      "evidence_count": 20,
+      "score": 0.1429,
+      "confidence": 38,
+      "uncertainty": 62,
+      "evidence_count": 21,
       "source_type_count": 1,
-      "total_weight": 2.4752,
-      "bull_weight": 1.3614,
+      "total_weight": 2.599,
+      "bull_weight": 1.4851,
       "bear_weight": 1.1138,
       "reasons": [
-        "Kanıt sayısı: 20",
+        "Kanıt sayısı: 21",
         "Kaynak türü: RSS",
-        "Yön skoru: +0.100",
-        "Yukarı ağırlık: 1.361",
+        "Yön skoru: +0.143",
+        "Yukarı ağırlık: 1.485",
         "Aşağı ağırlık: 1.114",
-        "Toplam ağırlık: 2.475",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.82)"
+        "Toplam ağırlık: 2.599",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.75)"
       ],
       "evidence_ids": [
         "rss_btcusd-looking-for-intraday-channel-resolution_0_btcusd",
         "rss_btcusd-watching-812k-trend-support-for-bullish-reversal_0_btcusd",
+        "rss_bitcoin-bouncing-back-ahead-of-the-fed_0_btcusd",
         "rss_bitcoin-bulls-looking-to-defend-rally_0_btcusd",
         "rss_bitcoin-breaks-out-as-etf-inflows-explode_0_btcusd",
         "rss_bitcoin-slides-as-etf-outflows-return_0_btcusd",
@@ -1213,7 +1218,7 @@
         "rss_bitcoin-rebounding-on-tech-rally-boost_0_btcusd",
         "rss_daily-market-outlook-november-6-2026_25_btcusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.154262+00:00"
+      "generated_at": "2026-12-09T16:05:42.401990+00:00"
     },
     "CIBR": {
       "asset_code": "CIBR",
@@ -1232,7 +1237,7 @@
       "evidence_ids": [
         "x_2101241193245868131_cibr"
       ],
-      "generated_at": "2026-12-09T02:20:02.154301+00:00"
+      "generated_at": "2026-12-09T16:05:42.402037+00:00"
     },
     "CL": {
       "asset_code": "CL",
@@ -1379,7 +1384,7 @@
         "x_2101386089537650838_cl",
         "x_2100124619495628940_cl"
       ],
-      "generated_at": "2026-12-09T02:20:02.154555+00:00"
+      "generated_at": "2026-12-09T16:05:42.402380+00:00"
     },
     "CNXT": {
       "asset_code": "CNXT",
@@ -1398,7 +1403,7 @@
       "evidence_ids": [
         "x_2099485723246395586_cnxt"
       ],
-      "generated_at": "2026-12-09T02:20:02.154594+00:00"
+      "generated_at": "2026-12-09T16:05:42.402431+00:00"
     },
     "CRM": {
       "asset_code": "CRM",
@@ -1417,7 +1422,7 @@
       "evidence_ids": [
         "x_2100866191891783967_crm"
       ],
-      "generated_at": "2026-12-09T02:20:02.154634+00:00"
+      "generated_at": "2026-12-09T16:05:42.402484+00:00"
     },
     "CRWD": {
       "asset_code": "CRWD",
@@ -1436,7 +1441,7 @@
       "evidence_ids": [
         "x_2100516396144755094_crwd"
       ],
-      "generated_at": "2026-12-09T02:20:02.154671+00:00"
+      "generated_at": "2026-12-09T16:05:42.402531+00:00"
     },
     "CSCO": {
       "asset_code": "CSCO",
@@ -1455,7 +1460,7 @@
       "evidence_ids": [
         "x_2100184704137748866_csco"
       ],
-      "generated_at": "2026-12-09T02:20:02.154708+00:00"
+      "generated_at": "2026-12-09T16:05:42.402578+00:00"
     },
     "CSI1000": {
       "asset_code": "CSI1000",
@@ -1474,7 +1479,7 @@
       "evidence_ids": [
         "x_2099924455904718965_csi1000"
       ],
-      "generated_at": "2026-12-09T02:20:02.154745+00:00"
+      "generated_at": "2026-12-09T16:05:42.402623+00:00"
     },
     "DXY": {
       "asset_code": "DXY",
@@ -1609,27 +1614,27 @@
         "x_2099894826732839274_dxy",
         "x_2101262710268657843_dxy"
       ],
-      "generated_at": "2026-12-09T02:20:02.154991+00:00"
+      "generated_at": "2026-12-09T16:05:42.402925+00:00"
     },
     "ES": {
       "asset_code": "ES",
       "state": "CONFLICT",
-      "score": -0.0063,
-      "confidence": 44,
-      "uncertainty": 56,
-      "evidence_count": 252,
+      "score": -0.0014,
+      "confidence": 43,
+      "uncertainty": 57,
+      "evidence_count": 256,
       "source_type_count": 2,
-      "total_weight": 25.3294,
-      "bull_weight": 9.0969,
+      "total_weight": 25.8244,
+      "bull_weight": 9.2207,
       "bear_weight": 9.2557,
       "reasons": [
-        "Kanıt sayısı: 252",
+        "Kanıt sayısı: 256",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.006",
-        "Yukarı ağırlık: 9.097",
+        "Yön skoru: -0.001",
+        "Yukarı ağırlık: 9.221",
         "Aşağı ağırlık: 9.256",
-        "Toplam ağırlık: 25.329",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.98)"
+        "Toplam ağırlık: 25.824",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 1.00)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_0_es",
@@ -1658,6 +1663,10 @@
         "rss_dollar-surges-higher-on-inflation-beat_3_es",
         "rss_daily-market-outlook-november-11-2026_0_es",
         "rss_sp500-daily-action-areas-price-targets-111126_0_es",
+        "rss_spx-gamma-positioning-dec-31-put-wall-update_0_es",
+        "rss_the-december-fomc-meeting-is-here_2_es",
+        "rss_institutional-insights-nomura-buyers-strike-nvda-overhang-vs-upside-peak-short-gamma_0_es",
+        "rss_sp500-daily-action-areas-price-targets-91226_0_es",
         "rss_gold-spikes-higher-on-usd-drop_2_es",
         "rss_daily-market-outlook-november-4-2026_2_es",
         "rss_sp500-daily-action-areas-price-targets-41126_0_es",
@@ -1885,7 +1894,7 @@
         "x_2101262710268657843_es",
         "x_2100484213787013153_es"
       ],
-      "generated_at": "2026-12-09T02:20:02.155465+00:00"
+      "generated_at": "2026-12-09T16:05:42.403548+00:00"
     },
     "ETHUSD": {
       "asset_code": "ETHUSD",
@@ -1904,7 +1913,7 @@
       "evidence_ids": [
         "rss_daily-market-outlook-november-6-2026_26_ethusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.155508+00:00"
+      "generated_at": "2026-12-09T16:05:42.403609+00:00"
     },
     "EURJPY": {
       "asset_code": "EURJPY",
@@ -1930,7 +1939,7 @@
         "rss_eurjpy-h4-heading-towards-50-fib-resistance-22nd-september-2026_0_eurjpy",
         "rss_eurjpy-h4-potential-bearish-reversal-19th-november-2026_0_eurjpy"
       ],
-      "generated_at": "2026-12-09T02:20:02.155557+00:00"
+      "generated_at": "2026-12-09T16:05:42.403675+00:00"
     },
     "EURUSD": {
       "asset_code": "EURUSD",
@@ -1996,7 +2005,7 @@
         "x_2099933329487212645_eurusd",
         "x_2100605488341676401_eurusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.155674+00:00"
+      "generated_at": "2026-12-09T16:05:42.403824+00:00"
     },
     "EWJ": {
       "asset_code": "EWJ",
@@ -2015,7 +2024,7 @@
       "evidence_ids": [
         "x_2099485723246395586_ewj"
       ],
-      "generated_at": "2026-12-09T02:20:02.155716+00:00"
+      "generated_at": "2026-12-09T16:05:42.403878+00:00"
     },
     "EWT": {
       "asset_code": "EWT",
@@ -2034,7 +2043,7 @@
       "evidence_ids": [
         "x_2099485723246395586_ewt"
       ],
-      "generated_at": "2026-12-09T02:20:02.155756+00:00"
+      "generated_at": "2026-12-09T16:05:42.403930+00:00"
     },
     "EWY": {
       "asset_code": "EWY",
@@ -2053,7 +2062,7 @@
       "evidence_ids": [
         "x_2099485723246395586_ewy"
       ],
-      "generated_at": "2026-12-09T02:20:02.155795+00:00"
+      "generated_at": "2026-12-09T16:05:42.403981+00:00"
     },
     "FXI": {
       "asset_code": "FXI",
@@ -2074,7 +2083,7 @@
         "x_2099923632776724521_fxi",
         "x_2099485723246395586_fxi"
       ],
-      "generated_at": "2026-12-09T02:20:02.155838+00:00"
+      "generated_at": "2026-12-09T16:05:42.404038+00:00"
     },
     "GBPCAD": {
       "asset_code": "GBPCAD",
@@ -2093,7 +2102,7 @@
       "evidence_ids": [
         "rss_gbpcad-h4-could-we-see-a-reversal-from-here-3rd-november-2026_0_gbpcad"
       ],
-      "generated_at": "2026-12-09T02:20:02.155879+00:00"
+      "generated_at": "2026-12-09T16:05:42.404092+00:00"
     },
     "GBPCHF": {
       "asset_code": "GBPCHF",
@@ -2112,7 +2121,7 @@
       "evidence_ids": [
         "rss_gbpchf-h4-bearish-momentum-building-22nd-september-2026_0_gbpchf"
       ],
-      "generated_at": "2026-12-09T02:20:02.155938+00:00"
+      "generated_at": "2026-12-09T16:05:42.404146+00:00"
     },
     "GBPJPY": {
       "asset_code": "GBPJPY",
@@ -2139,7 +2148,26 @@
         "rss_gbpjpy-h4-sellers-defending-key-resistance-3rd-december-2026_0_gbpjpy",
         "rss_gbpjpy-h1-bearish-momentum-building-16th-november-2026_0_gbpjpy"
       ],
-      "generated_at": "2026-12-09T02:20:02.155987+00:00"
+      "generated_at": "2026-12-09T16:05:42.404223+00:00"
+    },
+    "GBPNZD": {
+      "asset_code": "GBPNZD",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1238,
+      "bull_weight": 0.1238,
+      "bear_weight": 0.0,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.124"
+      ],
+      "evidence_ids": [
+        "rss_gbpnzd-h4-bullish-momentum-to-extend-9th-december-2026_0_gbpnzd"
+      ],
+      "generated_at": "2026-12-09T16:05:42.404282+00:00"
     },
     "GBPUSD": {
       "asset_code": "GBPUSD",
@@ -2199,26 +2227,26 @@
         "x_2100680188094808325_gbpusd",
         "x_2099969862466469958_gbpusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.156090+00:00"
+      "generated_at": "2026-12-09T16:05:42.404417+00:00"
     },
     "GC": {
       "asset_code": "GC",
       "state": "NEUTRAL",
-      "score": 0.2496,
-      "confidence": 55,
-      "uncertainty": 45,
-      "evidence_count": 113,
+      "score": 0.2357,
+      "confidence": 54,
+      "uncertainty": 46,
+      "evidence_count": 115,
       "source_type_count": 2,
-      "total_weight": 13.0973,
+      "total_weight": 13.3448,
       "bull_weight": 7.5468,
-      "bear_weight": 4.2778,
+      "bear_weight": 4.4016,
       "reasons": [
-        "Kanıt sayısı: 113",
+        "Kanıt sayısı: 115",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.250",
+        "Yön skoru: +0.236",
         "Yukarı ağırlık: 7.547",
-        "Aşağı ağırlık: 4.278",
-        "Toplam ağırlık: 13.097"
+        "Aşağı ağırlık: 4.402",
+        "Toplam ağırlık: 13.345"
       ],
       "evidence_ids": [
         "rss_xauusd-h4-bullish-bounce-in-play-30th-september-2026_0_gc",
@@ -2240,6 +2268,8 @@
         "rss_ftse-posts-modest-gains-as-energy-and-mining-rebound-offsets-sticky-inflation-outlook_2_gc",
         "rss_dollar-surges-higher-on-inflation-beat_2_gc",
         "rss_daily-market-outlook-november-11-2026_4_gc",
+        "rss_xauusd-h4-heading-toward-fib-confluence-9th-december-2026_0_gc",
+        "rss_the-december-fomc-meeting-is-here_1_gc",
         "rss_ftse-surges-over-2-as-us-midterm-results-softening-yields-and-mining-rally-ignite-broad-buying_2_gc",
         "rss_gold-spikes-higher-on-usd-drop_0_gc",
         "rss_dollar-plunges-on-us-midterms-blue-tsunami_3_gc",
@@ -2335,7 +2365,7 @@
         "x_2101262710268657843_gc",
         "x_2100484213787013153_gc"
       ],
-      "generated_at": "2026-12-09T02:20:02.156331+00:00"
+      "generated_at": "2026-12-09T16:05:42.404726+00:00"
     },
     "GER40": {
       "asset_code": "GER40",
@@ -2364,7 +2394,7 @@
         "x_2100878795649474742_ger40",
         "x_2099933329487212645_ger40"
       ],
-      "generated_at": "2026-12-09T02:20:02.156383+00:00"
+      "generated_at": "2026-12-09T16:05:42.404792+00:00"
     },
     "GOOGL": {
       "asset_code": "GOOGL",
@@ -2397,7 +2427,7 @@
         "x_2099779043033862288_googl",
         "x_2099495801856917664_googl"
       ],
-      "generated_at": "2026-12-09T02:20:02.156442+00:00"
+      "generated_at": "2026-12-09T16:05:42.404867+00:00"
     },
     "HG": {
       "asset_code": "HG",
@@ -2473,7 +2503,7 @@
         "x_2099850071575765447_hg",
         "x_2100168608965914827_hg"
       ],
-      "generated_at": "2026-12-09T02:20:02.156586+00:00"
+      "generated_at": "2026-12-09T16:05:42.405048+00:00"
     },
     "HO1": {
       "asset_code": "HO1",
@@ -2492,7 +2522,7 @@
       "evidence_ids": [
         "x_2097680790025093570_ho1"
       ],
-      "generated_at": "2026-12-09T02:20:02.156627+00:00"
+      "generated_at": "2026-12-09T16:05:42.405101+00:00"
     },
     "HSBIO": {
       "asset_code": "HSBIO",
@@ -2511,7 +2541,7 @@
       "evidence_ids": [
         "x_2099806214636933609_hsbio"
       ],
-      "generated_at": "2026-12-09T02:20:02.156665+00:00"
+      "generated_at": "2026-12-09T16:05:42.405149+00:00"
     },
     "HSCEI": {
       "asset_code": "HSCEI",
@@ -2532,7 +2562,7 @@
         "x_2099924455904718965_hscei",
         "x_2099923632776724521_hscei"
       ],
-      "generated_at": "2026-12-09T02:20:02.156708+00:00"
+      "generated_at": "2026-12-09T16:05:42.405213+00:00"
     },
     "HSI": {
       "asset_code": "HSI",
@@ -2566,7 +2596,7 @@
         "x_2099842902151373089_hsi",
         "x_2099849459396235640_hsi"
       ],
-      "generated_at": "2026-12-09T02:20:02.156770+00:00"
+      "generated_at": "2026-12-09T16:05:42.405294+00:00"
     },
     "HSTECH": {
       "asset_code": "HSTECH",
@@ -2605,7 +2635,7 @@
         "x_2099849459396235640_hstech",
         "x_2101390870801252712_hstech"
       ],
-      "generated_at": "2026-12-09T02:20:02.156844+00:00"
+      "generated_at": "2026-12-09T16:05:42.405390+00:00"
     },
     "HUBS": {
       "asset_code": "HUBS",
@@ -2624,7 +2654,7 @@
       "evidence_ids": [
         "x_2100866191891783967_hubs"
       ],
-      "generated_at": "2026-12-09T02:20:02.156885+00:00"
+      "generated_at": "2026-12-09T16:05:42.405439+00:00"
     },
     "JP225": {
       "asset_code": "JP225",
@@ -2659,7 +2689,7 @@
         "x_2099842564405030912_jp225",
         "x_2099849459396235640_jp225"
       ],
-      "generated_at": "2026-12-09T02:20:02.156957+00:00"
+      "generated_at": "2026-12-09T16:05:42.405517+00:00"
     },
     "KSTR": {
       "asset_code": "KSTR",
@@ -2678,7 +2708,7 @@
       "evidence_ids": [
         "x_2099485723246395586_kstr"
       ],
-      "generated_at": "2026-12-09T02:20:02.156995+00:00"
+      "generated_at": "2026-12-09T16:05:42.405565+00:00"
     },
     "KWEB": {
       "asset_code": "KWEB",
@@ -2699,7 +2729,7 @@
         "x_2099923632776724521_kweb",
         "x_2099485723246395586_kweb"
       ],
-      "generated_at": "2026-12-09T02:20:02.157037+00:00"
+      "generated_at": "2026-12-09T16:05:42.405616+00:00"
     },
     "LA1": {
       "asset_code": "LA1",
@@ -2718,7 +2748,7 @@
       "evidence_ids": [
         "x_2097680790025093570_la1"
       ],
-      "generated_at": "2026-12-09T02:20:02.157077+00:00"
+      "generated_at": "2026-12-09T16:05:42.405668+00:00"
     },
     "LN1": {
       "asset_code": "LN1",
@@ -2737,7 +2767,7 @@
       "evidence_ids": [
         "x_2097680790025093570_ln1"
       ],
-      "generated_at": "2026-12-09T02:20:02.157116+00:00"
+      "generated_at": "2026-12-09T16:05:42.405720+00:00"
     },
     "LULU": {
       "asset_code": "LULU",
@@ -2756,7 +2786,7 @@
       "evidence_ids": [
         "x_2098088204415189100_lulu"
       ],
-      "generated_at": "2026-12-09T02:20:02.157153+00:00"
+      "generated_at": "2026-12-09T16:05:42.405766+00:00"
     },
     "MCL": {
       "asset_code": "MCL",
@@ -2821,7 +2851,7 @@
         "x_2100935575255515273_mcl",
         "x_2100141950443626633_mcl"
       ],
-      "generated_at": "2026-12-09T02:20:02.157265+00:00"
+      "generated_at": "2026-12-09T16:05:42.405912+00:00"
     },
     "MES": {
       "asset_code": "MES",
@@ -2877,7 +2907,7 @@
         "x_2101748477520998591_mes",
         "x_2101692653117001881_mes"
       ],
-      "generated_at": "2026-12-09T02:20:02.157362+00:00"
+      "generated_at": "2026-12-09T16:05:42.406039+00:00"
     },
     "META": {
       "asset_code": "META",
@@ -2907,7 +2937,7 @@
         "x_2100333199557877983_meta",
         "x_2099495801856917664_meta"
       ],
-      "generated_at": "2026-12-09T02:20:02.157416+00:00"
+      "generated_at": "2026-12-09T16:05:42.406108+00:00"
     },
     "MGC": {
       "asset_code": "MGC",
@@ -2953,7 +2983,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_9_mgc",
         "x_2101965933841383709_mgc"
       ],
-      "generated_at": "2026-12-09T02:20:02.157496+00:00"
+      "generated_at": "2026-12-09T16:05:42.406223+00:00"
     },
     "MNQ": {
       "asset_code": "MNQ",
@@ -3013,7 +3043,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_7_mnq",
         "x_2101692653117001881_mnq"
       ],
-      "generated_at": "2026-12-09T02:20:02.157599+00:00"
+      "generated_at": "2026-12-09T16:05:42.406356+00:00"
     },
     "MRVL": {
       "asset_code": "MRVL",
@@ -3032,7 +3062,7 @@
       "evidence_ids": [
         "x_2100184704137748866_mrvl"
       ],
-      "generated_at": "2026-12-09T02:20:02.157637+00:00"
+      "generated_at": "2026-12-09T16:05:42.406406+00:00"
     },
     "MSFT": {
       "asset_code": "MSFT",
@@ -3067,7 +3097,7 @@
         "x_2099779043033862288_msft",
         "x_2099495801856917664_msft"
       ],
-      "generated_at": "2026-12-09T02:20:02.157699+00:00"
+      "generated_at": "2026-12-09T16:05:42.406485+00:00"
     },
     "MXCN": {
       "asset_code": "MXCN",
@@ -3086,7 +3116,7 @@
       "evidence_ids": [
         "x_2099924455904718965_mxcn"
       ],
-      "generated_at": "2026-12-09T02:20:02.157738+00:00"
+      "generated_at": "2026-12-09T16:05:42.406534+00:00"
     },
     "NAS100": {
       "asset_code": "NAS100",
@@ -3156,7 +3186,7 @@
         "x_2099495801856917664_nas100",
         "x_2101241193245868131_nas100"
       ],
-      "generated_at": "2026-12-09T02:20:02.157868+00:00"
+      "generated_at": "2026-12-09T16:05:42.406704+00:00"
     },
     "NBIS": {
       "asset_code": "NBIS",
@@ -3175,7 +3205,7 @@
       "evidence_ids": [
         "x_2098088204415189100_nbis"
       ],
-      "generated_at": "2026-12-09T02:20:02.157914+00:00"
+      "generated_at": "2026-12-09T16:05:42.406752+00:00"
     },
     "NG": {
       "asset_code": "NG",
@@ -3220,7 +3250,7 @@
         "x_2100605488341676401_ng",
         "x_2101386089537650838_ng"
       ],
-      "generated_at": "2026-12-09T02:20:02.158000+00:00"
+      "generated_at": "2026-12-09T16:05:42.406864+00:00"
     },
     "NOW": {
       "asset_code": "NOW",
@@ -3239,26 +3269,26 @@
       "evidence_ids": [
         "x_2100866191891783967_now"
       ],
-      "generated_at": "2026-12-09T02:20:02.158041+00:00"
+      "generated_at": "2026-12-09T16:05:42.406917+00:00"
     },
     "NQ": {
       "asset_code": "NQ",
       "state": "NEUTRAL",
-      "score": -0.2373,
+      "score": -0.2434,
       "confidence": 54,
       "uncertainty": 46,
-      "evidence_count": 147,
+      "evidence_count": 148,
       "source_type_count": 2,
-      "total_weight": 15.3524,
+      "total_weight": 15.4762,
       "bull_weight": 5.5104,
-      "bear_weight": 9.1532,
+      "bear_weight": 9.277,
       "reasons": [
-        "Kanıt sayısı: 147",
+        "Kanıt sayısı: 148",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.237",
+        "Yön skoru: -0.243",
         "Yukarı ağırlık: 5.510",
-        "Aşağı ağırlık: 9.153",
-        "Toplam ağırlık: 15.352"
+        "Aşağı ağırlık: 9.277",
+        "Toplam ağırlık: 15.476"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_1_nq",
@@ -3278,6 +3308,7 @@
         "rss_institutional-insights-jpmorgan-market-intel-morning-update-equity-strategy-111126_1_nq",
         "rss_dollar-surges-higher-on-inflation-beat_4_nq",
         "rss_daily-market-outlook-november-11-2026_1_nq",
+        "rss_institutional-insights-nomura-buyers-strike-nvda-overhang-vs-upside-peak-short-gamma_1_nq",
         "rss_institutional-insights-jpmorgan-all-about-midterms_0_nq",
         "rss_daily-market-outlook-november-4-2026_0_nq",
         "rss_vix-term-structure-trading-playbook_1_nq",
@@ -3409,31 +3440,33 @@
         "x_2101241193245868131_nq",
         "x_2101262710268657843_nq"
       ],
-      "generated_at": "2026-12-09T02:20:02.158355+00:00"
+      "generated_at": "2026-12-09T16:05:42.407311+00:00"
     },
     "NVDA": {
       "asset_code": "NVDA",
       "state": "CONFLICT",
-      "score": -0.0459,
+      "score": -0.0841,
       "confidence": 45,
       "uncertainty": 55,
-      "evidence_count": 39,
+      "evidence_count": 41,
       "source_type_count": 2,
-      "total_weight": 2.6964,
+      "total_weight": 2.9439,
       "bull_weight": 1.2513,
-      "bear_weight": 1.3751,
+      "bear_weight": 1.4988,
       "reasons": [
-        "Kanıt sayısı: 39",
+        "Kanıt sayısı: 41",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.046",
+        "Yön skoru: -0.084",
         "Yukarı ağırlık: 1.251",
-        "Aşağı ağırlık: 1.375",
-        "Toplam ağırlık: 2.696",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.91)"
+        "Aşağı ağırlık: 1.499",
+        "Toplam ağırlık: 2.944",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.83)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-november-25-2026_0_nvda",
         "rss_daily-market-outlook-november-18-2026_0_nvda",
+        "rss_daily-market-outlook-december-9-2026_0_nvda",
+        "rss_institutional-insights-nomura-buyers-strike-nvda-overhang-vs-upside-peak-short-gamma_2_nvda",
         "rss_daily-market-outlook-november-24-2026_0_nvda",
         "rss_institutional-insights-nomura-too-big-to-fail_0_nvda",
         "rss_daily-market-outlook-november-12-2026_0_nvda",
@@ -3472,7 +3505,7 @@
         "x_2099564370527236412_nvda",
         "x_2101314942137733431_nvda"
       ],
-      "generated_at": "2026-12-09T02:20:02.158467+00:00"
+      "generated_at": "2026-12-09T16:05:42.407459+00:00"
     },
     "NZDJPY": {
       "asset_code": "NZDJPY",
@@ -3491,7 +3524,7 @@
       "evidence_ids": [
         "rss_nzdjpy-h4-potential-reversal-at-resistance-14th-october-2026_0_nzdjpy"
       ],
-      "generated_at": "2026-12-09T02:20:02.158510+00:00"
+      "generated_at": "2026-12-09T16:05:42.407516+00:00"
     },
     "NZDUSD": {
       "asset_code": "NZDUSD",
@@ -3532,7 +3565,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_10_nzdusd",
         "rss_nzdusd-h4-sellers-taking-control-4th-december-2026_0_nzdusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.158583+00:00"
+      "generated_at": "2026-12-09T16:05:42.407611+00:00"
     },
     "OPEN": {
       "asset_code": "OPEN",
@@ -3551,7 +3584,7 @@
       "evidence_ids": [
         "x_2098088204415189100_open"
       ],
-      "generated_at": "2026-12-09T02:20:02.158621+00:00"
+      "generated_at": "2026-12-09T16:05:42.407660+00:00"
     },
     "PL": {
       "asset_code": "PL",
@@ -3588,7 +3621,7 @@
         "rss_institutional-insights-raymond-james-sp500-enters-correction_13_pl",
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_13_pl"
       ],
-      "generated_at": "2026-12-09T02:20:02.158692+00:00"
+      "generated_at": "2026-12-09T16:05:42.407752+00:00"
     },
     "QQQ": {
       "asset_code": "QQQ",
@@ -3607,7 +3640,7 @@
       "evidence_ids": [
         "x_2100938629032055000_qqq"
       ],
-      "generated_at": "2026-12-09T02:20:02.158734+00:00"
+      "generated_at": "2026-12-09T16:05:42.407810+00:00"
     },
     "QS1": {
       "asset_code": "QS1",
@@ -3626,7 +3659,7 @@
       "evidence_ids": [
         "x_2097680790025093570_qs1"
       ],
-      "generated_at": "2026-12-09T02:20:02.158774+00:00"
+      "generated_at": "2026-12-09T16:05:42.407862+00:00"
     },
     "RTY": {
       "asset_code": "RTY",
@@ -3708,7 +3741,7 @@
         "x_2099601023924875583_rty",
         "x_2099754168340602922_rty"
       ],
-      "generated_at": "2026-12-09T02:20:02.158934+00:00"
+      "generated_at": "2026-12-09T16:05:42.408043+00:00"
     },
     "SAP": {
       "asset_code": "SAP",
@@ -3727,7 +3760,7 @@
       "evidence_ids": [
         "x_2100866191891783967_sap"
       ],
-      "generated_at": "2026-12-09T02:20:02.158975+00:00"
+      "generated_at": "2026-12-09T16:05:42.408096+00:00"
     },
     "SH000905": {
       "asset_code": "SH000905",
@@ -3746,7 +3779,7 @@
       "evidence_ids": [
         "x_2099924455904718965_sh000905"
       ],
-      "generated_at": "2026-12-09T02:20:02.159012+00:00"
+      "generated_at": "2026-12-09T16:05:42.408141+00:00"
     },
     "SHSN300": {
       "asset_code": "SHSN300",
@@ -3765,7 +3798,7 @@
       "evidence_ids": [
         "x_2099924455904718965_shsn300"
       ],
-      "generated_at": "2026-12-09T02:20:02.159049+00:00"
+      "generated_at": "2026-12-09T16:05:42.408197+00:00"
     },
     "SI": {
       "asset_code": "SI",
@@ -3815,7 +3848,7 @@
         "x_2097680790025093570_si",
         "x_2099850071575765447_si"
       ],
-      "generated_at": "2026-12-09T02:20:02.159146+00:00"
+      "generated_at": "2026-12-09T16:05:42.408321+00:00"
     },
     "SOL": {
       "asset_code": "SOL",
@@ -3835,7 +3868,7 @@
         "rss_daily-market-outlook-november-6-2026_27_sol",
         "x_2101390870801252712_sol"
       ],
-      "generated_at": "2026-12-09T02:20:02.159187+00:00"
+      "generated_at": "2026-12-09T16:05:42.408377+00:00"
     },
     "SPX500": {
       "asset_code": "SPX500",
@@ -3963,7 +3996,7 @@
         "x_2100162066757689550_spx500",
         "x_2101241193245868131_spx500"
       ],
-      "generated_at": "2026-12-09T02:20:02.159421+00:00"
+      "generated_at": "2026-12-09T16:05:42.408673+00:00"
     },
     "SPY": {
       "asset_code": "SPY",
@@ -3982,7 +4015,7 @@
       "evidence_ids": [
         "x_2100938629032055000_spy"
       ],
-      "generated_at": "2026-12-09T02:20:02.159462+00:00"
+      "generated_at": "2026-12-09T16:05:42.408726+00:00"
     },
     "TEAM": {
       "asset_code": "TEAM",
@@ -4001,7 +4034,7 @@
       "evidence_ids": [
         "x_2100866191891783967_team"
       ],
-      "generated_at": "2026-12-09T02:20:02.159500+00:00"
+      "generated_at": "2026-12-09T16:05:42.408774+00:00"
     },
     "TLT": {
       "asset_code": "TLT",
@@ -4020,7 +4053,7 @@
       "evidence_ids": [
         "x_2098120943273119801_tlt"
       ],
-      "generated_at": "2026-12-09T02:20:02.159539+00:00"
+      "generated_at": "2026-12-09T16:05:42.408826+00:00"
     },
     "TSLA": {
       "asset_code": "TSLA",
@@ -4053,7 +4086,7 @@
         "x_2099601023924875583_tsla",
         "x_2099606357783515395_tsla"
       ],
-      "generated_at": "2026-12-09T02:20:02.159600+00:00"
+      "generated_at": "2026-12-09T16:05:42.408903+00:00"
     },
     "TZT1": {
       "asset_code": "TZT1",
@@ -4072,7 +4105,7 @@
       "evidence_ids": [
         "x_2097680790025093570_tzt1"
       ],
-      "generated_at": "2026-12-09T02:20:02.159638+00:00"
+      "generated_at": "2026-12-09T16:05:42.408950+00:00"
     },
     "UK100": {
       "asset_code": "UK100",
@@ -4131,7 +4164,7 @@
         "rss_daily-market-outlook-november-6-2026_22_uk100",
         "rss_ftse-breaches-historic-11000-milestone-on-global-anti-tech-rotation_0_uk100"
       ],
-      "generated_at": "2026-12-09T02:20:02.159741+00:00"
+      "generated_at": "2026-12-09T16:05:42.409076+00:00"
     },
     "UKOIL": {
       "asset_code": "UKOIL",
@@ -4166,7 +4199,7 @@
         "x_2097680790025093570_ukoil",
         "x_2099850071575765447_ukoil"
       ],
-      "generated_at": "2026-12-09T02:20:02.159803+00:00"
+      "generated_at": "2026-12-09T16:05:42.409164+00:00"
     },
     "US10Y": {
       "asset_code": "US10Y",
@@ -4251,7 +4284,7 @@
         "x_2099894826732839274_us10y",
         "x_2101262710268657843_us10y"
       ],
-      "generated_at": "2026-12-09T02:20:02.159967+00:00"
+      "generated_at": "2026-12-09T16:05:42.409362+00:00"
     },
     "US500": {
       "asset_code": "US500",
@@ -4276,7 +4309,7 @@
         "rss_sp500-daily-action-areas-price-targets-261126_1_us500",
         "rss_sp500-daily-action-areas-price-targets-21126_1_us500"
       ],
-      "generated_at": "2026-12-09T02:20:02.160017+00:00"
+      "generated_at": "2026-12-09T16:05:42.409417+00:00"
     },
     "USDCAD": {
       "asset_code": "USDCAD",
@@ -4314,7 +4347,7 @@
         "rss_usdcad-h4-possible-move-higher-23rd-october-2026_0_usdcad",
         "rss_usdcad-h4-bullish-momentum-to-continue-13th-november-2026_0_usdcad"
       ],
-      "generated_at": "2026-12-09T02:20:02.160086+00:00"
+      "generated_at": "2026-12-09T16:05:42.409506+00:00"
     },
     "USDCHF": {
       "asset_code": "USDCHF",
@@ -4360,7 +4393,7 @@
         "rss_usdchf-h4-strong-resistance-ahead-6th-november-2026_0_usdchf",
         "rss_usdchf-h4-bullish-momentum-to-extend-4th-december-2026_0_usdchf"
       ],
-      "generated_at": "2026-12-09T02:20:02.160172+00:00"
+      "generated_at": "2026-12-09T16:05:42.409610+00:00"
     },
     "USDJPY": {
       "asset_code": "USDJPY",
@@ -4418,7 +4451,7 @@
         "x_2100211641115697543_usdjpy",
         "x_2099969862466469958_usdjpy"
       ],
-      "generated_at": "2026-12-09T02:20:02.160274+00:00"
+      "generated_at": "2026-12-09T16:05:42.409743+00:00"
     },
     "USOUSD": {
       "asset_code": "USOUSD",
@@ -4476,7 +4509,7 @@
         "x_2098120943273119801_usousd",
         "x_2099894826732839274_usousd"
       ],
-      "generated_at": "2026-12-09T02:20:02.160378+00:00"
+      "generated_at": "2026-12-09T16:05:42.409880+00:00"
     },
     "VIX": {
       "asset_code": "VIX",
@@ -4525,7 +4558,7 @@
         "x_2099815020443943051_vix",
         "x_2099880715236135080_vix"
       ],
-      "generated_at": "2026-12-09T02:20:02.160475+00:00"
+      "generated_at": "2026-12-09T16:05:42.409997+00:00"
     },
     "VVIX": {
       "asset_code": "VVIX",
@@ -4544,7 +4577,7 @@
       "evidence_ids": [
         "x_2098844844298993784_vvix"
       ],
-      "generated_at": "2026-12-09T02:20:02.160513+00:00"
+      "generated_at": "2026-12-09T16:05:42.410045+00:00"
     },
     "WDAY": {
       "asset_code": "WDAY",
@@ -4563,7 +4596,7 @@
       "evidence_ids": [
         "x_2100866191891783967_wday"
       ],
-      "generated_at": "2026-12-09T02:20:02.160551+00:00"
+      "generated_at": "2026-12-09T16:05:42.410092+00:00"
     },
     "XAGUSD": {
       "asset_code": "XAGUSD",
@@ -4595,7 +4628,7 @@
         "rss_daily-market-outlook-november-6-2026_13_xagusd",
         "x_2099850071575765447_xagusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.160608+00:00"
+      "generated_at": "2026-12-09T16:05:42.410181+00:00"
     },
     "XAUUSD": {
       "asset_code": "XAUUSD",
@@ -4677,7 +4710,7 @@
         "x_2100208410771747060_xauusd",
         "x_2099894826732839274_xauusd"
       ],
-      "generated_at": "2026-12-09T02:20:02.160762+00:00"
+      "generated_at": "2026-12-09T16:05:42.410376+00:00"
     },
     "XB1": {
       "asset_code": "XB1",
@@ -4696,7 +4729,7 @@
       "evidence_ids": [
         "x_2097680790025093570_xb1"
       ],
-      "generated_at": "2026-12-09T02:20:02.160804+00:00"
+      "generated_at": "2026-12-09T16:05:42.410430+00:00"
     },
     "XIN9I": {
       "asset_code": "XIN9I",
@@ -4715,7 +4748,7 @@
       "evidence_ids": [
         "x_2099924455904718965_xin9i"
       ],
-      "generated_at": "2026-12-09T02:20:02.160845+00:00"
+      "generated_at": "2026-12-09T16:05:42.410479+00:00"
     },
     "YM": {
       "asset_code": "YM",
@@ -4806,7 +4839,7 @@
         "x_2099969862466469958_ym",
         "x_2099601023924875583_ym"
       ],
-      "generated_at": "2026-12-09T02:20:02.161021+00:00"
+      "generated_at": "2026-12-09T16:05:42.410690+00:00"
     },
     "ZC": {
       "asset_code": "ZC",
@@ -4849,7 +4882,7 @@
         "x_2097680790025093570_zc",
         "x_2099850071575765447_zc"
       ],
-      "generated_at": "2026-12-09T02:20:02.161102+00:00"
+      "generated_at": "2026-12-09T16:05:42.410801+00:00"
     },
     "ZL": {
       "asset_code": "ZL",
@@ -4883,7 +4916,7 @@
         "rss_institutional-insights-raymond-james-sp500-enters-correction_17_zl",
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_17_zl"
       ],
-      "generated_at": "2026-12-09T02:20:02.161165+00:00"
+      "generated_at": "2026-12-09T16:05:42.410889+00:00"
     },
     "ZM": {
       "asset_code": "ZM",
@@ -4917,7 +4950,7 @@
         "rss_institutional-insights-raymond-james-sp500-enters-correction_18_zm",
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_18_zm"
       ],
-      "generated_at": "2026-12-09T02:20:02.161226+00:00"
+      "generated_at": "2026-12-09T16:05:42.410981+00:00"
     },
     "ZS": {
       "asset_code": "ZS",
@@ -4958,7 +4991,7 @@
         "x_2097680790025093570_zs",
         "x_2099850071575765447_zs"
       ],
-      "generated_at": "2026-12-09T02:20:02.161300+00:00"
+      "generated_at": "2026-12-09T16:05:42.411085+00:00"
     },
     "ZW": {
       "asset_code": "ZW",
@@ -4996,7 +5029,7 @@
         "x_2097680790025093570_zw",
         "x_2099850071575765447_zw"
       ],
-      "generated_at": "2026-12-09T02:20:02.161373+00:00"
+      "generated_at": "2026-12-09T16:05:42.411199+00:00"
     }
   },
   "protocol_rules": {
