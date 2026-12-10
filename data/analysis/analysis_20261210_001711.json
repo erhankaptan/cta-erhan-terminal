@@ -1,0 +1,334 @@
+[
+  {
+    "tweet_id": "2127683583577883014",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/5Cy1O6Q1wwCaWSWM5MfrYF?si=LrdH4fI-Sx-zTpzxBJVt4Q&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833321+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Podcast/Spotify bölümünün bağlantısını içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2127529640558211166",
+    "username": "misterpuertas",
+    "text": "ligeramente. Cierra Wall Street al alza para terminar el mes: SPX +0,65%, NDX +1,27%, Dow +0,10% y Russell +0,03%. El SPX chocó con la media de 200 sesiones y rechazó los 7.350 puntos. La fortaleza del sector tecnológico impulsó al S&P 500 a pesar de las pérdidas generalizadas en otros sectores, ya que la amplitud del principal índice fue negativa. Los fabricantes de chips registraron ganancias consecutivas tras una caída que sacudió los mercados. Broadcom subió un 3,8%, Micron un 6,7% y Marvell un 3,1% antes de la publicación de sus resultados la próxima semana. Nvidia subió un 1,4% antes de las comparecencias de su CEO, Jensen Huang, ante el Congreso esta semana. Por otro lado, el IBEX español cerró sin cambios tras repuntar un 1,5% en la apertura. Las rentabilidades de la deuda repuntaron durante la sesión, especialmente en el tramo a corto plazo de la curva. El dólar cerró al alza, lo que supuso un lastre para los metales y Bitcoin. El precio del petróleo cayó ligeramente.",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833385+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street alıcılı kapandı, teknoloji sektörü ve çip üreticileri endeksi destekledi.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji öncülüğünde güçlü ralli, %1.27 artış kaydetti.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "Hafif alıcılı kapanış gerçekleştirdi.",
+        "skor": 0.55
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "NÖTR",
+        "gerekce": "Yatay ve sınırlı değişimle kapandı.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AVGO",
+        "isim": "Broadcom",
+        "yon": "YUKARI",
+        "gerekce": "Beklenen bilançolar öncesi çip sektörüyle birlikte %3.8 yükseldi.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "MU",
+        "isim": "Micron Technology",
+        "yon": "YUKARI",
+        "gerekce": "Çip sektöründeki toparlanmayla %6.7 güçlü kazanç sağladı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "MRVL",
+        "isim": "Marvell Technology",
+        "yon": "YUKARI",
+        "gerekce": "Bilanço öncesi alımlarla %3.1 yükseldi.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "CEO açıklamaları öncesi %1.4 değer kazandı.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "IBEX",
+        "isim": "IBEX 35",
+        "yon": "NÖTR",
+        "gerekce": "Açılıştaki rallinin ardından günü değişimsiz kapattı.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Dolar seansı alıcılı kapatarak emtia üzerinde baskı yarattı.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen dolar ve tahvil getirileri nedeniyle baskı altında kaldı.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "CL",
+        "isim": "Crude Oil",
+        "yon": "AŞAĞI",
+        "gerekce": "Petrol fiyatları hafif gerileme kaydetti.",
+        "skor": 0.45
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street ay sonunu teknoloji ve çip üreticilerinin öncülüğünde alıcılı kapatırken; güçlenen dolar ve tahvil getirileri Bitcoin, emtialar ve petrol üzerinde baskı yarattı.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2127877763918958992",
+    "username": "JuanJesusMontoy",
+    "text": "Si los mercados no empiezan a caer pronto y con fuerza, el escenario se complica para los osos 🐻. Quedan 20 sesiones completas y una media sesión para cerrar el año, y entramos en un tramo de estacionalidad alcista. A medida que se despejen las grandes citas del mes, y si la Fed da luz verde al rally, podrían entrar nuevos flujos compradores. Si las caídas siguen sin llegar, el cierre de coberturas podría dar aún más impulso a las subidas. Y recordad que, en este tramo final del año, el tiempo juega en contra de los osos 🐻.",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833404+00:00",
+    "varliklar": [],
+    "genel_yon": "YUKARI",
+    "ozet": "Yıl sonu estasyonel yükseliş beklentisi ve olası kapanış/hedge çözülmeleri piyasada yukarı yönlü baskı oluşturuyor.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2128094702188593395",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 2 DE DICIEMBRE – SPX: el Gamma Flip baja a 7.400, el VIX cotiza en 19,50 y el tiempo empieza a jugar en contra de los osos 🐻. https://jjmontoya.substack.com/p/morning-note-2-de-diciembre-spx-el?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX retrocede un 0,20%, hasta los 7.390 puntos, después de cerrar ayer en 7.404 puntos (+0,8%), prolongando la recuperación iniciada durante la semana de Acción de Gracias. El complejo de volatilidad registró ayer una importante compresión: VIX: cerca de 19 puntos (−12%). VVIX: 90 puntos (−11%). Volatilidad implícita a strikes fijos: compresión generalizada a lo largo de toda la curva. Esta mañana, el VIX repunta un 1,8%, hasta los 19,50 puntos. Desde el vencimiento de opciones sobre el VIX del pasado 18 de noviembre, hemos pasado de alcanzar niveles próximos a los 40 puntos a cotizar por debajo de 20. Después de una compresión tan rápida, considero que podríamos estar aproximándonos a un suelo de corto plazo para la volatilidad, al menos hasta que se despeje la incertidumbre asociada a la reunión de la Reserva Federal del próximo 9 de diciembre. Por otra parte, el mapa de gamma presenta una novedad especialmente importante: El Gamma Flip desciende desde 7.500 hasta 7.400 puntos. Con el SPX cotizando en 7.390, nos encontramos a tan solo diez puntos de una zona donde podría comenzar a predominar la gamma positiva. Los niveles más relevantes para hoy son: 7.400: nuevo Gamma Flip. 7.350: Volatility Trigger y primera referencia inferior. 7.300: Put Wall. 7.250: importante concentración de puts vendidas por los dealers con vencimiento el 31 de diciembre. Desde los 7.390 puntos actuales, las opciones descuentan un movimiento aproximado de ±45 puntos (±0,61%), equivalente a un rango orientativo de 7.345–7.435 puntos. Además, entramos en un periodo de estacionalidad históricamente favorable para la renta variable, con apenas unas semanas para finalizar el año. 👉 Mi lectura: el escenario continúa siendo constructivo, aunque después de una compresión tan intensa de volatilidad no descartaría una fase de consolidación. La proximidad del Gamma Flip, la posible reducción de volatilidad realizada y el cierre progresivo de coberturas podrían favorecer nuevos flujos compradores durante diciembre. Si los mercados no empiezan a caer pronto, el tiempo puede convertirse en uno de los principales enemigos de los osos.",
+    "images": [
+      "https://pbs.twimg.com/media/HYiAV7rW8AA88xH.jpg"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833424+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Gamma Flip 7.400'e geriledi, fiyat 7.390'da. Fed öncesi volatilite sıkışması nedeniyle seans açılışındaki iğneler beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.390 seviyesinde seyrederken Gamma Flip 7.400'e düştü. VIX 19.50'de sıkışırken, 9 Aralık Fed toplantısı öncesi belirsizlik hakim.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128040607855636649",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Apertura en video Hoy es un día de luto en el mercado, porque ha fallecido el gran maestro de Omaha, Warren Buffett a los 96 años de edad. Lo vamos a echar mucho de menos, en este mercado de locos kamikazes actual, donde escaseaban las voces sensatas como la suya. Descanse en paz maestro. Por lo demás el mercado tiene presión a la baja tras ver que Huang puede tener aún muchos problemas legales y que su vuelta puede que la haya forzado demasiado el gobierno. Parece bastante probable que su aventura amorosa si terminara presuntamente con chips ilegalmente exportados a China según los miembros de la Cámara. Los demócratas advierten que una vez controladas ambas cámaras en enero van a ser mucho más duros aún con las investigaciones a este respecto. Interesantes reflexiones de McElligott sobre la situación actual de mercado. Análisis de situación de mercado a fondo en la apertura. https://youtu.be/3ZmTK8UIlLA",
+    "images": [
+      "https://pbs.twimg.com/card_img/2128040488754159616/qnRjg4Sb?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833440+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Yasal sorunlar ve Çin'e yasadışı çip ihracatı iddiaları nedeniyle kurumsal satış baskısı altında.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasa genelinde aşağı yönlü baskı hakim; özellikle Nvidia üzerindeki yasal riskler ve siyasi baskılar kurumsal çıkışa yol açıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128020372213977409",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Warren Buffett ha fallecido en Omaha a los 96. El maestro ya no está, que descanse en paz, lo echaremos todos de menos.",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833453+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni Warren Buffett'ın vefatıyla ilgili taziye mesajı olup, herhangi bir finansal varlık veya CTA verisi içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2127897944552530337",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 👉 Video YouTube - Los datos económicos son MUY SÓLIDOS. - Wall Street superando niveles clave y activando presión compradora. - 3 riesgos que pueden amenazar este rebote bursátil. https://youtu.be/O0JbqC8rv_g",
+    "images": [
+      "https://pbs.twimg.com/media/HYfPkzvXYAA3fDm.jpg"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833475+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street kritik seviyeleri aştı ve alım baskısı devreye girdi.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street piyasalarında ana endeksler kritik dirençleri kırarak alım baskısını tetikledi, kurumsal akışlar yukarı yönlü.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128170046484516969",
+    "username": "misterpuertas",
+    "text": "Diciembre es históricamente el peor mes para el dólar en los últimos 10 y 30 años. Goldman Sachs señala que el dólar se ha depreciado entre un 0,65 % y un 1 % de media frente a una cesta de divisas del G10 con igual ponderación, concentrándose la mayor parte de la debilidad en la segunda quincena de diciembre. El franco suizo y la corona sueca suelen ser las monedas más beneficiadas.",
+    "images": [
+      "https://pbs.twimg.com/media/HYjHXpJWUAAclpz.jpg"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833500+00:00",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Aralık ayı tarihi olarak dolar için en zayıf ay; G10 sepetine karşı düşüş eğiliminde.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "CHF",
+        "isim": "Swiss Franc",
+        "yon": "YUKARI",
+        "gerekce": "Aralık ayında dolara karşı en çok değer kazanan ve öne çıkan G10 para birimi.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SEK",
+        "isim": "Swedish Krona",
+        "yon": "YUKARI",
+        "gerekce": "Sezonsal olarak Aralık ayında dolara karşı güçlü performans gösteren para birimi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "EUR",
+        "isim": "Euro",
+        "yon": "YUKARI",
+        "gerekce": "Doların zayıflığıyla birlikte Aralık ayında sepet karşısında toparlanma eğiliminde.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Aralık ayı sezonsal verilerine göre Dolar genel olarak zayıf seyretmektedir; CHF ve SEK en avantajlı G10 para birimleri olarak öne çıkmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2128128626079981987",
+    "username": "misterpuertas",
+    "text": "En directo con los amigos de @darwinexzero_es https://x.com/i/broadcasts/2WXaJbVRARokKj",
+    "images": [
+      "https://pbs.twimg.com/media/HYhUIrbW4AAkWcE?format=jpg&name=medium"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833515+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Paylaşılan tweet ve görsel yalnızca bir canlı yayın (makro vizyon) duyurusu içermektedir, herhangi bir CTA veri panosu veya finansal varlık bulunmamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2128127175958331501",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: ¡Te esperamos dentro con @misterpuertas !🔥 https://x.com/i/broadcasts/2WXaJbVRARokKj",
+    "images": [
+      "https://pbs.twimg.com/media/HYhUIrbW4AAkWcE?format=jpg&name=medium"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833528+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni ve görsel sadece canlı yayın duyurusu içermektedir; herhangi bir CTA panosu veya finansal varlık verisi bulunmamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2128097984655048957",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: @MyInvestorES podéis solucionar los errores de VL a día 26 de noviembre con muchos fondos de inversión? Entre ellos Multigestion Basalto USA. Son errores que pueden tener consecuencias.",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833539+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni finansal bir varlık veya CTA verisi içermemekte, sadece bir yatırım platformundaki veri hatalarından bahsetmektedir.",
+    "confidence": 0.95
+  },
+  {
+    "tweet_id": "2128097175557030143",
+    "username": "misterpuertas",
+    "text": "Hola @MyInvestorES y @MyAtCliente creo que hay un problema con los valores liquidativos de muchos fondos de inversión a día 26/11. ¿Podéis informar sobre ello y cuándo estará solucionado?",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833550+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2128054034820976927",
+    "username": "misterpuertas",
+    "text": "Warren Buffett ha fallecido a los 96 años, según ha anunciado Berkshire Hathaway. El inversor transformó una empresa textil en dificultades en un conglomerado valorado en 1,2 billones de dólares, convirtiéndose en uno de los mayores referentes de la inversión en valor. Entre 1965 y 2025, Berkshire Hathaway obtuvo una rentabilidad anualizada del 19,7%, frente al 10,5% del S&P 500. Su rentabilidad acumulada superó el 6.000.000%, convirtiendo una inversión inicial de 1.000 dólares en casi 61 millones de dólares, frente a los 461.610 dólares del índice estadounidense. Influenciado por Benjamin Graham y Charlie Munger, Buffett construyó su filosofía de inversión sobre la adquisición de negocios de calidad a precios razonables, con ventajas competitivas duraderas y modelos de negocio que comprendía. Su estrategia consistía en aprovechar el miedo del mercado, evitar la euforia y mantener sus inversiones durante largos periodos. Entre sus frases más célebres destacan: «Sé temeroso cuando los demás sean codiciosos y codicioso cuando los demás sean temerosos» y «Nuestro periodo de inversión favorito es para siempre». Buffett deja Berkshire Hathaway en manos de Greg Abel y dispuso que más del 99% de su patrimonio se destinara a fines filantrópicos. Su mayor legado fue demostrar que la disciplina, la paciencia y el poder del interés compuesto pueden ser mucho más rentables que intentar anticipar constantemente los movimientos del mercado. D.E.P.",
+    "images": [
+      "https://pbs.twimg.com/media/HYhdrIDXgAA4aGY.jpg"
+    ],
+    "analyzed_at": "2026-12-10T00:17:11.833568+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Uzun vadeli endeks performansı ve Berkshire kıyaslaması güçlü kurumsal yönü teyit ediyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "BRK.A",
+        "isim": "Berkshire Hathaway",
+        "yon": "YUKARI",
+        "gerekce": "Tarihsel bileşik getiri gücü ve uzun vadeli değer yatırımı net akışı destekliyor.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Warren Buffett'ın vefat haberi ve Berkshire Hathaway'in uzun vadeli piyasa performansı üzerinden S&P 500 ve şirket hisselerinde uzun vadeli kurumsal yapı korunuyor.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2128048372850295079",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/6NqgZnPyaweoQtV7kuzsES?si=DqBxX1WcQaOICEu_OgACmg&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833580+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İncelenen tweet metni herhangi bir finansal varlık veya CTA panosu verisi içermemektedir, sadece bir podcast/Spotify bağlantısı paylaşılmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2128017788493336697",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Se fue uno de los más grandes. Hoy los mercados deberían guardar un minuto de silencio. Gracias Warren Buffett.",
+    "images": [],
+    "analyzed_at": "2026-12-10T00:17:11.833591+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA verisi bulunmamaktadır.",
+    "confidence": 1.0
+  }
+]
