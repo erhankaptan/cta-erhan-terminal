@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-retreats-from-record-levels-as-hawkish-fed-weighs-on-financials",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Retreats From Record Levels as Hawkish Fed Weighs on Financials",
+    "title_tr": "Şahin Fed Finansallar Üzerinde Baskı Yaratırken FTSE Rekor Seviyelerden Geriledi",
+    "content_en": "FTSE Retreats From Record Levels as Hawkish Fed Weighs on Financials London's benchmark FTSE 100 retreated from record territory on Thursday, declining roughly 0.5% to 0.7% to settle in the 10,900–10,920 range after Wednesday’s all-time closing peak of nearly ...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, Çarşamba günkü tüm zamanların en yüksek kapanış seviyesinin ardından Perşembe günü rekordan geriledi. Şahin duruşunu koruyan ABD Merkez Bankası'nın (Fed) finansal piyasalar üzerinde baskı oluşturmasıyla birlikte endeks yaklaşık %0.5 ila %0.7 düşüş kaydederek 10,900–10,920 aralığına yerleşti.",
+    "url": "https://www.tickmill.com/blog/ftse-retreats-from-record-levels-as-hawkish-fed-weighs-on-financials",
+    "published_at": "Thu, 10 Dec 2026 17:49:00 +0000",
+    "fetched_at": "2026-12-10T18:00:55.768701+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in şahin politikaları küresel risk iştahını baskılarken, Londra borsasında kâr satışları görüldü. Bu durum endeks üzerinde kısa vadeli aşağı yönlü bir etki yaratmaktadır.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Şahin Fed beklentileri ve rekor seviyelerden gelen kâr satışları endeksi baskıladı.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-10T18:00:57.698620+00:00"
+  }
+]

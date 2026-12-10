@@ -1,0 +1,481 @@
+[
+  {
+    "tweet_id": "2122825883471737192",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra a la baja de forma generalizada: S&P 500 -1,03%, Nasdaq 100 -0,72%, Dow Jones -1,64% y Russell 2000 -1,50%. El mercado se encuentra por debajo de niveles clave, lo que indica que cualquier noticia puede provocar movimientos exagerados. Hoy, CNN informó de que la red de comunicaciones de seguridad nacional de EE. UU. había sufrido una caída. Esto provocó un descenso generalizado en un mercado que ya mostraba un elevado nivel de temor, especialmente en torno a la inteligencia artificial. El Dow Jones fue el índice con peor comportamiento de la jornada, apoyándose en su media de 200 sesiones, un nivel en el que también encuentra soporte el S&P 500. Por su parte, el Nasdaq 100 perdió esta media hace tiempo y hoy volvió a poner a prueba los mínimos del 5 de noviembre antes de rebotar. Ningún sector logró cerrar la jornada en positivo. Además, la volatilidad volvió a repuntar, situándose en niveles de riesgo, mientras que las tensiones crediticias aumentaron. Todo ello se produjo antes de los resultados de Nvidia, que han sido buenos. Sin embargo, el foco estará puesto en la conferencia de prensa. Si todo va bien, podría producirse una caída de la volatilidad, lo que supondría un importante apoyo para las bolsas. La situación macroeconómica mixta y los comentarios de varios miembros de la Fed tampoco ayudaron. El mercado sigue descontando ampliamente subidas de tipos de interés a corto plazo. Mientras tanto, los bonos recuperaron algo de terreno durante la jornada, aunque de forma muy limitada. El dólar, por primera vez tras cinco jornadas consecutivas de subidas, sufrió una fuerte caída después de alcanzar un nuevo máximo de 19 meses. Sin embargo, terminó cerrando la sesión sin grandes variaciones. Inicialmente, el oro fue el principal beneficiado, aunque sus ganancias fueron marginales. Por su parte, Bitcoin sufrió ventas en línea con el sector tecnológico. Los precios del petróleo cerraron con ligeras subidas, aunque corrigieron buena parte del fuerte repunte registrado durante las primeras horas de negociación.",
+    "images": [],
+    "analyzed_at": "2026-12-10T18:00:54.504331+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 %1.03 düşüşle kapandı, 200 günlük hareketli ortalama desteğinde test ediyor, piyasa genelinde korku yüksek.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 %0.72 düştü, 200 günlük ortalamasını kaybetti ve 5 Kasım diplerini test etti.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "Dow Jones %1.64 ile günün en kötü performansını sergiledi, 200 günlük ortalamaya yaslandı.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Russell 2000 endeksi %1.50 düşüşle zayıf seyrediyor, hiçbir sektör pozitif kapatamadı.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Bilançosu iyi geldi ancak piyasa tepkisi ve konferans açıklamaları yönü belirleyecek, volatilitenin düşmesi bekleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street genelinde sert düşüşler yaşandı; endeksler 200 günlük ortalamalarını test ederken yapay zeka ve makro endişeler volatilitenin artmasına neden oldu.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123009092989935703",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 18 DE NOVIEMBRE – SPX: Nvidia impulsa el rebote, pero la gamma negativa mantiene el riesgo de movimientos bruscos. https://jjmontoya.substack.com/p/morning-note-18-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró ayer en 7.340 puntos (−1,03%), prolongando la presión vendedora de las últimas sesiones. La volatilidad volvió a dispararse durante la jornada. El VIX repuntó alrededor de un 11% y llegó a superar los 28 puntos, mientras que el VVIX avanzó un 6%, hasta alcanzar los 128 puntos antes de moderarse. Ambos indicadores volvieron a aproximarse a los niveles observados durante el episodio de capitulación del 5 de noviembre. Sin embargo, la señal más preocupante llegó desde el mercado de opciones. Las volatilidades implícitas del SPX a strikes fijos continuaron aumentando en toda la curva de vencimientos, mientras que la estructura temporal volvió a entrar en backwardation. Esto refleja que el mercado está asignando una prima especialmente elevada a los riesgos inmediatos. Esta mañana, el escenario mejora después de los resultados de Nvidia. El SPX rebota un 0,65%, hasta aproximadamente 7.385 puntos, mientras el VIX retrocede alrededor de un 7%, hasta la zona de 23,5. Nvidia publicó unos resultados superiores a las expectativas, con ingresos de 115.800 millones de dólares y un beneficio ajustado de 2,68 dólares por acción. Además, sus previsiones de ingresos para el próximo trimestre se sitúan alrededor de 130.000 millones de dólares. La acción avanza aproximadamente un 3,5% fuera de horario, hasta la zona de 160 dólares. Sin embargo, seguimos en un entorno de gamma negativa, que puede amplificar tanto los rebotes como las caídas. Las referencias principales son: 🔴 Put Wall: 7.300, principal soporte estructural. ⚡ Volatility Trigger: 7.600, primera gran resistencia estructural. ⚖️ Gamma Flip: 7.650, frontera del régimen de gamma. 🟢 Call Wall: 8.100, resistencia estructural superior. El movimiento implícito esperado para hoy es de aproximadamente ±0,95% (±70 puntos), con un rango orientativo de 7.315–7.455 puntos, tomando como referencia los 7.385 actuales. 👉 Mi lectura: la caída del VIX y los resultados de Nvidia favorecen el rebote, pero todavía no podemos hablar de una recuperación sólida. La backwardation, las volatilidades implícitas elevadas y la gamma negativa siguen mostrando un mercado vulnerable a movimientos importantes en ambas direcciones.",
+    "images": [
+      "https://pbs.twimg.com/media/HXZwDngWQAAEMlL.jpg"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504385+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Nvidia etkisiyle 7.385'e tepki yükselişi var, Put Wall 7.300 desteği çalıştı ancak negatif gamma riski sürüyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü bilanço ve beklentileri aşan gelirler sonrası piyasa genelinde tepki alımlarını tetikledi.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nvidia'nın güçlü bilançosu S&P 500'de (SPX) kısa vadeli bir tepki yükselişi (7.385) yaratsa da, negatif gamma yapısı ve yüksek volatilite nedeniyle seans içi sert hareket riski korunmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2122941969726935353",
+    "username": "JuanJesusMontoy",
+    "text": "Goldman Sachs Derivados 📊 SPX | Posible alivio para las bolsas Tras los resultados de $NVDA y el vencimiento del VIX, podríamos ver una fuerte caída de la volatilidad implícita y un cierre de posiciones de protección, favoreciendo un rebote del SPX. 🔹 Flujos: clientes de Goldman Sachs compraron 14.000 put spreads del VIX (19/16, diciembre). 🔹 Movimiento implícito del SPX: ±1,26% hasta mañana. La eliminación de incertidumbre podría actuar como viento de cola para la renta variable. 📈",
+    "images": [],
+    "analyzed_at": "2026-12-10T18:00:54.504419+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "NVDA bilançosu ve VIX opsiyon vadesi sonrası volatilite düşüşü, SPX için kurumsal rahatlama ve ralli potansiyeli yaratıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü bilanço sonuçları belirsizliği ortadan kaldırarak hisse ve genel piyasa için yukarı yönlü rüzgar oluşturuyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX vadesinin dolması ve put spread alımları, zımni volatilitede sert bir düşüş ve koruma pozisyonlarının kapanmasına işaret ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wayne Enterprise kurallarına göre; NVDA bilançosu ve VIX opsiyon vade bitimi belirsizliği bitirerek SPX'te volatilite düşüşü ve ralli potansiyeli yaratmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122999562914668556",
+    "username": "misterpuertas",
+    "text": "Los mecanismos de reciclaje de los superávits comerciales están cambiando silenciosamente. Deutsche Bank señala que «los superávits asiáticos generados por los semiconductores se están reinvirtiendo en acciones estadounidenses, en lugar de bonos del Tesoro de Estados Unidos, como ocurría con los petrodólares». El superávit comercial de Corea del Sur en semiconductores se está disparando hacia los 260.000 millones de dólares, mientras que las compras netas de acciones extranjeras por parte de los inversores surcoreanos se aproximan a los 250.000 millones de dólares. Los petrodólares compraban deuda estadounidense; los dólares de los semiconductores están impulsando las cotizaciones de las Siete Magníficas (Mag7).",
+    "images": [
+      "https://pbs.twimg.com/media/HXZo2fDX0AAmL8Z.png"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504447+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 / US Equities",
+        "yon": "YUKARI",
+        "gerekce": "Asya çip fazlalarının ABD hisselerine ve Mag7'ye yönelmesi kurumsal net akışı destekliyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Asya çip superavitleri ABD tahvillerinden ziyade ABD hisselerine akarak kurumsal long yönlü akışı besliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122990781673980056",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/7w5FHTb4TytsFNAS1Akpuy?si=Xr70rirDQkqsLkfBSeKY9A&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122990782806458368/PjJNMAwC?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504470+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122986961069568447",
+    "username": "misterpuertas",
+    "text": "Según la mesa de divisas de Deutsche Bank, «el comercio mundial de semiconductores ha superado al de petróleo y gas por primera vez en la historia». Las exportaciones de semiconductores han pasado de aproximadamente 300.000 millones de dólares a cerca de 1,6 billones de dólares, mientras que el comercio de petróleo y gas ha retrocedido desde su máximo de casi 2,45 billones de dólares alcanzado en 2012. La materia prima que mueve al dólar ya no es el barril de petróleo, sino la oblea de silicio.",
+    "images": [
+      "https://pbs.twimg.com/media/HXZdY9hXwAA9xAR.png"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504499+00:00",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Crude Oil",
+        "yon": "AŞAĞI",
+        "gerekce": "Petrol ve gaz ticareti tarihi zirvelerden geriledi, talep silikon wafer'a kayıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Küresel ticarette yarı iletken hakimiyeti doların yeni emtia dayanağını güçlendiriyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Küresel yarı iletken ticareti petrolü geride bıraktı. Petrolde aşağı yönlü kurumsal baskı görülürken, dolar dinamikleri silikon odaklı değişiyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122978026291888421",
+    "username": "misterpuertas",
+    "text": "Comentario de resultados de Nvidia: NVIDIA registró ingresos de 115.800 millones de dólares (+103,1% interanual), frente a los 109.330 millones esperados (superando incluso las estimaciones más elevadas). El beneficio por acción ajustado alcanzó los 2,68 dólares, superando los 2,48 previstos. La compañía encadena 17 trimestres consecutivos batiendo las estimaciones de ingresos. Algunos puntos importantes: - Los centros de datos siguen impulsando el crecimiento. Los ingresos de esta división alcanzaron los 107.600 millones de dólares, frente a los 101.870 millones esperados. Representan aproximadamente el 93% de la facturación total, impulsados por la demanda de infraestructura de inteligencia artificial. - Márgenes extraordinarios, aunque con algunos puntos débiles. El margen bruto ajustado alcanzó el 74,9%, por encima del 74,03% esperado. El beneficio operativo ajustado ascendió a 77.880 millones de dólares. Sin embargo, el flujo de caja libre, de 43.780 millones, quedó por debajo de las expectativas. - Previsiones mejores de lo esperado. NVIDIA anticipa ingresos de 130.000 millones de dólares para el cuarto trimestre, frente a los 125.250 millones previstos por el consenso. Además, elevó su previsión de crecimiento de ingresos para el ejercicio fiscal 2028 del 70% al 75% interanual, reflejando su confianza en la demanda de IA. - Aumenta considerablemente su exposición financiera. Los compromisos de compra alcanzaron los 390.000 millones de dólares, frente a los 279.000 millones del trimestre anterior. Además, acumula garantías por 118.000 millones y compromisos de arrendamiento de centros de datos y servicios en la nube superiores a 100.000 millones. Esta expansión plantea interrogantes sobre la sostenibilidad de la inversión y los riesgos asociados a sus clientes. - China desaparece de las previsiones. NVIDIA generó 2.400 millones de dólares con envíos de chips Hopper a China durante el trimestre, pero sus previsiones para el cuarto trimestre no contemplan ingresos por computación de centros de datos procedentes del país, debido al endurecimiento de las restricciones comerciales. - La incertidumbre sobre el liderazgo sigue siendo el principal riesgo. El Consejo de Administración confirmó que Jensen Huang no regresará como CEO. Colette Kress continuará como consejera delegada interina mientras se busca un sustituto permanente. La incertidumbre sobre la sucesión y las investigaciones en curso siguen preocupando a los inversores. Wall Street reacciona positivamente, pero con dudas. Las acciones llegaron a subir cerca de un 5% en las operaciones posteriores al cierre, aunque mostraron volatilidad durante la conferencia de resultados ante las declaraciones sobre Huang.",
+    "images": [],
+    "analyzed_at": "2026-12-10T18:00:54.504534+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "NVIDIA Corporation",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü bilço, beklentileri aşan gelirler ve yapay zeka altyapı talebiyle kurumsal fon akışı pozitif.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "NVIDIA'nın beklentileri aşan finansal sonuçları ve güçlü 4. çeyrek yönlendirmesi kurumsal alım iştahını destekliyor.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2122974629639647258",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/1ZK5vGE7yMjQwSvERKTBfV?si=JtxTqIgJQRK34vsrQeOb9Q&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T18:00:54.504583+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İncelenen tweette herhangi bir finansal varlık, tablo veya CTA verisi bulunmamaktadır. Metin sadece bir Spotify podcast yayın bağlantısı içermektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123045143821582838",
+    "username": "wayneterprises",
+    "text": "Trump/Xi meeting underway for APEC in Shenzhen, China. Good chance they meet again in Miami in Dec for G20. 4 Meets in 1 year is unprecedented 1W Pre/Post their meetings performance of US/China stock indexes & China stocks pre/post their meetings below Big underperformance of China stocks vs. avg/median $BABA $NIO $PDD $BIDU $FXI $KWEB solana:3aSu9uuDLiWkBQGycJDDSubZEPb6YJjDzULPWZkJn8ic",
+    "images": [
+      "https://pbs.twimg.com/media/HXaSC7Ka0AEPPoT.png",
+      "https://pbs.twimg.com/media/HXBUjMubIAAvUiS.png"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504644+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "YUKARI",
+        "gerekce": "Zirveye yakın güçlü ABD endeks performansı, kurumsal net akış pozitif destekliyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "YUKARI",
+        "gerekce": "ABD teknoloji endekslerinde toplantı öncesi güçlü getiri ve yukarı yönlü eğilim.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin varlıklarında zayıf getiri ve ortalamanın altında kalan kurumsal akış.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin internet hisselerinde derin düşüş ve dip tuzağı riski.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "CQQQ",
+        "isim": "Invesco China Technology ETF",
+        "yon": "NÖTR",
+        "gerekce": "Çin teknoloji tarafında belirsizlik, likidite iğnesi beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "HSI",
+        "isim": "Hang Seng Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Offshore Çin piyasasında zayıflık ve baskı devam ediyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "CSI300",
+        "isim": "CSI 300 Index",
+        "yon": "NÖTR",
+        "gerekce": "Onshore piyasada dar bant hareketi, net akış kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "Star50",
+        "isim": "STAR 50 Index",
+        "yon": "YUKARI",
+        "gerekce": "Yerel teknoloji tarafında hafif pozitif ayrışma emareleri var.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "ChiNext",
+        "isim": "ChiNext Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Yüksek volatilite ve satış baskısı altında, temkinli olunmalı.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "AŞAĞI",
+        "gerekce": "Çinli devlerde zirve satışı ve kurumsal çıkış baskısı.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "NIO",
+        "isim": "NIO Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Volatilitesi yüksek, stop avı ve likidite temizliği bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "PDD",
+        "isim": "PDD Holdings Inc.",
+        "yon": "AŞAĞI",
+        "gerekce": "Negatif getiri ve zayıf hacim profili ile baskı altında.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "BIDU",
+        "isim": "Baidu Inc.",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin teknoloji sepetiyle uyumlu aşağı yönlü kurumsal akış.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "ABD endeksleri güçlü seyrini korurken, Çin varlıklarında zirve/dip tuzakları ve zayıf kurumsal akış dikkat çekiyor. Seans açılışlarında likidite temizliği (iğne) beklenmelidir.",
+    "confidence": 0.78
+  },
+  {
+    "tweet_id": "2123086473289437394",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Cierre en video Vemos algunas cosas que pasaron en el 2000 y que se parecen muchísimo a lo que está pasando ahora. Por ejempl…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123085985831432193/gw1IU_Jt?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504669+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA tablosu verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2123009789026562545",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Y no tengo por menos que recordar este gráfico del SOXX, que cazamos: el suelo al tick (131), el rebote llamado \"a\" al 157, al tick, y el retroceso en forma de test al 135, concretamente 136,16. ¿Quién da más? Llegará el momento en el que falle; no me echéis a la hoguera.",
+    "images": [
+      "https://pbs.twimg.com/media/HXZxp4_WoAA4mp6.png",
+      "https://pbs.twimg.com/media/HWYsGWNWEAA87xY.png"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504692+00:00",
+    "varliklar": [
+      {
+        "sembol": "SOXX",
+        "isim": "iShares Semiconductor ETF",
+        "yon": "YUKARI",
+        "gerekce": "131 dip seviyesi test edilip 157'ye tepki alındı, 135-136 bölgesindeki test sonrası yukarı yönlü potansiyel korunuyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SOXX ETF'inde 131 tabanı başarıyla yakalandı ve 135-136 testinin ardından yukarı yönlü toparlanma senaryosu öngörülüyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2123148641200124375",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Todavía no sabes que hacer con la salida a bolsa de Anthropic? Podcast con @misterpuertas https://youtu.be/jzFnnJbNyC4?is=SBoRaBp9Qftmu-uC",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122767016230531073/lPzlS-7x?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504716+00:00",
+    "varliklar": [
+      {
+        "sembol": "ANTHROPIC",
+        "isim": "Anthropic IPO",
+        "yon": "NÖTR",
+        "gerekce": "Yeni halka arz süreci, kurumsal para akışı verisi oluşana kadar kararsız ve nötr izlenmelidir.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Anthropic halka arzı haricinde net bir varlık veya CTA akış verisi bulunmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2123054248934170951",
+    "username": "misterpuertas",
+    "text": "En directo con @darwinexzero_es comentando la situación de mercado: - Resultados de Nvidia - IPO de Anthropic - Caída de mercado https://x.com/i/broadcasts/2RePbJVlmlPBVL",
+    "images": [
+      "https://pbs.twimg.com/media/HXaJ1GnWEAAJbG-?format=webp&name=medium"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504737+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Nvidia sonuçları ve genel piyasa düşüşü takip ediliyor, net akış ve likidite temizliği beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Piyasadaki düşüş ve Nvidia bilançosu ekseninde kurumsal akışlar izleniyor; seans açılışı ve likidite iğneleri beklenmeli.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2123193382076035342",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia cae tras unos FANTÁSTICOS resultados, muchas dudas sobre su futuro. - ¿Estamos ante una crisis de LIQUIDEZ? - Fuerte caída del cobre y del ORO, con minimos desde septiembre. https://youtu.be/Mjo0_iXjgVs",
+    "images": [
+      "https://pbs.twimg.com/media/HXcY0sdW8AAc_k9.jpg"
+    ],
+    "analyzed_at": "2026-12-10T18:00:54.504762+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Fantastik sonuçlara rağmen fiyat düşüyor, kurumsal tepe satışı ve likidite endişesi var.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "AŞAĞI",
+        "gerekce": "Eylül ayından bu yana en düşük seviyelere geriledi, güçlü düşüş trendi baskın.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasada likidite endişeleri hakimken Nvidia ve altın sert düşüşler yaşıyor; kurumsal akışlar zayıf.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123188301842542624",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra con signo mixto: S&P 500 -0,23%, Nasdaq 100 +0,42%, Dow Jones -1,11% y Russell 2000 +0,46%. La dinámica de «vender para hacer espacio» es aún más evidente para Anthropic que para el debut de SpaceX. Veremos si mañana termina esta tendencia. De momento, hoy el lastre tecnológico fue Nvidia, aunque el resto del sector lo hizo bien, impulsado especialmente por las compañías de ciberseguridad. Las acciones de los sectores de salud y energía fueron las más afectadas, mientras que las de consumo discrecional obtuvieron mejores resultados. El Dow Jones fue el índice que más perdió, con UNH entre sus principales lastres. Los mercados de crédito mostraron un comportamiento muy mixto, con los diferenciales de grado de inversión ligeramente más amplios y los de las grandes empresas de crédito reduciendo gradualmente sus márgenes. Los CDS de los centros de datos se mantuvieron estables. Las actas de la última reunión de la Fed fueron muy hawkish. Esto elevó ligeramente las probabilidades de una subida de tipos en diciembre, aunque todavía solo existe una probabilidad de entre el 10% y el 15% de una subida de 50 puntos básicos. El tramo corto de la curva de bonos tuvo un peor comportamiento relativo, aunque terminó la jornada con una rentabilidad menor, mientras que la rentabilidad a largo plazo cayó alrededor de 5 puntos básicos. El rendimiento del bono a 10 años descendió hasta el 5,05%. El dólar se recuperó con fuerza tras la caída de ayer, impulsado por los comentarios extremadamente restrictivos de Waller y las actas del FOMC, que lo llevaron a nuevos máximos de 18 meses. Los metales preciosos sufrieron fuertes caídas, al igual que el cobre. El precio del oro al contado se desplomó por debajo de los 3.750 dólares, alcanzando su nivel más bajo desde septiembre de 2025. Por su parte, la plata llegó a cotizar a 44 dólares, también en mínimos desde septiembre de 2025. Bitcoin también sufrió fuertes caídas y ahora se acerca a los niveles mínimos del año. Por último, el precio del petróleo cayó, pese a que la escalada de las tensiones en Irán parece intensificarse.",
+    "images": [],
+    "analyzed_at": "2026-12-10T18:00:54.504807+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall St karışık kapanırken S&P 500 %0,23 düştü, Fed kararları baskı yaratıyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji sektörü genel olarak iyi performans gösterdi ve endeks %0,42 artıda kapandı.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "UNH öncülüğünde %1,11 düşüşle en çok kaybettiren endeks oldu.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Küçük ölçekli şirketler endeksi seansı %0,46 yükselişle tamamladı.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Günün teknoloji ağırlıklı hisse satışlarında ana ağırlık unsuru oldu.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "UNH",
+        "isim": "UnitedHealth Group",
+        "yon": "AŞAĞI",
+        "gerekce": "Dow Jones'taki sert düşüşün ana sürükleyicilerinden biri olarak etkilendi.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10 Yıllık ABD Hazine Tahvili",
+        "yon": "YUKARI",
+        "gerekce": "Uzun vadeli tahvil getirileri yaklaşık 5 baz puan düşerek %5,05 seviyesine geriledi.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "DXY",
+        "isim": "ABD Doları Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Dün yaşanan düşüşün ardından Dolar piyasada sert bir şekilde toparlandı.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street seansı karışık kapatırken, Fed'in şahin tutanakları tahvil getirilerini aşağı çekti ve Dolar toparlandı. Teknoloji ayrışırken sağlık ve enerji baskı altında kaldı.",
+    "confidence": 0.75
+  }
+]
