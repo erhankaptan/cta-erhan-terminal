@@ -1,0 +1,328 @@
+[
+  {
+    "tweet_id": "2123735093885726782",
+    "username": "JuanJesusMontoy",
+    "text": "👀🤨",
+    "images": [
+      "https://pbs.twimg.com/media/HXjzUbuXAAAHaYJ.png"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625166+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Wyckoff dağıtım şeması ve direnç bölgesindeki yapı düşüş potansiyeline işaret ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Görseldeki S&P 500 Wyckoff dağıtım analizi, kurumsal satış ve olası bir düşüş trendine işaret etmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2123719145959104814",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 20 DE NOVIEMBRE – SPX: pierde los 7.300, la Put Wall baja a 7.100 y el OPEX llega con la volatilidad disparada. https://jjmontoya.substack.com/p/morning-note-20-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró ayer en 7.176 puntos (−2%), después de protagonizar uno de los giros bajistas más importantes de las últimas sesiones. Los índices estadounidenses comenzaron la jornada con fuertes subidas, pero terminaron devolviendo todas las ganancias de la mañana. Desde la apertura hasta el cierre, el SPX perdió un 3,23%, mientras que el Nasdaq 100 retrocedió un 4,56% desde su máximo de primera hora. Ambos índices terminaron por debajo de los mínimos registrados el pasado 5 de noviembre. El deterioro fue especialmente significativo porque el mercado había comenzado la sesión con expectativas de recuperación después de los resultados de Nvidia y del debut bursátil de Anthropic. Sin embargo, el optimismo inicial desapareció rápidamente. El SPX perdió la Put Wall de 7.300 y las ventas se intensificaron. La volatilidad confirmó el deterioro: - VIX: alrededor de 28 puntos (+26%). - VVIX: aproximadamente 127 puntos (+7%). Volatilidad implícita a strikes fijos: fuertes subidas durante la sesión. Vencimiento de hoy: repuntes cercanos a cinco puntos de volatilidad implícita. Esta combinación vuelve a reflejar una importante tensión en el mercado de opciones y una elevada sensibilidad a los movimientos del precio. Además, hoy tenemos el vencimiento mensual de opciones (OPEX), que puede provocar reajustes importantes en las exposiciones de gamma y en las coberturas de los dealers. Esta mañana, el SPX cotiza alrededor de 7.153 puntos (−0,35%), mientras que el VIX repunta hacia 28,80. El mapa de gamma presenta cambios relevantes: 🔴 Put Wall: 7.100. ⚡ Volatility Trigger: 7.500. ⚖️ Gamma Flip: 7.600. 🟢 Call Wall: 8.100. La nueva Put Wall ha descendido desde 7.300 hasta 7.100, situándose apenas 53 puntos por debajo del precio actual. Las opciones descuentan para hoy un movimiento implícito de ±0,98% (±70 puntos), equivalente a un rango orientativo de 7.083–7.223 puntos, tomando como referencia los 7.153 actuales. Por tanto, una visita a la nueva Put Wall de 7.100 entra dentro de la amplitud esperada para la sesión. 👉 Mi lectura: el mercado vuelve a mostrar señales importantes de tensión. La pérdida de 7.300, la expansión generalizada de volatilidad y el desplazamiento de la Put Wall hasta 7.100 justifican mantener una postura especialmente prudente. Los 7.100 serán la gran referencia de hoy. Su pérdida podría abrir el camino hacia 7.000 durante las próximas sesiones, especialmente si la volatilidad continúa aumentando.",
+    "images": [
+      "https://pbs.twimg.com/media/HXj3IzuWEAAp57N.jpg"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625222+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "SPX 7.300 desteğini kaybetti, Put Wall 7.100'e geriledi ve volatilite (VIX: 28) tırmanışta.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Gün içi zirvesinden %4.56 gerileyerek güçlü bir satış baskısı ve bozulma gösterdi.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Bilanço iyimserliği satışları durduramadı, genel piyasa düşüşüyle baskı altında.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %26 artışla 28 seviyesine sıçradı, opsiyon piyasasında yüksek gerilim var.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "SPX kritik 7.300 seviyesini kırarak 7.176'ya geriledi ve Put Wall 7.100'e düştü. VIX'in %26 artışla 28'e çıkması piyasada yoğun volatilite ve aşağı yönlü baskıya işaret ediyor.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2123694464925360198",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Explico detenidamente las causas de este proceso muy serio de bajadas con mucha amplitud. ¿Seguro que no es…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123675148330876928/n3oHpPEt?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625247+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA panosu verisi yer almamaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2123771178728722900",
+    "username": "misterpuertas",
+    "text": "Los futuros de Wall Street vuelven a caer con mucha fuerza... Los futuros del S&P 500 caen un 0,9% y los del Nasdaq un 1,9%, mientras que el Dow Jones retrocede un 0,4%. Ayer, el S&P 500 perdió un 2%, hasta los 7.175,83 puntos, encadenando seis sesiones consecutivas de caídas, su peor racha desde abril de 2024. Anthropic cae cerca de un 10% en preapertura, apenas un día después de protagonizar la mayor salida a bolsa de la historia y subir un 17% en su primera sesión. La operación se está convirtiendo en un claro ejemplo de «comprar el rumor y vender la noticia». La amplitud del mercado refleja una venta generalizada: 464 compañías del S&P 500 terminaron ayer en negativo, el mayor número de valores bajistas en una sesión durante este año. Si el S&P 500 vuelve a caer hoy, encadenaría siete sesiones consecutivas de pérdidas, la racha bajista más larga desde el inicio del desplome provocado por la pandemia en febrero de 2020.",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625276+00:00",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "6 günlük sert düşüş ve geniş çaplı satış baskısı, kurumsal çıkışı doğruluyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknoloji öncülüğünde %1.9'luk güçlü düşüş, aşırı satış ve zayıf akış sinyali.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "Genel piyasa satış dalgasıyla uyumlu negatif net akış.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "ANTHROPIC",
+        "isim": "Anthropic",
+        "yon": "AŞAĞI",
+        "gerekce": "Halk arz sonrası tepe tuzağı ve 'haberi sat' dinamikleriyle %10 düşüş.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street vadelileri ve endeksler genelinde sert satış baskısı hakim; ardışık kayıplar kurumsal çıkışa işaret ediyor.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2123755014875140117",
+    "username": "misterpuertas",
+    "text": "La salida a bolsa de Anthropic batió récords de negociación entre inversores minoristas, pero hay un detalle importante: compraron mucho menos de lo que cabría esperar para una IPO de esta magnitud. - Anthropic: los minoristas negociaron 772 millones de dólares, pero solo el 53,9% fueron compras. - SpaceX: en su debut, el 58,8% de las operaciones minoristas fueron compras. La diferencia es importante: - En Anthropic, los minoristas compraron 416 millones y vendieron 356 millones. Compras netas: +60 millones. - En SpaceX, las compras netas alcanzaron los +118 millones, prácticamente el doble. Es decir.. Los minoristas también aprovecharon su debut para vender masivamente. De hecho, la acción abrió un 34% por encima del precio de colocación, pero terminó cayendo un 13% desde su apertura.",
+    "images": [
+      "https://pbs.twimg.com/media/HXkX7jTWsAARDHK.jpg"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625301+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPCX",
+        "isim": "SpaceX",
+        "yon": "YUKARI",
+        "gerekce": "SpaceX IPO'sunda %58.8 alım payı ve +118M net alımla güçlü talep gördü.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "ANT",
+        "isim": "Anthropic",
+        "yon": "NÖTR",
+        "gerekce": "Anthropic IPO'sunda net alımlar zayıf kaldı (%53.9 alım payı), kararsızlık hakim.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Perakende yatırımcıların IPO debitlerindeki katılımı karışık; SpaceX güçlü net alım görürken Anthropic zayıf kaldı.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2123748415322325014",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625321+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123786006277066871",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625336+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123855402496671958",
+    "username": "wayneterprises",
+    "text": "US & Global Financial Conditions blowing out and at tightest levels in a year..",
+    "images": [
+      "https://pbs.twimg.com/media/HXly4s4akAAcHXp.png"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625371+00:00",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500 Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "Finansal koşulların son 1 yılın en sıkı seviyesinde olması riskli varlıklar ve hisse senetleri üzerinde baskı yaratıyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD ve küresel finansal koşulların son bir yılın en sıkı seviyelerine ulaşması, likiditenin daraldığını ve riskli varlıklar üzerinde aşağı yönlü baskının arttığını gösteriyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123855462097723577",
+    "username": "wayneterprises",
+    "text": "R to @wayneterprises: play with the data here: https://stockpriceforecast.ai/train/UFCI",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625390+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA pano verisi bulunmamaktadır, bu nedenle işlem sinyali üretilememiştir.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2123850264147038332",
+    "username": "wayneterprises",
+    "text": "true but I really think modern day China would benefit from a leader like Trump (strong arm type) whereas current America would benefit from a leader like Xi (quietly gets shit done)",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625407+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni tamamen politik ve liderlik karşılaştırması içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123849070242668835",
+    "username": "wayneterprises",
+    "text": "pure aura tbh",
+    "images": [
+      "https://pbs.twimg.com/media/HXltaa-akAAJFGO.png"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625429+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Metin CEO Jensen Huang'ın yönetim tarzına odaklanmakta, net akış ve CTA verisi bulunmamaktadır.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Paylaşılan metin kurumsal finansal akışlar veya CTA verileri içermemekte, sadece şirket yönetimiyle ilgili bir biyografi kesiti sunmaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2123849310664048745",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Black Friday | Mi newsletter por 70 € al año (antes 80€). Niveles del SPX, QQQ, RUT y grandes tecnológicas. Resultados, opciones y volatilidad. Análisis de Goldman Sachs y McElligott (Nomura), y flujos de los CTA y fondos de control de volatilidad. Suscríbete del 20 al 30 de noviembre. https://jjmontoya.substack.com/",
+    "images": [
+      "https://pbs.twimg.com/media/HXltEIUWYAAYM4P.jpg"
+    ],
+    "analyzed_at": "2026-12-10T15:00:46.625453+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Tweet ve bültende SPX seviyeleri, opsiyonlar ve CTA akışları inceleniyor; net yön için veri beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust (Nasdaq 100)",
+        "yon": "NÖTR",
+        "gerekce": "Büyük teknoloji hisseleri ve QQQ seviyeleri takip ediliyor, kararsız seans yapısı mevcut.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "NÖTR",
+        "gerekce": "RUT seviyeleri ve destek/direnç noktaları bültende ele alınıyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Black Friday bülten duyurusunda SPX, QQQ, RUT ve teknoloji hisselerinin seviyeleri, opsiyonlar ve CTA akışları ele alınıyor.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2123845397172961690",
+    "username": "JuanJesusMontoy",
+    "text": "Taco Trade al rescate por parte de Trump??? seguramente tenga bastantes acciones de $NVDA",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625473+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Tweet siyasi ve spekülatif bir beklenti içeriyor; kurumsal para akışı verisi olmadığı için nötr ve temkinli yaklaşılmalı.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde doğrudan hedef alınan tek finansal varlık Nvidia ($NVDA) olmuştur. Kurumsal net akış verisi bulunmadığından seans açılışları ve likidite takibi yapılmalıdır.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2123844456554152331",
+    "username": "JuanJesusMontoy",
+    "text": "El SPX ha estado a punto de tocar los 7.000 puntos. La jornada está siendo de gran volatilidad y fuertes movimientos. Entre el máximo y el mínimo del día, el índice se ha movido 193 puntos, un 2,76%. Y ojo, porque el mercado de opciones todavía espera que el SPX pueda moverse unos 50 puntos más de aquí al cierre, tanto al alza como a la baja. Todavía puede pasar de todo en lo que queda de sesión!",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625493+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "7000 sınırında yüksek volatilite ve 193 puanlık marj. Opsiyonlar 50 puanlık hareket bekliyor, seans sonu likidite takibi şart.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.000 sınırında yüksek volatilite ile işlem görüyor. Gün içi 193 puanlık marj ve beklenen ek hareketler nedeniyle kurumsal kararsızlık hakim, seans kapanışı beklenmeli.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2123871697694781907",
+    "username": "JuanJesusMontoy",
+    "text": "El mercado de opciones todavía espera que el SPX pueda moverse unos 40 puntos más de aquí al cierre, tanto al alza como a la baja…..",
+    "images": [],
+    "analyzed_at": "2026-12-10T15:00:46.625511+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Opsiyon piyasası yönü belirsiz; çift yönlü 40 puanlık hareket beklentisi var.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Opsiyon piyasası SPX için hem yukarı hem aşağı yönlü 40 puanlık marj bekliyor, kurumsal akış kararsız.",
+    "confidence": 0.7
+  }
+]
