@@ -1,0 +1,382 @@
+[
+  {
+    "tweet_id": "2126317987560866182",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: 3. ¿Cómo está financiando su crecimiento? Existe una enorme diferencia entre crecer utilizando el dinero que genera tu negocio y hacerlo recurriendo continuamente al endeudamiento. Siempre reviso: - Deuda. - Liquidez. - Vencimientos. - Cobertura de intereses.",
+    "images": [
+      "https://pbs.twimg.com/media/HYIy8GXWwAAFtLm.png"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254052+00:00",
+    "varliklar": [
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle Corporation",
+        "yon": "NÖTR",
+        "gerekce": "Finansal sağlık ve büyüme metrikleri inceleniyor; net kurumsal akış verisi bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "CCCM.F",
+        "isim": "CCCM.F",
+        "yon": "AŞAĞI",
+        "gerekce": "-%9,6 düşüş ve zayıf net akış görünümü.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "IBM",
+        "isim": "International Business Machines",
+        "yon": "YUKARI",
+        "gerekce": "+%3,3 oranındaki pozitif getiri kurumsal ilgiyi destekliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon.com, Inc.",
+        "yon": "AŞAĞI",
+        "gerekce": "-%3,1 gerileme ile kısa vadeli satış baskısı.",
+        "skor": 0.4
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsellerdeki şirket finansalları temel alınarak yapılan analizde genel piyasa nötr seyretmektedir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2126317975858803074",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Esto no significa que invertir mucho sea necesariamente negativo. Microsoft, Amazon, Alphabet, Meta y Oracle podrían estar construyendo infraestructuras extraordinariamente rentables. La cuestión es cuánto tendrán que generar mañana para justificar lo que gastan hoy.",
+    "images": [],
+    "analyzed_at": "2026-12-10T01:15:57.254095+00:00",
+    "varliklar": [
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "NÖTR",
+        "gerekce": "Altyapı harcamaları yüksek, gelecekteki getiri belirsizliği nedeniyle kurumsal akış kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon",
+        "yon": "NÖTR",
+        "gerekce": "Yoğun altyapı yatırımları sürüyor; maliyetlerin kârlılığa dönüşü izlenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GOOGL",
+        "isim": "Alphabet",
+        "yon": "NÖTR",
+        "gerekce": "Yatırım harcamaları artışta, net akış için seans içi likidite hareketleri beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "META",
+        "isim": "Meta",
+        "yon": "NÖTR",
+        "gerekce": "Yüksek harcama döngüsü içinde, kurumsal pozisyonlanma için net sinyal bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle",
+        "yon": "NÖTR",
+        "gerekce": "Altyapı maliyetleri ROI beklentileriyle dengelenmeye çalışılıyor, net yön yok.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Dev teknoloji şirketlerinin devasa altyapı harcamaları, kârlılık belirsizliği yarattığı için kurumsal tarafta temkinli ve nötr bir duruşa yol açmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2126317971454783697",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: En InvestingPro comparo dos métricas: - FCF: flujo de caja libre. - CAPEX: inversiones de capital. Cuando los ingresos aumentan, pero las inversiones crecen todavía más rápido y la caja se deteriora, surge una pregunta: ¿Cuánto cuesta realmente conseguir ese crecimiento?",
+    "images": [
+      "https://pbs.twimg.com/media/HYIy7KrXMAAiTMQ.png"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254111+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel genel şirket finansal metrikleri (FCF ve CAPEX) üzerine analiz içermektedir, CTA panosu veya belirli bir vadeli işlem varlığı bulunmamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2127423213210608119",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Esta noche a las 23:59 (hora de Madrid) termina la promo de Black Friday. Hasta entonces, podéis suscribiros a mi newsletter por 70 € al año (antes 80 €). Cada día comparto los niveles que vigilo en el SPX, QQQ, RUT y las grandes tecnológicas. Os explico qué está descontando el mercado de opciones y cómo pueden influir en la sesión los flujos de los CTA y de los fondos de control de volatilidad. ¡Gracias a todos los que os habéis suscrito estos días! Si estabais pensando en uniros, hoy podéis hacerlo por menos de 6 € al mes con la suscripción anual. 👉 Suscríbete aquí antes de las 23:59 👇 https://open.substack.com/pub/jjmontoya",
+    "images": [
+      "https://pbs.twimg.com/media/HYYgEwcX0AAoHbM.jpg",
+      "https://pbs.twimg.com/media/HYW5btqWEAAmPYi.jpg",
+      "https://pbs.twimg.com/media/HYW5pmQWEAArdE5.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254129+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.360 seviyesinde, Volatility Trigger (7.350) ve 200 günlük hareketli ortalamanın üzerine çıkarak yukarı yönlü hareketini sürdürüyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ (Nasdaq 100)",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji odaklı büyük şirketlerin ve endeksin güçlü piyasa dinamikleriyle yukarı yönlü akışı destekleniyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "NÖTR",
+        "gerekce": "Küçük ölçekli şirketler bülten takibinde yer alsa da net kurumsal akış yönü için seans açılışı ve likidite testleri beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX Volatility Trigger (7.350) seviyesini aşarak yukarı yönlü güçlü bir duruş sergiliyor. Kurumsal akışlar ve opsiyon dinamikleri boğa piyasasını destekliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2127335765092803055",
+    "username": "JuanJesusMontoy",
+    "text": "El pasado miércoles 25 de noviembre estuve con Antonio Velasco y el equipo de @devilinvest en su comunidad privada, el Club C.E.O. Compartí con ellos una sesión completa sobre flujos institucionales: cómo mueven el mercado los dealers, qué es la gamma en la práctica y por qué entender esos flujos puede cambiar completamente tu forma de gestionar operaciones con opciones. Cubrimos seis ideas concretas: 1. Los dealers no especulan — gestionan inventario de riesgo 2. Gamma positiva: actúa como amortiguador del mercado 3. Gamma negativa: lo acelera 4. Call Wall y Put Wall: qué son y cómo interpretarlos 5. El efecto pin cerca de vencimientos 6. El riesgo siempre por delante de la rentabilidad Una frase que resumió bien el espíritu de la sesión: «Todas las cuentas que caen es por tema de apalancamiento.» Antonio me ha cedido 7 días de acceso gratuito al Club C.E.O. para los lectores de esta newsletter. Dentro encontrarás el seminario completo y todos los que han impartido a lo largo del año: coberturas con SPX y VIX, gestión de cartera, estrategia y mucho más. Accede aquí → http://formacion.devilinvestors.com Hasta pronto, JJ Montoya",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124965157604646912/jKDA4PLz?format=png&name=800x419",
+      "https://pbs.twimg.com/amplify_video_thumb/2126190446938378240/img/A0zw2FcJpGNYFcph.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254161+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Metinde opsiyon ve risk yönetimi ele alınmış, net akış verisi olmadığından yön nötr.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "NÖTR",
+        "gerekce": "Gamma ve koruma amaçlı bahsedilmiş, net akış verisi bulunmuyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel, kurumsal dealer akışları, gamma yönetimi ve opsiyon stratejilerine odaklanmaktadır. Belirli bir net akış yönü belirtilmemiştir.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2127313015842152464",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Black Friday | Mi newsletter por 70 € al año (antes 80 €) HOY, 30 de noviembre, termina la oferta. Estoy muy contento con la acogida que está teniendo. ¡Gracias a todos los que os habéis suscrito estos días! Cada día comparto los niveles clave del SPX, QQQ, RUT y las grandes tecnológicas. Analizo resultados empresariales, opciones y volatilidad, y explico cómo pueden influir en el mercado los flujos de los CTA y de los fondos de control de volatilidad. También recojo las lecturas más relevantes de Goldman Sachs y de McElligott (Nomura). Todo esto por menos de 6 € al mes con la suscripción anual 😅. En enero es posible que subamos los precios. 👉 Suscríbete por 70 € al año hasta mañana, 30 de noviembre. 🧠 MORNING NOTE 30 DE NOVIEMBRE – SPX: supera el Volatility Trigger y la media de 200 sesiones, pero la volatilidad implícita vuelve a aumentar. https://jjmontoya.substack.com/p/morning-note-30-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX avanza un 0,85%, hasta los 7.360 puntos, superando las dos referencias que destacábamos en la newsletter semanal: Volatility Trigger: 7.350. Media móvil de 200 sesiones: 7.354. Comenzamos a observar el escenario constructivo que venimos comentando durante las últimas sesiones. Sin embargo, todavía necesitamos confirmar que el índice consigue consolidarse por encima de esta zona. En el mercado de opciones 0DTE, las principales referencias para hoy son: Primera resistencia: 7.360. Segunda resistencia: 7.400. Soporte intradía: 7.300. El comportamiento de la volatilidad presenta una divergencia interesante. Mientras el VIX permanece prácticamente sin cambios, las volatilidades implícitas a strikes fijos aumentan con fuerza, especialmente en los vencimientos más próximos. Este encarecimiento podría estar relacionado con la demanda de cobertura ante los dos principales catalizadores de la semana: la comparecencia de Jensen Huang el jueves y el informe de empleo estadounidense (NFP) del viernes. Por otra parte, el perfil de gamma sigue siendo especialmente interesante. A medida que el SPX avanza por encima de 7.350, la exposición gamma de los dealers se vuelve más negativa en determinados tramos, mientras que la curva comienza a aplanarse cerca de 7.600. Además, las grandes posiciones cortas de puts en el strike 7.250 con vencimiento el 31 de diciembre continúan siendo relevantes. Si el índice sigue recuperándose, los dealers podrían necesitar recomprar parte de los futuros que mantienen vendidos como cobertura. Desde los 7.360 puntos actuales, las opciones descuentan un movimiento implícito para hoy de ±88 puntos (±1,20%), equivalente a un rango orientativo de 7.272–7.448 puntos. 👉 Mi lectura: superar la media de 200 sesiones y el Volatility Trigger es una señal constructiva, pero el aumento de las volatilidades implícitas de corto plazo invita a mantener la prudencia. Si el SPX consigue consolidarse por encima de 7.350–7.354 y posteriormente supera 7.400, podríamos observar una nueva fase de aceleración alcista.",
+    "images": [
+      "https://pbs.twimg.com/media/HYW5btqWEAAmPYi.jpg",
+      "https://pbs.twimg.com/media/HYW5pmQWEAArdE5.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254178+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX, Volatility Trigger (7.350) ve 200 günlük hareketli ortalamanın (7.354) üzerine çıkarak 7.360 seviyesine ulaştı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust (Nasdaq 100)",
+        "yon": "YUKARI",
+        "gerekce": "Büyük teknoloji ve endeks sepetinin bir parçası olarak genel piyasa yapıcı hareketinden pozitif etkileniyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "YUKARI",
+        "gerekce": "Bülten takibindeki ana endeksler arasında yer alarak geniş piyasa katılımlı yukarı yönlü hareketi destekliyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX, 7.350 Volatility Trigger ve 200 günlük ortalamasını kırarak yukarı yönlü yapıcı bir görünüm sergilemektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2127475017017348444",
+    "username": "misterpuertas",
+    "text": "¿REBOTE en Wall Street? Las CLAVES que DEBEMOS VIGILAR https://x.com/i/broadcasts/2YRljERZPPmJAJ",
+    "images": [
+      "https://pbs.twimg.com/card_img/2127475018418343936/g5GlRk47?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254190+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Wall Street tepki potansiyeli inceleniyor, kurumsal akış ve seans açılışı beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street'teki olası tepki hareketleri inceleniyor; kurumsal para akışı ve seans açılışlarındaki likidite durumu takip edilmeli.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2127356263310717399",
+    "username": "misterpuertas",
+    "text": "Una caída del 48% desde el máximo de junio parece haber sido suficiente. Corea se está preparando para activar su fondo de estabilización del mercado de valores, flexibilizar las restricciones a la recompra de acciones e incrementar el control sobre las ventas en corto.",
+    "images": [
+      "https://pbs.twimg.com/media/HYXjP1XXUAA9Gut.png"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254206+00:00",
+    "varliklar": [
+      {
+        "sembol": "KOSPI",
+        "isim": "Korea Composite Stock Price Index",
+        "yon": "YUKARI",
+        "gerekce": "%48'lik sert düşüş sonrası Kore'nin piyasa istikrar fonu ve açığa satış önlemleri dip tuzağı oluşturuyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Kore hisse senedi piyasası (KOSPI) tarihi %48'lik düşüş sonrası devlet müdahaleleriyle dip sinyali veriyor; kurumsal alım fırsatı doğuyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2127348249451176420",
+    "username": "misterpuertas",
+    "text": "El Nasdaq había perdido 8 billones de dólares de valor en las 30 sesiones anteriores a la semana pasada; en la era pre-Covid, apenas había sufrido una caída de 1 billón de dólares...",
+    "images": [
+      "https://pbs.twimg.com/media/HYXb9W2W0AEn228.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254219+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "gerekce": "30 seansta 8 trilyon dolarlık devasa düşüş, aşırı satış ve dip tuzağı ihtimali yaratıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nasdaq 30 seansta 8 trilyon dolar değer kaybetti; aşırı düşüş sonrası likidite ve seans açılışları takip edilmeli.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2127347077063626889",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/73EVzIHVrsKVmHH70bJ7SS?si=Xh39qdyKS_OsMzJ6Zu7LOw&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T01:15:57.254229+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İlgili tweet metninde herhangi bir finansal varlık, tablo veya CTA verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2127500536177922514",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Estos son los 13 FONDOS GLOBALES MÁS RENTABLES DE 2026 según la Liga de El Economista ✅ Tras las caídas de la Tecnología de las últimas semanas, el Pictet Security es el único fondo Growth que resiste en medio de una lista repleta de fondos sobre todo Value pero también de Dividendos y Blend",
+    "images": [
+      "https://pbs.twimg.com/media/HYZmdpuWcAA6wxL.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254238+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel küresel fon sıralamalarını içermekte olup, CTA panosu kurallarına göre doğrudan vadeli işlem veya kurumsal net akış verisi barındırmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2127533367281516743",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 👉 Video YouTube - Los Gobiernos al rescate de los mercados en este mes de noviembre. - Vuelco electoral en España y desafios económicos por delante. - Ante niveles clave en Wall Street que de momento, no han sido rotos. https://youtu.be/kgfw8VgnbO0",
+    "images": [
+      "https://pbs.twimg.com/media/HYaEHhfXsAA_5iK.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254248+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Wall Street kritik seviyelerde, kurumsal akış belirsiz ve kırılım bekleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street kritik seviyelerde yön arıyor. Wayne Enterprise kurallarına göre net kurumsal akış oluşana kadar işlem açılmamalıdır.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2127762008791548340",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 1 DE DICIEMBRE – SPX: supera los 7.350, el VIX cae por debajo de 21 y el Gamma Flip desciende hasta 7.500. https://jjmontoya.substack.com/p/morning-note-1-de-diciembre-spx-supera?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX avanza un 0,37%, hasta los 7.371 puntos, recuperando el Volatility Trigger de 7.350, mientras que el VIX retrocede un 4,22% y cotiza por debajo de los 21 puntos. El movimiento prolonga la recuperación de ayer, cuando el mercado terminó la sesión con una nueva compresión de volatilidad: SPX: 7.345 puntos (+0,7%). VIX: cerca de 22 puntos (−8%). VVIX: 101 puntos (−6%). Sin embargo, seguimos observando una divergencia especialmente interesante en la estructura temporal de volatilidad implícita. Las volatilidades a strikes fijos aumentan en los vencimientos de esta semana, mientras que descienden en los vencimientos posteriores. Este comportamiento podría estar relacionado con la demanda de cobertura ante las dos principales citas de esta semana: la comparecencia de Jensen Huang del jueves y el informe de empleo estadounidense (NFP) del viernes. Por otra parte, el mapa de gamma presenta dos novedades importantes: La Put Wall sube desde 7.250 hasta 7.300. El Gamma Flip desciende desde 7.600 hasta 7.500. En las opciones 0DTE encontramos un put spread en la zona de 7.340–7.350, cuyo strike superior coincide exactamente con el Volatility Trigger. Esta será la primera referencia de soporte que vigilaré durante la sesión. Desde los 7.371 puntos actuales, las opciones descuentan un movimiento implícito de ±50 puntos (±0,68%), equivalente a un rango orientativo de 7.321–7.421 puntos. 👉 Mi lectura: el escenario continúa mejorando. El VIX cotiza por debajo de 21, la volatilidad de los vencimientos posteriores a esta semana sigue comprimiéndose y el Gamma Flip se acerca al precio actual. Sin embargo, la prima de volatilidad asociada a los acontecimientos de esta semana invita a mantener cierta prudencia. Mientras el SPX consiga mantenerse por encima de 7.340–7.350, considero que la estructura del rebote sigue siendo constructiva.",
+    "images": [
+      "https://pbs.twimg.com/media/HYdS1-zWoAAQ0SZ.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254276+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.371 seviyesinde, Volatility Trigger (7.350) üzerinde tutunarak yükseliş momentumunu koruyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX %4,22 düşüşle 21 puanın altına geriledi, volatilite baskılanıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Jensen Huang'ın perşembe günkü konuşması öncesi kurumsal beklentiler ve talep canlı.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX, 7.350 Volatility Trigger seviyesinin üzerinde güç toplarken VIX 21 altına geriledi. Kurumsal akış ve opsiyon dinamikleri yukarı yönlü hareketin devamını destekliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2127768430686478624",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Te dijimos que el martes había sorpresa. Aquí está 👇 Abrimos nueva edición del Curso de Opciones Financieras: De entender las opciones a operarlas con método.",
+    "images": [
+      "https://pbs.twimg.com/media/HYXw7jhWIAAQW8N.jpg"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254288+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel finansal varlık içermeyen bir eğitim duyurusudur.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2127678662572965920",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Apertura en video Llevamos mucho tiempo teniendo claro creo yo, que la liquidez es absolutamente clave en la bolsa. Y este factor no está nada bien, por lo que hay que ver gráficos históricos, ya que a estos niveles la bolsa no lo suele hacer bien. Vemos también como el SP500 se ha frenado justo a la altura de la media de 200. Ese nivel es clave. Damos un repaso a una señal interesante que avisa en las burbujas de pinchazo. Ayer se vio mucha rotación de consumo a tecnología, pero tampoco nada del otro mundo. Después de los últimos sustos los grandes gestores es posible que no tengan ganas de meterse en líos y jugarse el bonus. El crédito sigue dando problemas. Hoy tenemos datos macro importante. Análisis a fondo de situación de mercado. https://youtu.be/0OqncSYtEs8",
+    "images": [
+      "https://pbs.twimg.com/card_img/2127678599352238081/wSIyQh9S?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T01:15:57.254299+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "SP500 200 günlük hareketli ortalamada takıldı. Likidite sorunları ve kredi baskısı nedeniyle büyük yöneticiler temkinli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Likidite sorunları ve zayıf kredi piyasaları gölgesinde SP500 200 günlük ortalamada takıldı; yöneticiler riskten kaçınıyor.",
+    "confidence": 0.75
+  }
+]
