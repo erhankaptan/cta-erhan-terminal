@@ -1,0 +1,357 @@
+[
+  {
+    "tweet_id": "2120940031099728024",
+    "username": "wayneterprises",
+    "text": "what keeps me from buying into the $NVDA dip is that Nvidia's moat was Jensen",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942190+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Jensen endişesiyle kurumsal akış kararsız, dip için likidite temizliği beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde $NVDA varlığı tespit edilmiştir. Liderlik endişeleri nedeniyle kurumsal akış nötr seyretmekte olup, işleme girmek için seans açılışı ve likidite temizliği beklenmelidir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2121008533026038166",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia cae un 38% desde máximos del 6 de octubre y su CEO dimite. - Los rendimientos de los bonos se disparan y vuelven a lastrar a las acciones. - El oro en minimos desde octubre de 2025. https://youtu.be/Jc84WAY6Csk",
+    "images": [
+      "https://pbs.twimg.com/media/HW9Vpa9XYAAY6nH.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942239+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "%38 düşüş ve CEO istifası haberiyle tepe tuzağı oluştu; kurumsal çıkış baskısı yüksek.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "AŞAĞI",
+        "gerekce": "Ekim 2025 dip seviyelerine gerileme, net akış zayıf ve düşüş trendi baskın.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nvidia'daki sert düşüş ve tahvil faizlerinin baskısıyla piyasada riskten kaçış ve aşağı yönlü akış hakim.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2121002034212270538",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra a la baja de forma generalizada: S&P 500 -0,35%, Nasdaq 100 -0,30%, Dow Jones -0,36% y Russell 2000 -1,66%. Nvidia fue el gran lastre de la sesión. Vuelve a cotizar en su nivel más bajo desde julio de 2025, acumulando una caída de alrededor del 35% desde máximos. Además, NVDA volvió a situarse por debajo de los 4 billones de dólares de capitalización bursátil. Al cierre, todos los índices terminaron en rojo, aunque el más débil no fue el Nasdaq 100, sino el Russell 2000, debido al salto de los rendimientos de los bonos. El rebote permitió que el S&P 500 volviera a superar los 7.600 puntos durante la sesión, aunque finalmente cerró por debajo de ese nivel. El dinero se movió dentro del sector de la inteligencia artificial. La caída de Nvidia fue aprovechada por Broadcom (AVGO) y AMD. Por su parte, las neoclouds fueron las compañías de IA más castigadas de la sesión. Los mercados crediticios no se vieron afectados por la volatilidad de hoy, con los diferenciales de crédito de grado de inversión estrechándose, al igual que los de las grandes empresas tecnológicas. Los diferenciales de los CDS vinculados a centros de datos también se redujeron. Las expectativas de subidas de tipos de interés aumentaron una vez más, con un 15% de probabilidad de una subida de 50 puntos básicos en diciembre y un 75% de probabilidad de otra subida en enero. Los rendimientos de los bonos se dispararon durante la sesión. La rentabilidad del bono a 10 años volvió a superar el 5,10%. Los rendimientos reales también subieron, con la rentabilidad de los TIPS a 10 años registrando un fuerte aumento, camino de su quinta subida diaria consecutiva y acumulando un alza de 90 puntos básicos en lo que va de año. Todo ello impulsó aún más al dólar estadounidense, lo que golpeó tanto al oro como a la plata. Bitcoin también cayó hasta mínimos no vistos desde agosto. Por último, el precio del petróleo repuntó tras los comentarios de Trump sobre Irán, con el WTI cerrando en los 76 dólares por barril.",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942283+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street genelinde düşüş; S&P 500 %0.35 gerileyerek 7.600 puanın altında kapattı.",
+        "skor": 0.35
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknoloji öncülüğündeki satışlarla Nasdaq 100 %0.30 değer kaybetti.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "Endeks genelindeki aşağı yönlü kapanışla Dow Jones %0.36 düştü.",
+        "skor": 0.38
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Tahvil faizlerindeki sıçrama nedeniyle seansın en zayıf halkası %1.66 düşüşle Russell 2000 oldu.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Zirveden %35 düşüş ve piyasa değerinin 4 trilyon doların altına gerilemesiyle baskı altında.",
+        "skor": 0.25
+      },
+      {
+        "sembol": "AVGO",
+        "isim": "Broadcom",
+        "yon": "YUKARI",
+        "gerekce": "Nvidia'daki düşüşün yarattığı sermaye kayması ve AI sektörü içi yönelimden olumlu etkilendi.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "AMD",
+        "isim": "Advanced Micro Devices",
+        "yon": "YUKARI",
+        "gerekce": "Nvidia hisselerindeki satışların Broadcom ile birlikte fırsat olarak değerlendirildiği akış.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street genelinde artan tahvil faizleri ve Nvidia öncülüğündeki teknoloji satışlarıyla endeksler günü kırmızıda tamamlarken, yapay zeka içerisindeki sermaye Broadcom ve AMD'ye yöneldi.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120975999567376849",
+    "username": "misterpuertas",
+    "text": "Hoy la Diputación Permanente del Congreso ha aprobado la nueva cuenta de ahorro e inversión Financia Europa en España. ¿Qué es y cómo se puede utilizar? Podcast con el asesor @rtomasbolsa https://youtu.be/A5OFdK8vyas?is=Yeh4N1yZL2UyKSKI",
+    "images": [
+      "https://pbs.twimg.com/media/HW84bgtWwAABPay.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942303+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel, İspanya'da onaylanan Financia Europa tasarruf ve yatırım hesabını konu almaktadır. Herhangi bir CTA tablosu veya spesifik finansal varlık verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2120946758683369764",
+    "username": "misterpuertas",
+    "text": "Las diez principales acciones del S&P 500 representaban el 40,8% del índice en su máximo de octubre, frente al 38,7% actual. Las siete empresas más importantes se han mantenido prácticamente estables durante el último año, incluso cuando algunas de ellas han experimentado grandes variaciones.",
+    "images": [
+      "https://pbs.twimg.com/media/HW8d1iOWQAAzIJO.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942324+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Piyasa konsantrasyonu yüksek seyretse de net akış nötr bölgede, seans açılışı ve likidite temizliği beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "S&P 500 endeksindeki büyük hisselerin konsantrasyonu tarihsel zirvelere yakın seyrediyor; kurumsal akışlar kararsız.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2121049997462638857",
+    "username": "wayneterprises",
+    "text": "if you think it's too late, just remember Jensen Huang started Nvidia 2 at 63 years old",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942341+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Jensen Huang referansıyla uzun vadeli kurumsal büyüme potansiyeli ve güçlü momentum.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet metninde doğrudan Nvidia (NVDA) vurgusu yapılmaktadır. Kurumsal akış ve vizyon odaklı yaklaşım pozitif momentumu desteklemektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2121027247129997617",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Informe completo: https://www.themarketseye.com/p/nvidia-se-desploma-oportunidad-o-riesgo",
+    "images": [
+      "https://pbs.twimg.com/card_img/2121027289429561344/6Sd1i8wz?format=png&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942358+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Tweet, Nvidia'daki düşüşün fırsat mı risk mi olduğunu sorguluyor. Kurumsal akış için veri beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Nvidia (NVDA) hissesindeki sert düşüşün risk ve fırsat boyutu ele alınmaktadır. Kurumsal akış teyidi için seans açılışı beklenmelidir.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2121171383816249573",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 13 DE NOVIEMBRE – SPX: repunta la volatilidad antes del PPI y los 7.600 vuelven a ser decisivos. https://jjmontoya.substack.com/p/morning-note-13-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.593 puntos (−0,35%), después de perder el impulso del rebote inicial y terminar la sesión en negativo. El Nasdaq 100 retrocedió un 0,30%, hasta 28.289 puntos, alejándose 91 puntos básicos de su máximo intradía, una señal de que los compradores volvieron a perder fuerza conforme avanzaba la jornada. La subida de las rentabilidades de los bonos del Tesoro y la incertidumbre relacionada con la dirección de Nvidia pesaron sobre el mercado. La volatilidad volvió a repuntar: - VIX: 18,85 (+7,8%). - VVIX: 98,13 (+8,5%). Volatilidad implícita a strikes fijos: subida en toda la curva de vencimientos, especialmente intensa en las opciones que vencen hoy, 13 de noviembre. Este último detalle merece especial atención. El mercado está pagando primas más elevadas por las opciones, especialmente por aquellas que incorporan la publicación del índice de precios de producción estadounidense (PPI). Esta mañana, la situación presenta cierta estabilización. El SPX se sitúa alrededor de 7.590 puntos, prácticamente sin cambios respecto al cierre anterior, mientras el VIX retrocede hacia 18,55. Sin embargo, seguimos en un régimen de gamma negativa, donde los ajustes de cobertura de los dealers pueden amplificar los movimientos tanto al alza como a la baja. Los niveles más importantes para hoy son: - 7.600: Volatility Trigger y primera resistencia. - 7.650: Gamma Flip y siguiente referencia estructural. - 7.700: resistencia superior. - 7.500: Put Wall y principal soporte estructural. Las opciones descuentan un movimiento implícito de ±0,66% (±50 puntos), equivalente a un rango orientativo de 7.540–7.640 puntos, desde la referencia actual de 7.590. 👉 Mi lectura: el repunte de las volatilidades a strikes fijos invita a mantener la cautela. Sin embargo, si el PPI se resuelve sin sorpresas importantes, podríamos observar una nueva compresión de volatilidad que favorezca al mercado. La primera prueba será recuperar 7.600; la confirmación estructural más importante llegaría por encima de 7.650.",
+    "images": [
+      "https://pbs.twimg.com/media/HW_pyXyXoAAfCIH.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942395+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Negatif momentum ve negatif gamma rejimi nedeniyle baskı altında, volatilite yüksek.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Alıcı gücünün azalması ve gerileme sinyalleri ile zayıf seyir izliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "PPI verisi öncesi belirsizlik ve artan opsiyon primleriyle yükselişte.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Yön belirsizliği piyasayı baskılıyor, net akış beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "PPI verisi öncesi artan volatilite (VIX) ve negatif gamma rejimi endekslerde baskı yaratmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2121158030460850482",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Mientras el mercado está pendiente de los amoríos de Huang, creo que es bastante más importante que nos fij…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2121154834871070720/Rc4C6UPS?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942416+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Tweet, Huang odaklı gündemin ötesinde kurumsal akış verisinin incelenmesi gerektiğini belirtiyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Huang ve piyasa odak noktası eleştirilmekte olup, kurumsal para akışı için net bir yön sinyali bulunmamaktadır.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2121142147017843105",
+    "username": "JuanJesusMontoy",
+    "text": "Hay Hay …… 😬🤨😎",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942432+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, veri tablosu veya CTA göstergesi bulunmamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2121124218133725538",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: BREAKING: Multiple sources in the US intelligence community say that the intelligence collected on Alice Huang, the suspected spy targeting Jensen Huang, does not prove she was acting as a spy for China, per CNN. Some officials at the Office of the Director of National Intelligence have said the characterization of Alice Huang as a Chinese spy is \"not entirely accurate and over-torqued.\" Officials at the CIA also are \"not yet convinced\" that the intelligence collection on Alice Huang so far, including intercepted communications, proves she was knowingly funneling information back to Beijing. The FBI has reportedly been investigating this affair for at least a year. We maintain our view that Jensen Huang and Nvidia prematurely parted ways. A complete investigation is necessary.",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942450+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "NÖTR",
+        "gerekce": "Jeopolitik ve casusluk iddialarıyla ilgili haber akışı belirsizlik yaratıyor, net flow verisi beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Jensen Huang ve Nvidia ($NVDA) ile ilgili istihbarat iddiaları yer almaktadır. Kurumsal net akış verisi ve seans açılışı netleşene kadar piyasa NÖTR izlenmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2121241797296845244",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2119832354743263232/2YeJ0O8E?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942465+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2121234648009232396",
+    "username": "misterpuertas",
+    "text": "En linea con lo esperado el IPP, incluso el general por debajo: - IPP mensual: +0,3% (esperado: +0,4%). - IPP interanual: +6,5% (esperado: +6,6%). - IPP subyacente mensual: +0,3% (esperado: +0,3%). - IPP subyacente interanual: +5,0% (esperado: +5,0%).",
+    "images": [],
+    "analyzed_at": "2026-12-10T23:01:03.942479+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde ÜFE (IPP) verileri paylaşılmış olup, Wayne Enterprise CTA panosu veya herhangi bir spesifik vadeli işlem varlığı yer almamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2121202200525324798",
+    "username": "misterpuertas",
+    "text": "El gasto en intereses de la deuda pública estadounidense alcanzó un récord histórico de 1,4 billones de dólares en los últimos 12 meses. Esta cifra equivale al 28,2% de todos los ingresos del Gobierno de EEUU, también un máximo histórico.",
+    "images": [
+      "https://pbs.twimg.com/media/HXAGKFGXQAEqo2_.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942498+00:00",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "ABD borç faizlerinin rekor kırması ve gelirlerin %28.2'sine ulaşması güvenli liman olan altını tetikler.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "DX",
+        "isim": "US Dollar Index",
+        "yon": "AŞAĞI",
+        "gerekce": "ABD'nin borç yükünün artması ve faiz giderlerinin rekor kırması uzun vadede dolar üzerinde baskı yaratır.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD borç faiz giderlerinin ve gelir oranının rekor seviyeye ulaşması, mali sürdürülebilirlik endişelerini artırarak altın lehine güçlü bir zemin oluşturmaktadır.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2121195693498859639",
+    "username": "misterpuertas",
+    "text": "Los ingresos del Gobierno de EEUU cayeron un 8,8% interanual en octubre, hasta los 369.000 millones de dólares, mientras que el gasto aumentó un 12%, hasta los 773.000 millones. El crecimiento de los ingresos acumulados en 12 meses se ha desacelerado hasta apenas el 1,1%, frente a las tasas de dos dígitos registradas tras la pandemia. Mientras tanto, el gasto medio de los últimos seis meses alcanza los 649.000 millones, su nivel más alto fuera del periodo de la COVID. La brecha entre ingresos y gastos sigue ampliándose: la recaudación lleva prácticamente estancada cinco años, mientras el gasto público se acerca a los máximos históricos de la pandemia. Vía ZH",
+    "images": [
+      "https://pbs.twimg.com/media/HXAAPWqXsAAckIY.jpg"
+    ],
+    "analyzed_at": "2026-12-10T23:01:03.942518+00:00",
+    "varliklar": [
+      {
+        "sembol": "DX",
+        "isim": "US Dollar Index",
+        "yon": "AŞAĞI",
+        "gerekce": "ABD harcamalarının artması ve gelirlerin düşmesi bütçe açığını büyüterek dolarda zayıflama yaratır.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "ABD mali dengesinin bozulması ve borç tavanı endişeleri güvenli liman altına yönelimi tetikler.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD gelirlerindeki düşüş ve harcama artışı bütçe açığını derinleştiriyor; bu makro görünüm dolar üzerinde baskı kurarken altına yarar.",
+    "confidence": 0.78
+  }
+]
