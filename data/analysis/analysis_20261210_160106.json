@@ -1,0 +1,387 @@
+[
+  {
+    "tweet_id": "2123526475714580939",
+    "username": "misterpuertas",
+    "text": "Desde el momento en que Anthropic ha salido a cotizar (11:48ET) el NASDAQ100 ha perdido un 3% al cierre:",
+    "images": [
+      "https://pbs.twimg.com/media/HXhH5wbWMAAxxae.png"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646303+00:00",
+    "varliklar": [
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Anthropic halka arzı sonrası %3'lük sert düşüş yaşandı, net akış ve fiyat hareketi zayıf.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Anthropic'in piyasaya çıkışıyla birlikte NASDAQ100/QQQ tarafında güçlü bir satış baskısı görülmüştür.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123085985688732056",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Cierre en video Vemos algunas cosas que pasaron en el 2000 y que se parecen muchísimo a lo que está pasando ahora. Por ejemplo, cuando a pesar de que la burbuja se había ya pinchado, nadie era consciente, los semis se seguían vendiendo durante muchos meses más y la FED subía tipos sin parar. El vender muchos semis, incluso el decir no puedo atender la demanda que tengo, no significó nada, en tan solo 6 meses sobraban por todos lados...Por otro lado Nvidia ha perdido todo lo que ganó tras sus resultados e incluso ha pasado negativo, apagando por completo el conato de rebote que tenían esta mañana los índices americanos. Análisis a fondo de situación de mercado y de toda la actualidad financiera del día. https://youtu.be/rhEKSAS80mM",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123085985831432193/gw1IU_Jt?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646344+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "isim_orijinal": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Kazançlarını verip negatife döndü, endekslerdeki tepkiyi sildi.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "2000 balonu benzetmesi ve Nvidia'nın kazançlarını geri vererek negatife dönmesi Amerikan endekslerinde baskı yaratmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122728307795841431",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Cierre en video Justo cuando los mercados se estaban poniendo muy nerviosos y el miedo empezaba a asomar, con soportes muy peligrosos que empezaban a ser atacados, ha aparecido de forma providencial Huang, que ha dicho como en aquella canción: Si tú me dices ven lo dejo todo. Vamos que si la compañía le dice que vuelva él estaría encantado en hacerlo. Y esto ha generado un rápido rebote, parece que para el mercado esa puede ser la solución a los miedos actuales. Como he dicho soportes muy peligrosos que repaso en el video detenidamente. Y esta noche los resultados de Nvidia en pleno culebrón en su dirección. https://youtu.be/R_txkStpGDs",
+    "images": [],
+    "analyzed_at": "2026-12-10T16:01:06.646364+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Huang'ın açıklamaları ve yaklaşan bilanço sonrası hızlı bir toparlanma ve dip tepkisi görülmektedir.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Piyasalardaki gerginlik ve tehlikeli destek testleri, Nvidia cephesinden gelen olumlu sinyaller ve beklentiyle hızlı bir toparlanma tetikledi.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122603155527434714",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Apertura en video Por pura matemática con la enorme ponderación que tienen los 7 magníficos, son ellos los que tienen que decidir si el SP500 se cae en serio o no. Y este grupo ha llegado a soportes clave que analizamos en detalle, o rebotan por aquí o las cosas se pueden complicar bastante. Análisis de las causas de las bajadas de ayer que vinieron con poco volumen, cosa rara en las caídas. Esta noche resultados de Nvidia con las opciones descontando que se va a producir un movimiento en cualquier dirección de casi el 8% en su cotización, tras la publicación. Siguen las dudas sobre lo que va a pasar con la ya difícil financiación de la IA, ahora que en Nvidia no parecen dispuestos a seguir con ese banco que parecía haber creado Huang financiando a todo el mundo. Análisis a fondo de situación de mercado y de actualidad financiera en apertura. https://youtu.be/Y0yDQgA_DwM",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122603155728785408/fA9DG4vT?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646383+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Muhteşem 7'li desteğe geldi; kurumsal net akış ve likidite teyidi için seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Bilanço öncesi opsiyonlar %8 hareket fiyatlıyor; fon akışı kararsız, stop hunt beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Piyasa kilit desteklerde ve bilanço aşamasında. 1w Net Flow verileri netleşmeden ve likidite temizliği (iğne) görülmeden agresif pozisyon alınmamalıdır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2121580630387360130",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Las 4 claves de la semana en video Desde luego que la posibilidad de que pudiéramos estar en el 2000, cuando la tecnología bajaba ya mucho, pero el resto del mercado aguantó varias meses dando la falsa sensación de que era algo puntual, está ahí y no se puede descartar. No lo sé. Lo más probable es que no sea el caso por varios factores que vamos a comentar y al menos a corto plazo, tengamos posibilidades de movimiento en cualquier dirección aunque sin dramas bajistas tampoco. Incluso no se puede descartar la no salida del lateral antes de finales de año. Pero hay que ser serios y estudiar todas las posibilidades. Vamos a repasar factores, como el de la liquidez y el técnico, de los que poca gente está hablando, además de las cuestiones de financiación y de los lios amorosos de Huang que también están ahí. Los bonos siguen siendo un gran problema. Goldman da con exactitud la rentabilidad del bono a 10 años a partir de la cual puede haber problemas. Hartnett por su lado nos da el nivel de rentabilidad del bono por debajo del cual asumiría riesgos. ¿Qué va a pasar ahora con el Banco Nvidia que creó Huang? ¿Van a seguir dando problemas las neoclouds? Lo que es un hecho es que se esta llegando a un techo de Capex y de beneficios y que las dudas sobre la IA han llegado para quedarse. El mercado no IA en cambio está muy tranquilo. Reflexiono sobre estos temas y muchos más. https://youtu.be/wk_vanyPLkg",
+    "images": [
+      "https://pbs.twimg.com/card_img/2121580551903559680/SfaZLgSn?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646401+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Capex ve kazanç tavanı tartışılıyor, yapay zeka şüpheleri artıyor, yön kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10 Year US Treasury Bond",
+        "yon": "AŞAĞI",
+        "gerekce": "Tahvil getirileri büyük bir sorun olmaya devam ediyor, Goldman risk seviyelerini işaretliyor.",
+        "skor": 0.3
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Piyasa kısa vadede yön arayışında ve yatay seyir ihtimali yüksek. Tahvil getirileri risk oluştururken, yapay zeka sektöründe Capex ve kazanç tavanı endişeleri temkinli duruşu zorunlu kılıyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2121283620652417307",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Crónica de cierre en video Explico en detalle las principales causas de la vuelta a la baja violenta que hemos visto hoy. Nos podemos centrar principalmente en dos causas muy poderosas que vemos a fondo. Aunque realmente sobre lo que tenemos que meditar es quelas dudas sobre la IA ya vienen de mucho tiempo y no se van a evaporar de repente. Es importante recordarlo cuando llegan los rebotes y los medios se vuelcan en decir que todo ha pasado. El PPI ha salido favorable pero no ha sido algo demasiado relevante. Las dudas sobre el tinglado que ha montado Huang con Nvidia convertido en una especie de banco van creciendo. Ojo con los soportes del bitcoin y del oro en gráficos semanales y con los del futuro del Mini Nasdaq en diario. Análisis a fondo de situación de mercado y de toda la actualidad financiera del día. https://youtu.be/oLHOhz2mSw0",
+    "images": [
+      "https://pbs.twimg.com/card_img/2121283620807548928/Gwzwgs8M?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646422+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka şüpheleri ve Huang'ın yapılandırması üzerine artan endişeler kurumsal satış baskısı yaratıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "NÖTR",
+        "gerekce": "Haftalık grafiklerde kritik destek seviyelerinde; kurumsal akış ve likidite temizliği beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "NÖTR",
+        "gerekce": "Haftalık grafiklerde kritik desteklerin test edildiği bölgede, likidite iğnesi takip edilmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Mini Nasdaq Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "Günlük grafiklerdeki destek seviyeleri şiddetli aşağı dönüşle baskı altında.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasada yapay zeka şüpheleri ve şiddetli aşağı yönlü hareketler baskın. Bitcoin, altın ve Nasdaq vadeli kontratlarında kritik destekler yakından izleniyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123555565368451548",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Anthropic sale a bolsa y desploma el mercado un 3% desde ese momento. - La economía empieza a dar señales de preocupación. - Wall Street listo para un rebote técnico... O un GRAN PROBLEMA. https://youtu.be/e_GVsq7l_no",
+    "images": [
+      "https://pbs.twimg.com/media/HXhiPXgXUAAYwXb.jpg"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646444+00:00",
+    "varliklar": [
+      {
+        "sembol": "QQQ",
+        "isim": "Nasdaq 100 ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Anthropic haberçıkışı sonrası %3 sert düşüş ve piyasada tepe tuzağı/kurumsal satış sinyali.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Anthropic arzı sonrası Wall Street ve Nasdaq (QQQ) %3 düşüşle baskı altında; kurumsal satış ve tepe tuzağı sinyalleri hakim.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123550868075385283",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra con grandes caídas: S&P 500 -2,02%, Nasdaq 100 -2,21%, Dow Jones -2,19% y Russell 2000 -2,18%. Pese al repunte inicial de los futuros, el mercado no logró mantener las ganancias. La salida a bolsa de Anthropic (ANT) se lo llevó todo por delante. Las acciones cerraron en mínimos de la sesión y el Nasdaq 100 cayó un 3% desde el debut bursátil de ANT. Fue un día agitado para las acciones vinculadas a la IA, que pasaron de subir un 4% al inicio de la jornada a caer un 2%, terminando con un rendimiento inferior al del S&P 500 excluyendo las compañías de IA. Pero, bueno, prácticamente todo cayó: los 11 sectores del S&P 500 registraron pérdidas, con el sector sanitario y el de bienes de consumo básico encabezando los descensos. El VIX subió hasta cerca de 28 puntos y el VVIX superó los 125, mientras que la correlación implícita del S&P 500 a un mes se mantuvo en niveles elevados. Todo ello apunta a un entorno generalizado de reducción del riesgo, más que a ventas aisladas. El S&P 500 perdió el soporte de los 7.300 puntos y cotiza ampliamente por debajo de su media de 200 sesiones. Además, el índice perdió alrededor de 1,3 billones de dólares de capitalización bursátil durante la jornada. El mercado se encuentra ahora en terreno de gamma negativa, una situación que puede acelerar los movimientos de los precios en ambas direcciones. El resto de los mercados también registraron una elevada volatilidad, aunque no tan pronunciada como la de la renta variable. Los mercados de crédito se comportaron de forma caótica, con fuertes fluctuaciones en los diferenciales tanto de los bonos con grado de inversión como de los de alto rendimiento. Los diferenciales de crédito de los hiperescaladores y centros de datos terminaron prácticamente sin cambios, aunque lejos de sus mínimos de la sesión. Los bonos del Tesoro estadounidense también experimentaron una fuerte volatilidad, reflejando los movimientos de las bolsas. Sus rendimientos pasaron de subir alrededor de 4 puntos básicos a caer entre 2 y 3 puntos básicos durante la jornada, mientras los precios de los bonos repuntaban a medida que las acciones se desplomaban tras la salida a bolsa de ANT. La rentabilidad del bono estadounidense a 10 años volvió a acercarse al 5,00%. Por su parte, el dólar prolongó sus recientes ganancias, acumulando subidas en siete de las últimas ocho sesiones y alcanzando nuevos máximos de 18 meses frente a las principales divisas. El oro continuó su tendencia bajista, registrando su séptima caída en las últimas ocho sesiones y situándose por debajo de los 3.700 dólares por primera vez desde septiembre de 2025. Mientras tanto, Bitcoin experimentó fuertes fluctuaciones y volvió a caer hasta sus mínimos de julio. Todo ello en una jornada en la que los precios del petróleo registraron un ligero repunte, pese a la reunión trilateral entre Estados Unidos, China y Rusia.",
+    "images": [],
+    "analyzed_at": "2026-12-10T16:01:06.646470+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 %2.02 düşüşle 7.300 desteğini kaybetti ve 200 günlük ortalamanın altına geriledi, risk iştahı zayıf.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 %2.21 düştü; Anthropic halka arzı ve yapay zeka hisselerindeki satış baskısı derinleşti.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones Industrial Average",
+        "yon": "AŞAĞI",
+        "gerekce": "Dow Jones %2.19 düşüşle Wall Street'teki genel satış dalgasından negatif etkilendi.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Küçük ölçekli şirketleri temsil eden Russell 2000 %2.18 değer kaybetti.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "ANT",
+        "isim": "Anthropic",
+        "yon": "AŞAĞI",
+        "gerekce": "Yeni halka arz edilen Anthropic (ANT) hisseleri piyasada genel bir çöküşü tetikledi.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX 28 seviyesine yaklaşırken, VVIX 125'i aştı; piyasada volatilite ve riskten kaçış zirvede.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street genelinde Anthropic halka arzının tetiklediği sert satış dalgasıyla tüm endeksler düştü; VIX ve volatilite endeksleri yükselirken piyasa agresif bir risk azaltma (risk-off) modunda.",
+    "confidence": 0.95
+  },
+  {
+    "tweet_id": "2123711728970080531",
+    "username": "misterpuertas",
+    "text": "El sector tecnológico está extremadamente sobrevendido frente al sector sanitario en términos históricos, y creemos que tendrá un mejor comportamiento relativo durante las próximas 100 sesiones bursátiles. Vía DataTrek",
+    "images": [
+      "https://pbs.twimg.com/media/HXjwj5hXAAAIMOQ.png"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646490+00:00",
+    "varliklar": [
+      {
+        "sembol": "XLK",
+        "isim": "Technology Select Sector SPDR Fund",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji sektörü tarihi dip seviyelerde aşırı satımda; 100 seanslık görünümde güçlü toparlanma bekleniyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "XLV",
+        "isim": "Health Care Select Sector SPDR Fund",
+        "yon": "AŞAĞI",
+        "gerekce": "Sağlık sektörü karşısında teknoloji lehine aşırı sapma yaşandı, göreceli olarak zayıflama bekleniyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Teknoloji sektörü sağlık sektörüne kıyasla aşırı satımda olup, gelecek 100 işlem seansında teknoloji lehine güçlü bir rölativ performans beklenmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2123733214980137179",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646505+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, vadeli işlem kontratı veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme içermektedir.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2123732390216351964",
+    "username": "misterpuertas",
+    "text": "Las acciones individuales han registrado ventas netas en siete de las últimas ocho semanas, con una notable aceleración de la presión vendedora durante noviembre. Mientras tanto, los flujos de posiciones cortas en ETF se han vuelto cada vez más volátiles, lo que sugiere que los inversores están utilizando activamente estos instrumentos para cubrir riesgos y gestionar su exposición al mercado. Vía GS",
+    "images": [
+      "https://pbs.twimg.com/media/HXkDWjOWgAALRaN.png"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646520+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Global hisselerde net satış baskısı ve ETF short akışlarındaki artış düşüşü destekliyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Bireysel hisselerde son haftalarda yoğunlaşan net satışlar ve artan short ETF akışları aşağı yönlü baskının sürdüğünü gösteriyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123724361651704153",
+    "username": "misterpuertas",
+    "text": "BTIG destaca hasta qué punto se ha vuelto excepcional el comportamiento superior de Apple frente al mercado. El 17 de noviembre, Apple cerró apenas un 1,2% por debajo de sus máximos de 52 semanas, mientras que el S&P 500 cotizaba por debajo de su media móvil de 200 sesiones. En los últimos 20 años, esta combinación solo se ha producido en 14 sesiones bursátiles, concentradas en tres periodos: 2007, 2010 y 2011.",
+    "images": [
+      "https://pbs.twimg.com/media/HXj8DPmW0AAMTvA.jpg"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646536+00:00",
+    "varliklar": [
+      {
+        "sembol": "AAPL",
+        "isim": "Apple",
+        "yon": "YUKARI",
+        "gerekce": "AAPl 52 haftalık zirveye yakın güçlü duruş sergiliyor, kurumsal para akışı ve relatif güç pozitif.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "SPX 200 günlük hareketli ortalamanın altında zayıf seyir izliyor.",
+        "skor": 0.4
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Apple tarihi bir güç göstererek 52 haftalık zirvesine yakın seyrederken, S&P 500 200 DMA altında zayıflık gösteriyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2123702442403439010",
+    "username": "misterpuertas",
+    "text": "Las condiciones financieras se han endurecido 32 puntos básicos desde el 9 de noviembre. La renta variable y los bonos de larga duración están haciendo el trabajo de la Reserva Federal. Según Goldman Sachs, el índice de condiciones financieras nominales de Estados Unidos (FCI) se ha endurecido 31,9 puntos básicos, hasta situarse en 99,22, respecto al 9 de noviembre, impulsado por la caída de las bolsas y el aumento de la rentabilidad del Treasury a 10 años. Los dos principales factores detrás de este endurecimiento han sido la caída del S&P 500 (+15,4 puntos básicos) y el repunte de la rentabilidad del bono estadounidense a 10 años (+9,9 puntos básicos). Por su parte, los tipos de interés de la Fed no han contribuido en absoluto a este endurecimiento (0,0 puntos básicos).",
+    "images": [
+      "https://pbs.twimg.com/media/HXjoHdAWMAAkGUt.jpg"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646553+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Finansal koşulların sıkılaşmasında en büyük pay düşüş yönlü hareket eden borsalarda.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10-Year US Treasury",
+        "yon": "YUKARI",
+        "gerekce": "Tahvil faizlerindeki artış finansal koşulları daraltan temel etkenlerden.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Finansal koşullar 32 bps sıkılaştı; tahvil faizleri ve S&P 500 düşüşü Fed'in işini tek başına görüyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123698520049782913",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/58ShwZe5zsW6dlJ8nHHXqc?si=CGEVP4g8R2qiCs1DVF1V8A&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T16:01:06.646565+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, emtia veya CTA tablosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123738929509638154",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: La estacionalidad del Nasdaq 100 apunta a un último impulso alcista de cara a final de año. ¿Ocurrirá?",
+    "images": [
+      "https://pbs.twimg.com/media/HXkJTNIXoAAG0tX.jpg"
+    ],
+    "analyzed_at": "2026-12-10T16:01:06.646583+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Yıl sonuna doğru estacionalidad (mevsimsellik) son bir yükseliş dalgasına işaret ediyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nasdaq 100 mevsimsellik eğrileri, yılın son döneminde yukarı yönlü bir ivmelenme beklentisini desteklemektedir.",
+    "confidence": 0.75
+  }
+]
