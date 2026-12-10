@@ -33,13 +33,25 @@
     "language_original": "en",
     "language_display": "tr",
     "title_en": "CHFJPY H4 | Bearish reversal at Fib resistance",
-    "title_tr": "",
+    "title_tr": "CHFJPY H4 | Fibonacci direncinde düşüş yönlü dönüş",
     "content_en": "Title: CHFJPY H4 | Bearish reversal at Fib resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 189.94, a pullback resistance that aligns with the 50% Fibonacci retracement and the 61.8% Fibonacci projection. A reversal from this le...",
-    "content_tr": "",
+    "content_tr": "Başlık: CHFJPY H4 | Fibonacci direncinde düşüş yönlü dönüş. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, %50 Fibonacci geri çekilmesi ve %61.8 Fibonacci projeksiyonu ile uyumlu olan 189.94 seviyesindeki pivot geri çekilme direncine doğru yükseliyor. Bu seviyeden olası bir dönüş beklenmektedir.",
     "url": "https://www.tickmill.com/blog/chfjpy-h4-bearish-reversal-at-fib-resistance-10th-december-2026",
     "published_at": "Thu, 10 Dec 2026 12:14:00 +0000",
     "fetched_at": "2026-12-10T06:39:02.545129+00:00",
-    "translation_hash": ""
+    "translation_hash": "",
+    "yorum": "CHFJPY paritesi önemli bir Fibonacci direnç bölgesine yaklaşmaktadır. Bu bölgeden gelebilecek olası bir satış baskısı, paritede düşüş yönlü hareketleri tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USDJPY",
+        "isim": "Dolar/Japon Yeni",
+        "yon": "NÖTR",
+        "gerekce": "Japon Yeni çapraz kurlarındaki direnç testlerinden etkileniyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-10T07:59:59.444840+00:00"
   },
   {
     "id": "xagusd-h4-bullish-momentum-building-10th-december-2026",

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sp500-daily-action-areas-price-targets-101226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 10/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.10.2026",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 10/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P 500 günlük işlem bölgeleri ve fiyat hedefleri. Nakit US500 eşdeğer seviyeleri için ES1! (Z kontrat seviyeleri) alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa ayı bölgesi 7075/7100. Aylık OPEX direnci 7593, destek 6929.",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-101226",
+    "published_at": "Thu, 10 Dec 2026 08:27:00 +0000",
+    "fetched_at": "2026-12-10T07:59:57.725409+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasa genelinde kritik aylık ve haftalık seviyeler test ediliyor. Boğa ve ayı bölgeleri arasındaki denge endeks üzerinde yön arayışını tetikleyebilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Kritik boğa-ayı bölgesi ve OPEX direnç seviyeleri arasında yatay seyir bekleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-10T08:00:03.726963+00:00"
+  }
+]
