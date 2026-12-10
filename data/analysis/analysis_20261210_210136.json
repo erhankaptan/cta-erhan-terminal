@@ -1,0 +1,447 @@
+[
+  {
+    "tweet_id": "2121969998960767178",
+    "username": "misterpuertas",
+    "text": "¿Está Anthropic asfixiando a Bitcoin? La esperada salida a bolsa de Anthropic se ha convertido en la última obsesión de Wall Street, con informes que indican una enorme demanda de participaciones. Algunos participantes del mercado sospechan que los inversores están vendiendo activos líquidos, incluido Bitcoin, para obtener liquidez para la operación. La comparación con SpaceX resulta particularmente interesante. Según cifras atribuidas a Matt Cole de Strive, Bitcoin cayó un 19% en los 50 días previos a la salida a bolsa de SpaceX y ha descendido un 18% similar durante el período comparable previo a la de Anthropic. ¿Coincidencia? Posiblemente. Pero la teoría está ganando adeptos. La ironía sería extraordinaria: los mineros de Bitcoin venden monedas para financiar la infraestructura de IA, mientras que los inversores podrían estar vendiendo Bitcoin para participar en la OPI de IA más prometedora. Quizás esto no sea solo una liquidación de criptomonedas. Quizás se trate de una enorme rotación de capital hacia la IA.",
+    "images": [],
+    "analyzed_at": "2026-12-10T21:01:36.760424+00:00",
+    "varliklar": [
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "isim_orijinal": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Anthropic ve SpaceX halka arzları nedeniyle likidite çıkışı ve %18-19'luk düşüş baskısı yaşanıyor.",
+        "skor": 0.3
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yatırımcıların yapay zeka halka arzlarına (Anthropic/SpaceX) katılmak için Bitcoin varlıklarını satarak sermaye rotasyonu yapması BTC üzerinde baskı yaratıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2121905096288010359",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/6TenUPd8oa4TMrD8O5t0cB?si=VHvH2-gBTYigPrBWhAy_KQ&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T21:01:36.760460+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Podcast/Spotify bölümüne yönlendirme içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122004286414397546",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: INFORME SEMANAL JJ. MONTOYA. SPX: los 7.500 resisten y una semana decisiva podría cambiar el rumbo del mercado. Análisis del mercado: 👉🔗📌⬇️⬇️⬇️ https://jjmontoya.substack.com/p/informe-semanal-jj-montoya-spx-los?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró el viernes alrededor de 7.563 puntos (−0,40%), después de registrar nuevas ventas en tecnología y llegar a poner a prueba la Put Wall de 7.500. El Nasdaq 100 retrocedió un 1,2%, hasta 27.945 puntos, después de recorrer un 2,43% entre su máximo y mínimo intradía. El mercado volvió a mostrar una elevada sensibilidad a las noticias, especialmente en el sector tecnológico. Las ventas estuvieron lideradas por los semiconductores, todavía afectados por la incertidumbre generada tras la dimisión de Jensen Huang como consejero delegado de Nvidia. Además, las rentabilidades de los bonos del Tesoro se situaron alrededor del 5%, añadiendo presión sobre las valoraciones de las compañías tecnológicas. La volatilidad volvió a repuntar: - VIX: 19,22 (+2,8%), después de alcanzar 20,92 durante la sesión. - VVIX: 101,79 (+5,3%). Volatilidades implícitas a strikes fijos: ligeras subidas en la mayoría de los vencimientos, especialmente en aquellos que incorporan los acontecimientos de la próxima semana. Sin embargo, hay una señal interesante en el posicionamiento. La exposición negativa de gamma se está reduciendo en los niveles inferiores del SPX, mientras observamos cierres de puts y compras de calls en Nvidia. Esto podría contribuir a reducir parte de la presión mecánica que amplificó las caídas de las últimas semanas. La próxima semana tendremos varios acontecimientos importantes: resultados de Nvidia, vencimiento del VIX, posible salida a bolsa de Anthropic (ANT) y OPEX. Una vez superados, si no aparecen nuevas sorpresas negativas, podríamos observar una reducción adicional de la incertidumbre y de las primas de volatilidad. El mapa de gamma presenta tres referencias fundamentales: - 7.500 — Put Wall y principal soporte. - 7.600 — Volatility Trigger y primera resistencia. - 7.650 — Gamma Flip, frontera estructural del régimen de gamma. Las opciones descuentan para la próxima semana un movimiento implícito de ±1,79% (±135 puntos), equivalente a un rango orientativo de 7.428–7.698 puntos, tomando como referencia el cierre de 7.563. 👉 Mi lectura: aunque el mercado continúa mostrando fragilidad, la reducción de gamma negativa en los niveles inferiores es una señal constructiva. Si el SPX consigue defender 7.500 y superar 7.600, podríamos observar una recuperación más consistente, especialmente si los próximos acontecimientos favorecen una compresión de volatilidad.",
+    "images": [
+      "https://pbs.twimg.com/media/HXLYD6gWIAAzqZq.jpg"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760486+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "7.500 put duvarından destek buldu ancak teknoloji satışları ve tahvil baskısıyla kararsız seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Semikonduktör satışları ve %1,2'lik düşüşle baskı altında, teknoloji sektörü zayıf.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "19,22 seviyesine yükseldi ve seans içinde 20,92'yi test ederek koruma talebini artırdı.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "CEO Jensen Huang'ın ayrılışı ve belirsizlikler nedeniyle satış baskısı yaşıyor.",
+        "skor": 0.3
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.500 put duvarından destek bulurken, teknoloji ve Nasdaq 100 hisseleri satış baskısı altında. VIX artan volatilite ile korunma talebini yansıtıyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2122011911461966005",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2119832354743263232/2YeJ0O8E?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760501+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122091035606106435",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia supone un gran riesgo para todo el ecosistema IA. - La próxima gran rotación bursátil podría estar cerca. - Resultados empresariales y niveles clave para la semana. https://youtu.be/XL4PaM-T6MQ",
+    "images": [
+      "https://pbs.twimg.com/media/HXMuPqJW8AACA0N.jpg"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760516+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Tweet içeriğinde Nvidia'nın yapay zeka ekosistemi için büyük risk oluşturduğu belirtilmiştir.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet, Nvidia'nın yapay zeka ekosisteminde büyük risk oluşturduğunu ve yakında sektör rotasyonu olabileceğini vurgulamaktadır.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122246416709857403",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/3xnwx8qjKBzlMYU6s2U37M?si=xut3khjnR7iuIKLGnflvoA&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T21:01:36.760528+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Podcast/Spotify bölümüne yönlendirme içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122336186681393173",
+    "username": "wayneterprises",
+    "text": "Goldman's estimated impact to $BABA Cloud growth if this gets fully implemented and enforced GS thinks inference compute can be satisfied by domestic compute, but this ruling will impact training and widen the frontier capability gap (temporarily) until domestic chip capacity starts to come online in 4Q'28 Seems like the window for $ANT / OpenAI to achieve AGI/ASI before the compute gap narrows",
+    "images": [
+      "https://pbs.twimg.com/media/HXQKrLua0AARgwl.png"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760542+00:00",
+    "varliklar": [
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding",
+        "yon": "AŞAĞI",
+        "gerekce": "Bulut büyümesi ve çip kısıtlamaları endişeleri kurumsal akışı baskılıyor.",
+        "skor": 0.4
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yapay zeka çip kısıtlamaları ve bulut büyüme tahminlerindeki düşüş nedeniyle BABA hisselerinde kurumsal baskı beklenmektedir.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2122324958605123773",
+    "username": "wayneterprises",
+    "text": "since 2002, whenever MSCI China (mostly offshore) traded at or below 10x forward P/E, the index had positive returns 80% of the time At the current forward P/E of 9.8x, the study implies 7~14% returns over the next year $MCHI $FXI $KWEB",
+    "images": [
+      "https://pbs.twimg.com/media/HXQCuJbbsAAgZH-.png"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760562+00:00",
+    "varliklar": [
+      {
+        "sembol": "MCHI",
+        "isim": "MSCI China ETF",
+        "yon": "YUKARI",
+        "gerekce": "İleri F/K 9.8x seviyesinde, tarihsel dip ve %80+ pozitif getiri olasılığı ile güçlü long potansiyeli.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "YUKARI",
+        "gerekce": "Çin offshore piyasası değerlemesi dip bölgesinde, kurumsal para akışı için uzun vadeli fırsat.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "YUKARI",
+        "gerekce": "Çin hisselerindeki cazip F/K oranları teknoloji ve internet sepetinde yukarı yönlü potansiyel yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "MSCI China F/K oranının 10x altında seyretmesi tarihsel olarak %80+ oranında pozitif getiri sinyali üretmektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122320147100946869",
+    "username": "wayneterprises",
+    "text": "Top buys/sells by the Chinese into offshore equities this past week #1 $BABA #2 SMIC Looks like they sold into the mini $BABA rally and are buying the dip ahead of earnings",
+    "images": [
+      "https://pbs.twimg.com/media/HXP-u1gagAAgLE3.png",
+      "https://pbs.twimg.com/media/HWsGiSfaUAEmwzr.png"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760594+00:00",
+    "varliklar": [
+      {
+        "sembol": "9988.HK",
+        "isim": "Alibaba",
+        "yon": "YUKARI",
+        "gerekce": "Kurumsal fonlar dip seviyelerden alım yaparak pozisyon artırıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "981.HK",
+        "isim": "SMIC",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü net alım akışı ve kurumsal ilgi devam ediyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "1347.HK",
+        "isim": "Hua Hong Semiconductor",
+        "yon": "YUKARI",
+        "gerekce": "Pozitif net sermaye akışı ile destekleniyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "9880.HK",
+        "isim": "Ubtech Robotics",
+        "yon": "YUKARI",
+        "gerekce": "Mülkiyet değişim yüzdesindeki artış long yönlü sinyal üretiyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "5.HK",
+        "isim": "HSBC",
+        "yon": "YUKARI",
+        "gerekce": "Net alım listesinde yer alıyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "2800.HK",
+        "isim": "HSI ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Yüksek çıkışlar ve satış baskısı görülüyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "3033.HK",
+        "isim": "Southern AM HSTECH ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Kurumsal sermaye çıkışı baskısı altında.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "1810.HK",
+        "isim": "Xiaomi",
+        "yon": "AŞAĞI",
+        "gerekce": "Yoğun net satış ve pozisyon azalışı yaşanıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "700.HK",
+        "isim": "Tencent",
+        "yon": "AŞAĞI",
+        "gerekce": "Negatif net akış yönlü baskı sürüyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "2828.HK",
+        "isim": "HSCEI ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Sermaye çıkışı gözleniyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Çinli kurumsal fonlar offshore piyasalarda teknoloji ve çip hisselerinde (Alibaba, SMIC) dip alımları yaparken, genel endeks ETF'lerinde satış baskısı ve kararsızlık hakim.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2122319858004300051",
+    "username": "wayneterprises",
+    "text": "Chinese were net buyers of the dip in offshore Chinese equities last week",
+    "images": [
+      "https://pbs.twimg.com/media/HXP-qaLbgAA98d-.png",
+      "https://pbs.twimg.com/media/HWsF9EfbYAAbwmy.png"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760610+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "YUKARI",
+        "gerekce": "Güney yönlü net alımlar ve dip toplama sinyali kurumsal long akışını destekliyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Çinli kurumsalların düşüşte net alım yapması ve dip tuzağı formasyonu offshore Çin hisselerinde long yönlü pozisyonları destekliyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122346621321265635",
+    "username": "JuanJesusMontoy",
+    "text": "📊 SPX | Opciones 0DTE 🔹 Soporte: 7.440–7.445, donde destaca un put spread. 🔹 Resistencia: 7.550–7.560, zona en la que aparece un call spread. Dos niveles clave a vigilar durante la sesión de hoy.",
+    "images": [],
+    "analyzed_at": "2026-12-10T21:01:36.760623+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "0DTE opsiyonlarda 7.440-7.445 destek ve 7.550-7.560 direnç arasında seans içi bant hareketi bekleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX için 7.440-7.445 destek ve 7.550-7.560 direnç seviyeleri seans içi kritik eşikler olarak belirlenmiştir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122332094625948001",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 16 DE NOVIEMBRE – SPX: los 7.500 bajo presión ante una semana decisiva para la volatilidad. https://jjmontoya.substack.com/p/morning-note-16-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX retrocede un 0,65%, hasta los 7.512 puntos, mientras que el VIX repunta un 8,5% y vuelve a situarse ligeramente por encima de 20. El índice comienza la semana bajo presión y cotiza prácticamente sobre una de las referencias más importantes del mapa de opciones: 🔴 Put Wall: 7.500 Esta zona ha ganado protagonismo durante las últimas sesiones y vuelve a convertirse en la principal referencia inferior. Por arriba, las primeras resistencias se encuentran en 7.550 y 7.600 puntos, coincidiendo esta última con el Volatility Trigger. El Gamma Flip continúa en 7.650, por lo que seguimos en un entorno donde puede predominar la gamma negativa, capaz de amplificar los movimientos tanto al alza como a la baja. Pero lo más importante es la concentración de acontecimientos que tenemos por delante. Martes 17: resultados de Nvidia después del cierre estadounidense. Miércoles 18: vencimiento mensual del VIX y fijación prevista del precio de la OPV de Anthropic (ANT). Jueves 19: inicio previsto de cotización de Anthropic en Nasdaq, sujeto a confirmación. Viernes 20: vencimiento mensual de opciones OPEX. Esta combinación puede provocar cambios importantes en las volatilidades implícitas, en las posiciones abiertas y en las necesidades de cobertura de los dealers. Las opciones descuentan para hoy un movimiento implícito aproximado del ±0,73% (±55 puntos), equivalente a un rango orientativo de 7.457–7.567 puntos, tomando como referencia los 7.512 actuales. 👉 Mi lectura: el mercado vuelve a encontrarse en una zona delicada. Los 7.500 serán la gran referencia por abajo, mientras que recuperar 7.550 y posteriormente 7.600 permitiría aliviar parte de la presión. La evolución de la volatilidad será fundamental para interpretar cualquier ruptura o rebote.",
+    "images": [
+      "https://pbs.twimg.com/media/HXQIb7XW0AAWO5x.jpg"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760638+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "SPX 7.512 seviyesinde ve 7.500 put duvarı üzerinde baskı altında. Gamma negatif ortam ve yoğun katalizörler nedeniyle kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %8.5 artışla 20 üzerine çıktı, volatilite baskısı ve türev vadeleri yukarı yönlü hareketleri destekliyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Salı akşamı açıklanacak bilanço öncesi beklentiler ve opsiyon riskleri nedeniyle yön nötr izleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.500 put duvarı üzerinde kritik bir haftaya girerken, VIX %8.5 sıçrama yaptı. Yoğun bilanço ve halka arz takvimi piyasada negatif gamma riski doğuruyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122464753976999945",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia el eje de la IA sigue muy débil... ¡Antes de presentar resultados! - Wall Street sigue cayendo, perdiendo todos los niveles de soporte clave. - El posicionamiento cae rápidamente, una importante SEÑAL. https://youtu.be/N7jwmoPUIv0",
+    "images": [
+      "https://pbs.twimg.com/media/HXSCJwoXgAAtVxl.jpg"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760656+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "AI ekseni zayıf ve destek seviyeleri kırılıyor, kurumsal pozisyonlar hızla düşüyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street düşüşte ve kritik destekler kayboluyor, pozisyonlar hızla eriyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street düşüşte ve Nvidia gibi kritik varlıklar destekleri kaybediyor; hızla azalan pozisyonlar aşağı yönlü baskıyı artırıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122457520752988163",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra a la baja: S&P 500 -1,92%, Nasdaq 100 -2,67%, Dow Jones -1,41% y Russell 2000 -1,70%. Un día más, la IA fue el gran lastre y, junto con la caída del sector energético, está haciendo sangrar a la operación favorita de muchos inversores este año. Esto está provocando grandes liquidaciones en prácticamente todos los activos. Solo los sectores defensivos lograron cerrar en verde hoy. El S&P 500 cerró por debajo de los 7.500 puntos, fulminando todos los soportes importantes. Dentro del sector de la IA, las neoclouds son las más débiles, ya que los inversores siguen muy nerviosos por la situación de Nvidia. Esto supone un lastre para el Nasdaq 100, que acumula una caída superior al 13% desde máximos. La volatilidad volvió a repuntar y, tras unos días de tregua, los mercados crediticios volvieron a deteriorarse, con un aumento de los diferenciales de crédito de grado de inversión y un mayor riesgo crediticio para las empresas de hiperescala. El único punto positivo para la renta variable es que hay mucho pesimismo y que el posicionamiento sistemático se está reduciendo. Es decir, cada vez estamos más cerca de que los algoritmos dejen de acelerar las caídas y estén preparados para impulsar las subidas ante posibles noticias positivas. Mañana, ante los resultados de Nvidia, parece que todo lo malo ya está descontado. Veremos con qué nos sorprende. Tras la volatilidad de la semana pasada, hoy se respiraba un ambiente de calma en el mercado de bonos, con rendimientos ligeramente inferiores durante la jornada, impulsados por algunas compras de última hora. Al cierre, el rendimiento del bono a 30 años se mantuvo sin cambios, mientras que el resto de los rendimientos bajaron entre 2 y 3 puntos básicos. En el corto plazo, vimos cómo las probabilidades de una subida de tipos en diciembre disminuyeron ligeramente, eliminando prácticamente de la mesa una subida de 50 puntos básicos. Ese giro hacia una postura más restrictiva, junto con el éxodo del sector tecnológico, impulsó los flujos de capital hacia el dólar, que encadena cinco sesiones de fuertes subidas. Esto supone un lastre para prácticamente todos los activos, con el oro y la plata nuevamente a la baja y Bitcoin cotizando por debajo de los 65.000 dólares. Los precios del petróleo también cayeron. La razón principal es que el mercado físico del petróleo está bien abastecido, y ese colchón de oferta está superando cada vez más las primas de riesgo geopolítico.",
+    "images": [],
+    "analyzed_at": "2026-12-10T21:01:36.760675+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 -1,92% düşüşle 7.500 altına indi, destekler kırıldı.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka baskısıyla Nasdaq 100 -2,67% düştü, zirveden %13 geride.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street genelindeki satışlarla -1,41% geriledi.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Küçük ölçekli şirketler endeksi -1,70% düştü.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Yatırımcı tedirginliği ve yapay zeka sektörü baskısı altında.",
+        "skor": 0.2
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street, yapay zeka ve enerji sektörlerindeki satışlarla sert düşüş yaşadı. S&P 500 7.500 desteğini kırarken, Nvidia bilançosu öncesi piyasada risk iştahı zayıf.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122381361499480422",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: 🚨 Alerta con NVIDIA, Anthropic y Bitcoin en Wall Street. El analista de mercados Diego Puertas (@misterpuertas) deja titulares clave en Negocios TV: 📉 \"Nvidia ha caído un 40% en una semana; la situación puede ser más catastrófica de lo que pintan\" 🤖 \"La salida a bolsa de Anthropic es un atrapaminoristas de manual\" 🪙 Bitcoin sufre por falta de liquidez y el oro tiene un comprador oculto 📺 Entrevista completa 👇",
+    "images": [
+      "https://pbs.twimg.com/amplify_video_thumb/2122381009882591232/img/mniS684iKeKcvHyV.jpg"
+    ],
+    "analyzed_at": "2026-12-10T21:01:36.760694+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat çakılması ve olumsuz akış nedeniyle kurumsal satış/tepe tuzağı sinyali veriyor.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Likidite eksikliği ve zayıf net akış nedeniyle baskı altında.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Gizli kurumsal alıcı desteğiyle yukarı yönlü akış potansiyeli taşıyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nvidia ve Bitcoin tarafındaki sert düşüşler ve likidite sorunları piyasada aşağı yönlü baskı yaratırken, altın gizli alımlarla pozitif ayrışıyor.",
+    "confidence": 0.85
+  }
+]
