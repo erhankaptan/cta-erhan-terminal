@@ -1,0 +1,438 @@
+[
+  {
+    "tweet_id": "2122400193349869928",
+    "username": "misterpuertas",
+    "text": "¿REBOTE? Aquí están las MAYORES OPORTUNIDADES https://x.com/i/broadcasts/2VNPvOvbWmkaLO",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122416793130250240/l8QcDVt5?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956478+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2122289362062671982",
+    "username": "misterpuertas",
+    "text": "Las acciones de valor han tenido un desempeño excepcional frente a las de crecimiento, superándolas en más del 30% en los últimos doce meses. Sin embargo, cabe destacar que esta no sería la primera vez en los últimos 20 años que un repunte vertiginoso se ve truncado por una fuerte corrección a largo plazo. Sería aproximadamente la sexta vez. De hecho, el reciente desempeño superior del índice de valor R1K frente al crecimiento es el más fuerte desde la burbuja de las puntocom y, salvo una catástrofe importante, representa un sobregiro histórico. Fuente: Jefferies",
+    "images": [
+      "https://pbs.twimg.com/media/HXPi7WDWsAAOilB.jpg"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956529+00:00",
+    "varliklar": [
+      {
+        "sembol": "R1KV",
+        "isim": "Russell 1000 Value Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Değer hisselerinin büyüme hisselerine karşı aşırı primi dot-com seviyesine ulaştı; tepe tuzağı riski yüksek.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "R1KG",
+        "isim": "Russell 1000 Growth Index",
+        "yon": "YUKARI",
+        "gerekce": "Değer hisselerindeki aşırı şişme ve tarihi overgtot, büyüme tarafına yönelik kurumsal dönüş sinyali üretiyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Değer hisselerinin son dönemdeki devasa performansı dot-com balonundan bu yana en yüksek aşırı alım seviyesinde. Kurumsal tepe tuzağı riski nedeniyle değer tarafında düzeltme bekleniyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122374206415306825",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956553+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122356085239541766",
+    "username": "misterpuertas",
+    "text": "Los CTA han vendido agresivamente tecnología en las últimas semanas, con el posicionamiento del Nasdaq100 cerca de sus mayores niveles de posiciones cortas. El mercado ha pasado de que los inversores redujeran su exposición a la IA a apostar activamente en su contra. Esto deja la puerta abierta a una posible fuerte subida.",
+    "images": [
+      "https://pbs.twimg.com/media/HXQflA8W8AAMJEf.jpg"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956576+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "YUKARI",
+        "gerekce": "CTA'lar aşırı kısa (short) pozisyonda; aşırı satış ve dip tuzağı potansiyeli güçlü bir yukarı yönlü sıkışma (short squeeze) yaratabilir.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "CTA'ların Nasdaq 100'de aşırı short pozisyonda olması, olası bir short squeeze ve güçlü ralli (dip tuzağı) potansiyelini tetiklemektedir.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2122337941682835904",
+    "username": "misterpuertas",
+    "text": "Trump afirma que no le importaría que Jensen Huang regresara como CEO y asegura que «ha aprendido la lección», pese a las investigaciones sobre posibles ventas de chips a China.",
+    "images": [],
+    "analyzed_at": "2026-12-10T20:01:14.956598+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Jensen Huang ve Çin çip soruşturmaları bağlamında kurumsal akış bekleniyor, net yön için seans açılımı takip edilmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde geçen Jensen Huang ve Nvidia odaklı haber akışı, kurumsal net akışlar netleşene kadar kararsız ve nötr bir duruş gerektirmektedir.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2122272710940045690",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Quieren seguir subiendo los impuestos a las bases del ahorro (Ganancias patrimoniales y rendimientos del capital mobiliario) Es el impuesto que más ha subido en los últimos años. Hace unos años el tramo máximo era del 23%, ahora es del 30%. Los socialistas pretenden elevarlo al 35% para lo que supere 300K Y subir los tramos a partir de 50,000. Por la base del trabajo ya tienen poco donde apretar con tramos hasta el 47%, buscan apretar por las bases del ahorro.. Estamos en una economia de activos, no de salarios. Por eso creo que irá a peor y que querrán que paguemos por rendimientos del ahorro lo mismo que por el trabajo... Al tiempo....",
+    "images": [
+      "https://pbs.twimg.com/media/HXPS0IeW8AAr2EF.png"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956615+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel vergi artışları üzerine makro/politik değerlendirmeler içermekte olup, Wayne Enterprise CTA kurallarına göre işleme konu edilebilecek net bir finansal varlık akışı barındırmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2122282814825533506",
+    "username": "misterpuertas",
+    "text": "La relación precio/beneficio (P/E) de Nvidia, tanto a futuro como a plazo, se ha desplomado hasta 13,7x y 21x, respectivamente.",
+    "images": [
+      "https://pbs.twimg.com/media/HXPc-QlXsAAHyhh.png"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956636+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "YUKARI",
+        "gerekce": "P/E oranlarının düşmesi değer bazlı dip fırsatı ve kurumsal mal toplama potansiyeli yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nvidia'nın F/K oranlarındaki düşüş, değerleme bazlı uzun vadeli alım fırsatına işaret etmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122306255821722073",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956658+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2122274827532706135",
+    "username": "misterpuertas",
+    "text": "Europa alcanza un máximo histórico. Los fondos de cobertura con una exposición neta superior al percentil 90. A nivel global, Europa presenta una de las betas más bajas en relación con las inversiones en IA. La rentabilidad del flujo de caja libre en EE. UU. se ha visto lastrada por el gasto de capital.",
+    "images": [
+      "https://pbs.twimg.com/media/HXPVtK4XMAAg__U.png"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956681+00:00",
+    "varliklar": [
+      {
+        "sembol": "STOXX600",
+        "isim": "STOXX 600",
+        "yon": "YUKARI",
+        "gerekce": "Tarihi zirvede, fonlar %90 persentil üzeri net pozisyonda ve AI betası düşük.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Serbest nakit akışı verimliliği sermaye harcamaları nedeniyle baskı altında.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Avrupa endeksleri tarihi zirvelerde ve hedge fonlar yoğun long pozisyonda. ABD tarafında ise sermaye harcamaları nakit akışını baskılıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2122612548990054513",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Por pura matemática con la enorme ponderación que tienen los 7 magníficos, son ellos los que tienen que dec…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122603155728785408/fA9DG4vT?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956734+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Magnificent 7 / Nasdaq",
+        "yon": "YUKARI",
+        "gerekce": "Dev ağırlıkları nedeniyle piyasa yönünü belirledikleri için kurumsal akış takip edilmeli.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet, Muhteşem 7'linin piyasadaki ağırlığına dikkat çekiyor. Kurumsal akış ve seans açılışları takip edilerek likidite beklenmeli.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2122588659505393909",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 17 DE NOVIEMBRE – SPX: la volatilidad vuelve a dispararse y Nvidia puede marcar el rumbo del mercado. https://jjmontoya.substack.com/p/morning-note-17-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.417 puntos (−1,9%), en una sesión marcada por fuertes ventas en tecnología y una nueva expansión de la volatilidad. El Nasdaq 100 perdió un 2,7%, hasta 27.197 puntos, con los semiconductores entre los sectores más castigados después de conocerse nuevas restricciones estadounidenses a la exportación de chips avanzados de inteligencia artificial. La reacción del mercado de opciones fue especialmente intensa: - VIX: 23,29 (+20,7%). - VVIX: 115,96 (+14,2%). Volatilidades implícitas a strikes fijos: aumentaron en todos los vencimientos, con las mayores subidas en los plazos más próximos. Volatilidad de las puts: fuerte repunte, compatible con una mayor demanda de protección bajista. La combinación refleja un deterioro importante del sentimiento y una mayor incertidumbre antes de uno de los acontecimientos empresariales más esperados del año. 🤖 Nvidia publica resultados esta noche Las opciones de Nvidia descuentan un movimiento aproximado del ±7,5%, frente a un movimiento absoluto medio del 5,3% registrado en sus tres últimas publicaciones. Es decir, el movimiento esperado actualmente supera en 2,2 puntos porcentuales la media de esas tres reacciones anteriores. Además, su mapa de gamma muestra concentraciones importantes: - 150 dólares — Put Wall. - 180 dólares — Calls vendidas por los dealers. - 200 dólares — Call Wall, también con importantes calls vendidas. Esta estructura puede favorecer movimientos amplificados si el precio atraviesa determinados niveles. En estos momentos, el SPX presenta una referencia indicativa alrededor de 7.400 puntos, mientras el VIX se sitúa en la zona de 22,3, después de las fuertes subidas de ayer. Seguimos en un régimen de gamma negativa, donde los ajustes de cobertura de los dealers pueden amplificar tanto las caídas como los rebotes. Las opciones descuentan para hoy un movimiento implícito de ±0,95% (±70 puntos), equivalente a un rango orientativo entre 7.330 y 7.470 puntos desde la referencia de 7.400. 👉 Mi lectura: mantendría una postura prudente antes de los resultados de Nvidia. La expansión de volatilidad y la gamma negativa mantienen al mercado especialmente sensible. Sin embargo, el fuerte encarecimiento de las opciones también abre la posibilidad de una compresión de volatilidad y de un rebote importante si los resultados consiguen tranquilizar a los inversores.",
+    "images": [
+      "https://pbs.twimg.com/media/HXTy2nKXkAAd6Dw.jpg"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956769+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 %1,9 düşüşle 7.417 puana geriledi, volatilite artarken negatif gamma baskısı sürüyor.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknoloji hisselerindeki sert satışlar ve çip kısıtlamalarıyla %2,7 değer kaybetti.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "Bilanço öncesi opsiyonlar %7,5 hareket fiyatlıyor; gamma ve put duvarı kritik seviyelerde.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %20,7 sıçrama ile 23,29 seviyesine yükseldi, koruma talebi tırmanıyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasada artan teknoloji satışları ve çip kısıtlamaları volatiliteyi (VIX 23,29) patlatırken, SPX ve Nasdaq baskı altında. Nvidia bilançosu öncesi temkinli duruş ve negatif gamma hakim.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122708423926247765",
+    "username": "wayneterprises",
+    "text": "China Oct activity broadly weakened (vs. expectations) - Industrial production +4.8% yoy (+5.3% consensus), was +5.5% in Sep - High tech manufacturing industrial production still roofing, but the trade war with the US/West seems to be quietly ramping, possible that US/West is frontloading orders before the windows close - Fixed asset investment -8.1% ytd (-7.0% exp.) - Retail sales +0.4% yoy (+0.8% exp.) - Unemployment ticks down to 5.1% (5.2% in Sep)",
+    "images": [
+      "https://pbs.twimg.com/media/HXVfW90a0AAaQMi.png"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956789+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Çin verileri zayıflarken ticaret savaşı riskleri artıyor; net akış ve patron sütun verisi bulunmadığından yön NÖTR bırakılmıştır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2122702003851907434",
+    "username": "wayneterprises",
+    "text": "time to start assuming China/HK and even Singapore is a 0 for $NVDA In that case it isn't a ~11x forward p/e stock, it's up to a ~16x forward p/e stock, assuming the rest of the business pulls its weight Crazy b/c while Nvidia is -17% ytd, forward p/e is nearly -58% ytd",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122438664232067072/fXBMARDj?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956808+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin/HK/Singapur gelirlerinin sıfırlanma riski ve forward P/E oranındaki değişim baskı yaratıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet, Nvidia'nın Asya pazarındaki olası kayıplarının değerleme çarpanlarını bozduğunu ve hisse üzerinde risk yarattığını belirtiyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2122696653589430629",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for commodities CTAs still short Oil, long nat gas. Flipped Long Aluminum",
+    "images": [
+      "https://pbs.twimg.com/media/HXVVJJnbQAAx8lM.jpg",
+      "https://pbs.twimg.com/media/HWxPuHdawAAd45R.jpg"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956833+00:00",
+    "varliklar": [
+      {
+        "sembol": "CO1",
+        "isim": "Brent Crude",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z < -0.5 ve negatif return ile kurumsal baskı sürüyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "CL1",
+        "isim": "WTI",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.4 seviyesinde, zayıf akış ve düşüş trendi devam ediyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "NG1",
+        "isim": "US Natural Gas",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken para akışının pozitif kalması dip tuzağı ve alım fırsatı yaratıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "LA1",
+        "isim": "Aluminum",
+        "yon": "YUKARI",
+        "gerekce": "Net akış pozitif tarafa dönüyor, kurumsal long pozisyonlar güçleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Emtia piyasalarında enerji ve metallerde kurumsal akışlar zayıf seyretirken, petrol tarafında aşağı yönlü baskı ve doğal gazda dip toplama çabaları öne çıkıyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2122696329784914104",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Asia CTAs short both offshore + onshore China",
+    "images": [
+      "https://pbs.twimg.com/media/HXVU3IAbYAAqBrr.png",
+      "https://pbs.twimg.com/media/HWxPb2fb0AAlA3y.png"
+    ],
+    "analyzed_at": "2026-12-10T20:01:14.956893+00:00",
+    "varliklar": [
+      {
+        "sembol": "TP1 Index",
+        "isim": "TOPIX",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.7 (< -0.5) ve negatif akış baskısı devam ediyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NK1 Index",
+        "isim": "Nikkei 225",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +1.1 (> +0.5) ile güçlü kurumsal long akışı var.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "XP1 Index",
+        "isim": "ASX SPI 200",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -1.8 (< -0.5) seviyesinde yoğun kurumsal çıkış var.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "KM1 Index",
+        "isim": "KOSPI 200",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -1.5 (< -0.5) ile güçlü short yönlü akış.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "HI1 Index",
+        "isim": "Hang Seng",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z +0.7, ancak 4w Net Flow negatif; kararsız bölge.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "HC1 Index",
+        "isim": "Hang Seng China Ent.",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat artarken 1w Net Flow +1.7 ve 4w Net Flow pozitif uyumlu.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "XU1 Index",
+        "isim": "FTSE China A50",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z +0.4 ile -0.5/+0.5 aralığında nötr/kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "IFB1 Index",
+        "isim": "CSI 300",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.6 (< -0.5) ile kurumsal çıkış baskısı.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "FFD1 Index",
+        "isim": "CSI 500",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +0.9 (> +0.5) ile güçlü kurumsal long yönlü akış.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "IFD1 Index",
+        "isim": "CSI 1000",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +1.0 (> +0.5) ile güçlü kurumsal long yönlü akış.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "FFB1 Index",
+        "isim": "SSE50",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +1.6 (> +0.5) ile güçlü kurumsal long yönlü akış.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "JGS1 Index",
+        "isim": "NIFTY 50",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.2 nötr/zayıf, OI düşüşü ile baskı altında.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "BC1 Index",
+        "isim": "SET 50",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.5 ile sınırda short yönlü akış.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "TWT1 Index",
+        "isim": "SGX FTSE Taiwan",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken 1w Net Flow +2.1 (Dip Tuzağı / Muazzam Long).",
+        "skor": 0.95
+      },
+      {
+        "sembol": "FT1 Index",
+        "isim": "TAIEX",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -1.2 (< -0.5) ile güçlü kurumsal short akışı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "QZ1 Index",
+        "isim": "MSCI Singapore",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken 1w Net Flow +1.5 (Dip Tuzağı / Mal Toplama).",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "APAC bölgesinde Çin ve Asya endekslerinde net akışlar ayrışmaktadır. Taiwan ve Singapore gibi düşen piyasalarda görülen güçlü pozitif net akışlar dip tuzağı sinyali verirken, bazı endekslerde kurumsal çıkışlar baskındır.",
+    "confidence": 0.82
+  }
+]
