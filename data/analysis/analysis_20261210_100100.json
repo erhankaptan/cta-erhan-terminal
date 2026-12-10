@@ -1,0 +1,413 @@
+[
+  {
+    "tweet_id": "2125154399274315992",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/4GQZVh11hPhKC2bgUI3PsY?si=J972iZ0EQcWD6lhSKAKK3A&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2125154400729763840/3Ixno7_U?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258269+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Podcast/Spotify bölümüne ait bağlantı içermektedir ve herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2125226012136935910",
+    "username": "misterpuertas",
+    "text": "El Nasdaq-100 cotiza a 20 veces los beneficios esperados, pero a 34 veces el flujo de caja libre, una divergencia sin precedentes en el gráfico. Esta desconexión se explica, en buena medida, por las multimillonarias inversiones en IA, que penalizan inmediatamente la generación de caja, pero cuyo impacto sobre los beneficios se distribuye durante varios años mediante la depreciación. El Nasdaq parece barato por beneficios, pero sigue siendo extraordinariamente caro por generación de caja. El gran interrogante es si las inversiones en IA terminarán generando retornos suficientes para justificar estas valoraciones. Compartida por el amigo del canal @JavierSanzBello",
+    "images": [
+      "https://pbs.twimg.com/media/HX5RvGxWkAAbaxm.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258311+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq-100",
+        "yon": "AŞAĞI",
+        "gerekce": "Serbest nakit akışı ile kazançlar arasındaki aşırı değerleme farkı ve yüksek yapay zeka yatırımları tepe tuzağı riski yaratıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nasdaq-100'de serbest nakit akışı ve ileriye dönük F/K arasındaki benzeri görülmemiş ayrışma, yüksek yapay zeka harcamalarının getiri belirsizliği nedeniyle kurumsal satış riski (tepe tuzağı) barındırıyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2125295466950668570",
+    "username": "misterpuertas",
+    "text": "Por cierto... El cobre hoy otro 5% abajo...",
+    "images": [
+      "https://pbs.twimg.com/media/HX6Q9kXXwAAGL66.png"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258333+00:00",
+    "varliklar": [
+      {
+        "sembol": "HG",
+        "isim": "Copper",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat %5 düşüşle sert geriliyor, kurumsal net akış ve trend baskısı aşağı yönlü sürüyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Bakır (Copper) tarafında %5'lik sert düşüş devam ediyor; kurumsal satış baskısı ve aşağı yönlü momentum hakim.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2125318611380101248",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124906011706142720/5GXusrTQ?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258349+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2125366347215630526",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Cobre y oro se desploman, están descontando algo mucho mayor. - La vuelta del CEO de Nvidia es positiva, pero las investigaciones continuan. - Wall Street frena su rebote... 3 factores clave que deben saber sobre ello. https://youtu.be/0YQWTq0jMlg",
+    "images": [
+      "https://pbs.twimg.com/media/HX7RFNCXYAAvdKa.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258370+00:00",
+    "varliklar": [
+      {
+        "sembol": "HG",
+        "isim": "Copper",
+        "yon": "AŞAĞI",
+        "gerekce": "Bakır ve altın fiyatları düşüşte, büyük bir ekonomik gelişmeyi fiyatlıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "AŞAĞI",
+        "gerekce": "Altın sert düşüşle piyasadaki riskleri ve olası büyük senaryoları iskonto ediyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "NÖTR",
+        "gerekce": "CEO'nun dönüşü pozitif ancak devam eden soruşturmalar belirsizlik yaratıyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street rallisi fren yaptı, değer tuzağı ve çarpan uyumsuzlukları risk barındırıyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Bakır ve altındaki sert düşüşler ile Wall Street'in ralliyi durdurması, piyasalarda kurumsal temkinliliğe ve düşüş baskısına işaret ediyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2125360917311291493",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street a la baja: SPX -0,50%, NDX -2%, Dow +0,85%, Russell +0,57%. El NDX lideró las bajadas, con Nvidia dejándose un 5% y todas las tecnológicas detrás. Eliminar la incertidumbre que rodeaba a NVDA, según Jensen Huang, es claramente positivo. Pero vale la pena preguntarse si la intervención presidencial en el gobierno corporativo es algo que el mercado desea. El sector tecnológico fue el que más bajó durante la jornada (con una caída de alrededor del 4%), mientras que los sectores de salud (+3%) y productos básicos (+1,5%) tuvieron un mejor desempeño gracias a una estrategia defensiva. Esto dejó al sector energético sin cambios en la semana y al tecnológico como el que más subió (aunque perdió la mitad de las ganancias de ayer). El VIX subió ligeramente durante la jornada, con muchos movimientos intradiarios. Todo el panorama crediticio es un desastre, tras haber ignorado por completo la euforia de ayer... Y el crédito tecnológico es el más afectado hoy. El riesgo crediticio de los hiperescaladores alcanzó un nuevo máximo histórico. Si bien el panorama crediticio era desfavorable, los bonos del Tesoro recibieron demanda, pero también tuvieron sus propios problemas, especialmente tras una mala subasta a 5 años. Las probabilidades de una subida de tipos se mantuvieron prácticamente sin cambios, descontando un 100% de probabilidad de subida en diciembre. La rentabilidad del bono a 10 años volvió a caer por debajo del 4,90% (mínimos de dos semanas). Si bien los bonos fueron hoy una importante opción de refugio seguro, los inversores abandonaron el dólar, que se situó más de 25 puntos básicos por debajo de los máximos de la semana pasada. La debilidad del dólar no ayudó hoy al oro, ya que el metal precioso cayó por debajo de los 3.600 dólares, con el cobre y la plata también duramente golpeados. Bitcoin siguió dando muestras de debilidad, con otra caída del 2%. Los precios del petróleo repuntaron hoy desde los mínimos de agosto, con el WTI alcanzando los 82 dólares (un aumento de alrededor del 2%) y el Brent superando los 90 dólares. Los volúmenes de negociación tienden a disminuir ante la proximidad del Día de Acción de Gracias del jueves en Estados Unidos, lo que contribuye a las fluctuaciones exageradas de los precios.",
+    "images": [],
+    "analyzed_at": "2026-12-10T10:01:00.258395+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street düşüşle kapandı, SPX -%0,50 geriledi.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "NDX %2 düşüşle liderlik etti, teknoloji sektörü baskı altında.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "Dow Jones %0,85 artışla pozitif ayrıştı.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Russell %0,57 prim yaptı.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Nvidia %5 değer kaybetti, teknoloji düşüşünü tetikledi.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX hafif yükseldi, intradiyorsa hareketlilik arttı.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10-Year Treasury Yield",
+        "yon": "AŞAĞI",
+        "gerekce": "10 yıllık tahvil faizi %4,90 altına geriledi.",
+        "skor": 0.4
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street genel olarak negatif kapanırken, teknoloji sektörü ve Nvidia öncülüğünde sert satışlar görüldü. Savunma sektörleri ve tahviller talep görürken, kredi riski ve volatilite endişeleri artış kaydetti.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125525967711899694",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Black Friday | Mi newsletter por 70 € al año (antes 80€). Niveles del SPX, QQQ, RUT y grandes tecnológicas. Resultados, opciones y volatilidad. Análisis de Goldman Sachs y McElligott (Nomura), y flujos de los CTA y fondos de control de volatilidad. Suscríbete del 20 al 30 de noviembre. 🧠 MORNING NOTE 25 DE NOVIEMBRE – SPX: máxima atención a los 7.100 antes del PCE, con el riesgo de movimientos violentos en ambas direcciones. https://jjmontoya.substack.com/p/morning-note-25-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR La bolsa estadounidense volvió a registrar pérdidas después del extraordinario rebote del lunes. El SPX cerró en 7.201 puntos (−0,6%), mientras que el Nasdaq 100 retrocedió un 2%. Sin embargo, la reacción del mercado de volatilidad fue relativamente contenida: - VIX: apenas registró cambios durante la sesión. - VVIX: descendió tres puntos, hasta 114. Volatilidad implícita a strikes fijos: fuerte compresión en las opciones con vencimiento esta semana. La proximidad del festivo de Acción de Gracias pudo contribuir a esta caída de las volatilidades implícitas de corto plazo, con apenas una sesión y media de negociación regular por delante. Además, esta compresión pudo proporcionar cierto apoyo al SPX mediante las recompras de futuros asociadas a los ajustes de cobertura de los dealers. Sin embargo, esta mañana el escenario ha cambiado considerablemente. Antes de conocer el dato de inflación PCE, los futuros del S&P 500 retroceden aproximadamente un 1,2%, hasta la zona de 7.115 puntos, mientras que el VIX repunta cerca de un 10%, hasta rozar los 29 puntos. El mercado continúa dominado por gamma negativa y presenta dos zonas especialmente importantes: Por abajo: - 7.100: soporte inmediato. - 7.000: Put Wall. - 6.800: siguiente zona relevante si se intensifican las ventas. Por arriba: - 7.250: concentración importante de puts vendidas por los dealers con vencimiento el 31 de diciembre. - 7.300: principal resistencia táctica. - 7.600: Gamma Flip y Volatility Trigger. - 8.100: Call Wall. Las opciones descontaban un movimiento implícito de aproximadamente ±1,18% (±85 puntos) desde el cierre del SPX en 7.201, equivalente a un rango orientativo de 7.116–7.286 puntos. Los futuros ya se encuentran prácticamente en la referencia inferior antes de conocer el PCE. 👉 Mi lectura: mantendría mucha prudencia en ambas direcciones. Una pérdida de 7.100 podría acelerar las ventas hacia 7.000, pero tampoco descartaría un rally mucho más intenso de lo que espera el mercado si el SPX consigue recuperar 7.300 y las volatilidades comienzan a comprimirse nuevamente.",
+    "images": [
+      "https://pbs.twimg.com/media/HX9fzITXQAEjkAd.jpg",
+      "https://pbs.twimg.com/media/HX9gSrIWsAALprn.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258423+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "PCE verisi öncesi 7.100 desteğinde kritik eşik; negatif gamma ve volatilite baskısıyla kararsız seyir.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust (Nasdaq 100)",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 %2 oranında sert gerileme kaydetti, teknoloji hisselerinde baskı devam ediyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "NÖTR",
+        "gerekce": "Bülten kapsamında takip edilen küçük ölçekli şirketler endeksi, genel piyasa belirsizliğinden etkileniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %10 artışla 29 sınırına dayandı, PCE verisi öncesi piyasada risk ve oynaklık yüksek.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "PCE enflasyon verisi öncesinde SPX 7.100 kritik desteğinde tutunmaya çalışırken, VIX %10 artışla 29'a dayandı. Negatif gamma ortamı ve volatilite baskısı nedeniyle kurumsallar temkinli ve kararsız.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125536268184392052",
+    "username": "misterpuertas",
+    "text": "El mercado de crédito está empezando a valorar el auge de la inteligencia artificial como una burbuja de deuda, mientras que las agencias de calificación apenas reconocen el deterioro del riesgo. Desde finales de junio, los CDS a cinco años de Broadcom han aumentado un 155%; los de NVIDIA, un 130%; los de Oracle, un 80%; y los de Meta, un 60%. Los CDS de Oracle ya superan los niveles de Bear Stearns en enero de 2008. Es decir, la infraestructura de IA se financia con una calificación crediticia media de A, pero el mercado de CDS la valora como BB+, equivalente a deuda basura.",
+    "images": [
+      "https://pbs.twimg.com/media/HX9r-FlWYAAoWdf.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258456+00:00",
+    "varliklar": [
+      {
+        "sembol": "AVGO",
+        "isim": "Broadcom",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS maliyetleri %155 arttı; kredi riski bozuluyor, kurumsal satış baskısı var.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS maliyetleri %130 arttı; yapay zeka altyapısında borç balonu sinyali.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS'ler Bear Stearns 2008 seviyesini aştı, rating düşüşü ve tepe tuzağı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "META",
+        "isim": "Meta Platforms",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS maliyetleri %60 arttı, kredi notu ve risk primi baskı altında.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "CRWV",
+        "isim": "CoreWeave",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS ve yüksek getirili bant sapmaları riskli borçlanmaya işaret ediyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPCE",
+        "isim": "SpaceX",
+        "yon": "AŞAĞI",
+        "gerekce": "Kredi derecelendirme bandı dışına çıkış ve CDS artış trendi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon",
+        "yon": "AŞAĞI",
+        "gerekce": "CDS swap eğrilerinde bozulma ve artan kurumsal risk primi.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "GOOGL",
+        "isim": "Alphabet",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknoloji sektörüne paralel CDS artışları ve borç maliyeti baskısı.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka borçlanma maliyetlerinin sektörel yayılım etkisi.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yapay zeka altyapı finansmanındaki borç balonu ve CDS patlaması, teknoloji devlerinde kurumsal satış baskısına ve tepe tuzağına işaret ediyor.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2125512972672065942",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/3vInlQPueaPrM57OG9cXbi?si=p0iy23n5T0O9lUtwDjjPsw&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2125512974374932480/zx4hI4Qp?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258471+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2125544346669687286",
+    "username": "misterpuertas",
+    "text": "El Índice de Condiciones Financieras de Bloomberg para Estados Unidos \"cayó en terreno ligeramente negativo el 20 de noviembre\". Su \"primer descenso desde la reducción de aranceles de abril de 2025\".",
+    "images": [
+      "https://pbs.twimg.com/media/HX9zUVQXIAAPaWi.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258489+00:00",
+    "varliklar": [
+      {
+        "sembol": "DX",
+        "isim": "US Dollar Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Finansal koşulların negatif bölgeye düşmesi gevşeme beklentisini ve dolar baskısını artırır.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Sıkılaşmanın azalması riskli varlıklar ve endeksler için likidite desteği yaratır.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD Finansal Koşullar Endeksi'nin negatif bölgeye gerilemesi, likidite gevşemesi beklentisi yaratarak riskli varlıkları ve endeksleri desteklemektedir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2125549995361202515",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Muy buenos días, Juan Jesús. \"👉 Mi lectura: mantendría mucha prudencia en ambas direcciones. Una pérdida de 7.100 podría acelerar las ventas hacia 7.000, pero tampoco descartaría un rally mucho más intenso de lo que espera el mercado si el SPX consigue recuperar 7.300 y las volatilidades comienzan a comprimirse nuevamente.\" Coincido contigo en está lectura. El teatro de Jensen es una cortina de humo, algo están escondiendo los precios que no sabemos; puede ser la subida de tipos. Ahora mismo, los semiconductores y valores ligados a IA, incluidos centro de datos, etc... viene con fuertes recortes añadiéndolos a lo que ya recortaron ayer. Importante el nivel de 7060, no se debe perder. Por arriba, poco probable ahora mismo 7280 (en cierres) mejoraría mucho el aspecto técnico. Hoy a las 14:30 dato de PCE, PIB y peticiones subsidio por desempleo. Mucho tienen que mejorar para cambiar la película. Muy delicado el mercado. Cero fuerza intrínseca.",
+    "images": [
+      "https://pbs.twimg.com/media/HX94bklWwAAiTq6.jpg"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258504+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "7.060 desteği kritik, 7.100 kırılırsa 7.000'e satışlar hızlanabilir. Piyasa zayıf.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasa zayıf seyrediyor; S&P 500 için 7.060-7.100 seviyeleri kritik, aşağı yönlü baskı hakim.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2125552809336594658",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124906011706142720/5GXusrTQ?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258518+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2125581611760779411",
+    "username": "wayneterprises",
+    "text": "guess the meeting with Xi didn't go so well all this for us to pay, and the companies to get refunded. Get me out of this timeline",
+    "images": [],
+    "analyzed_at": "2026-12-10T10:01:00.258530+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, borsa kodu veya CTA tablosu verisi bulunmamaktadır. Jeopolitik risk algısı içerse de spesifik varlık çıkarımı yapılamamıştır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2125591506342068602",
+    "username": "misterpuertas",
+    "text": "¡¡Estamos en directo!!! https://x.com/i/broadcasts/2gqMaJARpVZOEr",
+    "images": [
+      "https://pbs.twimg.com/card_img/2125595993445920768/lHXSftRm?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258543+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet sadece canlı yayın linki içermekte olup, herhangi bir finansal varlık, tablo veya CTA veri seti barındırmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2125585121201811926",
+    "username": "misterpuertas",
+    "text": "Inflación y PIB por encima de lo esperado y los intereses de la deuda, cayendo:",
+    "images": [
+      "https://pbs.twimg.com/media/HX-YZfaWsAAVUdR.png"
+    ],
+    "analyzed_at": "2026-12-10T10:01:00.258561+00:00",
+    "varliklar": [
+      {
+        "sembol": "ZN",
+        "isim": "US 10Y Treasury Bond",
+        "yon": "YUKARI",
+        "gerekce": "Enflasyon ve GSYİH beklentileri aşarken borç faizlerinin (tahvil getirileri) düşmesi kurumsal alım ve dip fırsatı yaratır.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Beklentileri aşan enflasyon/GDP verilerine rağmen tahvil faizlerinin düşüşü, borçlanma araçlarında kurumsal mal toplama ve dip tuzağı sinyali vermektedir.",
+    "confidence": 0.8
+  }
+]

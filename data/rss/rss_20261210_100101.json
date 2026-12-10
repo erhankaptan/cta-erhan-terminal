@@ -1,0 +1,29 @@
+[
+  {
+    "id": "daily-market-outlook-december-10-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 10, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 10 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 10, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Warsh Draws The Line, CPI Gets The Next WordGlobal equity markets entered Thursday in a defensive crouch as investors digested a decidedly ha...",
+    "content_tr": "Küresel hisse senedi piyasaları, yatırımcıların daha şahin bir politika tonunu sindirmesiyle Perşembe gününe savunmacı bir duruşla başladı. Patrick Munnelly, Makro Notlarında Fed politikaları ve enflasyon verilerinin piyasa üzerindeki baskısına dikkat çekiyor.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-10-2026",
+    "published_at": "Thu, 10 Dec 2026 09:49:00 +0000",
+    "fetched_at": "2026-12-10T10:01:01.275680+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar enflasyon verileri ve merkez bankası mesajları öncesinde temkinli bir seyir izliyor. Risk iştahındaki düşüş güvenli liman varlıklarını destekleyebilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Artan makro ekonomik belirsizlikler güvenli liman talebini artırıyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-10T10:01:02.648271+00:00"
+  }
+]
