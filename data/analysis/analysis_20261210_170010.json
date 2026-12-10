@@ -1,0 +1,374 @@
+[
+  {
+    "tweet_id": "2123346768498970651",
+    "username": "wayneterprises",
+    "text": "if you understand E. Asian culture you know how shocking this is. that's $7.5k/month to ~$3k. To be fair my friends in Korea/Japan say the prices have been dropping but the top rb/kyabakura girls still demand >$10k China the 1st in the world to rein in hoeflation",
+    "images": [],
+    "analyzed_at": "2026-12-10T17:00:10.559186+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni Doğu Asya'daki ekonomik ve kültürel trendler ile 'hoeflation' kavramı üzerine odaklanmış olup, herhangi bir finansal varlık veya emtia içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123369998919852270",
+    "username": "misterpuertas",
+    "text": "Estas son las últimas grandes salidas a bolsa (OPV) en Estados Unidos. 1. Las acciones subieron una media del 20,5% en su primer día de cotización, en línea con los promedios históricos a largo plazo. 2. Comprar al cierre del primer día solo generó ganancias durante las siguientes 20 sesiones en el 40% de los casos (6 de las 15 OPV analizadas). 3. El comportamiento posterior ha sido mucho más negativo: actualmente, 12 de las 15 compañías cotizan por debajo de su precio de salida a bolsa. De media, acumulan una caída del 25,9% respecto al precio de su OPV. 4. Un mal debut bursátil ha resultado ser una señal especialmente negativa. Las tres compañías que cayeron en su primer día de cotización siguen registrando importantes pérdidas respecto a su precio de salida: - York: cayó un 1,1% el primer día y actualmente acumula una pérdida del 88,9%. - ERock: retrocedió un 12,8% en su debut y ahora pierde un 65,8%. - Csquare: bajó un 1,6% el primer día y actualmente acumula una caída del 24,5%.",
+    "images": [],
+    "analyzed_at": "2026-12-10T17:00:10.559223+00:00",
+    "varliklar": [],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet, ABD'deki son halka arzların (OPV) genel olarak zayıf performans sergilediğini, şirketlerin büyük kısmının halka arz fiyatının altında işlem gördüğünü belirtmektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123370010391220629",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Vía DataTrek",
+    "images": [
+      "https://pbs.twimg.com/media/HXe5xXUW8AAPUkd.png"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559242+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Görseldeki DataTrek tablosu IPO performans verilerini içermekte olup Wayne Enterprise CTA net akış ve net verileri barındırmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2123361954043437093",
+    "username": "misterpuertas",
+    "text": "La dinámica de “vender para hacer espacio” es aún más evidente para Anthropic que para el debut de SpaceX. En el momento del lanzamiento de SPCX, se observó a inversores individuales vendiendo acciones individuales durante tres días consecutivos (el primer período de este tipo desde el inicio de la COVID-19), concentrándose en empresas líderes en chips/IA (Micron, Qualcomm, Broadcom, AMD, Super Micro, etc.) para acumular liquidez para la asignación de SpaceX (que reservó una gran parte para inversores minoristas). Y de forma similar al comportamiento del mercado antes de la salida a bolsa de SPCX, los mercados han estado “haciendo espacio” para el riesgo de la salida a bolsa de ANT en los últimos días, con las empresas de software especialmente débiles.",
+    "images": [
+      "https://pbs.twimg.com/media/HXeycawXcAAL2D9.png"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559269+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Mega IPO öncesi likidite yaratma baskısıyla S&P 500 performansı ve yazılım şirketleri baskı altında.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "MU",
+        "isim": "Micron",
+        "yon": "AŞAĞI",
+        "gerekce": "IPO nakit yaratımı için bireysel yatırımcılar çip/AI hisselerinde satış baskısı yaşıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "QCOM",
+        "isim": "Qualcomm",
+        "yon": "AŞAĞI",
+        "gerekce": "IPO nakit yaratımı için bireysel yatırımcılar çip/AI hisselerinde satış baskısı yaşıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "AVGO",
+        "isim": "Broadcom",
+        "yon": "AŞAĞI",
+        "gerekce": "IPO nakit yaratımı için bireysel yatırımcılar çip/AI hisselerinde satış baskısı yaşıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "AMD",
+        "isim": "AMD",
+        "yon": "AŞAĞI",
+        "gerekce": "IPO nakit yaratımı için bireysel yatırımcılar çip/AI hisselerinde satış baskısı yaşıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "SMCI",
+        "isim": "Super Micro Computer",
+        "yon": "AŞAĞI",
+        "gerekce": "IPO nakit yaratımı için bireysel yatırımcılar çip/AI hisselerinde satış baskısı yaşıyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Mega IPO'lar (SpaceX ve Anthropic) öncesi piyasa katılımcılarının nakit yaratmak amacıyla çip ve yazılım hisselerinde satışa gitmesi kısa vadeli aşağı yönlü baskı yaratmaktadır.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2123332689797472371",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Pues ANTHROPIC se convierte en la mayor IPO de la historia en la recaudación inicial: supera lo recaudado por SpaceX: 107,300$ millones. (aunque se incluyen 26,000$ millones de colocación privada) Saldrá a 83$ por acción con una valoración de unos 1,5 billones",
+    "images": [
+      "https://pbs.twimg.com/media/HXeWz48XUAANiwN.png"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559289+00:00",
+    "varliklar": [
+      {
+        "sembol": "ANTHROPIC",
+        "isim": "Anthropic IPO",
+        "yon": "YUKARI",
+        "gerekce": "Tarihin en büyük IPO rekoru ve %20 gri piyasa artışı ile güçlü kurumsal talep.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Anthropic, SpaceX rekorunu kırarak tarihin en büyük halka arzını gerçekleştiriyor ve piyasada güçlü bir yukarı yönlü kurumsal ilgi görüyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123335854491849019",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: El oro pierde los 3.750 dólares y toca mínimos desde septiembre de 2025, con el dólar en máximos de 18 meses. ¿Crisis de liquidez? Las claves @misterpuertas 👉https://www.bisontrade.com/blog/caida-del-oro-crisis-liquidez/",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123335897097568256/ElXiQlwl?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559308+00:00",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "AŞAĞI",
+        "gerekce": "Altın 3.750 doların altında, dolar 18 ayın zirvesinde. Likidite krizi ve kurumsal satış baskısı var.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Dolar 18 ayın en yüksek seviyesinde, güçlü kurumsal akış ve güvenli liman talebi sürüyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Altındaki düşüş ve DXY'nin 18 ayın zirvesine çıkışı piyasada likidite krizi endişelerini tetikledi; değerli metallerde temkinli olunmalı.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123334340855931121",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/32Hgp9QVN8iVnRnxPwk3Ag?si=4EhAdvk9QI-oMk2V-mZHvQ&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123334341875167232/TFruUVH8?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559322+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123431630031495457",
+    "username": "wayneterprises",
+    "text": "Gold in the shitter recently and ytd with no support to be found. $GDX is sitting right on top of the 200W VWMA of ~$74 Really thought the Blue tsunami would be a turning point given Dem spending (+US debt approaching $41T). Maybe too obvious? Seems like they're working overtime to not let all the printing + spending escape into asset prices",
+    "images": [],
+    "analyzed_at": "2026-12-10T17:00:10.559342+00:00",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "isim_tr": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat zayıf seyrederken borç artışı ve harcamalar dip toplama ve kurumsal mal biriktirme fırsatına işaret ediyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "GDX",
+        "isim": "VanEck Gold Miners ETF",
+        "isim_tr": "Altın Madencileri ETF",
+        "yon": "YUKARI",
+        "gerekce": "200 haftalık VWMA seviyesinde oturuyor; kurumsal para akışı desteğiyle potansiyel dip tuzağı/long fırsatı.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Altın ve madencilik ETF'si (GDX), temel baskılara ve zayıf fiyat hareketlerine rağmen uzun vadeli destek seviyelerinde kurumsal toplama potansiyeli barındırıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2123426803889099253",
+    "username": "wayneterprises",
+    "text": "SEC 606 data reveals a decrease in the share of retail investors in 3Q (after temp. spike in June). Implies Retail played less of a role in the deleveraging + decline in semis in July and the temp recovery in Aug/Sep Overall retail activity has been drifting lower since mid 2025 I believe $SOXL is the proxy to track for the avg. younger retail investors performance in equity markets and not $SPY or $QQQ",
+    "images": [
+      "https://pbs.twimg.com/media/HXfsGGwaEAAVzPH.png"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559366+00:00",
+    "varliklar": [
+      {
+        "sembol": "SOXL",
+        "isim": "Direxion Daily Semiconductor Bull 3X Shares",
+        "yon": "NÖTR",
+        "gerekce": "Bireysel yatırımcı katılımı düşüş eğiliminde; kurumsal net akış ve likidite dengesi için seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "NÖTR",
+        "gerekce": "Bireysel hacim azalıyor, genel piyasa akışı nötr ve kararsız seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "NÖTR",
+        "gerekce": "Perakende yatırımcı payındaki düşüş nedeniyle teknoloji tarafında net yön teyit edilmedi.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SEC 606 verileri 3. çeyrekte bireysel yatırımcı payının azaldığını gösteriyor. Genç yatırımcıların proxy'si olarak SOXL takip edilirken, genel akış nötr ve kararsız.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2123422889621979607",
+    "username": "wayneterprises",
+    "text": "$BABA just reported earnings. Some highlights: - Total Rev. of 271.5B yuan vs. 269.4B yuan consensus ✅ - Customer management rev. 75.0B yuan vs. consensus 74.6B yuan ✅ - Cloud & Compute Rev. 60.97B yuan vs. 59.36B yuan consensus ✅. Implies +53% yoy - AI-related product revenue at triple digit growth for 13th straight quarter - T-head unveils its next-gen Zhenwu V900 chip - CapEx ~50.5B yuan (+60% yoy) vs. ~63B yuan exp. Note: Tencent $TCEHY capex at 65B yuan - Capital commitments amount to 62B yuan - Combined e-commerce ops comes in-line at -5% yoy. Excluding contra rev. impact from new merchant incentive program, +1% yoy. E-comm group EBITA +243% yoy to 38.9B yuan (beats by 1%), at 19.7% margins (~18.8% exp.) - FCF -34.5B yuan due to higher cloud infra spend, partially offset by reduced quick commerce losses + higher cloud customer prepayments - Impt. details on the call will be how mgt. responds to US tightening rented compute access (which I've wrote about before) and how this will impact CapEx spend $BABA currently -1.2%",
+    "images": [],
+    "analyzed_at": "2026-12-10T17:00:10.559385+00:00",
+    "varliklar": [
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "NÖTR",
+        "gerekce": "Güçlü bulut ve yapay zeka gelirlerine rağmen FCF düşüşü ve -%1.2 fiyat hareketi ile kurumsal akış kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "TCEHY",
+        "isim": "Tencent Holdings Ltd",
+        "yon": "NÖTR",
+        "gerekce": "Tweet içinde belirtilen yüksek CapEx harcamaları sektörel bazda yakından izleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Alibaba ($BABA) güçlü bilanço ve bulut/AI gelir artışı bildirmesine rağmen serbest nakit akışı (FCF) baskısı ve -%1.2 fiyat tepkisiyle nötr bir görünüm sergiliyor.",
+    "confidence": 0.65
+  },
+  {
+    "tweet_id": "2123412137406022029",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 19 DE NOVIEMBRE – SPX: rebote con la volatilidad a la baja, debut de Anthropic y los 7.500 como primera gran prueba. https://jjmontoya.substack.com/p/morning-note-19-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró ayer en 7.324 puntos (−0,2%), después de registrar un rango intradía del 1,11%. La Put Wall de 7.300 volvió a actuar como soporte durante la sesión, permitiendo que el índice recuperara parte del terreno perdido. La volatilidad mostró algunas señales de relajación: VVIX: 118 (−2%). Volatilidades implícitas del SPX a strikes fijos: descenso generalizado en los vencimientos analizados. Put Wall de 7.300: volvió a contener las ventas. Esta mañana, la recuperación gana fuerza. El SPX avanza aproximadamente un 1,20%, hasta 7.410 puntos, mientras que el VIX retrocede un 9%, hasta la zona de 22. La combinación de subida del índice y caída de volatilidad es constructiva, especialmente después de las fuertes oscilaciones de las últimas sesiones. Sin embargo, el mercado continúa por debajo de su Gamma Flip, que ha descendido hasta 7.500 puntos, por lo que seguimos en un entorno donde la gamma negativa puede amplificar los movimientos en ambas direcciones. La sesión contará con dos catalizadores importantes: Primero, la salida a bolsa de Anthropic (ANT), que ha fijado el precio de su OPV en 83 dólares por acción, por encima del rango inicialmente previsto. La operación se convierte en una referencia importante para evaluar el apetito inversor por las compañías de inteligencia artificial. Segundo, la reunión entre Donald Trump, Xi Jinping y Vladímir Putin en China, cuyas implicaciones comerciales y geopolíticas podrían influir en el sentimiento del mercado. Las opciones descuentan para hoy un movimiento implícito de ±1,08% (±80 puntos), equivalente a un rango orientativo de 7.330–7.490 puntos, tomando como referencia los 7.410 actuales. 👉 Mi lectura: el rebote es positivo y la caída del VIX proporciona cierto alivio. Sin embargo, todavía necesitamos comprobar si la compresión de volatilidad se confirma también en las opciones a strikes fijos y si el SPX consigue recuperar los 7.500 puntos, donde ahora se sitúa el Gamma Flip.",
+    "images": [
+      "https://pbs.twimg.com/media/HXfd0DxXcAAuQMA.jpg"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559404+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "7.300 Put Wall desteğinden güçlü tepki ve %1.20 yükseliş; volatilite düşerken toparlanma sürüyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Volatilitenin %9 gerileyerek 22 seviyesine inmesi piyasadaki panik havasını azaltıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "ANT",
+        "isim": "Anthropic",
+        "yon": "YUKARI",
+        "gerekce": "Beklentilerin üzerinde 83$ fiyatla başarılı halka arz ve güçlü piyasa primi.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX, 7.300 Put Wall desteğinden kuvvetli bir tepki alarak 7.410 seviyesine yükseldi ve VIX %9 geriledi. Gamma Flip seviyesi olan 7.500 ilk büyük test olarak takip ediliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2123393571357159485",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559424+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2123440100331982923",
+    "username": "wayneterprises",
+    "text": "they're guiding to ~$77B of ARR by 4Q (~$53B 2026 revenues). imo, they're sandbagging given Oct ARR was ~$81B. Everyone knows it, and there's an expectation being formed that $ANT needs to hit ~$100B ARR sometime this yr. If not, I expect you'll be able to buy near the IPO price 2027/2028 guidance of $140B/$280B Goldman estimates $685B of Revenue by 2030 $ANT Anthropic at $105/share, $1.9T, implies ~13.5x EV/Revenue $PLTR at IPO was ~13x and fell to ~11x and spent the 2021 bull market years at up to 55~60x and now trades at ~30x $SPCX IPO'd at ~45x, climbed to nearly ~60x now trades at ~13x",
+    "images": [],
+    "analyzed_at": "2026-12-10T17:00:10.559441+00:00",
+    "varliklar": [
+      {
+        "sembol": "ANT",
+        "isim": "Anthropic",
+        "yon": "AŞAĞI",
+        "gerekce": "ARR beklentileri ve Goldman revizyonları ışığında tepe tuzağı riski barındırıyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "PLTR",
+        "isim": "Palantir Technologies",
+        "yon": "NÖTR",
+        "gerekce": "EV/Revenue çarpanları tarihsel bantta seyrediyor, akış yönü net değil.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "SPCX",
+        "isim": "SpaceX",
+        "yon": "NÖTR",
+        "gerekce": "Çarpan daralması yaşandı, kurumsal net akış verisi beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet genelinde Anthropic ($ANT) büyüme ve ARR beklentileri tartışılırken, $PLTR ve $SPCX çarpanları değerlendiriliyor. Kurumsal net akış ve likidite teyidi için seans açılışı beklenmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2123465162589974708",
+    "username": "misterpuertas",
+    "text": "La volatilidad de Apple apenas se ha movido en los últimos meses.",
+    "images": [
+      "https://pbs.twimg.com/media/HXgQT5BXAAAKmlW.png"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559457+00:00",
+    "varliklar": [
+      {
+        "sembol": "AAPL",
+        "isim": "Apple Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Volatilite düşük seyrediyor, kurumsal net akış nötr bölgede kararsızlık yaratıyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Apple hissesinde düşük volatilitenin sürmesi ve net akışların kararsız seyretmesi nedeniyle likidite temizliği beklenmelidir.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2123483496261754960",
+    "username": "misterpuertas",
+    "text": "Apple cotizaba a unas 35 veces las ganancias futuras, frente a las 19 veces de NDX, una prima históricamente extrema. La comparación del flujo de caja libre (FCF) cuenta una historia diferente. La rentabilidad del FCF de Apple fue ligeramente superior a la del NDX, y la diferencia relativa se mantuvo en línea con las tendencias históricas.",
+    "images": [
+      "https://pbs.twimg.com/media/HXgg_DzXIAArDTf.jpg"
+    ],
+    "analyzed_at": "2026-12-10T17:00:10.559472+00:00",
+    "varliklar": [
+      {
+        "sembol": "AAPL",
+        "isim": "Apple Inc.",
+        "yon": "NÖTR",
+        "gerekce": "P/E primli ancak FCF getirisi NDX ile uyumlu; net akış için seans açılışı ve likidite beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "NÖTR",
+        "gerekce": "Değerlemeler ve FCF getirisi dengeli, kurumsal para akışı kararsız, stop avı izleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Apple yüksek F/K primine sahip olsa da FCF getirisi Nasdaq (NDX) ile paralel seyrediyor. Kurumsal akış nötr bölgede olduğu için net yön için likidite temizliği beklenmelidir.",
+    "confidence": 0.6
+  }
+]
