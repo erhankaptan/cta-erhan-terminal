@@ -1,0 +1,29 @@
+[
+  {
+    "id": "gold-lower-as-fed-signals-more-tightening-to-come",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Gold Lower As Fed Signals More Tightening to Come",
+    "title_tr": "Fed'in Daha Fazla Sıkılaşma Sinyali Vermesiyle Altın Düştü",
+    "content_en": "Fed Stalls Gold RallyGold prices are softening today on the back of a hawkish Fed meeting last night which saw the US central bank hike rates while signalling more tightening to come. The Fed lifted rates a further .25%, as expected, with updated dot plot forecasts...",
+    "content_tr": "Fed Altın Ralisini Durdurdu. Altın fiyatları, ABD merkez bankasının faiz artırımı yaparken gelecek dönemde daha fazla sıkılaşma sinyali verdiği dün geceki şahin Fed toplantısının ardından bugün zayıflıyor. Beklendiği gibi Fed faizleri %0.25 daha artırırken, güncellenmiş noktasal grafik tahminleri...",
+    "url": "https://www.tickmill.com/blog/gold-lower-as-fed-signals-more-tightening-to-come",
+    "published_at": "Thu, 10 Dec 2026 11:06:00 +0000",
+    "fetched_at": "2026-12-10T12:00:57.109087+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in şahin duruşu ve faiz artırımlarının devam edeceği sinyali altın üzerinde baskı yaratmaktadır. Güçlenen para politikası beklentileri değerli metallerde kısa vadeli aşağı yönlü hareketi destekliyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Şahin Fed toplantısı ve sıkılaşma sinyalleri altın ralisini durdurdu.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-10T12:00:59.181687+00:00"
+  }
+]

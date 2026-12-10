@@ -1,0 +1,422 @@
+[
+  {
+    "tweet_id": "2124828023044092284",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364126+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124826082377420838",
+    "username": "misterpuertas",
+    "text": "Evolución del PER a 12 meses vista del S&P 500 durante la última década.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzmD26XAAADxIs.png"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364167+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "12 aylık ileriye dönük F/K (PER) çarpanı son dönemde 16x seviyesine geriledi; kurumsal akış nötr bölgede.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "S&P 500'ün 10 yıllık ileriye dönük F/K rasyosu analizi sunulmuştur. Kurumsal para akışı nötr seyretmektedir.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2124819550277353965",
+    "username": "misterpuertas",
+    "text": "¿Qué el S&P después de los 4 eventos de mayor salto semana del VIX desde 1990? Hagamos cálculos: - Al día siguiente: subió un promedio del 5,1%, y fue superior en tres de cada cuatro ocasiones. - Una semana después: un aumento promedio del 3,3% en las cuatro ocasiones. - Dos semanas después: un descenso promedio del 2,8%, y un descenso aún mayor en tres de cada cuatro ocasiones. - Un mes después: un descenso promedio del 0,7%, una cuestión de suerte. - Un año después: un aumento promedio del 26,5%. El peor de los cuatro fue del +19,7%. Es decir: Rebote, caída y luego riqueza.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzgHsWWMAAjI6J.png"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364193+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "VIX şoku sonrası kısa vadeli tepki ve 1 yıllık dönemde güçlü ortalama %26.5 getiri potansiyeli.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "VIX endeksindeki aşırı sıçramalar sonrası S&P 500 ilk etapta kısa vadeli bir tepki yükselişi, ardından orta vadeli bir düzeltme yaşasa da 1 yıllık ufukta güçlü pozitif getiri sunmaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2124798895343509944",
+    "username": "misterpuertas",
+    "text": "El Nasdaq 100 (NDX) cotiza actualmente con su mayor descuento respecto a la media móvil de 50 sesiones desde el pánico provocado por el Día de la Liberación, cuando Trump anunció sus aranceles. (Gráfico: Bloomberg)",
+    "images": [
+      "https://pbs.twimg.com/media/HXzNVTiXMAAkmNn.jpg"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364214+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "50 günlük hareketli ortalamaya göre tarihi iskonto, dip tuzağı ve kurumsal mal toplama potansiyeli yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nasdaq 100, 50 günlük hareketli ortalamasına göre aşırı iskonto seviyesinde. Wayne Enterprise protokolüne göre bu durum dip tuzağı ve olası long fırsatlarına işarettir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2124812870814753058",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364231+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124801663114379664",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: La volatilidad volvió con fuerza: el S&P 500 encadenó 7 sesiones de caídas, el Nasdaq 100 firmó su peor semana desde 2020 y el SOX se desplomó un 17%. ¿Qué suele pasar después de un pico así? @misterpuertas https://www.bisontrade.com/blog/volatilidad-en-bolsa-accion-de-gracias/",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124800762257485824/lvKEl-27?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364255+00:00",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "7 seanslık kesintisiz düşüş ve yüksek volatilite baskısı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "2020'den bu yana en kötü haftalık kapanış ve güçlü satış baskısı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SOX",
+        "isim": "Philadelphia Semiconductor Sector",
+        "yon": "AŞAĞI",
+        "gerekce": "%17'lik sert düşüş ile derinleşen kurumsal çıkış.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasada volatilite artarken S&P 500, Nasdaq 100 ve SOX endekslerinde sert düşüşler yaşanmaktadır. Kurumsal akış zayıf ve satış baskısı baskındır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124788272148722171",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/7EjoF747nkiAt1ec2ZjSNx?si=p4UPxj_oT9KuFPHn2vOb6Q&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T12:00:55.364273+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni bir Spotify podcast bölümü bağlantısı içermekte olup, herhangi bir finansal varlık, veri tablosu veya CTA göstergesi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124839292438560997",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 23 DE NOVIEMBRE – SPX: rebote del 3%, divergencia en la volatilidad y los 7.250 como nivel clave para los dealers. https://jjmontoya.substack.com/p/morning-note-23-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX rebota con fuerza un 3%, hasta los 7.120 puntos, después de una semana extraordinariamente negativa en la que el índice llegó a perder los 7.000 puntos. El Nasdaq 100 avanza un 3,60%, mientras que el VIX retrocede alrededor de un 24%, hasta la zona de 30 puntos. La recuperación es importante, especialmente después de las fuertes ventas y del episodio de tensión registrado durante la semana pasada. Sin embargo, hay una divergencia en el mercado de opciones que considero especialmente interesante. Las volatilidades implícitas a strikes fijos están aumentando con fuerza en los vencimientos de esta semana, mientras que descienden considerablemente a partir de la próxima semana. Es decir, el VIX está cayendo y el SPX está rebotando, pero determinadas opciones de vencimiento inmediato continúan encareciéndose en términos de volatilidad implícita. Esta diferencia merece atención, especialmente en una semana más corta por Acción de Gracias. Además, el mapa de gamma continúa mostrando un posicionamiento relevante en niveles superiores al precio actual. La Put Wall se sitúa en 7.000 puntos, mientras que los dealers mantienen una posición corta estimada de aproximadamente 30.000 contratos de puts en el strike 7.250, con vencimiento el 31 de diciembre. Este último nivel coincide con la put comprada del conocido collar de JPMorgan. Y aquí encontramos uno de los mecanismos que más me interesa vigilar. Si el SPX continúa recuperándose y se aproxima a 7.250, los dealers cortos de esas puts podrían necesitar recomprar parte de los futuros que vendieron como cobertura. Si además se producen cierres de posiciones, esas recompras podrían intensificarse. Pero hay una segunda variable fundamental: la volatilidad implícita. El efecto de una compresión de volatilidad sobre la cobertura de estas puts puede ser diferente dependiendo de si el SPX cotiza por encima o por debajo de 7.250. Las opciones descuentan para hoy un movimiento aproximado de ±1,26% (±90 puntos), equivalente a un rango orientativo entre 7.030 y 7.210 puntos, tomando como referencia los 7.120 actuales. Los niveles principales son: 7.000: Put Wall y principal referencia estructural inferior. 7.210: extremo superior del movimiento implícito diario. 7.250: gran concentración de puts vendidas por dealers. 7.400: Gamma Flip. 7.600: Volatility Trigger. 8.100: Call Wall. 👉 Mi lectura: el rebote es importante y la caída del VIX resulta favorable, pero todavía seguimos en un entorno de elevada volatilidad y gamma negativa. La zona de 7.250 será especialmente interesante porque allí pueden coincidir ajustes de cobertura relacionados con gamma, cambios de volatilidad y posibles cierres de puts. No estoy diciendo que necesariamente vayamos a recuperar 7.250 ni que el rebote vaya a continuar. Lo importante es comprender qué podría ocurrir si el SPX se aproxima a ese nivel.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzuSR5WsAEcuaE.jpg"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364301+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX %3 rebo yaparak 7.120 puana yükseldi; 7.000 Put Wall desteği ve dealer alımları yukarı yönü destekliyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "YUKARI",
+        "gerekce": "Nasdaq 100 endeksi güçlü bir momentumla %3,60 oranında artış kaydetti.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX %24 oranında sert bir düşüşle 30 seviyesine geriledi.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX %3'lük güçlü bir rebo ile 7.120 puana çıkarken VIX %24 düştü. 7.000 seviyesi Put Wall desteği olarak çalışıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124877708006146244",
+    "username": "wayneterprises",
+    "text": "China 3Q'26 Earnings Season update after $BABA $TCEHY report earnings - All China: 90% reported, earnings -10% yoy (+8% yoy excl. Financials) - A-Shares: 100% reported, earnings -9% yoy (+11% yoy excl. Financials) - HK/Offshore: 57% reported, -17% yoy (-4% excl. Fins) - US-Listed: 86% reported, +17% yoy (+15% excl. Fins) Notable sectors: - Semis 98% reported, +905% yoy - Autos 91 % reported, -26% yoy - Software 77% reported, -92% yoy - Food & Beverage 88% reported, -37% yoy $FXI $KWEB $KSTR $CNXT $BABA $PDD $NIO $BIDU",
+    "images": [
+      "https://pbs.twimg.com/media/HX0UT3AbQAALaM0.jpg",
+      "https://pbs.twimg.com/media/HWdXX8QaYAAf9AE.jpg"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364339+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "NÖTR",
+        "gerekce": "Çin kazançlarında sektör bazlı karışık tablo (yarı iletkenler güçlü, otomobil ve yazılım zayıf).",
+        "skor": 0.5
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Yazılım ve internet sektörlerindeki yıllık kazanç düşüşleri baskı yaratıyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding",
+        "yon": "NÖTR",
+        "gerekce": "Bilanço sonrası Çin genel kazanç verileri karışık seyir izliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "PDD",
+        "isim": "PDD Holdings",
+        "yon": "NÖTR",
+        "gerekce": "Çin e-ticaret ve tüketici sektörü verileri temkinli duruş gerektiriyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NIO",
+        "isim": "NIO Inc.",
+        "yon": "AŞAĞI",
+        "gerekce": "Otomotiv sektöründe raporlanan yıllık %26 kâr düşüşü baskılıyor.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "BIDU",
+        "isim": "Baidu Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Offshore ve teknoloji hisselerindeki karışık büyüme oranları net yön vermiyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Çin 3Ç bilanço dönemi yarı iletkenlerde güçlü büyüme gösterirken, otomobil, yazılım ve gıda sektörlerinde sert düşüşlerle karışık bir tablo sunuyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2124908183634477071",
+    "username": "wayneterprises",
+    "text": "R to @wayneterprises: vs. US S&P 500 $SPX $SPY, 93% reported, earnings +32.9% yoy",
+    "images": [],
+    "analyzed_at": "2026-12-10T12:00:55.364364+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Şirket kazançlarının yıllık %32.9 artması kurumsal para akışını ve long yönlü iştahı destekliyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü S&P 500 bilanço büyümesi ETF tarafında da kurumsal alımları tetikliyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500 endeksindeki %93'lük raporlama ve %32.9'luk güçlü yıllık kazanç artışı, kurumsal para akışının long yönlü olduğunu ve piyasanın temel verilerle desteklendiğini göstermektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124879909638316159",
+    "username": "wayneterprises",
+    "text": "Jensen back to $NVDA feels more like he agreed to toe the line going forward with his masters rather than a Steve Jobs comeback story",
+    "images": [],
+    "analyzed_at": "2026-12-10T12:00:55.364382+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "NÖTR",
+        "gerekce": "Kurumsal yönelim ve yönetim baskısı belirsizliği yaratıyor, likidite temizliği beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Nvidia ($NVDA) varlığı tespit edilmiştir. Kurumsal akış ve liderlik baskısı nedeniyle yön NÖTR olarak değerlendirilmiştir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124878728224440625",
+    "username": "wayneterprises",
+    "text": "Top buys/sells by the Chinese into offshore equities this past week. Some interesting activity they net bought Tencent $TCEHY and net sold $BABA, both reported earnings last week and both stocks reacted badly to them ($TCEHY -14.2%, $BABA -10.5%)",
+    "images": [
+      "https://pbs.twimg.com/media/HX0VeNaaYAAnZCN.png",
+      "https://pbs.twimg.com/media/HXP-u1gagAAgLE3.png"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364676+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "JSON parse edilemedi",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2124878112697766374",
+    "username": "wayneterprises",
+    "text": "Looks like the Chinese were again net buyers of the dip in offshore Chinese equities last week. HSTECH was down big -7.9% last week $KWEB $CQQQ $BABA $BIDU $NIO",
+    "images": [
+      "https://pbs.twimg.com/media/HX0VOo9bAAAxqpI.png",
+      "https://pbs.twimg.com/media/HXP-qaLbgAA98d-.png"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364716+00:00",
+    "varliklar": [
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken kurumsal net para girişinin pozitif olması dip tuzağı ve mal toplama fırsatı yaratıyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "CQQQ",
+        "isim": "Invesco China Technology ETF",
+        "yon": "YUKARI",
+        "gerekce": "Çinli teknoloji hisselerindeki düşüşe rağmen net akışların pozitif kalması güçlü bir long sinyalidir.",
+        "skor": 0.82
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "YUKARI",
+        "gerekce": "Negatif fiyat hareketine karşın kurumsal net akışların pozitif olması kurumsal mal toplama aşamasıdır.",
+        "skor": 0.83
+      },
+      {
+        "sembol": "BIDU",
+        "isim": "Baidu Inc",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşüşü ve pozitif net akış uyumsuzluğu, kurumsal alım ve dip tuzağı potansiyelini doğruluyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NIO",
+        "isim": "NIO Inc",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü Southbound net alımları, offshore Çin varlıklarında düşüşün dip fırsatı olduğunu gösteriyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Çin offshore hisseleri ve teknoloji varlıkları sert düşerken (HSTECH -%7.9) kurumsal net alımların devam etmesi, klasik bir 'Dip Tuzağı / Kurumsal Mal Toplama' diverjansı oluşturarak muazzam bir Long fırsatı sunmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124876686781280715",
+    "username": "wayneterprises",
+    "text": "Weekly China recap. Lots of big news last week likely contributed to why global markets sold off. $BABA and $TCEHY report earnings along with other major Chinese offshore-listed tech companies. Offshore sells off big, APEC in Shenzhen convenes with Trump/Xi/Putin meet, and US announces new rules to tighten export controls on Chinese access to chips - Big sell off again in offshore China MXCN -5.3% while onshore CSI 300 sells off -1.5%, outperforming most markets ($SPY -6.8%, $QQQ -8%), but underneath the surface ChiNext $CNXT sold off big -8.8% - US intros new rules to tighten export controls on Chinese access to chips through indirect channels https://www.reuters.com/legal/litigation/us-issues-rule-protect-advanced-ai-chips-being-accessed-remotely-2026-11-16/. Under the new rule, chip designers in China and other restricted regions can no longer qualify for an exemption through the existing transistor-count verification process unless they have BIS status as an “approved” or “authorized” IC designer. Under the previous rule, a foundry or an outsourced semiconductor assembly and test (OSAT) provider could verify the transistor count to establish eligibility for an exemption. Now, BIS itself has to decide whether to grant one. As a result, foundries such as TSMC and Samsung Electronics, as well as OSAT providers such as ASE and Amkor, will need to conduct more thorough background checks on their customers - ByteDance’s project with Samsung Foundry has been halted, as has Kunlun’s. Production of Xiaomi’s consumer chips at TSMC is also on hold for now - The Information reports that Kimi tried to lease $150 million worth of Blackwell GPUs in Indonesia but dropped the plan as U.S. restrictions tightened - NAND prices are expected to start falling in Q2 2027 as China’s YMTC aggressively expands production capacity. DRAM prices, by contrast, are expected to hold up through the end of 2027 https://zdnet.co.kr/view/?no=20261118120439 - China, Russia, and the US issue a \"joint declaration of peace\" at APEC https://www.bbc.com/news/articles/c623j4ln97x7o - China Oct activity data broadly softened and missed consensus - Despite this, strong signal emerges that FX flows tracked the largest monthly net inflows into Chinese Yuan since Jan - Tencent reports earnings, expects cash capex to start coming down in 2028 - Alibaba says it may lower its long-term compute capacity target from 20 GW, which could reduce capex. The company expects investment to remain at peak levels throughout 2027 and into the 1H'28, with free cash flow turning positive in the 2H'28 - 3Q'26 earnings update: 90% reported, earnings -10% yoy (+8% yoy excl. Financials) $FXI $KWEB $BABA $BIDU $PDD",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124864247234519040/oq2k0kDs?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364751+00:00",
+    "varliklar": [
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin offshore teknoloji hisseleri ve off-shore piyasalar genelinde sert satış baskısı var.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "TCEHY",
+        "isim": "Tencent Holdings",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin offshore teknoloji hisseleri bilanço ve yaptırım haberleriyle sert satış yedi.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Küresel piyasalardaki satış dalgasıyla %6.8 gerileme yaşadı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Küresel risk iştahının azalmasıyla %8 oranında büyük bir satış gördü.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "CNXT",
+        "isim": "ChiNext Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Yüzeyin altında ChiNext %8.8 ile sert bir düşüş kaydetti.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "TSM",
+        "isim": "Taiwan Semiconductor Manufacturing",
+        "yon": "AŞAĞI",
+        "gerekce": "ABD çip ihracat kısıtlamaları ve yeni kapsamlı denetim zorunlulukları baskı yaratıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "SSNLF",
+        "isim": "Samsung Electronics",
+        "yon": "AŞAĞI",
+        "gerekce": "ByteDance projesinin durdurulması ve yeni çip ihracat kuralları olumsuz yansıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD'nin yeni çip ihracat kısıtlamaları, Çin offshore teknoloji hisselerindeki bilançolar ve küresel piyasalardaki genel satış dalgası risk iştahını baskılamaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124872966634655822",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Recuerden que los mejores días siempre vienen tras los peores: - 7 de los 10 mejores días del mercado se produjeron a menos de 15 días de alguna de las 10 peores sesiones, según JPMorgan. - El 76% de las mejores sesiones del S&P 500 se produjeron durante mercados bajistas o en los dos primeros meses de un nuevo mercado alcista, según Hartford Funds. - En marzo de 2020, apenas ocho sesiones concentraron 3 de los 30 mejores días y 5 de los 30 peores de tres décadas. - Entre 1995 y 2025, el S&P 500 obtuvo una rentabilidad anualizada del 8,45%. Si un inversor se hubiera perdido únicamente las 10 mejores sesiones, habría caído al 5,56%. Sin las 30 mejores, al 2,07%.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzgHsWWMAAjI6J.png"
+    ],
+    "analyzed_at": "2026-12-10T12:00:55.364773+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Tarihsel dipler sonrası güçlü toparlanma potansiyeli; piyasa oynaklığı long yönlü fırsat sunuyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Piyasadaki sert düşüşler ve volatilite artışı (VIX sıçramaları), tarihsel olarak en iyi getiri sağlayan dip fırsatlarını ve kurumsal mal toplama dönemlerini işaret etmektedir.",
+    "confidence": 0.85
+  }
+]
