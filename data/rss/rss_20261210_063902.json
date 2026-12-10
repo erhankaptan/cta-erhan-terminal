@@ -1,0 +1,105 @@
+[
+  {
+    "id": "usdchf-h4-potential-bearish-reversal-10th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCHF H4 | Potential bearish reversal",
+    "title_tr": "USDCHF H4 | Potansiyel düşüş yönlü dönüş",
+    "content_en": "Title: USDCHF H4 | Potential bearish reversal Type: Bearish reversal Preference: The price has rejected the pivot at 0.8557, a pullback resistance that aligns with the 161.8% Fibonacci extension. A drop from this level could lead the price toward the 1st support at...",
+    "content_tr": "Başlık: USDCHF H4 | Potansiyel düşüş yönlü dönüş. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, %161.8 Fibonacci uzatmasıyla uyumlu bir geri çekilme direnci olan 0.8557 seviyesindeki pivotu reddetti. Bu seviyeden yaşanabilecek bir düşüş, fiyatı ilk destek seviyesine doğru yönlendirebilir...",
+    "url": "https://www.tickmill.com/blog/usdchf-h4-potential-bearish-reversal-10th-december-2026",
+    "published_at": "Thu, 10 Dec 2026 12:01:00 +0000",
+    "fetched_at": "2026-12-10T06:39:02.545101+00:00",
+    "translation_hash": "",
+    "yorum": "USDCHF paritesinde kritik direnç bölgesinden gelen reddedilme, aşağı yönlü bir hareketin sinyalini veriyor. Bu durum teknik olarak satıcılara kısa vadeli fırsatlar sunabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USDCHF",
+        "isim": "Amerikan Doları / İsviçre Frangı",
+        "yon": "AŞAĞI",
+        "gerekce": "0.8557 pivot direncinin çalışması ve Fibonacci uzatması bölgesinden reddedilme yaşanması.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-10T06:39:04.540712+00:00"
+  },
+  {
+    "id": "chfjpy-h4-bearish-reversal-at-fib-resistance-10th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "CHFJPY H4 | Bearish reversal at Fib resistance",
+    "title_tr": "",
+    "content_en": "Title: CHFJPY H4 | Bearish reversal at Fib resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 189.94, a pullback resistance that aligns with the 50% Fibonacci retracement and the 61.8% Fibonacci projection. A reversal from this le...",
+    "content_tr": "",
+    "url": "https://www.tickmill.com/blog/chfjpy-h4-bearish-reversal-at-fib-resistance-10th-december-2026",
+    "published_at": "Thu, 10 Dec 2026 12:14:00 +0000",
+    "fetched_at": "2026-12-10T06:39:02.545129+00:00",
+    "translation_hash": ""
+  },
+  {
+    "id": "xagusd-h4-bullish-momentum-building-10th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAGUSD H4 | Bullish momentum building",
+    "title_tr": "XAGUSD H4 | Yükseliş momenti güçleniyor",
+    "content_en": "Title: XAGUSD H4 | Bullish momentum building Type: Bullish bounce Preference: The price is falling toward the pivot at 44.29, a pullback support. A bounce from this level could lead the price toward the 1st resistance level of 48.93, a pullback resistance. Alternat...",
+    "content_tr": "Başlık: XAGUSD H4 | Yükseliş momenti güçleniyor Tür: Yükseliş tepkisi Tercih: Fiyat, bir geri çekilme desteği olan 44.29 seviyesindeki pivot noktasına doğru düşüyor. Bu seviyeden gerçekleşebilecek bir tepki, fiyatı bir geri çekilme direnci olan 48.93 seviyesindeki ilk direnç seviyesine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/xagusd-h4-bullish-momentum-building-10th-december-2026",
+    "published_at": "Thu, 10 Dec 2026 12:11:00 +0000",
+    "fetched_at": "2026-12-10T06:39:02.545148+00:00",
+    "translation_hash": "",
+    "yorum": "Gümüş fiyatlarında pivot destek seviyesinden beklenen yukarı yönlü tepki, kısa vadeli boğa momentumunu destekliyor. Bu durum, piyasada alım iştahının devam edebileceğini gösteriyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "XAGUSD",
+        "isim": "Gümüş",
+        "yon": "YUKARI",
+        "gerekce": "44.29 destek seviyesinden yukarı yönlü tepki ve yükseliş beklentisi.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-10T06:39:09.877501+00:00"
+  },
+  {
+    "id": "gbpjpy-h4-falling-toward-618-fib-support-10th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPJPY H4 | Falling toward 61.8% Fib support",
+    "title_tr": "GBPJPY H4 | %61.8 Fib desteğine doğru düşüş",
+    "content_en": "Title: GBPJPY H4 | Falling toward 61.8% Fib support Type: Bullish bounce Preference: The price is falling toward the pivot at 208.99, a pullback support that aligns with the 61.8% Fibonacci retracement. A bounce from this level could lead the price toward the 1st r...",
+    "content_tr": "Başlık: GBPJPY H4 | %61.8 Fib desteğine doğru düşüş. Tür: Yükseliş yönlü tepki (Bullish bounce). Tercih: Fiyat, %61.8 Fibonacci düzeltmesiyle uyumlu olan 208.99 seviyesindeki pivot geri çekilme desteğine doğru düşüyor. Bu seviyeden gelebilecek bir tepki alımı fiyatı yukarı taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/gbpjpy-h4-falling-toward-618-fib-support-10th-december-2026",
+    "published_at": "Thu, 10 Dec 2026 12:07:00 +0000",
+    "fetched_at": "2026-12-10T06:39:02.545168+00:00",
+    "translation_hash": "",
+    "yorum": "GBPJPY paritesi kritik %61.8 Fibonacci destek seviyesine yaklaşırken, bu bölgeden gelebilecek olası alımlar paritede yukarı yönlü tepki hareketlerini tetikleyebilir. Yatırımcılar bu destek bölgesindeki fiyat tepkilerini yakından izlemelidir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini",
+        "yon": "YUKARI",
+        "gerekce": "Fibonacci destek seviyesinden yukarı yönlü tepki beklentisi",
+        "skor": 0.65
+      },
+      {
+        "sembol": "GBPUSD",
+        "isim": "GBPUSD",
+        "yon": "YUKARI",
+        "gerekce": "Sterlin çapraz kurundaki destek bulma eğilimi genel görünümü destekliyor",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-10T06:39:14.193161+00:00"
+  }
+]
