@@ -1,0 +1,36 @@
+[
+  {
+    "id": "spx-vix-2018-analogy-update-101226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "SPX & VIX 2018 Analogy Update 10/12/26",
+    "title_tr": "SPX ve VIX 2018 Benzerliği Güncellemesi",
+    "content_en": "2026 vs. 2018 Volatility & Equity Path Divergence Analysis 1. Panel 1: VIX Path Comparison — \"Volatility Running Ahead of the Script\"Headline Thesis: The 2018 VIX analogue tells a notably different timing story than equity prices—in 2026, the primary ...",
+    "content_tr": "2026 ve 2018 Volatilite ve Hisse Senedi Yolu Ayrışma Analizi. 1. Panel: VIX Yol Karşılaştırması — 'Volatilite Senaryonun Önünde Gidiyor' Ana Tez: 2018 VIX analogu, hisse senedi fiyatlarından oldukça farklı bir zamanlama hikayesi anlatıyor; 2026'da ana eğilim devam ediyor.",
+    "url": "https://www.tickmill.com/blog/spx-vix-2018-analogy-update-101226",
+    "published_at": "Thu, 10 Dec 2026 09:13:00 +0000",
+    "fetched_at": "2026-12-10T09:00:13.123915+00:00",
+    "translation_hash": "",
+    "yorum": "Mevcut piyasa hareketleri, 2018 yılındaki volatilite ve hisse senedi ayrışmasıyla benzerlik gösteriyor. Volatilitenin seyri, risk iştahı üzerinde baskı yaratabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "Volatilitenin önde gitmesi hisse senetlerinde baskı yaratıyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatilite Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Tarihsel benzerlikler volatilite artışına işaret ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-10T09:00:15.029038+00:00"
+  }
+]

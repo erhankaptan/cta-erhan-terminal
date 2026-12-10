@@ -1,0 +1,420 @@
+[
+  {
+    "tweet_id": "2125583824721527281",
+    "username": "misterpuertas",
+    "text": "La inflación PCE subyacente de EE. UU. supera las expectativas y alcanza el 3,3% en octubre: - PCE general (mensual): +0,3% frente al +0,3% esperado. - PCE general (interanual): +3,8% frente al +3,8% esperado. - PCE subyacente (mensual): +0,3% frente al +0,3% esperado. - PCE subyacente (interanual): +3,3% frente al +3,2% esperado.",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417402+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde ABD PCE enflasyon verileri paylaşılmış olup, doğrudan bir CTA panosu veya spesifik finansal varlık yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2125604632701399329",
+    "username": "misterpuertas",
+    "text": "Según Goldman Sachs, las condiciones financieras de Estados Unidos se han endurecido en aproximadamente 100 puntos básicos desde principios de septiembre, más de 40 puntos básicos solo durante la última semana, alcanzando su nivel más restrictivo en más de dos años. De los 104,1 puntos básicos de endurecimiento acumulado desde comienzos de año: - Caída de la renta variable: 50,1 puntos básicos. - Aumento de la rentabilidad del bono estadounidense a 10 años: 33,4 puntos básicos. - Fortalecimiento del dólar: 19,1 puntos básicos. - Subida de los tipos de interés de la Fed: 1,1 puntos básicos. - Ampliación de los diferenciales de crédito: 0,3 puntos básicos. El endurecimiento se ha acelerado tras una semana en la que el S&P 500 cayó un 8,4%, el Nasdaq 100 estuvo a punto de entrar en mercado bajista y el índice de pánico de Goldman Sachs alcanzó un récord de 9,8. En definitiva, los mercados están haciendo prácticamente todo el trabajo de la Reserva Federal, endureciendo las condiciones financieras sin necesidad de nuevas subidas de tipos. Esto aumenta los riesgos de desaceleración económica y cuestiona la necesidad de que la Fed continúe endureciendo su política monetaria.",
+    "images": [
+      "https://pbs.twimg.com/media/HX-qIksXQAEn3JG.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417450+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 %8.4 düştü, finansal koşullar sertleşti, kurumsal baskı altında.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 düşüşte ve ayı piyasasına girmek üzere.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "10-Year US Treasury Yield",
+        "yon": "YUKARI",
+        "gerekce": "10 yıllık tahvil faizleri 33.4 bp artış gösterdi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Dolar güçlenmeye devam ediyor, 19.1 bp katkı sağladı.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD finansal koşullarının sertleşmesi ve hisse senetlerindeki düşüş risk iştahını baskılıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125621990430245267",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Commodities",
+    "images": [
+      "https://pbs.twimg.com/media/HX-5175bEAAkIHv.jpg",
+      "https://pbs.twimg.com/media/HXVVJJnbQAAx8lM.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417503+00:00",
+    "varliklar": [
+      {
+        "sembol": "CO1",
+        "isim": "Brent Crude",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -1.4 (< -0.5) ile güçlü kurumsal satış baskısı var.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "CL1",
+        "isim": "WTI",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z 0.0, kurumsallar kararsız; likidite temizliği beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NG1",
+        "isim": "US Natural Gas",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.8 (< -0.5) seviyesinde belirgin satış yönlü akış var.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "XB1",
+        "isim": "Gasoline",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.9 ile güçlü kurumsal çıkış sürüyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "HO1",
+        "isim": "Heating Oil",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z 0.4 ile -0.5/+0.5 aralığında, akış zayıf ve kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QS1",
+        "isim": "Low Sulphur Gasoil",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z -0.3 ile nötr bölgede, net bir yön bulunmuyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "TZT1",
+        "isim": "TTF Nat Gas",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.4 ile hafif negatif akış hakim.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "HG1",
+        "isim": "Copper",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat çakılırken (1w Return -%9.9) net akış pozitif (z: 1.8), dip tuzağı/mal toplama.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "LN1",
+        "isim": "Nickel",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z 0.55 (> 0.5) ile kurumsal alım yönlü akış destekliyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "LA1",
+        "isim": "Aluminum",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z 0.1 ile nötr bantta, kararsız görünüm.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GC1",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken (1w Return -%9.5) para akışı yeşil (z: 2.1), muazzam long fırsatı.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "SI1",
+        "isim": "Silver",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z -0.1 ile nötr bölgede, kurumsal akış kararsız.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "S 1",
+        "isim": "Soybean",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -0.5 ile sınırda negatif kurumsal akış.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "C 1",
+        "isim": "Corn",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -1.6 (< -0.5) ile güçlü kurumsal satış baskısı var.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "W 1",
+        "isim": "Wheat",
+        "yon": "NÖTR",
+        "gerekce": "1w Net Flow z 0.0 ile nötr akış, yön net değil.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Emtia piyasalarında kurumsal para akışları karışık seyrederken, Copper ve Gold gibi baz/değerli metallerde belirgin dip tuzağı (mal toplama) uyumsuzlukları dikkat çekmektedir. Enerji ve tarım grubunda ise genel olarak zayıf ve negatif akışlar baskındır.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2125621763581374522",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Asia indexes",
+    "images": [
+      "https://pbs.twimg.com/media/HX-5qf3bwAIbpVI.jpg",
+      "https://pbs.twimg.com/media/HXVU3IAbYAAqBrr.png"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417538+00:00",
+    "varliklar": [
+      {
+        "sembol": "TP1 Index",
+        "isim": "TOPIX",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -2.5 altında, güçlü kurumsal satış baskısı var.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NK1 Index",
+        "isim": "Nikkei 225",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Net Flow z -2.9 ile aşırı negatif, kısa yönlü baskı hakim.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "FFD1 Index",
+        "isim": "CSI 500",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat düşerken (1w Return -%7.1) net akış pozitif (+1.9 z): Dip tuzağı/mal toplama.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "FFB1 Index",
+        "isim": "SSE50",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +1.3 ile güçlü kurumsal para girişini destekliyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "JGS1 Index",
+        "isim": "NIFTY 50",
+        "yon": "YUKARI",
+        "gerekce": "1w Net Flow z +1.9 seviyesinde, güçlü kurumsal alım yönlü akış sürüyor.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "FT1 Index",
+        "isim": "TAIEX",
+        "yon": "YUKARI",
+        "gerekce": "İkinci tabloda 1w Net Flow z +1.0 ve fiyat artışıyla güçlü uyum gösteriyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Asya endekslerinde kurumsal para akışları karışık seyrediyor. CSI 500 gibi varlıklarda dip tuzağı (mal toplama) sinyalleri görülürken, Japonya ve bazı güneydoğu Asya endekslerinde satış baskısı öne çıkıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125614355802681685",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Una reflexión: Muchos inversores ven Google a unas 20x PER forward y concluyen que está muy barata. Pero, como he dicho muchas veces hay algo muy importante que se pasa por alto: la generación de caja. Alphabet prevé invertir unos 200.000 M$ en CAPEX en 2026 y el consenso apunta a un FCF negativo en 2027. La gran pregunta es cuánto de ese CAPEX es realmente de crecimiento y cuánto es, en realidad, de mantenimiento. Porque si Google necesita invertir cantidades gigantescas en IA, Gemini y capacidad de computación simplemente para defender su negocio de búsquedas, quizá no estamos ante inversiones que generen nuevos beneficios, sino ante el coste de proteger los actuales. Y eso cambia radicalmente cómo debemos interpretar ese PER de 20x.",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417559+00:00",
+    "varliklar": [
+      {
+        "sembol": "GOOGL",
+        "isim": "Alphabet Inc. (Google)",
+        "yon": "AŞAĞI",
+        "gerekce": "Yüksek CAPEX yatırımları ve negatif FCF beklentisi kurumsal net akışı baskılıyor, tepe tuzağı riski var.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet, Alphabet'in (Google) yapay zeka ve CAPEX harcamalarının serbest nakit akışını (FCF) zayıflatacağını belirterek değerleme riskine işaret ediyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125647188847927644",
+    "username": "JuanJesusMontoy",
+    "text": "Como ya comenté en mi newsletter, los 7.250 puntos del SPX son un nivel clave. Charlie McElligott (Nomura) también lo destaca en su informe de hoy. En ese nivel siguen abiertas grandes posiciones de puts que los dealers vendieron a clientes que buscaban protección frente a caídas hasta el 31 de diciembre. ¿Por qué importa que el SPX supere los 7.250 y se mantenga por encima? Si el índice sigue subiendo, esas puts pierden sensibilidad a los movimientos del mercado. Los dealers podrían entonces recomprar parte de los futuros que habían vendido como cobertura, y esas compras podrían dar más fuerza al rebote. El martes por la noche, los futuros del S&P 500 llegaron a 7.298 puntos, pero las ventas frenaron el avance y después volvieron a caer por debajo de 7.100. Por eso sigo pendiente de si el propio SPX consigue recuperar los 7.250 y consolidarse por encima.",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417575+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "7.250 kritik eşik. Dealer hedging baskısı ve 7.100-7.298 bandındaki hareketler nedeniyle yön için likidite temizliği beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7.250 seviyesindeki opsiyon satıcılarının hedging dinamikleri izleniyor; fiyat bu kritik eşikte kararsız olduğundan acele edilmeyip seans içi silkeleme iğneleri beklenmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2125644476198633972",
+    "username": "JuanJesusMontoy",
+    "text": "McElligott: Por qué los ETF apalancados podrían aumentar las ventas al cierre. Los ETF apalancados buscan multiplicar el movimiento diario de un índice. Por ejemplo, un ETF que sigue al Nasdaq 100 con un apalancamiento de dos veces busca subir un 2 % si el índice gana un 1 % y caer un 2 % si pierde un 1 %. Para mantener ese objetivo, el fondo ajusta su posición cada día. Cuando el índice cae, el fondo necesita vender al cierre. Si muchos fondos venden a la vez, pueden acentuar la bajada. Esta mañana, con las acciones de inteligencia artificial bajo presión y los futuros del Nasdaq 100 cayendo un 3,3 %, Nomura estimaba que los ETF apalancados podrían vender unos 19.500 millones de dólares al cierre. Según sus cálculos, cada caída adicional del 1 % en el mercado podría sumar unos 5.700 millones de dólares a las ventas previstas. Si el mercado recupera terreno antes del cierre, esa presión vendedora se reduciría.",
+    "images": [
+      "https://pbs.twimg.com/media/HX_OYn6XQAAY8Vd.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417602+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Kapanışta kaldıraçlı ETF'lerin yoğun satış baskısı ve %3.3'lük düşüş, kurumsal satış yönlü baskı oluşturuyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Piyasa genelindeki negatif akış ve teknoloji öncülüğündeki satış baskısı endeksi aşağı çekiyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Kaldıraçlı ETF'lerin seans kapanışında yapması beklenen -19.5B dolarlık rebalancing satışları teknoloji ve endekslerde baskı yaratıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125640496600977597",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: ¿50.000 EUROS SIN INTERESES para comprar tu primera vivienda? Esta es una de las principales propuestas del PSOE para las elecciones del 29N. Pero hay más: 100.000 viviendas públicas, ayudas para acceder al alquiler y nuevas medidas para regular los precios. Te lo explico.",
+    "images": [
+      "https://pbs.twimg.com/media/HX_Kw35WEAALSmW.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417619+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel İspanya'daki siyasi konut politikalarını ve seçim vaatlerini içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi içermemektedir.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2125693335537057952",
+    "username": "JuanJesusMontoy",
+    "text": "Ha sido un placer compartir este seminario con vosotros! Me he sentido súper a gusto hablando de lo que más me gusta…. las opciones y las estrategias que podemos construir con ellas. Gracias!!!",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417633+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni finansal bir varlık veya kurumsal para akışı içermemektedir, tamamen eğitsel bir seminer teşekkürüdür.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2124911411185041874",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Crónica de cierre en video Se nos había olvidado, que al gobierno de EEUU no le interesa para nada un desastre en bolsa y que el put de Trump estaba por ahí. Y hoy lo ha activado y de que manera, forzando y presionando a la Junta de Nvidia a readmitir a Huang pese a todos los líos que montó. La propi Junta reconoce que el gobierno ha hablado con ellos y Trump ha sido claro al respecto. Justo cuando el rebote técnico por exceso de cortos estaba en marcha ha salido esta noticia que ha acelerado notablemente las ganancias. Damos un vistazo a las opiniones de Mc Elligott para entender bien desde el punto de vista cuantitativo que está pasando en mercado. Análisis a fondo de la situación de mercado y de toda la actualidad financiera. https://youtu.be/26eFX12KmsY",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124911414909480960/no7eHxls?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417648+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Trump'ın müdahalesi ve aşırı kısa pozisyon sıkışmasıyla kurumsal alımlar hızlandı, tepki alımı güçlü.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD yönetiminin piyasa dostu hamleleri ve Nvidia cephesindeki siyasi destek, aşırı kısa pozisyonların tasfiyesini tetikleyerek yukarı yönlü momentumu hızlandırmıştır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125700874143940677",
+    "username": "misterpuertas",
+    "text": "👉🏼 Video YouTube -Vuelven los aranceles y las dudas sobre la IA aunentan. -Wall Street está haciendo el \"trabajo sucio\" de la Fed. -La volatilidad del mercado sigue siendo máxima. https://youtu.be/fpjbIiTlxDw?is=8d3MyS2HJo4x8fWp",
+    "images": [
+      "https://pbs.twimg.com/media/HYABqd4XkAArTp9.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417663+00:00",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall St Fed'in kirli işini yapıyor ve gümrük vergisi/AI belirsizlikleri baskı yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Arife vergileri ve yapay zeka şüpheleriyle Wall Street üzerinde baskı artarken, finansal koşullar sıkılaşıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2125877486701650294",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Vamos a analizar detalladamente que pasó ayer, para que se viera primero esa caída salvaje y luego una gran…",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417682+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2125869638806380798",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/4XuQeXvZi91cVTURAPKCgJ?si=cgfCZL0VTEWZn6JrPHamEQ&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T09:00:11.417693+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2125870373908422789",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Interesante gráfico de 3FourteenResearch: Relación movimiento VIX y MOVE con respecto a su media de 3 años y los retornos a 1 año en el SP500. La clave es que el MOVE (volatilidad bonos tesoro EEUU) no se dispare. Cuando el VIX se dispara y MOVE se mantiene tranquilo: Los retornos fwd a 1 año tienden a ser buenos. Si el MOVE empieza a dispararse y sigue el movimiento del VIX: entonces los retornos tienden a empeorar",
+    "images": [
+      "https://pbs.twimg.com/media/HYCZQGIXMAEG2pT.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417710+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "VIX yükselirken MOVE sakin kaldığı için 1 yıllık forward getiri beklentisi güçlü kalmaya devam ediyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tahvil volatilitesi (MOVE) sakin kaldığı sürece hisse senedi piyasalarında VIX sıçramaları olumlu getiri fırsatı sunar.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125924366940615168",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Os dejo un mini video del directo de ayer con @JuanJesusMontoy hablando de la gamma. Fue un lujazo poder tenerlo en nuetsra comunidad. Recordad que a quien le interese tiene 7 días de prueba gratis. Acceso en nuestra web y en nuestro perfil de Twitter",
+    "images": [
+      "https://pbs.twimg.com/amplify_video_thumb/2125924047028408320/img/EACQNcoqIivFugZP.jpg"
+    ],
+    "analyzed_at": "2026-12-10T09:00:11.417724+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Paylaşılan tweet ve görsel sadece opsiyon ticareti ve gamma üzerine bir canlı yayın duyurusu içermektedir, herhangi bir CTA panosu veya finansal varlık verisi bulunmamaktadır.",
+    "confidence": 0.1
+  }
+]
