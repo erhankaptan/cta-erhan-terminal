@@ -1,0 +1,97 @@
+[
+  {
+    "id": "fed-hike-fails-to-boost-dollar",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Fed Hike Fails To Boost Dollar",
+    "title_tr": "Fed Faiz Artırımı Doları Güçlendiremedi",
+    "content_en": "Fed Lifts Rates AgainThe US Dollar is trading a little higher today on the back of the latest Fed rate decision last night. The Fed hiked rates by a further .25% while delivering a broadly hawkish statement and set of updated economic projections. The Fed voted una...",
+    "content_tr": "Fed Tekrar Faiz Artırdı. ABD Doları, dün geceki son Fed faiz kararının ardından bugün biraz daha yüksek işlem görüyor. Fed, genel olarak şahin bir açıklama ve güncellenmiş ekonomik tahminler sunarken faiz oranlarını %0.25 daha artırdı. Fed oybirliğiyle oy kullandı...",
+    "url": "https://www.tickmill.com/blog/fed-hike-fails-to-boost-dollar",
+    "published_at": "Thu, 10 Dec 2026 09:38:00 +0000",
+    "fetched_at": "2026-12-10T11:00:41.003619+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in faiz artırımına rağmen doların sınırlı tepki vermesi, piyasaların şahin beklentileri zaten büyük ölçüde fiyatlamış olabileceğini gösteriyor. Bu durum döviz ve emtia piyasalarında temkinli bir seyre yol açabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Amerikan Doları Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Fed'in faiz artırımı ve şahin açıklamaları doları hafif yukarı taşıdı.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-10T11:00:42.472279+00:00"
+  },
+  {
+    "id": "institutional-insights-jp-morgan-trading-us-cpi",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: JP Morgan Trading US CPI",
+    "title_tr": "Kurumsal İçgörüler: JP Morgan ABD TÜFE Ticaret Stratejisi",
+    "content_en": "JPMORGAN NOVEMBER CPI PREVIEW & TRADING SCENARIO BRIEFING: FEROLI CALLS +0.26% CORE MoM (ABOVE +0.20% CONSENSUS) WHILE DESK FLAGS DEFENSIVE TILT & CYCLICAL SQUEEZE CONVEXITYAhead of this morning’s 8:30 AM ET November CPI print, JPMorgan Chief US Economist M...",
+    "content_tr": "JPMorgan Kasım Ayı TÜFE Önizlemesi ve İşlem Senaryosu Brifingi: Baş Ekonomist Feroli, aylık çekirdek TÜFE'nin %0.26 (konsensüs olan %0.20'nin üzerinde) gelmesini beklerken, masası savunmacı bir duruşa ve döngüsel sıkışma riskine işaret ediyor.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-jp-morgan-trading-us-cpi",
+    "published_at": "Thu, 10 Dec 2026 11:33:00 +0000",
+    "fetched_at": "2026-12-10T11:00:41.003672+00:00",
+    "translation_hash": "",
+    "yorum": "Beklentilerin üzerinde gelebilecek bir TÜFE verisi, piyasalarda tahvil getirilerini yukarı taşıyarak endekslerde ve değerli metallerde dalgalanmaya yol açabilir. Yatırımcıların bu süreçte temkinli ve savunmacı pozisyonlar alması beklenmektedir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Yüksek enflasyon beklentisi hisse senedi endekslerinde baskı yaratabilir.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Enflasyonist endişeler güvenli liman olan altına olan talebi destekleyebilir.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-10T11:00:46.898763+00:00"
+  },
+  {
+    "id": "swissy-soars-on-fedsnb-policy-divergence",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Swissy Soars on Fed/SNB Policy Divergence",
+    "title_tr": "İsviçre Frangı, Fed ve SNB Politika Ayrışması Nedeniyle Yükseliyor",
+    "content_en": "SNB Holds SteadyThe Swiss Franc has come under fresh selling pressure today on the back of the SNB leaving rates unchanged at today’s policy meeting. The SNB held rates at 0%, in line with expectations, though signalled some concern over inflationary risks. The ban...",
+    "content_tr": "SNB Sabit Kaldı. İsviçre Frangı, bugün düzenlenen politika toplantısında faiz oranlarının değiştirmemesi sonrasında yeni bir satış baskısı altında kaldı. SNB, beklentiler dahilinde faiz oranlarını %0'da tutarken, enflasyon risklerine dair bazı endişelere işaret etti.",
+    "url": "https://www.tickmill.com/blog/swissy-soars-on-fedsnb-policy-divergence",
+    "published_at": "Thu, 10 Dec 2026 10:30:00 +0000",
+    "fetched_at": "2026-12-10T11:00:41.003714+00:00",
+    "translation_hash": "",
+    "yorum": "İsviçre Merkez Bankası'nın faizleri sabit tutması frang üzerinde baskı yaratırken, küresel para politikasındaki ayrışmalar döviz piyasalarında volatiliteyi artırıyor. Bu durum majör döviz çiftlerinde yeni trendlerin oluşmasını tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6S",
+        "isim": "İsviçre Frangı",
+        "yon": "AŞAĞI",
+        "gerekce": "SNB'nin faizleri sabit tutması ve enflasyon endişeleri frangı baskılıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "USDCHF",
+        "isim": "USDCHF",
+        "yon": "YUKARI",
+        "gerekce": "İsviçre Frangı'ndaki zayıflama paritede yukarı yönlü hareketi destekliyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-10T11:00:51.341622+00:00"
+  }
+]

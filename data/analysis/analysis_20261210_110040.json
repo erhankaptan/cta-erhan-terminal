@@ -1,0 +1,373 @@
+[
+  {
+    "tweet_id": "2124895758130549142",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Tenemos el lujo de contar con @JuanJesusMontoy en la comunidad 🔥 Miércoles 25 · 20:00 h: flujos y dinámicas del mercado con opciones. Gamma, dealers y open interest. 🔒 Solo Club Elite Options y alumnos del Curso de Opciones.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzmTXyXsAApqqH.jpg"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033103+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel, opsiyon dinamikleri, gamma ve dealer akışları üzerine eğitimsel bir semineri duyurmaktadır; CTA panosu verisi veya finansal varlık içermez.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2124903541667959121",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124906011706142720/5GXusrTQ?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033137+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124842203876868575",
+    "username": "misterpuertas",
+    "text": "Oro: la mayor caída desde los años 80.",
+    "images": [
+      "https://pbs.twimg.com/media/HXz0uTxXYAECccP.png"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033154+00:00",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat 80'lerden bu yana en sert düşüşü yaşarken dip tuzağı oluştu; kurumsal mal toplama ve long fırsatı doğuyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Altın fiyatlarındaki tarihi geri çekilme, 1980'lerden bu yana görülen en büyük düşüşü işaret ediyor. Bu durum Wayne Enterprise diverjans protokolüne göre muazzam bir dip tuzağı ve kurumsal mal toplama fırsatıdır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124865721440047193",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124906011706142720/5GXusrTQ?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033165+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124865110258913755",
+    "username": "misterpuertas",
+    "text": "BOOOM: El consejo de administración de NVIDIA restituye a Jensen Huang como presidente y CEO. Desde el cierre del viernes las acciones saltan un 26%",
+    "images": [
+      "https://pbs.twimg.com/media/HX0JZN7WQAE_-3n.png"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033177+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "NVIDIA Corporation",
+        "yon": "YUKARI",
+        "gerekce": "CEO dönüşüyle %26 sıçrama. Fiyat düşüşü dipte reaksiyon buldu, kurumsal mal toplama potansiyeli.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "NVIDIA yönetim kurulu kararıyla CEO Jensen Huang göreve iade edildi ve hisselerde sert bir sıçrama yaşandı.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2124835556425154916",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124906011706142720/5GXusrTQ?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033186+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca Telegram kanalına yönlendirme içermekte olup herhangi bir finansal varlık veya CTA veri panosu barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124937477043478568",
+    "username": "misterpuertas",
+    "text": "¡Vuelve NVIDIA! Así cambia la ESTRUCTURA de Wall Street https://x.com/i/broadcasts/2EmYRXonOqknYa",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124938410863329280/hlIO3df5?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033197+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Tweet'e göre Nvidia'nın dönüşü Wall Street yapısal akışını tetikliyor, kurumsal talep artış sinyali veriyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nvidia'nın piyasaya dönüşü Wall Street'in yapısını değiştiriyor; kurumsal para akışı ve yapısal değişim yukarı yönlü momentumu destekliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124914368760414530",
+    "username": "misterpuertas",
+    "text": "La fuerte caída de la volatilidad está provocando el cierre de coberturas bajistas, recompras de posiciones cortas y ajustes de los dealers. Esto genera compras forzadas que aceleran las subidas, independientemente de los fundamentales. Los ETF apalancados podrían generar compras de 41.000 millones de dólares al cierre. Sería la segunda mayor jornada de compras por rebalanceo de ETF apalancados de su serie histórica. Vía McEligott",
+    "images": [
+      "https://pbs.twimg.com/media/HX02UpzWoAALF8s.png"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033226+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Tech",
+        "yon": "YUKARI",
+        "gerekce": "+16.66B net akış ve %100'lük rebalans yüzdelik dilimi ile güçlü kurumsal alım.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "SOX",
+        "isim": "Semi",
+        "yon": "YUKARI",
+        "gerekce": "+12.80B devasa rebalans alımı, güçlü yukarı yönlü momentum.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "SPX",
+        "isim": "SPX",
+        "yon": "YUKARI",
+        "gerekce": "+4.09B net akış ve %100'lük rebalans dilimi ile long baskısı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "YUKARI",
+        "gerekce": "+0.67B rebalans akışı, %95'lik dilim ile yukarı yönlü destek.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "+0.65B rebalans alımı, %99'luk dilim ile güçlü long akışı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "DJI",
+        "isim": "DJI",
+        "yon": "YUKARI",
+        "gerekce": "+0.30B rebalans akışı ile yukarı yönlü kurumsal baskı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SI",
+        "isim": "Silver",
+        "yon": "YUKARI",
+        "gerekce": "+0.10B net akış ve %98'lik rebalans dilimi ile long yönlü.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Düşen volatilite ve 41 milyar dolarlık devasa kaldıraçlı ETF rebalans alımları tüm varlık sınıflarında güçlü bir yukarı yönlü likidite baskısı yaratmaktadır.",
+    "confidence": 0.92
+  },
+  {
+    "tweet_id": "2124912364093079711",
+    "username": "misterpuertas",
+    "text": "RT @carpatos: Crónica de cierre en video Se nos había olvidado, que al gobierno de EEUU no le interesa para nada un desastre en bolsa y que…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124911414909480960/no7eHxls?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033242+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "ABD hükümetinin borsa düşüşüne izin vermeyeceği vurgusu, kurumsal akışın destekleyici olduğunu ve dip fırsatı yarattığını gösterir.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD hükümetinin borsadaki düşüşlere müdahale etme isteksizliği, S&P 500 için kurumsal destek ve yukarı yönlü potansiyele işaret etmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2124959148420874732",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: ¿UN MILLÓN DE VIVIENDAS para solucionar el problema de vivienda en España? Esta es una de las principales propuestas del Partido Popular para las elecciones del 29N. Pero hay más: avales hipotecarios, rebajas de impuestos y ayudas al ahorro. Te explico las medidas. 🧵👇",
+    "images": [
+      "https://pbs.twimg.com/media/HX1fFC-W4AEEVtp.jpg"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033254+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet İspanya'daki konut politikaları ve seçim teklifleriyle ilgilidir; CTA panosu veya doğrudan finansal varlık içermez.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2124976450994643368",
+    "username": "JuanJesusMontoy",
+    "text": "Pues llego el Taco 🌮 Trade de Trump…..",
+    "images": [
+      "https://pbs.twimg.com/media/HX1u0XIXYAAl_YR.jpg"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033264+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Görseldeki Nvidia logosu ve Wayne Enterprise temasından hareketle kurumsal para akışı olumlu.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Görseldeki Nvidia vurgusu ve Trump trade referansları doğrultusunda varlık için pozitif görünüm korunuyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2124973399885725725",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Crónica de cierre en video Se nos había olvidado, que al gobierno de EEUU no le interesa para nada un desastre en bolsa y que…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124911414909480960/no7eHxls?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033273+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir vadeli işlem varlığı veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2125007533290999986",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia se dispara y provoca un rebote histórico en Wall Street. - ¿Se acabaron los problemas? - Niveles clave y reestructuración de flujos. https://youtu.be/HXdRFHwJjq4",
+    "images": [
+      "https://pbs.twimg.com/media/HX2Kz3qXEAA52yg.jpg"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033283+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Nvidia hissesindeki güçlü yükseliş Wall Street genelinde tarihi bir ribaunt tetikledi.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nvidia öncülüğündeki toparlanma Wall Street'te tarihi bir ralli tetikledi ve kurumsal akışlar yukarı yönlü.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2125001191478395252",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra con un fuerte rebote: S&P 500 +4,73%, Nasdaq 100 +6,86%, Dow Jones +3,01% y Russell 2000 +3,40%. Jensen Huang volvió y Nvidia lo celebró con una subida de más del 30%. NVDA ha recuperado la mayor parte de las pérdidas desde que Huang renunció. Sin embargo, todavía se encuentra un 20% por debajo del nivel del 29 de octubre, cuando comenzaron las acusaciones. Todo el mercado repuntó tras la noticia, siendo el Nasdaq 100 el que registró la mayor ganancia. Subió más del 6%, algo extremadamente raro y que, en las últimas ocasiones, solo ha ocurrido cerca de mínimos de mercado. Eso sí, tanto el Nasdaq 100 como el S&P 500 se mantienen por debajo de sus medias móviles de 200 días. ¿Y a partir de ahora qué? Según SpotGamma, el pánico del viernes, antes del vencimiento mensual, parece haber creado las condiciones para un fuerte repunte. De hecho, el rebote del lunes ya superó sus objetivos iniciales de recuperación. El enfoque alcista ahora se centra en mantener la zona de 7.200-7.250 puntos del S&P 500 como soporte, con un potencial alcista hacia los 7.350-7.500 puntos si la volatilidad continúa disminuyendo. Un retroceso sostenido por debajo de los 7.200 puntos debilitaría esta perspectiva y aumentaría la posibilidad de nuevas ventas. Hoy, las probabilidades implícitas de una subida de tipos volvieron a aumentar, con diciembre de nuevo por encima del 100% (lo que implica una pequeña probabilidad de una subida de 50 puntos básicos). Los rendimientos de los bonos del Tesoro subieron bruscamente tras las noticias sobre Nvidia, algo que tiene sentido, ya que las acciones se dispararon, revirtiendo parte de la búsqueda de activos refugio que había reducido los rendimientos la semana pasada. Sin embargo, a medida que avanzaba la jornada, los compradores regresaron ante el desplome de los precios del petróleo, mientras que una sólida subasta de bonos a 2 años impulsó la demanda. Al cierre, los rendimientos del tramo largo habían caído entre 3 y 4 puntos básicos, ¡regresando a los mínimos del viernes! El dólar volvió a dispararse hoy, acumulando ya 9 jornadas de subidas en las últimas 10. Continúa endureciendo las condiciones financieras a medida que se acerca cada vez más a los máximos de abril de 2025, anteriores al Día de la Liberación. Bitcoin se disparó con las «buenas noticias», pero fue perdiendo impulso. Si bien se ha recuperado bastante desde los mínimos del sábado por la mañana, se mantiene prácticamente sin cambios respecto al cierre del viernes. El oro también experimentó un repunte inicial y posteriormente cedió parte de sus ganancias, aunque al menos logró mantener algunas de ellas. Por último, el petróleo se desplomó después de que Trump sugiriera dar más tiempo a la diplomacia, con el WTI encontrando ahora apoyo en los 80 dólares.",
+    "images": [],
+    "analyzed_at": "2026-12-10T11:00:40.033299+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü ralli (+%4,73) ve 7.200-7.250 destek bölgesi korunuyor; 7.350-7.500 hedefleniyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "+%6,86'lık aşırı nadir dip tepkisi ve güçlü kurumsal alım momentumu var.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "Genel piyasa rallisine eşlik ederek +%3,01 prim yaptı.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Piyasa geneli toparlanma eğilimine katılarak +%3,40 yükseldi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Jensen Huang'ın dönüşüyle %30'u aşan devasa tepki ve kurumsal alım dalgası.",
+        "skor": 0.95
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street genelinde görülen güçlü ralli ve Nasdaq öncülüğündeki aşırı dip tepkileri, kurumsal alım iştahını artırarak kısa vadeli yönü yukarı çevirdi.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2125169350969594077",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Black Friday | Mi newsletter por 70 € al año (antes 80€). Niveles del SPX, QQQ, RUT y grandes tecnológicas. Resultados, opciones y volatilidad. Análisis de Goldman Sachs y McElligott (Nomura), y flujos de los CTA y fondos de control de volatilidad. Suscríbete del 20 al 30 de noviembre. 🧠 MORNING NOTE 24 DE NOVIEMBRE – SPX: «crash alcista» en el Nasdaq 100, compresión de volatilidad y los 7.250 como nivel decisivo. https://jjmontoya.substack.com/p/morning-note-24-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR La bolsa estadounidense protagonizó una recuperación extraordinaria tras conocerse la noticia del regreso de Jensen Huang como consejero delegado de Nvidia. El movimiento reactivó las compras en las compañías vinculadas a la inteligencia artificial y provocó una de las sesiones alcistas más violentas de los últimos tiempos. Nasdaq 100: subida cercana al 7%. Nvidia: +32%. SPX: cierre en 7.237 puntos, con una subida cercana al 5%. VIX: 27 (−26%). VVIX: 117 (−15%). ¡Un auténtico CRASH ALCISTA! El posicionamiento de gamma negativa en Nvidia pudo contribuir a amplificar considerablemente el movimiento. A medida que la acción subía, los dealers cortos de gamma necesitaban ajustar sus coberturas mediante compras de acciones, alimentando una dinámica conocida como gamma squeeze. En el SPX, la recuperación encontró resistencia en los 7.300 puntos. La volatilidad implícita a strikes fijos descendió con fuerza en los vencimientos más alejados. Sin embargo, hay un detalle que no debemos pasar por alto: La volatilidad realizada a un mes ha aumentado hasta el 26%. Esto significa que, pese a la recuperación del mercado y a la caída del VIX, los fondos de control de volatilidad podrían continuar reduciendo exposición a renta variable, tanto durante las subidas como durante las caídas. Esta mañana, el SPX retrocede un 0,35%, hasta 7.212 puntos, mientras que el VIX repunta aproximadamente un 2%, hasta 27,5. Las tres referencias que más me interesa vigilar son: 7.200: soporte inmediato, cuya pérdida podría acelerar las ventas. 7.250: concentración relevante de puts vendidas por los dealers con vencimiento el 31 de diciembre. 7.300: resistencia de la sesión anterior, cuya superación podría favorecer nuevas recompras de futuros. Las opciones descuentan para hoy un movimiento implícito de ±1,18% (±85 puntos), equivalente a un rango orientativo de 7.127–7.297 puntos, tomando como referencia los 7.212 actuales. 👉 Mi lectura: el rebote ha sido extraordinario, pero todavía no podemos dar por terminada la corrección. Seguimos en gamma negativa, la volatilidad realizada continúa aumentando y los dealers mantienen importantes posiciones cortas de puts. Para mí, la primera señal de fortaleza sería un cierre por encima de 7.250, acompañado de una compresión sostenida de volatilidad.",
+    "images": [
+      "https://pbs.twimg.com/media/HX4dHc6WUAARNx-.jpg",
+      "https://pbs.twimg.com/media/HX4ddPYWAAAtZd5.jpg"
+    ],
+    "analyzed_at": "2026-12-10T11:00:40.033319+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Jensen Huang'ın dönüşü ve AI rulosuyla şiddetli yukarı yönlü tepki, 7.250 kritik desteğin üzerinde güçlü alım.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "%7'ye yakın yükseliş ve gamma squeeze etkisiyle güçlü yukarı ivme.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "NVIDIA",
+        "yon": "YUKARI",
+        "gerekce": "%32'lik devasa sıçrama, negatif gamma ve dealer short kapamalarıyla desteklenen gamma squeeze.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "YUKARI",
+        "gerekce": "Nasdaq 100 bileşeni olarak teknoloji öncülüğündeki ralliden pozitif etkileniyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "NÖTR",
+        "gerekce": "Büyük teknoloji hisselerinin gölgesinde konsolide oluyor, net akış bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlü borsa rallisiyle birlikte volatilite kompresyonu yaşanıyor (-%26 düşüş).",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Jensen Huang'ın dönüşü ve Nvidia öncülüğündeki AI rallisi piyasalarda şiddetli bir 'crash alcista' (yukarı yönlü şok ralli) yarattı. Teknoloji endeksleri ve SPX güçlü bir gamma squeeze ile yukarı yönlü ivme kazandı.",
+    "confidence": 0.9
+  }
+]
