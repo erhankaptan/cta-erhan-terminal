@@ -1,0 +1,354 @@
+[
+  {
+    "tweet_id": "2123915783772250545",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 👉 Video YouTube - El susto económico empieza a ganar importancia. - S&P500 en su mayor racha de perdidas desde la pandemia. - Wall Street cierra su peor semana desde los aranceles de 2025. - ¿Y ahora qué? https://youtu.be/dKiVtgXXcNg",
+    "images": [
+      "https://pbs.twimg.com/media/HXmpzSiWMAA_uQZ.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715440+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P500 pandemi sonrası en uzun düşüş serisinde; Wall Street en kötü haftasını yaşıyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDQ",
+        "isim": "Nasdaq",
+        "yon": "AŞAĞI",
+        "gerekce": "Görselde NASDAQ -%20 sert düşüş ve likidasyon baskısı açıkça görülüyor.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street ve endeksler sert düşüş ve likidasyon baskısı altında. Kurumsal akış zayıf, seans açılışlarında stop hunt beklenmeli.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2123916891446010210",
+    "username": "misterpuertas",
+    "text": "Ante las fuertes caídas que estamos viviendo en Wall Street, quiero trasladaros un mensaje de tranquilidad. Las caídas forman parte de los mercados. Siempre las ha habido y siempre las habrá. Y, aunque vivirlas nunca es agradable, son precisamente estos momentos los que ponen a prueba nuestra estrategia como inversores. Muchas veces construimos nuestras carteras pensando únicamente en cómo batir al mercado cuando todo sube, pero ¿qué ocurre cuando el mercado cae? ¿Está nuestra cartera preparada para momentos como este? Vender en mitad del pánico puede ser tan perjudicial como comprar en plena euforia. Y estoy seguro de que muchos estáis sintiendo ahora emociones que os empujan a tomar decisiones precipitadas. Por eso, más allá de lo que ocurra en las próximas sesiones, os invito a aprovechar este momento para reflexionar. Pensad qué queréis tener en vuestra cartera, qué no queréis tener y, sobre todo, por qué tenéis cada una de vuestras inversiones. Una buena cartera no es solo aquella que consigue grandes rentabilidades cuando todo va bien, sino aquella que os permite atravesar los momentos difíciles con trnaquilidad y sin perder de vista vuestros objetivos. No se trata de adivinar cuándo terminarán las caídas, sino de tener una estrategia que no dependa de acertarlo. Os invito especialmente a ver la parte final del último vídeo, donde comparto una reflexión que creo que puede seros de gran utilidad en estos momentos. Mucho ánimo a todos. La inversión es como siempre digo, un maratón infinito, no un sprint.",
+    "images": [],
+    "analyzed_at": "2026-12-10T14:00:47.715499+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "Wall Street",
+        "yon": "NÖTR",
+        "gerekce": "Wall Street'teki sert düşüşler ve panik ortamı nedeniyle kurumsal akış beklenmeli, acele edilmemeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wall Street'teki sert düşüşler ve panik satışları karşısında panikle işlem yapmak yerine stratejiye odaklanılması, likidite temizliğinin beklenmesi tavsiye edilir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2123675148200939524",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Apertura en video Explico detenidamente las causas de este proceso muy serio de bajadas con mucha amplitud. ¿Seguro que no estamos en el 2000? Una de las causas principales es que ayer el SP500 cruzó claramente la media de 200 generando salto de muchos stops. Habrá rebotes muy fuertes, que dejarán atrapada seguramente a mucha gente, pero la raíz de los problemas no se va a arreglar. La salida a bolsa de Anthropic muy bonita, pero el dinero que le entró salió de otros valores, no hay dinero fresco en el mercado para entrar en este tipo de cosas. Ojo al oro que se está metiendo en un lio técnico. Análisis a fondo de situación de mercado. https://youtu.be/m1xuSJRwrCc",
+    "images": [
+      "https://pbs.twimg.com/card_img/2123675148330876928/n3oHpPEt?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715553+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "isim_tr": "S&P 500 Endeksi",
+        "yon": "AŞAĞI",
+        "gerekce": "200 günlük hareketli ortalamanın kırılması stopları patlattı; kurumsal çıkışlar baskıyı artırıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "isim_tr": "Altın",
+        "yon": "NÖTR",
+        "gerekce": "Teknik bir sıkışma ve karmaşık bir süreç içerisine giriyor, net akış beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ANTHROPIC",
+        "isim": "Anthropic IPO",
+        "isim_tr": "Anthropic Halka Arzı",
+        "yon": "AŞAĞI",
+        "gerekce": "Halka arza giren para diğer varlıklardan çıktı, taze likidite eksikliği baskı yaratıyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "S&P 500'ün kritik ortalamaları kırması ve taze likidite eksikliği piyasada sert düşüşlere ve stop patlatmalarına yol açıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124186326748537136",
+    "username": "wayneterprises",
+    "text": "Does the race of the CEO matter? One of the 'moats' Peter Thiel recently talked about was being racist, which might seem confusing but I think he's onto something (see comment). There's got to be some alpha in analyzing race of the CEO, etc. in the stock market as most market participants don't want to be racists despite strong evidence that race does in fact play a role in IQ, etc. I think racial awareness is understood by anyone operating at a high level, though nobody wants to admit it. One caveat is that most if not all CEOs are probably the outliers in IQ, etc. of their respective races, but if ethnic nepotism is a thing, then the racial effects should reveal themselves overtime at each Company. Quick analysis on CEO race vs. stock returns and valuation premium/discount over ~100 different tickers over the last ~7y: Some initial findings: - East Asian CEOs have produced best average CAGRs of ~21.6% (this is despite a lot of dog China stocks in the dataset, offset by companies like $NVDA, $AMD, etc.) - Measured on Sharpe, White CEOs (non-Jewish) are the leaders (0.601 vs. E. Asian CEO Sharpe of 0.58) - Also, while E. Asian CEOs have produced the best returns, E. Asian CEOs are given the worst valuations by far with multiples having compressed by a CAGR of -7.6%. Seeing the issues with $NVDA now $AMD, this might be a trend that's here to stay - Only White non-Jewish CEO companies have had positive multiple expansion (+2.7%) I may have mixed up some White non-Jewish CEOs as being Jewish and vice versa, as I based this on last name origin, and some surface level social media activity where it exists (there are cases where Jewish folks in the US changed their last names, and this analysis does not pick up on those cases). I have Hispanics and Black CEOs in the broader dataset but not enough datapoints for anything conclusive Still a WIP, but thought the initial results were interesting",
+    "images": [
+      "https://pbs.twimg.com/media/HXgBXJeaEAAWOyt.png"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715595+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp",
+        "yon": "YUKARI",
+        "gerekce": "Doğu Asyalı CEO'ların yüksek CAGR (%21.6) performansı ve NVDA bazlı güçlü momentum.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "AMD",
+        "isim": "Advanced Micro Devices",
+        "yon": "YUKARI",
+        "gerekce": "Doğu Asyalı liderlik altındaki yüksek büyüme trendi ve sektörel hacim.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "CEO demografisi ve getiri analizinde Doğu Asyalı CEO'lar %21.6 CAGR ile öne çıkarken, NVDA ve AMD gibi varlıklar güçlü momentumunu koruyor.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2124252552808062986",
+    "username": "JuanJesusMontoy",
+    "text": "🖤 Lee gratis el informe de esta semana. Black Friday, del 20 al 30 de noviembre: suscríbete por 70 €/año (antes 80 €). Niveles de SPX, QQQ, RUT y grandes tecnológicas. Resultados, opciones, volatilidad, análisis de Goldman y McElligott (Nomura) y flujos de CTA y fondos de control de vol. INFORME SEMANAL JJ. MONTOYA. Tras una semana de fuertes caídas, repasamos los niveles clave del SPX, la volatilidad y las posibles ventas de CTA y fondos de control de volatilidad. Las claves para preparar la próxima semana. 👇 Léelo aquí: Análisis del mercado: 👉🔗📌⬇️⬇️⬇️ https://jjmontoya.substack.com/p/informe-semanal-jj-montoya-spx-desplome?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true SPX: desplome por debajo de 7.000, gamma negativa extrema y una semana que puede traer nuevos mínimos o un rebote violento. ⚡ TL;DR El SPX cerró el viernes en 6.910 puntos, con una caída del 4%, después de registrar un rango intradía extraordinario del 4,37%. El índice perdió la referencia psicológica de los 7.000 puntos, en una sesión marcada por ventas muy intensas y una nueva expansión de la volatilidad. El comportamiento del mercado de opciones volvió a reflejar una tensión extrema: - VIX: pasó de 28 a 40 puntos durante la sesión y terminó alrededor de 36 (+26%). - VVIX: avanzó desde 120 hasta 146 antes de moderarse y cerrar en 138 (+9%). Volatilidad implícita a strikes fijos: aumentó con mucha fuerza, confirmando un encarecimiento generalizado de las opciones de protección. Durante la semana pasada comentamos que el posicionamiento de los dealers era especialmente delicado. En el vídeo del martes con mi gran amigo Diego Puertas advertimos de que existían importantes posiciones vendidas en puts alrededor de 7.250 puntos y que, si el SPX perdía la Put Wall y posteriormente esa referencia, las ventas podían acelerarse. Y eso es precisamente lo que terminó ocurriendo. Aunque os soy sincero: no esperaba una caída de esta magnitud en una sola semana, y mucho menos un cierre por debajo de los 7.000 puntos. Ahora nos encontramos ante una situación especialmente interesante. Por un lado, el mercado continúa dominado por una importante exposición de gamma negativa, con dealers cortos de puts en los strikes de 7.000, 7.250 y 7.300. Por otro, los fondos sistemáticos también podrían seguir ejerciendo presión vendedora. Los niveles más importantes son: Por abajo: - 6.900: primer umbral de riesgo para los CTA. - 6.800: nivel que podría activar ventas adicionales. - 6.585: extremo inferior del movimiento implícito semanal. Por arriba: - 7.000: Put Wall y primera referencia de recuperación. - 7.135: nivel a partir del cual los CTA podrían comenzar a comprar. - 7.235: nivel que podría intensificar las compras sistemáticas. Las opciones descuentan para la próxima semana un movimiento aproximado de ±4,70% (±325 puntos), equivalente a un rango orientativo de 6.585–7.235 puntos, tomando como referencia el cierre del viernes en 6.910. Este rango resulta especialmente interesante porque su extremo superior coincide con uno de los principales umbrales de compra de los CTA. 👉 Mi lectura: mantendría mucha prudencia en ambas direcciones. Por debajo de 6.900 podrían intensificarse las ventas sistemáticas; sin embargo, una recuperación de 7.000 y posteriormente de 7.135 podría desencadenar recompras de coberturas y favorecer un rebote muy importante. Seguimos en gamma negativa y, en este entorno, tanto las caídas como las subidas pueden amplificarse con enorme rapidez.",
+    "images": [
+      "https://pbs.twimg.com/media/HXrRpNPXcAAQsXL.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715641+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "7.000 altı kırılım, %4 düşüş ve aşırı negatif gamma baskısı var.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Büyük teknoloji hisselerindeki satış baskısı ve negatif gamma etkisiyle düşüşte.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Genel piyasa düşüşü ve CTA satış baskısıyla zayıf seyrediyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "Volatilite patlaması yaşanarak 28'den 36 seviyesine yükseldi.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Piyasalar sert düşüşle 7.000 desteğini kaybetti; VIX patlaması ve negatif gamma baskısı hakim.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2124120692958593471",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Las 4 claves de la semana en video La burbuja de infraestructuras de IA, todo parece indicar, que se ha pinchado. Vamos a raz…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124217591074029568/nm4-hc8Q?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715677+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "isim_tr": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka altyapı balonunun patladığına dair sinyaller ve kurumsal net akış baskısı.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yapay zeka altyapı balonu iddiaları ve kurumsal akış dinamikleri doğrultusunda ilgili teknoloji varlıklarında aşağı yönlü baskı öngörülmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2124260714818728206",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - ¿Qué es la Liquidez? Su funcionamiento cómo uno de los mejores \"indicadores adelantados\". - Fases del ciclo y la fase de TURBULENCIA en la que nos encontramos. - Señales clave y activos que pueden anticipar el giro. https://youtu.be/xn6Zorf0HtI",
+    "images": [
+      "https://pbs.twimg.com/media/HXrjeU_WYAAaIYY.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715706+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel küresel likidite döngüsü ile türbülans fazını inceleyen bir video içeriğidir, spesifik CTA verisi veya varlık akışı içermez.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2124123656280547556",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/6rtShZbxN2JnnGfKQmnrEi?si=jk_yzmxBT2atwtVBHe9dEQ&utm_source=copy-link",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124123657803087872/Z3itlB5g?format=jpg&name=800x419"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715734+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır. Sadece bir Spotify podcast bağlantısı paylaşılmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124095648051990705",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2122369276719837184/oAylDdBh?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715758+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2124430624530292867",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/5LZjIeBJIeKkeVa1WRm0V3?si=XsRUR8s5Q4K2k8LU8aYOUQ&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-10T14:00:47.715781+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2124520783057764392",
+    "username": "JuanJesusMontoy",
+    "text": "La semana pasada, la caída del S&P 500 se aceleró al perder la Put Wall de los 7300 puntos y, después, los 7250. Este último nivel coincide con el precio de ejercicio de la put comprada del collar de JPMorgan que vence el 31 de diciembre. En ese mismo strike, los dealers mantienen una posición corta estimada en unos 30.000 contratos de put que sigue abierta tras la caída. Se desconoce qué parte de esa posición, si la hay, corresponde al collar de JPMorgan. ¿Qué vigilo de cara a las próximas semanas? Si el SPX rebota y se acerca a los 7250, la gamma negativa de esas puts podría llevar a los dealers a recomprar futuros para reducir sus coberturas cortas. Si, además, se cierra parte de la posición en puts, podrían recomprar más futuros y dar fuerza al movimiento. También vigilaré si el rebote viene acompañado de una compresión de la volatilidad implícita. En ese escenario importa dónde cotice el índice. Con el SPX aún por debajo de 7250, una caída de la volatilidad puede contrarrestar parte de las recompras asociadas al rebote. Si el índice recupera ese nivel y las puts quedan fuera del dinero, una mayor compresión podría reducir la cobertura necesaria y favorecer nuevas compras de futuros. Por eso, si el SPX vuelve a acercarse al 7250, me fijaré en varias cosas antes de valorar si el rebote puede ganar fuerza: cómo evoluciona la volatilidad implícita de esas puts y cuántos contratos siguen abiertos.",
+    "images": [
+      "https://pbs.twimg.com/media/HXrRpNPXcAAQsXL.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715820+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "7250 seviyesinde dealer put hedge'leri ve negatif gamma etkisi izleniyor, rezonans için seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "NÖTR",
+        "gerekce": "Büyük teknoloji hisseleri ve endeks seyrine bağlı olarak kritik destek seviyeleri takip ediliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "NÖTR",
+        "gerekce": "Küçük sermayeli şirketler bülten seviye takibinde, kurumsal net akışlar izleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "S&P 500 kritik 7250 put seviyesi ve negatif gamma etkisinde; dealer pozisyonları ve volatilite baskısı nedeniyle kurumsal akışlar nötr izleniyor.",
+    "confidence": 0.65
+  },
+  {
+    "tweet_id": "2124116539171299333",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Las 4 claves de la semana en video La burbuja de infraestructuras de IA, todo parece indicar, que se ha pinchado. Vamos a razonar en este video, por qué es así y sobre todo como se pueden desmontar fácilmente los argumentos que pueden contradecir esta tesis. Algunos analistas dudan sobre si estamos en 2000 o en 2018, también analizo a fondo este tema. Como también las posibilidades de rebotes y sobre todo las posibilidades de que tras un rebote volverán los palos. No parece fácil que las cosas en la infraestructura de IA vuelvan a ser como antes y desde luego el CAPEX ha tocado techo si a sí. Además de estos grandes temas, analizo a fondo muchos otros de actualidad. https://youtu.be/z_wWN3pGAss",
+    "images": [
+      "https://pbs.twimg.com/card_img/2124217591074029568/nm4-hc8Q?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715847+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde yapay zeka altyapı balonu, CAPEX zirvesi ve olası tepki alımları tartışılmaktadır ancak spesifik bir finansal varlık veya CTA tablosu verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2124551881397531116",
+    "username": "misterpuertas",
+    "text": "Lectura recomendable antes de la apertura de la semana...",
+    "images": [
+      "https://pbs.twimg.com/media/HXrRpNPXcAAQsXL.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715883+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Haftalık net akış ve veri eksikliği nedeniyle kurumsal yön kararsız, seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "NÖTR",
+        "gerekce": "Teknoloji endeksi bülten seviyelerinde takip ediliyor, net akış verisi bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "NÖTR",
+        "gerekce": "Küçük ölçekli şirketler seans öncesi nötr bölgede, likidite takibi şart.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Paylaşılan bülten duyurusu metni ve görselinde doğrudan CTA akış verisi bulunmamaktadır. SPX, QQQ ve Russell 2000 için seans açılışı ve likidite temizliği beklenmelidir.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2124621083558961316",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Wall Stret su peor semana desde 2020 y uno de los 4 mayores saltos de la volatilidad en 36 años. - Los MAYORES rebotes llegan en momentos así. - Niveles y claves de una semana corta y estacionalmente positiva. https://youtu.be/E5GoPiYjlCE",
+    "images": [
+      "https://pbs.twimg.com/media/HXwqooOWAAARB2C.jpg"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715913+00:00",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Futures",
+        "yon": "YUKARI",
+        "gerekce": "Wall St en kötü haftasını yaşasa da aşırı korku ve dip seviyeleri büyük kurumsal tepki/rebound potansiyeli yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street'in son yılların en sert düşüşü ve aşırı korku seviyeleri, Wayne Enterprise kurallarına göre dip tuzağı ve büyük tepki alımı potansiyeli sunuyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2124811482550452492",
+    "username": "misterpuertas",
+    "text": "¿Qué tan inusual fue la semana pasada? El gráfico a continuación muestra cada variación semanal del VIX desde 1990. Solo cuatro fueron mayores: las semanas que terminaron el 10 de octubre de 2008, el 7 de mayo de 2010, el 28 de febrero de 2020 y el 4 de abril de 2025.",
+    "images": [
+      "https://pbs.twimg.com/media/HXzYyEgWsAANds0.png"
+    ],
+    "analyzed_at": "2026-12-10T14:00:47.715941+00:00",
+    "varliklar": [
+      {
+        "sembol": "VIX",
+        "isim": "Cboe Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX haftalık değişiminde tarihsel olarak nadir görülen aşırı volatilite ve kurumsal hareketlilik tespit edildi.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet ve grafik, VIX endeksinde 1990'dan bu yana sadece dört kez görülen sıra dışı bir haftalık volatilite artışına işaret ediyor.",
+    "confidence": 0.9
+  }
+]
