@@ -1,0 +1,291 @@
+[
+  {
+    "tweet_id": "2120227192525508637",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Cierre en video El IPC sale peor de lo esperado y la FED amenaza con más subidas de tipos de lo que se creía de forma expresa…",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2120221379282837505%2FJr0NFaaI%3Fformat%3Djpg%26name%3D800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232785+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir emtia veya vadeli işlem varlığı geçmemektedir. Enflasyon (IPC) ve Fed faiz politikalarına dair makroekonomik değerlendirmeler yer almaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2120199067993043367",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: $NVDA -31% desde el 06.10.26 Aviso a navegantes. NO es un chicharro. Es la todo poderosa NVIDIA Corporation. La que hasta hace poco era la compañia más grande por capitalización bursátil. Que ya avisé que si seguía así iba a perder el trono.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWx1z73XgAAzbmK.png"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232826+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "AŞAĞI",
+        "gerekce": "1w Return negatif ve kurumsal para akışı baskı altında. Tepe tuzağı riskiyle likidite temizliği beklenmeli.",
+        "skor": 0.2
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nvidia hissesindeki %31'lik geri çekilme, kurumsal satış baskısına ve tepe tuzağına işaret ediyor; seans açılışı ve likidite temizliği beklenmeli.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120566010570780947",
+    "username": "misterpuertas",
+    "text": "NVDA cotiza a sus mayores niveles de sobreventa desde 2019. El RSI semanal se encuentra ahora por debajo de los mínimos extremos registrados durante abril de 2025. En 2025, la caída superó el 40%. En esta ocasión, NVDA ha bajado aproximadamente un 30% desde sus máximos históricos.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW3DjAjWUAAkYNv.jpg"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232847+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "YUKARI",
+        "gerekce": "2019'dan beri en aşırı satım seviyesinde; %30'luk düşüş kurumsal dip toplama fırsatı yaratıyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "NVDA, tarihi dip seviyelerine yaklaşarak aşırı satım bölgesinde kurumsal mal toplama (Dip Tuzağı) potansiyeli sunuyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120551902530142238",
+    "username": "misterpuertas",
+    "text": "La cuota de mercado de Nvidia en los envíos de aceleradores de IA para centros de datos chinos cayó al 34 % en el primer semestre de 2026, mientras que Huawei redujo la brecha hasta el 28 %. TS Lombard sostiene que las restricciones a la exportación en Estados Unidos están acelerando la sustitución de chips por tecnología nacional. Para las empresas chinas de hardware de IA, esto se está convirtiendo en una importante oportunidad de crecimiento estructural.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW22t4_WsAARJ2E.png"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232865+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin pazar payı düşüşü ve ihracat kısıtlamaları kurumsal satış baskısı yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD ihracat kısıtlamaları ve artan yerli rekabet nedeniyle Nvidia'nın Çin pazarındaki payı daralıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2120462824333783233",
+    "username": "misterpuertas",
+    "text": "La salida a bolsa prevista de Anthopic es menor que la de SpaceX. Hasta el momento, la oferta de esta última puede considerarse un éxito moderado, dado que el precio de sus acciones supera tanto su precio de salida como el promedio de las mayores salidas a bolsa del Nasdaq.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW1ls28WUAAp3ZT.png"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232880+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "SpaceX",
+        "yon": "YUKARI",
+        "gerekce": "Hisse fiyatı hem halka arz hem de Nasdaq ortalamasının üzerinde, kurumsal talep güçlü.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet metninde geçen SpaceX halka arz başarısı ve güçlü fiyat hareketi pozitif kurumsal akışa işaret ediyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2120524517520883968",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2119832354743263232%2F2YeJ0O8E%3Fformat%3Djpg%26name%3D420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232894+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120516833250042224",
+    "username": "misterpuertas",
+    "text": "En directo con @darwinexzero_es comentando la situación del mercado: https://x.com/i/broadcasts/2yboVLrgZPPkZR",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW1grZFXcAEg4nR%3Fformat%3Dwebp%26name%3Dmedium"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232907+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2120449165000110375",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: 🔥 La inflación en EE. UU. vuelve a dar un susto: el IPC sube un 0,4% mensual, por encima de lo esperado, y el bono a 10 años perfora el 5%. Te lo contamos en nuestro nuevo artículo del blog @misterpuertas https://www.bisontrade.com/blog/inflacion-estados-unidos-wall-street/",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2120449150726578176%2FK7RrpTUb%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232924+00:00",
+    "varliklar": [
+      {
+        "sembol": "US10Y",
+        "isim": "ABD 10 Yıllık Hazine Tahvili",
+        "yon": "AŞAĞI",
+        "gerekce": "Bono faizinin %5'i perfore etmesi ve enflasyon baskısı kurumsal çıkışa işaret ediyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD'de enflasyonun beklentileri aşması ve 10 yıllık tahvil faizlerinin %5'i aşması piyasalarda baskı yaratmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120443056726171881",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/2oDAn1Hsjhr8fbKR9HVgsY?si=NR89g-7KT7-xy60Pyw_0uw&utm_source=copy-link",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2120443099084439552%2FU-aZvlYC%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232938+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Spotify podcast bölümü bağlantısı içermektedir ve herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120358461821141360",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2119832354743263232%2F2YeJ0O8E%3Fformat%3Djpg%26name%3D420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232949+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca Telegram kanalına yönlendirme içermekte olup herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120203659715776690",
+    "username": "misterpuertas",
+    "text": "La rentabilidad del bono estadounidense a 10 años vuelve a superar el 5,00%, después de que la inflación de octubre en Estados Unidos se situara por encima de las expectativas. Las probabilidades de una subida de 50 puntos básicos en diciembre aumentaron rápidamente al 14%.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWx5_edXUAADzCN.jpg"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232962+00:00",
+    "varliklar": [
+      {
+        "sembol": "US10Y",
+        "isim": "ABD 10 Yıllık Hazine Tahvili",
+        "yon": "YUKARI",
+        "gerekce": "Enflasyon beklentileri aşınca tahvil faizi %5.00 üzerine çıktı ve faiz artış ihtimali arttı.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "ABD'de ekim ayı enflasyonunun beklentileri aşmasıyla 10 yıllık tahvil faizleri %5.00'i aştı ve aralıkta faiz artış beklentileri yükseldi.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120313209760473165",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2119832354743263232%2F2YeJ0O8E%3Fformat%3Djpg%26name%3D420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232977+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120303265401143448",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Informe completo: https://www.themarketseye.com/p/este-es-el-mayor-temor-de-wall-street",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2120303307977617408%2FFU4sP2M5%3Fformat%3Dpng%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T14:20:01.232988+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde doğrudan bir finansal varlık veya CTA tablosu yer almamaktadır; yalnızca harici bir rapor linki paylaşılmıştır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2120283340829778390",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street a la baja, después de que el rebote encontrara obstáculos: SPX -0,38%, NDX -0,60%, Dow -0,30% y Russell -0,68%. Las acciones estadounidenses registraron una caída generalizada. El rebote se frenó y las noticias de un repunte de la inflación no ayudaron. El NDX y el Russell 2000 fueron los índices con mayores pérdidas, con Nvidia como gran lastre. Esto deja al gigante de la IA con una capitalización de mercado casi 2 billones de dólares inferior a sus máximos. El sector tecnológico fue el que peor se comportó durante la jornada. Las acciones del sector energético repuntaron tras una mala apertura, al igual que las del sector financiero. La mala reputación de NVDA lastró a todo el grupo de las Mag7, mientras que el SPX 493 logró cerrar plano. La IA también sufrió más que el resto. La buena noticia es que tanto el mercado de crédito como la volatilidad ofrecieron algo de alivio. Pero... Los mercados de deuda gubernamental volvieron a tensionarse, especialmente en el tramo corto, y ahora descuentan un 10% de probabilidad de una subida de 50 puntos básicos en diciembre. El rendimiento del bono a 10 años supera el 5%. El dólar se disparó hasta alcanzar máximos de un mes debido a los titulares que apuntaban a una postura más restrictiva. La fortaleza del dólar hizo que el oro cayera por debajo de los 4.100 dólares y se acercara nuevamente a los 4.000 dólares. Bitcoin se desplomó de nuevo hasta mínimos de tres meses, cayendo con facilidad por debajo de los 75.000 dólares. Los precios del petróleo estuvieron marcados por los titulares y recuperaron la caída de la mañana.",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:20:01.233020+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Wall Street düşüşle kapandı, SPX -%0.38 geriledi.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "NDX -%0.60 düşüşle en çok kaybettirenlerden biri oldu.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones Industrial Average",
+        "yon": "AŞAĞI",
+        "gerekce": "Dow -%0.30 geriledi, genel düşüşe eşlik etti.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Russell -%0.68 ile en sert kayıp yaşayan endeksler arasında.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp",
+        "yon": "AŞAĞI",
+        "gerekce": "Büyük kayıp yaşadı, piyasayı ve Mag7 grubunu aşağı çekti.",
+        "skor": 0.1
+      },
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "AŞAĞI",
+        "gerekce": "Doların güçlenmesiyle 4.100 doların altına geriledi.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "AŞAĞI",
+        "gerekce": "Sert düşüşle 75.000 dolar altına inip 3 aylık dip gördü.",
+        "skor": 0.2
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Enflasyon endişeleri ve tahvil faizlerinin artışıyla Wall Street genelinde satış baskısı hakimdi; teknoloji ve kripto varlıklar sert düştü.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2120639403223826902",
+    "username": "wayneterprises",
+    "text": "they're really going after him damn Asian bros really get icarus'd in the west",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:20:01.233037+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni makro veya finansal bir varlığa doğrudan işaret etmediğinden varlık çıkarılamadı.",
+    "confidence": 0.5
+  }
+]
