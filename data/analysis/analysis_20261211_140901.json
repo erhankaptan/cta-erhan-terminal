@@ -1,0 +1,302 @@
+[
+  {
+    "tweet_id": "2120599742249869726",
+    "username": "JuanJesusMontoy",
+    "text": "Huelga o vandalismo? Personas adultas, muchas de ellas con hijos, rompiendo cosas y causando destrozos… Vaya forma de manifestarse y qué triste ejemplo para nuestros hijos! Me da vergüenza que los míos vean las noticias y se encuentren con escenas como estas….. 🤮",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556083+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA verisi bulunmamaktadır, tamamen sosyal bir olaya odaklanmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120646722154291616",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Nvidia sigue muy débil y con mucho ruido. - Los centros de datos rebotan gracias al cierre de los BONOS. - El nuevo regimen de mercado y las ventas de última hora. https://youtu.be/xcTLUa6XAnM",
+    "images": [
+      "https://pbs.twimg.com/media/HW4MwhnX0AA8RRN.jpg"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556128+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Tweet'te zayıf ve gürültülü olduğu belirtiliyor, kurumsal akış baskı altında.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nvidia hissesindeki zayıflık ve piyasadaki belirsizlik kısa vadeli aşağı yönlü baskı yaratıyor.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2120645384305254612",
+    "username": "misterpuertas",
+    "text": "OJO a esto: Nvidia estaría preparando la destitución de su fundador y CEO, Jensen Huang, tras las revelaciones de dos relaciones extramatrimoniales, una de ellas con una presunta agente de inteligencia china. La junta podría reunirse hoy mismo para decidir el futuro de Huang, según fuentes cercanas al asunto. Aún no se ha confirmado ninguna decisión final ni se ha emitido ningún anuncio oficial.",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556153+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "CEO Jensen Huang hakkındaki iddialar ve olası yönetim krizi nedeniyle kurumsal belirsizlik yaratıyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nvidia CEO'su hakkındaki iddialar kurumsal belirsizlik yaratarak hisse üzerinde aşağı yönlü baskı oluşturuyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120642306336252179",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra con fuertes subidas, lideradas por el sector tecnológico: SPX +1,31%, NDX +2,38%, Dow +0,49% y Russell +0,88%. Los futuros de las acciones estadounidenses subieron durante la noche, impulsados por una triple combinación de catalizadores relacionados con la IA: CoreWeave superó las expectativas y elevó sus previsiones. Según varios informes, los banqueros de Anthropic están considerando una valoración de 1,5 billones de dólares o más para su salida a bolsa. Los ingresos trimestrales de OpenAI alcanzaron los 10.000 millones de dólares por primera vez. Todo ello ayudó al sector tecnológico y, especialmente, al NDX, que lideró la jornada y recuperó su media móvil de 200 sesiones, gracias, en gran parte, a una subida del 25% en las acciones de CoreWeave (CRWV). Las neoclouds lideraron el repunte, subiendo más de un 12% en la jornada y acumulando ya una revalorización superior al 6% desde las elecciones. Tendremos que esperar hasta mañana para ver cómo se comporta el crédito (recordemos que los bonos de CRWV con vencimiento en 2032 llegaron a registrar un diferencial de 990 puntos básicos el martes por la noche). El SOX se acerca a un nivel importante, situándose de nuevo a poca distancia de su media móvil de 200 días. Por su parte, el SPX logró recuperar su media móvil de 100 sesiones y cerró por encima de los 7.600 puntos. Los mercados de bonos estuvieron cerrados hoy. Sin embargo, el movimiento de ayer y el endurecimiento de las expectativas sobre los tipos de interés dispararon el dólar, que registró su mayor repunte en dos días desde junio. El fortalecimiento del billete verde permitió al índice dólar romper su rango de los últimos 18 meses y alcanzar su nivel más alto desde mayo de 2025. La fortaleza del dólar castigó duramente al oro, que se desplomó por debajo de los 4.000 dólares. Por su parte, Bitcoin decidió hoy comportarse como una acción tecnológica y repuntó por encima de los 74.000 dólares, después de haber puesto a prueba ayer sus mínimos de los últimos tres meses. Los precios del petróleo apenas registraron cambios significativos.",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556190+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji öncülüğünde %1,31 yükseliş ve 100 günlük hareketli ortalama üzerine çıkış.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka katalizörleriyle %2,38 artış ve 200 günlük hareketli ortalamanın geri kazanılması.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones Industrial Average",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street genelindeki güçlü kapanışla birlikte %0,49'luk artış.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000 Index",
+        "yon": "YUKARI",
+        "gerekce": "Genel piyasa rallisine katılım göstererek %0,88 yükseliş kaydetti.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "CRWV",
+        "isim": "CoreWeave",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü beklenti aşımı ve %25'lik devasa hisse sıçramasıyla neocloud liderliği.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "SOX",
+        "isim": "Philadelphia Semiconductor Index",
+        "yon": "YUKARI",
+        "gerekce": "200 günlük hareketli ortalamasına yaklaşarak kritik bir eşiğe dayandı.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street, yapay zeka katalizörleri ve güçlü teknoloji sektörü verileriyle güçlü bir ralli gerçekleştirdi; endeksler kritik hareketli ortalamalarını geri kazandı.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2120622652628840928",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2119832354743263232/2YeJ0O8E?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556211+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2120584369232294344",
+    "username": "misterpuertas",
+    "text": "La ventaja de China en IA va mucho más allá de los semiconductores. En 2025, el país añadió aproximadamente diez veces más capacidad de generación que Estados Unidos, mientras que los costes de electricidad en algunos centros de datos chinos rondan la mitad del promedio industrial estadounidense. TS Lombard sostiene que la energía barata podría convertirse en una ventaja competitiva cada vez más importante a medida que se expanda la capacidad de procesamiento de la IA. Es posible que China desempeñe un papel más relevante en la próxima fase del desarrollo de la IA de lo que los mercados bursátiles reflejan actualmente.",
+    "images": [
+      "https://pbs.twimg.com/media/HW3UPsHWQAA81ji.png"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556232+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve görsel Çin'in enerji ve yapay zeka altyapısına odaklanmakta olup, spesifik bir vadeli işlem veya finansal varlık içermemektedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2120615111769370791",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "https://pbs.twimg.com/card_img/2119832354743263232/2YeJ0O8E?format=jpg&name=420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556248+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, emtia veya borsa sembolü geçmemektedir. Sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120598006332375418",
+    "username": "misterpuertas",
+    "text": "Las acciones de CRWD saltan un 24% tras resultados... CoreWeave está creciendo de forma espectacular, pero su modelo de negocio podría no ser financieramente sostenible a largo plazo. Aunque ha presentado unos resultados extraordinarios, Bernstein y HSBC mantienen sus recomendaciones bajistas por tres motivos: 1. Endeudamiento excesivo: CoreWeave acumula cerca de 47.000 millones de dólares de deuda y los analistas estiman unas necesidades de financiación adicionales de aproximadamente 33.000 millones. 2. Precios difíciles de sostener: la compañía está aprovechando la escasez de capacidad de computación para subir precios, pero la enorme oferta de nuevos centros de datos prevista hasta 2028 podría presionarlos a la baja. 3. Riesgo de obsolescencia: su rentabilidad futura depende de poder seguir alquilando GPUs cuando tengan entre tres y cinco años, algo complicado si aparecen chips más potentes y baratos. La gran paradoja: cuanto más crece CoreWeave, más capital necesita invertir, más se endeuda y mayores son sus gastos financieros.",
+    "images": [
+      "https://pbs.twimg.com/media/HW3gpcnW0AAJRiX.png"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556271+00:00",
+    "varliklar": [
+      {
+        "sembol": "CRWD",
+        "isim": "CrowdStrike Holdings",
+        "yon": "YUKARI",
+        "gerekce": "Hisse sonuçlar sonrası %24 sıçrama yaptı, kısa vadede güçlü momentum.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "CRWD güçlü sonuçlarla %24 yükseldi. CoreWeave ise yüksek borç ve maliyet baskıları nedeniyle uzun vadede risk barındırıyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2120807341729681781",
+    "username": "JuanJesusMontoy",
+    "text": "Como NVDA siga cayendo a este ritmo, las puts de Michael Burry acabarán entrando en dinero…. 😬😅",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556291+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat düşüş trendinde ve Michael Burry puts beklentisi baskı yaratıyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet, Nvidia hisselerindeki düşüşün devam ettiğine ve opsiyon piyasasındaki düşüş bahislerine odaklanmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120794544925241768",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Si el mercado no tenía bastante con el enredo de la espía que me amó, ahora el WSJ dice que Huang tenía otr…",
+    "images": [
+      "https://pbs.twimg.com/card_img/2120793858447400960/rMUezqmV?format=jpg&name=800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556309+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir emtia, vadeli işlem veya finansal varlık sembolü geçmemektedir. Sadece haber nitelikli bir akış mevcuttur.",
+    "confidence": 0.2
+  },
+  {
+    "tweet_id": "2120797299605479458",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/0tyl35MYIE8pqbeVqj3VBj?si=P8VdfpY_SK6I69nUUuAGSA&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556325+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İlgili tweet metninde herhangi bir finansal varlık, emtia veya borsa verisi bulunmamaktadır. Sadece bir Spotify podcast bağlantısı paylaşılmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120796758825632015",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: 🚀 CoreWeave +25% tras resultados y el Nasdaq 100 recupera su media de 200 sesiones. Pero su deuda ya suma 47.000 millones. ¿Rally o espejismo? Las claves @misterpuertas https://www.bisontrade.com/blog/resultados-coreweave-volatilidad-wall-street/",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556344+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "CoreWeave bilançosu ve 200 günlük hareketli ortalamanın geri alınmasıyla kurumsal akış pozitif.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Nasdaq 100, 200 günlük ortalamasını geri alarak teknik olarak toparlanma sinyali verdi; kurumsal akışlar yakından izlenmeli.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2120934612356784160",
+    "username": "wayneterprises",
+    "text": "you can condemn cheating without concluding someone has no integrity in every aspect of their life. Anyone who’s spent time in corp. America knows how often it rewards bending your principles and punishes those who refuse to. Absolute integrity is a quick path to being shitcanned, same as having none. Expecting a F500 CEO to be a model of absolute integrity is naive",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556359+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120892887802270022",
+    "username": "wayneterprises",
+    "text": "Jensen out.. gpu cadence slows even further (rumors of more Rubin delays even when Jensen was still at the helm).. means the 1st order Jensen exit trade is to long the hyperscalers and RTX 5090s $AMZN $MSFT $GOOG",
+    "images": [],
+    "analyzed_at": "2026-12-11T14:09:01.556384+00:00",
+    "varliklar": [
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon.com Inc.",
+        "yon": "YUKARI",
+        "gerekce": "Jensen ayrılığı ve GPU gecikmeleri sonrası 1. derece kurumsal long akışı (Hyperscalers).",
+        "skor": 0.85
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft Corp.",
+        "yon": "YUKARI",
+        "gerekce": "Jensen ayrılığı ve GPU gecikmeleri sonrası 1. derece kurumsal long akışı (Hyperscalers).",
+        "skor": 0.85
+      },
+      {
+        "sembol": "GOOG",
+        "isim": "Alphabet Inc.",
+        "yon": "YUKARI",
+        "gerekce": "Jensen ayrılığı ve GPU gecikmeleri sonrası 1. derece kurumsal long akışı (Hyperscalers).",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Jensen'in ayrılması ve GPU/Rubin gecikme söylentileri, kurumsal paranın hyperscaler hisselerine yönelmesine neden olan bir long fırsatı yaratmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120890198141891013",
+    "username": "wayneterprises",
+    "text": "Latest earnings revisions for China over the last week and month Energy and HC getting revised higher, everything else lower.. stagflation? $FXI $KWEB",
+    "images": [
+      "https://pbs.twimg.com/media/HW7qDi1bsAApUMG.png",
+      "https://pbs.twimg.com/media/HWSYDVfaoAAuIAr.png"
+    ],
+    "analyzed_at": "2026-12-11T14:09:01.556412+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin hisselerinde enerji ve sağlık hariç genel kazanç revizyonları aşağı yönlü; kurumsal akış zayıf.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "AŞAĞI",
+        "gerekce": "Çin sektörel kazanç revizyonlarındaki geniş çaplı düşüş internet ve teknoloji varlıklarını baskılıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Çin sektörlerinde enerji ve sağlık dışındaki kazanç revizyonlarının genel olarak aşağı yönlü revize edilmesi, Çin hisse senedi ETF'lerinde kurumsal iştahı zayıflatıyor.",
+    "confidence": 0.75
+  }
+]

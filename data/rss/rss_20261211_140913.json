@@ -1,0 +1,266 @@
+[
+  {
+    "id": "sp500-daily-action-areas-price-targets-111226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 11/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.11.2026",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 11/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 12.11.2026. Nakit US500 eşdeğer seviyeleri için ES1!(Z kontrat seviyeleri) alıntılandığından, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa ayı bölgesi 7075/7100. Aylık OPEX direnç 7593, destek 6929.",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-111226",
+    "published_at": "Fri, 11 Dec 2026 08:40:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249514+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için kritik boğa-ayı bölgesi ve OPEX seviyeleri takip ediliyor. Piyasa katılımcıları bu seviyeler etrafındaki hareketlere göre yön arayışını sürdürecektir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Belirtilen boğa-ayı bölgesi ve direnç seviyeleri arasında yatay seyir bekleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:14.968683+00:00"
+  },
+  {
+    "id": "us-inflation-stalls-in-november",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "US Inflation Stalls in November",
+    "title_tr": "ABD'de Enflasyon Kasım Ayında Durdu",
+    "content_en": "Dollar Down on FridayWe’ve seen plenty of volatility in the US Dollar in the last 24 hours with the greenback today reversing sharply after yesterday’s rally. Yesterday, US CPI for November came in at 3.7%, in line with previous and expected readings. At that level...",
+    "content_tr": "Cuma Günü Dolar Düşüşte. Son 24 saat içinde ABD Doları'nda oldukça yüksek bir oynaklık gördük; dün yaşanan rarinin ardından bugün yeşil para birimi keskin bir şekilde tersine döndü. Dün, Kasım ayı ABD TÜFE verisi önceki ve beklenen değerlerle uyumlu olarak %3.7 seviyesinde gerçekleşti.",
+    "url": "https://www.tickmill.com/blog/us-inflation-stalls-in-november",
+    "published_at": "Fri, 11 Dec 2026 09:58:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249550+00:00",
+    "translation_hash": "",
+    "yorum": "Enflasyon verilerinin beklentilere paralel gelmesi Dolar üzerinde satış baskısı yarattı. Bu durum, piyasalarda risk iştahını artırarak döviz ve endeksler üzerinde dalgalanmalara yol açtı.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "AŞAĞI",
+        "gerekce": "Dünkü rallenin ardından Dolar bugün keskin bir düşüş yaşadı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "YUKARI",
+        "gerekce": "Doların zayıflamasıyla birlikte para birimi değer kazandı.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:19.456078+00:00"
+  },
+  {
+    "id": "crude-plunges-as-oversupply-concerns-mount",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Crude Plunges As Oversupply Concerns Mount",
+    "title_tr": "Arz Fazlası Endişeleri Artarken Ham Petrol Sert Düştü",
+    "content_en": "Crude Falls on FridayOil prices are heavily lower on Friday with crude futures down around 4% on the day so far. The sell off comes amidst a fresh focus on rising US crude inventories after the EIA reported a further 2.4-million-barrel surplus midweek, extending th...",
+    "content_tr": "Ham Petrol Cuma Günü Düştü. Petrol fiyatları Cuma günü, vadeli işlemlerin gün içinde yaklaşık %4 düşmesiyle oldukça düşük seyrediyor. Satış dalgası, EIA'nın hafta ortasında 2,4 milyon varillik ek bir fazlalık bildirmesinin ardından ABD ham petrol stoklarındaki artışa odaklanan yeni endişelerin ortasında gerçekleşti...",
+    "url": "https://www.tickmill.com/blog/crude-plunges-as-oversupply-concerns-mount",
+    "published_at": "Fri, 11 Dec 2026 10:39:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249570+00:00",
+    "translation_hash": "",
+    "yorum": "ABD ham petrol stoklarındaki artış ve arz fazlası endişeleri piyasada aşağı yönlü baskı yaratıyor. Bu durum kısa vadede enerji emtialarında zayıflamanın sürebileceğine işaret ediyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "Artan ABD ham petrol stokları ve arz fazlası endişeleri fiyatları baskılıyor.",
+        "skor": 0.85
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:23.698562+00:00"
+  },
+  {
+    "id": "daily-market-outlook-december-11-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 11, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 11 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 11, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Sticky Core CPI And AI Funding Cracks Trigger Global Tech UnwindGlobal equity markets buckled under a dual shock on Friday morning as stubbor...",
+    "content_tr": "Günlük Piyasa Görünümü, 11 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group. Munnelly'nin Makro Notu - Yapışkan Çekirdek TÜFE ve Yapay Zeka Finansmanındaki Çatlaklar Küresel Teknoloji Satışlarını Tetikledi. Küresel hisse senedi piyasaları, Cuma sabahı inatçı enflasyon verileri ve yapay zeka fonlama endişeleri nedeniyle çift şok yaşayarak geriledi.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-11-2026",
+    "published_at": "Fri, 11 Dec 2026 09:29:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249593+00:00",
+    "translation_hash": "",
+    "yorum": "ABD'de yapışkan çekirdek TÜFE verileri ve yapay zeka sektöründeki fonlama endişeleri küresel piyasalarda risk iştahını azaltarak teknoloji hisselerinde satış baskısı yarattı. Bu durum endekslerde aşağı yönlü baskıyı artırırken, güvenli liman varlıklarına olan ilgiyi destekleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 Endeksi",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka finansmanındaki çatlaklar ve teknoloji odaklı satış dalgası endeksi baskılıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "YUKARI",
+        "gerekce": "Risk iştahının azalması ve enflasyon endişeleri güvenli liman talebini artırıyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:28.280964+00:00"
+  },
+  {
+    "id": "xauusd-h4-sellers-still-in-control-11th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAUUSD H4 | Sellers still in control",
+    "title_tr": "XAUUSD H4 | Satıcılar hala kontrolü elinde tutuyor",
+    "content_en": "Title: XAUUSD H4 | Sellers still in control Type: Bearish reversal Preference: The price is rising toward the pivot at 3,708.28, a pullback resistance. A reversal from this level could lead the price toward the 1st support level of 3,587.02, a pullback support. Alt...",
+    "content_tr": "Başlık: XAUUSD H4 | Satıcılar hala kontrolü elinde tutuyor. Tür: Ayı yönlü dönüş. Tercih: Fiyat, bir geri çekilme direnci olan 3.708,28 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 3.587,02 seviyesindeki ilk destek noktasına doğru çekebilir.",
+    "url": "https://www.tickmill.com/blog/xauusd-h4-sellers-still-in-control-11th-december-2026",
+    "published_at": "Fri, 11 Dec 2026 13:21:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249612+00:00",
+    "translation_hash": "",
+    "yorum": "XAUUSD için teknik görünüm aşağı yönlü baskının devam ettiğini gösteriyor. 3.708,28 direncinin çalışması durumunda satışlar derinleşebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Piyasa genelinde satıcıların baskın olması ve direnç seviyelerinden olası dönüşler düşüşü destekliyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:33.875618+00:00"
+  },
+  {
+    "id": "usdchf-h4-bullish-continuation-setup-11th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCHF H4 | Bullish continuation setup",
+    "title_tr": "USDCHF H4 | Yükselişin devamı kurulumu",
+    "content_en": "Title: USDCHF H4 | Bullish continuation setup Type: Bullish bounce Preference: The price is falling toward the pivot at 0.8557, a pullback support that is near the 23.6% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resistance ...",
+    "content_tr": "Başlık: USDCHF H4 | Yükselişin devamı kurulumu. Tür: Yükseliş tepkisi. Tercih: Fiyat, %23.6 Fibonacci düzeltmesine yakın bir geri çekilme desteği olan 0.8557'deki pivota doğru düşüyor. Bu seviyeden yaşanabilecek bir tepki, fiyatı 1. direnç seviyesine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdchf-h4-bullish-continuation-setup-11th-december-2026",
+    "published_at": "Fri, 11 Dec 2026 13:16:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249630+00:00",
+    "translation_hash": "",
+    "yorum": "USDCHF paritesinde 0.8557 desteğinden beklenen yukarı yönlü tepki, paritenin kısa vadeli yükseliş trendini sürdürebileceğine işaret ediyor. Bu durum genel olarak dolar lehine bir piyasa etkisine yol açabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDCHF",
+        "isim": "Dolar/İsviçre Frangı",
+        "yon": "YUKARI",
+        "gerekce": "0.8557 pivot desteğinden yukarı yönlü tepki ve yükselişin devamı bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:38.170469+00:00"
+  },
+  {
+    "id": "eurcad-h4-bearish-reversal-in-play-11th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURCAD H4 | Bearish reversal in play",
+    "title_tr": "EURCAD H4 | Ayı piyasası dönüşü devrede",
+    "content_en": "Title: EURCAD H4 | Bearish reversal in play Type: Bearish reversal Preference: The price has rejected the pivot at 1.55607, an overlap resistance that aligns with the 32.2% Fibonacci retracement. A drop from this level could lead the price toward the 1st support at...",
+    "content_tr": "Başlık: EURCAD H4 | Ayı piyasası dönüşü devrede. Tür: Ayı dönüşü. Tercih: Fiyat, %32.2 Fibonacci düzeltmesiyle uyumlu bir örtüşme direnci olan 1.55607 seviyesindeki pivotu reddetti. Bu seviyeden yaşanabilecek bir düşüş, fiyatı ilk destek seviyesine doğru çekebilir.",
+    "url": "https://www.tickmill.com/blog/eurcad-h4-bearish-reversal-in-play-11th-december-2026",
+    "published_at": "Fri, 11 Dec 2026 13:23:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249648+00:00",
+    "translation_hash": "",
+    "yorum": "EURCAD paritesi kritik direnç bölgesinden gelen satış baskısıyla düşüş sinyali veriyor. Bu durum kısa vadede aşağı yönlü hareketlerin derinleşebileceğini gösteriyor.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6C",
+        "isim": "Kanadalı Doları",
+        "yon": "YUKARI",
+        "gerekce": "EURCAD paritesindeki düşüş beklentisi Kanada Doları lehine hareket edildiğini gösteriyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:42.421736+00:00"
+  },
+  {
+    "id": "institutional-fx-insights-credit-agricole-fx-weekly-111226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional FX Insights: Credit Agricole FX Weekly 11/12/26",
+    "title_tr": "Kurumsal Döviz Piyasası Görüşleri: Crédit Agricole Haftalık Döviz Analizi",
+    "content_en": "CRÉDIT AGRICOLE G10 CENTRAL BANK & FX BRIEFING: POST-FOMC DOLLAR CAP, LAGARDE’S DEPARTING ECB HIKE, BOJ INTERVENTION WATCH & BOE \"HAWKISH HOLD\" RISKCrédit Agricole notes that while the Federal Reserve delivered its second rate hike at Wednesday’s ...",
+    "content_tr": "Crédit Agricole G10 merkez bankaları ve döviz brifinginde; FOMC sonrası doların üst sınır test etmesi, Lagarde'ın görev süresi sonundaki olası ECB faiz artışı, BoJ müdahale takibi ve BoE'nin 'şahin duruş' riski ele alınıyor. Crédit Agricole, Federal Rezerv'in çarşamba günkü toplantısında ikinci faiz artışını gerçekleştirdiğini belirtiyor.",
+    "url": "https://www.tickmill.com/blog/institutional-fx-insights-credit-agricole-fx-weekly-111226",
+    "published_at": "Fri, 11 Dec 2026 09:43:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249678+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in faiz adımları ve diğer merkez bankalarının duruşları döviz piyasalarında oynaklığı artırıyor. Doların üst sınırda zorlanması majör paritelerde yön arayışını hızlandırabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "YUKARI",
+        "gerekce": "ECB'nin olası faiz artışı beklentileri Euro'yu destekliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "EURUSD",
+        "isim": "EURUSD",
+        "yon": "YUKARI",
+        "gerekce": "Doların baskılanması ve Avrupa'dan gelen şahin sinyaller pariteye yukarı yönlü ivme kazandırıyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:46.844266+00:00"
+  },
+  {
+    "id": "usdjpy-h4-falling-toward-fib-support-11th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDJPY H4 | Falling toward Fib support",
+    "title_tr": "USDJPY H4 | Fibonacci Desteğine Doğru Düşüş",
+    "content_en": "Title: USDJPY H4 | Falling toward Fib support Type: Bullish bounce Preference: The price is falling toward the pivot at 161.09, a pullback support that aligns with the 61.8% and the 38.2% Fibonacci retracement. A bounce from this level could lead the price toward t...",
+    "content_tr": "Başlık: USDJPY H4 | Fibonacci Desteğine Doğru Düşüş. Tür: Yükseliş Tepkisi. Tercih: Fiyat, %61.8 ve %38.2 Fibonacci düzeltme seviyeleriyle uyumlu bir geri çekilme desteği olan 161.09'daki pivot noktasına doğru düşüyor. Bu seviyeden yaşanabilecek bir tepki alımı fiyatı yukarı taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdjpy-h4-falling-toward-fib-support-11th-december-2026",
+    "published_at": "Fri, 11 Dec 2026 13:12:00 +0000",
+    "fetched_at": "2026-12-11T14:09:13.249697+00:00",
+    "translation_hash": "",
+    "yorum": "USDJPY paritesi kritik Fibonacci destek seviyelerine doğru geriliyor. Bu bölgeden gelebilecek olası alım tepkileri, paritede yukarı yönlü yeni bir hareketin tetikleyicisi olabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDJPY",
+        "isim": "Amerikan Doları / Japon Yeni",
+        "yon": "YUKARI",
+        "gerekce": "Fibonacci destek seviyelerinden olası yukarı yönlü tepki bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-11T14:09:50.923751+00:00"
+  }
+]

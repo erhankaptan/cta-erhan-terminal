@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-10T23:53:20.275073+00:00",
-  "total_assets": 238,
+  "generated_at": "2026-12-11T14:11:01.921841+00:00",
+  "total_assets": 239,
   "state_counts": {
-    "INSUFFICIENT": 81,
-    "BULLISH": 39,
-    "BEARISH": 40,
-    "NEUTRAL": 51,
-    "CONFLICT": 27
+    "INSUFFICIENT": 136,
+    "NEUTRAL": 43,
+    "CONFLICT": 22,
+    "BULLISH": 22,
+    "BEARISH": 16
   },
   "results": {
     "1093 HK": {
@@ -26,7 +26,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1093 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.251588+00:00"
+      "generated_at": "2026-12-11T14:11:01.898903+00:00"
     },
     "1196 HK": {
       "asset_code": "1196 HK",
@@ -45,7 +45,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1196 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.251714+00:00"
+      "generated_at": "2026-12-11T14:11:01.899028+00:00"
     },
     "1299 HK": {
       "asset_code": "1299 HK",
@@ -66,7 +66,7 @@
         "x_2099252230914523469_1299 hk",
         "x_2101391122417541582_1299 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.251860+00:00"
+      "generated_at": "2026-12-11T14:11:01.899162+00:00"
     },
     "1347 HK": {
       "asset_code": "1347 HK",
@@ -85,31 +85,26 @@
       "evidence_ids": [
         "x_2101391122417541582_1347 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.251963+00:00"
+      "generated_at": "2026-12-11T14:11:01.899224+00:00"
     },
     "1347.HK": {
       "asset_code": "1347.HK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_1347.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252078+00:00"
+      "generated_at": "2026-12-11T14:11:01.899284+00:00"
     },
     "1801 HK": {
       "asset_code": "1801 HK",
@@ -128,7 +123,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1801 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252176+00:00"
+      "generated_at": "2026-12-11T14:11:01.899349+00:00"
     },
     "1810 HK": {
       "asset_code": "1810 HK",
@@ -149,31 +144,26 @@
         "x_2099252230914523469_1810 hk",
         "x_2101391122417541582_1810 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252248+00:00"
+      "generated_at": "2026-12-11T14:11:01.899420+00:00"
     },
     "1810.HK": {
       "asset_code": "1810.HK",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
+      "total_weight": 0.192,
       "bull_weight": 0.0,
-      "bear_weight": 0.3166,
+      "bear_weight": 0.192,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.317",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_1810.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252316+00:00"
+      "generated_at": "2026-12-11T14:11:01.899484+00:00"
     },
     "1888 HK": {
       "asset_code": "1888 HK",
@@ -192,7 +182,7 @@
       "evidence_ids": [
         "x_2101391122417541582_1888 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252375+00:00"
+      "generated_at": "2026-12-11T14:11:01.899544+00:00"
     },
     "189 HK": {
       "asset_code": "189 HK",
@@ -211,7 +201,7 @@
       "evidence_ids": [
         "x_2101391122417541582_189 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252438+00:00"
+      "generated_at": "2026-12-11T14:11:01.899607+00:00"
     },
     "2285 HK": {
       "asset_code": "2285 HK",
@@ -230,7 +220,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2285 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252495+00:00"
+      "generated_at": "2026-12-11T14:11:01.899663+00:00"
     },
     "2431 HK": {
       "asset_code": "2431 HK",
@@ -249,7 +239,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2431 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252550+00:00"
+      "generated_at": "2026-12-11T14:11:01.899723+00:00"
     },
     "2562 HK": {
       "asset_code": "2562 HK",
@@ -268,7 +258,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2562 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252605+00:00"
+      "generated_at": "2026-12-11T14:11:01.899792+00:00"
     },
     "2587 HK": {
       "asset_code": "2587 HK",
@@ -287,7 +277,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2587 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252661+00:00"
+      "generated_at": "2026-12-11T14:11:01.899849+00:00"
     },
     "2591 HK": {
       "asset_code": "2591 HK",
@@ -306,7 +296,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2591 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252716+00:00"
+      "generated_at": "2026-12-11T14:11:01.899905+00:00"
     },
     "2609 HK": {
       "asset_code": "2609 HK",
@@ -325,7 +315,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2609 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252772+00:00"
+      "generated_at": "2026-12-11T14:11:01.899961+00:00"
     },
     "2616 HK": {
       "asset_code": "2616 HK",
@@ -344,7 +334,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2616 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252842+00:00"
+      "generated_at": "2026-12-11T14:11:01.900018+00:00"
     },
     "2648 HK": {
       "asset_code": "2648 HK",
@@ -363,7 +353,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2648 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252897+00:00"
+      "generated_at": "2026-12-11T14:11:01.900074+00:00"
     },
     "2650 HK": {
       "asset_code": "2650 HK",
@@ -382,7 +372,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2650 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.252965+00:00"
+      "generated_at": "2026-12-11T14:11:01.900129+00:00"
     },
     "2661 HK": {
       "asset_code": "2661 HK",
@@ -401,7 +391,7 @@
       "evidence_ids": [
         "x_2101391122417541582_2661 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253025+00:00"
+      "generated_at": "2026-12-11T14:11:01.900190+00:00"
     },
     "2800 HK": {
       "asset_code": "2800 HK",
@@ -420,79 +410,64 @@
       "evidence_ids": [
         "x_2101391122417541582_2800 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253080+00:00"
+      "generated_at": "2026-12-11T14:11:01.900245+00:00"
     },
     "2800.HK": {
       "asset_code": "2800.HK",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
+      "total_weight": 0.192,
       "bull_weight": 0.0,
-      "bear_weight": 0.3166,
+      "bear_weight": 0.192,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.317",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_2800.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253142+00:00"
+      "generated_at": "2026-12-11T14:11:01.900301+00:00"
     },
     "2828.HK": {
       "asset_code": "2828.HK",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
+      "total_weight": 0.192,
       "bull_weight": 0.0,
-      "bear_weight": 0.3166,
+      "bear_weight": 0.192,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.317",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_2828.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253208+00:00"
+      "generated_at": "2026-12-11T14:11:01.900359+00:00"
     },
     "3033.HK": {
       "asset_code": "3033.HK",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
+      "total_weight": 0.192,
       "bull_weight": 0.0,
-      "bear_weight": 0.3166,
+      "bear_weight": 0.192,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.317",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_3033.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253274+00:00"
+      "generated_at": "2026-12-11T14:11:01.900414+00:00"
     },
     "3308 HK": {
       "asset_code": "3308 HK",
@@ -511,7 +486,7 @@
       "evidence_ids": [
         "x_2101391122417541582_3308 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253332+00:00"
+      "generated_at": "2026-12-11T14:11:01.900480+00:00"
     },
     "3808 HK": {
       "asset_code": "3808 HK",
@@ -530,31 +505,26 @@
       "evidence_ids": [
         "x_2101391122417541582_3808 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253389+00:00"
+      "generated_at": "2026-12-11T14:11:01.900540+00:00"
     },
     "5.HK": {
       "asset_code": "5.HK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_5.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253453+00:00"
+      "generated_at": "2026-12-11T14:11:01.900598+00:00"
     },
     "639 HK": {
       "asset_code": "639 HK",
@@ -573,7 +543,7 @@
       "evidence_ids": [
         "x_2101391122417541582_639 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253516+00:00"
+      "generated_at": "2026-12-11T14:11:01.900658+00:00"
     },
     "6869 HK": {
       "asset_code": "6869 HK",
@@ -592,26 +562,26 @@
       "evidence_ids": [
         "x_2101391122417541582_6869 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.253572+00:00"
+      "generated_at": "2026-12-11T14:11:01.900713+00:00"
     },
     "6A": {
       "asset_code": "6A",
       "state": "NEUTRAL",
-      "score": -0.2025,
-      "confidence": 52,
-      "uncertainty": 48,
+      "score": -0.2052,
+      "confidence": 53,
+      "uncertainty": 47,
       "evidence_count": 34,
       "source_type_count": 2,
-      "total_weight": 4.2197,
-      "bull_weight": 1.6208,
+      "total_weight": 4.2103,
+      "bull_weight": 1.6114,
       "bear_weight": 2.4752,
       "reasons": [
         "Kanıt sayısı: 34",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.202",
-        "Yukarı ağırlık: 1.621",
+        "Yön skoru: -0.205",
+        "Yukarı ağırlık: 1.611",
         "Aşağı ağırlık: 2.475",
-        "Toplam ağırlık: 4.220"
+        "Toplam ağırlık: 4.210"
       ],
       "evidence_ids": [
         "rss_aussie-plunges-despite-cpi-beat_0_6a",
@@ -649,26 +619,26 @@
         "rss_daily-market-outlook-november-6-2026_9_6a",
         "cot_EV_COT_35b067b12e6ad8dd66c21a91_6a"
       ],
-      "generated_at": "2026-12-10T23:53:20.253738+00:00"
+      "generated_at": "2026-12-11T14:11:01.900896+00:00"
     },
     "6B": {
       "asset_code": "6B",
       "state": "NEUTRAL",
-      "score": -0.2017,
+      "score": -0.2036,
       "confidence": 52,
       "uncertainty": 48,
       "evidence_count": 49,
       "source_type_count": 2,
-      "total_weight": 6.0761,
-      "bull_weight": 2.2396,
+      "total_weight": 6.0667,
+      "bull_weight": 2.2302,
       "bear_weight": 3.4653,
       "reasons": [
         "Kanıt sayısı: 49",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.202",
-        "Yukarı ağırlık: 2.240",
+        "Yön skoru: -0.204",
+        "Yukarı ağırlık: 2.230",
         "Aşağı ağırlık: 3.465",
-        "Toplam ağırlık: 6.076"
+        "Toplam ağırlık: 6.067"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-october-28-2026_4_6b",
@@ -721,26 +691,26 @@
         "rss_daily-market-outlook-november-6-2026_8_6b",
         "cot_EV_COT_abe4c00b60423c277538f844_6b"
       ],
-      "generated_at": "2026-12-10T23:53:20.253942+00:00"
+      "generated_at": "2026-12-11T14:11:01.901083+00:00"
     },
     "6C": {
       "asset_code": "6C",
       "state": "NEUTRAL",
-      "score": -0.2834,
-      "confidence": 56,
-      "uncertainty": 44,
-      "evidence_count": 32,
+      "score": -0.2429,
+      "confidence": 54,
+      "uncertainty": 46,
+      "evidence_count": 33,
       "source_type_count": 2,
-      "total_weight": 3.9722,
-      "bull_weight": 1.3614,
-      "bear_weight": 2.4871,
+      "total_weight": 4.0866,
+      "bull_weight": 1.4851,
+      "bear_weight": 2.4777,
       "reasons": [
-        "Kanıt sayısı: 32",
+        "Kanıt sayısı: 33",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.283",
-        "Yukarı ağırlık: 1.361",
-        "Aşağı ağırlık: 2.487",
-        "Toplam ağırlık: 3.972"
+        "Yön skoru: -0.243",
+        "Yukarı ağırlık: 1.485",
+        "Aşağı ağırlık: 2.478",
+        "Toplam ağırlık: 4.087"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_5_6c",
@@ -772,30 +742,31 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_4_6c",
         "rss_dollar-higher-as-fed-rate-hike-bets-soar_4_6c",
         "rss_copper-hit-hard-by-dollar-rally_6_6c",
+        "rss_eurcad-h4-bearish-reversal-in-play-11th-december-2026_0_6c",
         "rss_institutional-fx-insights-credit-agricole-fx-61126_4_6c",
         "rss_daily-market-outlook-november-6-2026_10_6c",
         "cot_EV_COT_7f81a603fc6774be8105066c_6c"
       ],
-      "generated_at": "2026-12-10T23:53:20.254092+00:00"
+      "generated_at": "2026-12-11T14:11:01.901241+00:00"
     },
     "6E": {
       "asset_code": "6E",
       "state": "NEUTRAL",
-      "score": -0.2677,
-      "confidence": 67,
-      "uncertainty": 33,
-      "evidence_count": 73,
+      "score": -0.2329,
+      "confidence": 65,
+      "uncertainty": 35,
+      "evidence_count": 75,
       "source_type_count": 3,
-      "total_weight": 8.9576,
-      "bull_weight": 2.9702,
-      "bear_weight": 5.3685,
+      "total_weight": 9.1958,
+      "bull_weight": 3.2178,
+      "bear_weight": 5.3592,
       "reasons": [
-        "Kanıt sayısı: 73",
+        "Kanıt sayısı: 75",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.268",
-        "Yukarı ağırlık: 2.970",
-        "Aşağı ağırlık: 5.369",
-        "Toplam ağırlık: 8.958"
+        "Yön skoru: -0.233",
+        "Yukarı ağırlık: 3.218",
+        "Aşağı ağırlık: 5.359",
+        "Toplam ağırlık: 9.196"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_6_6e",
@@ -867,32 +838,34 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-taking-stock_2_6e",
         "rss_copper-hit-hard-by-dollar-rally_2_6e",
         "rss_dollar-rally-outshines-hawkish-boe-comments_5_6e",
+        "rss_us-inflation-stalls-in-november_1_6e",
+        "rss_institutional-fx-insights-credit-agricole-fx-weekly-111226_0_6e",
         "rss_institutional-fx-insights-credit-agricole-fx-61126_0_6e",
         "rss_daily-market-outlook-november-6-2026_6_6e",
         "cot_EV_COT_aae3ef79b23f4bf84cb57ff8_6e",
         "x_2101386089537650838_6e"
       ],
-      "generated_at": "2026-12-10T23:53:20.254330+00:00"
+      "generated_at": "2026-12-11T14:11:01.901481+00:00"
     },
     "6J": {
       "asset_code": "6J",
       "state": "CONFLICT",
-      "score": -0.1312,
+      "score": -0.13,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 54,
       "source_type_count": 2,
-      "total_weight": 6.6949,
+      "total_weight": 6.6855,
       "bull_weight": 2.8465,
-      "bear_weight": 3.7247,
+      "bear_weight": 3.7153,
       "reasons": [
         "Kanıt sayısı: 54",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.131",
+        "Yön skoru: -0.130",
         "Yukarı ağırlık: 2.846",
-        "Aşağı ağırlık: 3.725",
-        "Toplam ağırlık: 6.695",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.76)"
+        "Aşağı ağırlık: 3.715",
+        "Toplam ağırlık: 6.686",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.77)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_7_6j",
@@ -950,27 +923,27 @@
         "rss_daily-market-outlook-november-6-2026_7_6j",
         "cot_EV_COT_8fd4aa85c77e21ee41e7ce8b_6j"
       ],
-      "generated_at": "2026-12-10T23:53:20.254530+00:00"
+      "generated_at": "2026-12-11T14:11:01.901679+00:00"
     },
     "6S": {
       "asset_code": "6S",
       "state": "CONFLICT",
-      "score": 0.0575,
+      "score": 0.06,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 33,
       "source_type_count": 2,
-      "total_weight": 4.0959,
+      "total_weight": 4.0866,
       "bull_weight": 2.1039,
-      "bear_weight": 1.8683,
+      "bear_weight": 1.8589,
       "reasons": [
         "Kanıt sayısı: 33",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: +0.058",
+        "Yön skoru: +0.060",
         "Yukarı ağırlık: 2.104",
-        "Aşağı ağırlık: 1.868",
-        "Toplam ağırlık: 4.096",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.89)"
+        "Aşağı ağırlık: 1.859",
+        "Toplam ağırlık: 4.087",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.88)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_6_6s",
@@ -1007,7 +980,7 @@
         "rss_daily-market-outlook-november-6-2026_11_6s",
         "cot_EV_COT_e13553735486f7714309ac3c_6s"
       ],
-      "generated_at": "2026-12-10T23:53:20.254681+00:00"
+      "generated_at": "2026-12-11T14:11:01.901843+00:00"
     },
     "700 HK": {
       "asset_code": "700 HK",
@@ -1028,31 +1001,26 @@
         "x_2099252230914523469_700 hk",
         "x_2101391122417541582_700 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.254752+00:00"
+      "generated_at": "2026-12-11T14:11:01.901914+00:00"
     },
     "700.HK": {
       "asset_code": "700.HK",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
+      "total_weight": 0.192,
       "bull_weight": 0.0,
-      "bear_weight": 0.3166,
+      "bear_weight": 0.192,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.317",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_700.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.254838+00:00"
+      "generated_at": "2026-12-11T14:11:01.901976+00:00"
     },
     "780 HK": {
       "asset_code": "780 HK",
@@ -1071,7 +1039,7 @@
       "evidence_ids": [
         "x_2101391122417541582_780 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.254903+00:00"
+      "generated_at": "2026-12-11T14:11:01.902038+00:00"
     },
     "941 HK": {
       "asset_code": "941 HK",
@@ -1090,7 +1058,7 @@
       "evidence_ids": [
         "x_2101391122417541582_941 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.254968+00:00"
+      "generated_at": "2026-12-11T14:11:01.902103+00:00"
     },
     "9678 HK": {
       "asset_code": "9678 HK",
@@ -1109,7 +1077,7 @@
       "evidence_ids": [
         "x_2101391122417541582_9678 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255023+00:00"
+      "generated_at": "2026-12-11T14:11:01.902158+00:00"
     },
     "981 HK": {
       "asset_code": "981 HK",
@@ -1128,55 +1096,45 @@
       "evidence_ids": [
         "x_2101391122417541582_981 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255085+00:00"
+      "generated_at": "2026-12-11T14:11:01.902220+00:00"
     },
     "981.HK": {
       "asset_code": "981.HK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_981.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255152+00:00"
+      "generated_at": "2026-12-11T14:11:01.902281+00:00"
     },
     "9880.HK": {
       "asset_code": "9880.HK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_9880.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255216+00:00"
+      "generated_at": "2026-12-11T14:11:01.902336+00:00"
     },
     "9988 HK": {
       "asset_code": "9988 HK",
@@ -1197,50 +1155,45 @@
         "x_2099252230914523469_9988 hk",
         "x_2101391122417541582_9988 hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255280+00:00"
+      "generated_at": "2026-12-11T14:11:01.902401+00:00"
     },
     "9988.HK": {
       "asset_code": "9988.HK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122320147100946869_9988.hk"
       ],
-      "generated_at": "2026-12-10T23:53:20.255342+00:00"
+      "generated_at": "2026-12-11T14:11:01.902456+00:00"
     },
     "AAPL": {
       "asset_code": "AAPL",
       "state": "BULLISH",
-      "score": 0.4655,
-      "confidence": 64,
-      "uncertainty": 36,
+      "score": 0.4151,
+      "confidence": 62,
+      "uncertainty": 38,
       "evidence_count": 19,
       "source_type_count": 2,
-      "total_weight": 2.5599,
-      "bull_weight": 1.4204,
+      "total_weight": 1.7737,
+      "bull_weight": 0.9651,
       "bear_weight": 0.2288,
       "reasons": [
         "Kanıt sayısı: 19",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.466",
-        "Yukarı ağırlık: 1.420",
+        "Yön skoru: +0.415",
+        "Yukarı ağırlık: 0.965",
         "Aşağı ağırlık: 0.229",
-        "Toplam ağırlık: 2.560"
+        "Toplam ağırlık: 1.774"
       ],
       "evidence_ids": [
         "rss_daily-trade-setups-sp500-time-to-give-thanks_2_aapl",
@@ -1263,7 +1216,7 @@
         "x_2099495801856917664_aapl",
         "x_2097758922023284832_aapl"
       ],
-      "generated_at": "2026-12-10T23:53:20.255462+00:00"
+      "generated_at": "2026-12-11T14:11:01.902569+00:00"
     },
     "ABCL": {
       "asset_code": "ABCL",
@@ -1273,16 +1226,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_abcl"
       ],
-      "generated_at": "2026-12-10T23:53:20.255523+00:00"
+      "generated_at": "2026-12-11T14:11:01.902629+00:00"
     },
     "AEP": {
       "asset_code": "AEP",
@@ -1292,16 +1245,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_aep"
       ],
-      "generated_at": "2026-12-10T23:53:20.255593+00:00"
+      "generated_at": "2026-12-11T14:11:01.902697+00:00"
     },
     "AGI": {
       "asset_code": "AGI",
@@ -1320,26 +1273,26 @@
       "evidence_ids": [
         "x_2098088204415189100_agi"
       ],
-      "generated_at": "2026-12-10T23:53:20.255660+00:00"
+      "generated_at": "2026-12-11T14:11:01.902771+00:00"
     },
     "AMD": {
       "asset_code": "AMD",
       "state": "BULLISH",
-      "score": 0.387,
-      "confidence": 49,
-      "uncertainty": 51,
+      "score": 0.402,
+      "confidence": 45,
+      "uncertainty": 55,
       "evidence_count": 4,
       "source_type_count": 1,
-      "total_weight": 0.8973,
-      "bull_weight": 0.6222,
-      "bear_weight": 0.275,
+      "total_weight": 0.5578,
+      "bull_weight": 0.391,
+      "bear_weight": 0.1668,
       "reasons": [
         "Kanıt sayısı: 4",
         "Kaynak türü: X",
-        "Yön skoru: +0.387",
-        "Yukarı ağırlık: 0.622",
-        "Aşağı ağırlık: 0.275",
-        "Toplam ağırlık: 0.897"
+        "Yön skoru: +0.402",
+        "Yukarı ağırlık: 0.391",
+        "Aşağı ağırlık: 0.167",
+        "Toplam ağırlık: 0.558"
       ],
       "evidence_ids": [
         "x_2121002034212270538_amd",
@@ -1347,30 +1300,30 @@
         "x_2124186326748537136_amd",
         "x_2100184704137748866_amd"
       ],
-      "generated_at": "2026-12-10T23:53:20.255737+00:00"
+      "generated_at": "2026-12-11T14:11:01.902863+00:00"
     },
     "AMZN": {
       "asset_code": "AMZN",
-      "state": "CONFLICT",
-      "score": -0.0813,
-      "confidence": 45,
-      "uncertainty": 55,
-      "evidence_count": 16,
+      "state": "NEUTRAL",
+      "score": 0.1299,
+      "confidence": 49,
+      "uncertainty": 51,
+      "evidence_count": 17,
       "source_type_count": 2,
-      "total_weight": 1.8187,
-      "bull_weight": 0.4898,
-      "bear_weight": 0.6377,
+      "total_weight": 1.625,
+      "bull_weight": 0.7016,
+      "bear_weight": 0.4905,
       "reasons": [
-        "Kanıt sayısı: 16",
+        "Kanıt sayısı: 17",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.081",
-        "Yukarı ağırlık: 0.490",
-        "Aşağı ağırlık: 0.638",
-        "Toplam ağırlık: 1.819",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.77)"
+        "Yön skoru: +0.130",
+        "Yukarı ağırlık: 0.702",
+        "Aşağı ağırlık: 0.490",
+        "Toplam ağırlık: 1.625"
       ],
       "evidence_ids": [
         "rss_institutional-insights-goldman-sachs-all-eyes-on-the-mid-terms_15_amzn",
+        "x_2120892887802270022_amzn",
         "x_2120825282382675992_amzn",
         "x_2120889293094691087_amzn",
         "x_2125536268184392052_amzn",
@@ -1387,26 +1340,26 @@
         "x_2100184704137748866_amzn",
         "x_2099495801856917664_amzn"
       ],
-      "generated_at": "2026-12-10T23:53:20.255867+00:00"
+      "generated_at": "2026-12-11T14:11:01.902972+00:00"
     },
     "ANT": {
       "asset_code": "ANT",
       "state": "NEUTRAL",
-      "score": -0.2084,
-      "confidence": 41,
-      "uncertainty": 59,
+      "score": -0.184,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 5,
       "source_type_count": 1,
-      "total_weight": 1.1073,
-      "bull_weight": 0.31,
-      "bear_weight": 0.5407,
+      "total_weight": 0.6852,
+      "bull_weight": 0.2018,
+      "bear_weight": 0.3279,
       "reasons": [
         "Kanıt sayısı: 5",
         "Kaynak türü: X",
-        "Yön skoru: -0.208",
-        "Yukarı ağırlık: 0.310",
-        "Aşağı ağırlık: 0.541",
-        "Toplam ağırlık: 1.107"
+        "Yön skoru: -0.184",
+        "Yukarı ağırlık: 0.202",
+        "Aşağı ağırlık: 0.328",
+        "Toplam ağırlık: 0.685"
       ],
       "evidence_ids": [
         "x_2123440100331982923_ant",
@@ -1415,26 +1368,26 @@
         "x_2123755014875140117_ant",
         "x_2115009106595467727_ant"
       ],
-      "generated_at": "2026-12-10T23:53:20.255948+00:00"
+      "generated_at": "2026-12-11T14:11:01.903052+00:00"
     },
     "ANTHROPIC": {
       "asset_code": "ANTHROPIC",
       "state": "NEUTRAL",
-      "score": -0.2154,
-      "confidence": 41,
-      "uncertainty": 59,
+      "score": -0.2153,
+      "confidence": 39,
+      "uncertainty": 61,
       "evidence_count": 4,
       "source_type_count": 1,
-      "total_weight": 1.0643,
-      "bull_weight": 0.275,
-      "bear_weight": 0.5043,
+      "total_weight": 0.6453,
+      "bull_weight": 0.1668,
+      "bear_weight": 0.3057,
       "reasons": [
         "Kanıt sayısı: 4",
         "Kaynak türü: X",
         "Yön skoru: -0.215",
-        "Yukarı ağırlık: 0.275",
-        "Aşağı ağırlık: 0.504",
-        "Toplam ağırlık: 1.064"
+        "Yukarı ağırlık: 0.167",
+        "Aşağı ağırlık: 0.306",
+        "Toplam ağırlık: 0.645"
       ],
       "evidence_ids": [
         "x_2123148641200124375_anthropic",
@@ -1442,31 +1395,26 @@
         "x_2123771178728722900_anthropic",
         "x_2123675148200939524_anthropic"
       ],
-      "generated_at": "2026-12-10T23:53:20.256018+00:00"
+      "generated_at": "2026-12-11T14:11:01.903121+00:00"
     },
     "ASHR": {
       "asset_code": "ASHR",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
       "confidence": 20,
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3278,
+      "total_weight": 0.1988,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.328"
+        "Yetersiz toplam ağırlık: 0.199"
       ],
       "evidence_ids": [
         "x_2121289733607481470_ashr"
       ],
-      "generated_at": "2026-12-10T23:53:20.256082+00:00"
+      "generated_at": "2026-12-11T14:11:01.903181+00:00"
     },
     "ASML": {
       "asset_code": "ASML",
@@ -1476,16 +1424,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2128756517243384229_asml"
       ],
-      "generated_at": "2026-12-10T23:53:20.256142+00:00"
+      "generated_at": "2026-12-11T14:11:01.903241+00:00"
     },
     "AUDUSD": {
       "asset_code": "AUDUSD",
@@ -1523,27 +1471,26 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_9_audusd",
         "rss_audusd-h4-bullish-rebound-for-the-aussie-25th-september-2026_0_audusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.256244+00:00"
+      "generated_at": "2026-12-11T14:11:01.903341+00:00"
     },
     "AVGO": {
       "asset_code": "AVGO",
-      "state": "CONFLICT",
-      "score": 0.1192,
-      "confidence": 37,
-      "uncertainty": 63,
+      "state": "NEUTRAL",
+      "score": 0.1322,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 7,
       "source_type_count": 1,
-      "total_weight": 1.5107,
-      "bull_weight": 0.6705,
-      "bear_weight": 0.4904,
+      "total_weight": 0.9297,
+      "bull_weight": 0.4203,
+      "bear_weight": 0.2974,
       "reasons": [
         "Kanıt sayısı: 7",
         "Kaynak türü: X",
-        "Yön skoru: +0.119",
-        "Yukarı ağırlık: 0.670",
-        "Aşağı ağırlık: 0.490",
-        "Toplam ağırlık: 1.511",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.73)"
+        "Yön skoru: +0.132",
+        "Yukarı ağırlık: 0.420",
+        "Aşağı ağırlık: 0.297",
+        "Toplam ağırlık: 0.930"
       ],
       "evidence_ids": [
         "x_2120825282382675992_avgo",
@@ -1554,26 +1501,26 @@
         "x_2128756517243384229_avgo",
         "x_2100184704137748866_avgo"
       ],
-      "generated_at": "2026-12-10T23:53:20.256327+00:00"
+      "generated_at": "2026-12-11T14:11:01.903422+00:00"
     },
     "BABA": {
       "asset_code": "BABA",
       "state": "BEARISH",
-      "score": -0.4112,
+      "score": -0.4071,
       "confidence": 50,
       "uncertainty": 50,
       "evidence_count": 9,
       "source_type_count": 1,
-      "total_weight": 2.2603,
-      "bull_weight": 0.231,
-      "bear_weight": 1.1604,
+      "total_weight": 1.3843,
+      "bull_weight": 0.1401,
+      "bear_weight": 0.7036,
       "reasons": [
         "Kanıt sayısı: 9",
         "Kaynak türü: X",
-        "Yön skoru: -0.411",
-        "Yukarı ağırlık: 0.231",
-        "Aşağı ağırlık: 1.160",
-        "Toplam ağırlık: 2.260"
+        "Yön skoru: -0.407",
+        "Yukarı ağırlık: 0.140",
+        "Aşağı ağırlık: 0.704",
+        "Toplam ağırlık: 1.384"
       ],
       "evidence_ids": [
         "x_2121289733607481470_baba",
@@ -1586,57 +1533,52 @@
         "x_2124877708006146244_baba",
         "x_2099923632776724521_baba"
       ],
-      "generated_at": "2026-12-10T23:53:20.256413+00:00"
+      "generated_at": "2026-12-11T14:11:01.903506+00:00"
     },
     "BC1 INDEX": {
       "asset_code": "BC1 INDEX",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
-      "bear_weight": 0.3057,
+      "bear_weight": 0.1854,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_bc1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.256473+00:00"
+      "generated_at": "2026-12-11T14:11:01.903562+00:00"
     },
     "BIDU": {
       "asset_code": "BIDU",
       "state": "NEUTRAL",
       "score": -0.0723,
-      "confidence": 35,
-      "uncertainty": 65,
+      "confidence": 27,
+      "uncertainty": 73,
       "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.747,
-      "bull_weight": 0.231,
-      "bear_weight": 0.285,
+      "total_weight": 0.4529,
+      "bull_weight": 0.1401,
+      "bear_weight": 0.1728,
       "reasons": [
         "Kanıt sayısı: 3",
         "Kaynak türü: X",
         "Yön skoru: -0.072",
-        "Yukarı ağırlık: 0.231",
-        "Aşağı ağırlık: 0.285",
-        "Toplam ağırlık: 0.747"
+        "Yukarı ağırlık: 0.140",
+        "Aşağı ağırlık: 0.173",
+        "Toplam ağırlık: 0.453"
       ],
       "evidence_ids": [
         "x_2123045143821582838_bidu",
         "x_2124878112697766374_bidu",
         "x_2124877708006146244_bidu"
       ],
-      "generated_at": "2026-12-10T23:53:20.256547+00:00"
+      "generated_at": "2026-12-11T14:11:01.903631+00:00"
     },
     "BRK.A": {
       "asset_code": "BRK.A",
@@ -1646,16 +1588,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1532,
-      "bull_weight": 0.1532,
+      "total_weight": 0.0929,
+      "bull_weight": 0.0929,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.153"
+        "Yetersiz toplam ağırlık: 0.093"
       ],
       "evidence_ids": [
         "x_2128054034820976927_brk.a"
       ],
-      "generated_at": "2026-12-10T23:53:20.256605+00:00"
+      "generated_at": "2026-12-11T14:11:01.903689+00:00"
     },
     "BRK.B": {
       "asset_code": "BRK.B",
@@ -1665,40 +1607,40 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129989596784251297_brk.b"
       ],
-      "generated_at": "2026-12-10T23:53:20.256662+00:00"
+      "generated_at": "2026-12-11T14:11:01.903746+00:00"
     },
     "BRK/B": {
       "asset_code": "BRK/B",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 66,
-      "uncertainty": 34,
+      "confidence": 62,
+      "uncertainty": 38,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3498,
-      "bull_weight": 0.3498,
+      "total_weight": 0.2121,
+      "bull_weight": 0.2121,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 1",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.350",
+        "Yukarı ağırlık: 0.212",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.350"
+        "Toplam ağırlık: 0.212"
       ],
       "evidence_ids": [
         "x_2120825282382675992_brk/b"
       ],
-      "generated_at": "2026-12-10T23:53:20.256723+00:00"
+      "generated_at": "2026-12-11T14:11:01.903820+00:00"
     },
     "BTC": {
       "asset_code": "BTC",
@@ -1708,16 +1650,16 @@
       "uncertainty": 38,
       "evidence_count": 13,
       "source_type_count": 1,
-      "total_weight": 2.623,
-      "bull_weight": 0.223,
-      "bear_weight": 1.9915,
+      "total_weight": 1.5904,
+      "bull_weight": 0.1352,
+      "bear_weight": 1.2075,
       "reasons": [
         "Kanıt sayısı: 13",
         "Kaynak türü: X",
         "Yön skoru: -0.674",
-        "Yukarı ağırlık: 0.223",
-        "Aşağı ağırlık: 1.992",
-        "Toplam ağırlık: 2.623"
+        "Yukarı ağırlık: 0.135",
+        "Aşağı ağırlık: 1.207",
+        "Toplam ağırlık: 1.590"
       ],
       "evidence_ids": [
         "x_2121720508295049438_btc",
@@ -1734,7 +1676,7 @@
         "x_2129187366069764363_btc",
         "x_2128769077413912730_btc"
       ],
-      "generated_at": "2026-12-10T23:53:20.256837+00:00"
+      "generated_at": "2026-12-11T14:11:01.903920+00:00"
     },
     "BTCUSD": {
       "asset_code": "BTCUSD",
@@ -1779,31 +1721,26 @@
         "rss_bitcoin-rebounding-on-tech-rally-boost_0_btcusd",
         "rss_daily-market-outlook-november-6-2026_25_btcusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.256951+00:00"
+      "generated_at": "2026-12-11T14:11:01.904034+00:00"
     },
     "C 1": {
       "asset_code": "C 1",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 62,
-      "uncertainty": 38,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2079,
+      "total_weight": 0.126,
       "bull_weight": 0.0,
-      "bear_weight": 0.2079,
+      "bear_weight": 0.126,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.208"
+        "Yetersiz toplam ağırlık: 0.126"
       ],
       "evidence_ids": [
         "x_2125621990430245267_c 1"
       ],
-      "generated_at": "2026-12-10T23:53:20.257022+00:00"
+      "generated_at": "2026-12-11T14:11:01.904099+00:00"
     },
     "CAT": {
       "asset_code": "CAT",
@@ -1813,16 +1750,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_cat"
       ],
-      "generated_at": "2026-12-10T23:53:20.257090+00:00"
+      "generated_at": "2026-12-11T14:11:01.904174+00:00"
     },
     "CCCM.F": {
       "asset_code": "CCCM.F",
@@ -1832,16 +1769,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1585,
+      "total_weight": 0.0961,
       "bull_weight": 0.0,
-      "bear_weight": 0.1585,
+      "bear_weight": 0.0961,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.159"
+        "Yetersiz toplam ağırlık: 0.096"
       ],
       "evidence_ids": [
         "x_2126317987560866182_cccm.f"
       ],
-      "generated_at": "2026-12-10T23:53:20.257153+00:00"
+      "generated_at": "2026-12-11T14:11:01.904236+00:00"
     },
     "CCJ": {
       "asset_code": "CCJ",
@@ -1851,16 +1788,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_ccj"
       ],
-      "generated_at": "2026-12-10T23:53:20.257221+00:00"
+      "generated_at": "2026-12-11T14:11:01.904299+00:00"
     },
     "CHF": {
       "asset_code": "CHF",
@@ -1870,40 +1807,35 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1532,
-      "bull_weight": 0.1532,
+      "total_weight": 0.0929,
+      "bull_weight": 0.0929,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.153"
+        "Yetersiz toplam ağırlık: 0.093"
       ],
       "evidence_ids": [
         "x_2128170046484516969_chf"
       ],
-      "generated_at": "2026-12-10T23:53:20.257284+00:00"
+      "generated_at": "2026-12-11T14:11:01.904361+00:00"
     },
     "CHINEXT": {
       "asset_code": "CHINEXT",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.285,
+      "total_weight": 0.1728,
       "bull_weight": 0.0,
-      "bear_weight": 0.285,
+      "bear_weight": 0.1728,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.285",
-        "Toplam ağırlık: 0.285"
+        "Yetersiz toplam ağırlık: 0.173"
       ],
       "evidence_ids": [
         "x_2123045143821582838_chinext"
       ],
-      "generated_at": "2026-12-10T23:53:20.257348+00:00"
+      "generated_at": "2026-12-11T14:11:01.904416+00:00"
     },
     "CIBR": {
       "asset_code": "CIBR",
@@ -1922,7 +1854,7 @@
       "evidence_ids": [
         "x_2101241193245868131_cibr"
       ],
-      "generated_at": "2026-12-10T23:53:20.257407+00:00"
+      "generated_at": "2026-12-11T14:11:01.904474+00:00"
     },
     "CIFR": {
       "asset_code": "CIFR",
@@ -1932,35 +1864,35 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_cifr"
       ],
-      "generated_at": "2026-12-10T23:53:20.257529+00:00"
+      "generated_at": "2026-12-11T14:11:01.904532+00:00"
     },
     "CL": {
       "asset_code": "CL",
       "state": "CONFLICT",
-      "score": 0.0121,
+      "score": 0.0151,
       "confidence": 45,
       "uncertainty": 55,
-      "evidence_count": 128,
+      "evidence_count": 129,
       "source_type_count": 3,
-      "total_weight": 13.9619,
-      "bull_weight": 6.3052,
-      "bear_weight": 6.1365,
+      "total_weight": 13.7873,
+      "bull_weight": 6.2376,
+      "bear_weight": 6.0296,
       "reasons": [
-        "Kanıt sayısı: 128",
+        "Kanıt sayısı: 129",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.012",
-        "Yukarı ağırlık: 6.305",
-        "Aşağı ağırlık: 6.137",
-        "Toplam ağırlık: 13.962",
+        "Yön skoru: +0.015",
+        "Yukarı ağırlık: 6.238",
+        "Aşağı ağırlık: 6.030",
+        "Toplam ağırlık: 13.787",
         "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.97)"
       ],
       "evidence_ids": [
@@ -2059,6 +1991,7 @@
         "rss_daily-market-outlook-october-16-2026_2_cl",
         "rss_ftse-edges-higher-to-cap-strong-weekly-gains-as-aviva-and-energy-counter-tech-jitters_1_cl",
         "rss_daily-market-outlook-november-13-2026_1_cl",
+        "rss_crude-plunges-as-oversupply-concerns-mount_0_cl",
         "rss_wtiusd-h4-potential-bearish-reversal-6th-november-2026_0_cl",
         "rss_daily-market-outlook-november-6-2026_3_cl",
         "rss_emini-sp500-futures-daily-trade-setup_2_cl",
@@ -2093,132 +2026,127 @@
         "x_2101386089537650838_cl",
         "x_2100124619495628940_cl"
       ],
-      "generated_at": "2026-12-10T23:53:20.257920+00:00"
+      "generated_at": "2026-12-11T14:11:01.904915+00:00"
     },
     "CL1": {
       "asset_code": "CL1",
       "state": "BEARISH",
-      "score": -0.5952,
-      "confidence": 52,
-      "uncertainty": 48,
+      "score": -0.5953,
+      "confidence": 47,
+      "uncertainty": 53,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
+      "total_weight": 0.3114,
       "bull_weight": 0.0,
-      "bear_weight": 0.3057,
+      "bear_weight": 0.1854,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: -0.595",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.514"
+        "Aşağı ağırlık: 0.185",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696653589430629_cl1",
         "x_2125621990430245267_cl1"
       ],
-      "generated_at": "2026-12-10T23:53:20.257995+00:00"
+      "generated_at": "2026-12-11T14:11:01.904992+00:00"
     },
     "CNXT": {
       "asset_code": "CNXT",
       "state": "BEARISH",
-      "score": -0.389,
-      "confidence": 45,
-      "uncertainty": 55,
+      "score": -0.3747,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.5938,
+      "total_weight": 0.3738,
       "bull_weight": 0.0,
-      "bear_weight": 0.231,
+      "bear_weight": 0.1401,
       "reasons": [
         "Kanıt sayısı: 3",
         "Kaynak türü: X",
-        "Yön skoru: -0.389",
+        "Yön skoru: -0.375",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.231",
-        "Toplam ağırlık: 0.594"
+        "Aşağı ağırlık: 0.140",
+        "Toplam ağırlık: 0.374"
       ],
       "evidence_ids": [
         "x_2121289733607481470_cnxt",
         "x_2124876686781280715_cnxt",
         "x_2099485723246395586_cnxt"
       ],
-      "generated_at": "2026-12-10T23:53:20.258068+00:00"
+      "generated_at": "2026-12-11T14:11:01.905063+00:00"
     },
     "CO1": {
       "asset_code": "CO1",
       "state": "BEARISH",
       "score": -1.0,
-      "confidence": 70,
-      "uncertainty": 30,
+      "confidence": 65,
+      "uncertainty": 35,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
+      "total_weight": 0.3114,
       "bull_weight": 0.0,
-      "bear_weight": 0.5136,
+      "bear_weight": 0.3114,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: -1.000",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.514",
-        "Toplam ağırlık: 0.514"
+        "Aşağı ağırlık: 0.311",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696653589430629_co1",
         "x_2125621990430245267_co1"
       ],
-      "generated_at": "2026-12-10T23:53:20.258144+00:00"
+      "generated_at": "2026-12-11T14:11:01.905135+00:00"
     },
     "COREWEAVE": {
       "asset_code": "COREWEAVE",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
-      "confidence": 17,
-      "uncertainty": 83,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2007,
+      "total_weight": 0.1217,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.201"
+        "Yetersiz toplam ağırlık: 0.122"
       ],
       "evidence_ids": [
         "x_2125871869823766568_coreweave"
       ],
-      "generated_at": "2026-12-10T23:53:20.258209+00:00"
+      "generated_at": "2026-12-11T14:11:01.905191+00:00"
     },
     "CQQQ": {
       "asset_code": "CQQQ",
       "state": "BULLISH",
       "score": 0.4477,
-      "confidence": 46,
-      "uncertainty": 54,
+      "confidence": 40,
+      "uncertainty": 60,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.516,
-      "bull_weight": 0.231,
+      "total_weight": 0.3129,
+      "bull_weight": 0.1401,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: +0.448",
-        "Yukarı ağırlık: 0.231",
+        "Yukarı ağırlık: 0.140",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.516"
+        "Toplam ağırlık: 0.313"
       ],
       "evidence_ids": [
         "x_2123045143821582838_cqqq",
         "x_2124878112697766374_cqqq"
       ],
-      "generated_at": "2026-12-10T23:53:20.258276+00:00"
+      "generated_at": "2026-12-11T14:11:01.905258+00:00"
     },
     "CRM": {
       "asset_code": "CRM",
@@ -2237,50 +2165,57 @@
       "evidence_ids": [
         "x_2100866191891783967_crm"
       ],
-      "generated_at": "2026-12-10T23:53:20.258340+00:00"
+      "generated_at": "2026-12-11T14:11:01.905322+00:00"
     },
     "CRWD": {
       "asset_code": "CRWD",
-      "state": "INSUFFICIENT",
-      "score": 0.0,
-      "confidence": 20,
-      "uncertainty": 80,
-      "evidence_count": 1,
+      "state": "BULLISH",
+      "score": 1.0,
+      "confidence": 67,
+      "uncertainty": 33,
+      "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.035,
-      "bull_weight": 0.035,
+      "total_weight": 0.3846,
+      "bull_weight": 0.3846,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.035"
+        "Kanıt sayısı: 2",
+        "Kaynak türü: X",
+        "Yön skoru: +1.000",
+        "Yukarı ağırlık: 0.385",
+        "Aşağı ağırlık: 0.000",
+        "Toplam ağırlık: 0.385"
       ],
       "evidence_ids": [
+        "x_2120598006332375418_crwd",
         "x_2100516396144755094_crwd"
       ],
-      "generated_at": "2026-12-10T23:53:20.258399+00:00"
+      "generated_at": "2026-12-11T14:11:01.905389+00:00"
     },
     "CRWV": {
       "asset_code": "CRWV",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 62,
-      "uncertainty": 38,
-      "evidence_count": 1,
+      "state": "BULLISH",
+      "score": 0.4561,
+      "confidence": 45,
+      "uncertainty": 55,
+      "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2154,
-      "bull_weight": 0.0,
-      "bear_weight": 0.2154,
+      "total_weight": 0.4802,
+      "bull_weight": 0.3496,
+      "bear_weight": 0.1306,
       "reasons": [
-        "Kanıt sayısı: 1",
+        "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.215",
-        "Toplam ağırlık: 0.215"
+        "Yön skoru: +0.456",
+        "Yukarı ağırlık: 0.350",
+        "Aşağı ağırlık: 0.131",
+        "Toplam ağırlık: 0.480"
       ],
       "evidence_ids": [
+        "x_2120642306336252179_crwv",
         "x_2125536268184392052_crwv"
       ],
-      "generated_at": "2026-12-10T23:53:20.258462+00:00"
+      "generated_at": "2026-12-11T14:11:01.905455+00:00"
     },
     "CSCO": {
       "asset_code": "CSCO",
@@ -2299,7 +2234,7 @@
       "evidence_ids": [
         "x_2100184704137748866_csco"
       ],
-      "generated_at": "2026-12-10T23:53:20.258522+00:00"
+      "generated_at": "2026-12-11T14:11:01.905514+00:00"
     },
     "CSI1000": {
       "asset_code": "CSI1000",
@@ -2318,17 +2253,17 @@
       "evidence_ids": [
         "x_2099924455904718965_csi1000"
       ],
-      "generated_at": "2026-12-10T23:53:20.258578+00:00"
+      "generated_at": "2026-12-11T14:11:01.905569+00:00"
     },
     "CSI300": {
       "asset_code": "CSI300",
       "state": "NEUTRAL",
       "score": 0.0,
-      "confidence": 28,
-      "uncertainty": 72,
+      "confidence": 22,
+      "uncertainty": 78,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.6128,
+      "total_weight": 0.3716,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
@@ -2337,32 +2272,32 @@
         "Yön skoru: +0.000",
         "Yukarı ağırlık: 0.000",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.613"
+        "Toplam ağırlık: 0.372"
       ],
       "evidence_ids": [
         "x_2121299405798277389_csi300",
         "x_2123045143821582838_csi300"
       ],
-      "generated_at": "2026-12-10T23:53:20.258646+00:00"
+      "generated_at": "2026-12-11T14:11:01.905638+00:00"
     },
     "DJI": {
       "asset_code": "DJI",
       "state": "NEUTRAL",
-      "score": -0.2602,
+      "score": -0.2603,
       "confidence": 43,
       "uncertainty": 57,
       "evidence_count": 11,
       "source_type_count": 1,
-      "total_weight": 2.6023,
-      "bull_weight": 0.9626,
-      "bear_weight": 1.6397,
+      "total_weight": 1.5777,
+      "bull_weight": 0.5836,
+      "bear_weight": 0.9942,
       "reasons": [
         "Kanıt sayısı: 11",
         "Kaynak türü: X",
         "Yön skoru: -0.260",
-        "Yukarı ağırlık: 0.963",
-        "Aşağı ağırlık: 1.640",
-        "Toplam ağırlık: 2.602"
+        "Yukarı ağırlık: 0.584",
+        "Aşağı ağırlık: 0.994",
+        "Toplam ağırlık: 1.578"
       ],
       "evidence_ids": [
         "x_2121002034212270538_dji",
@@ -2377,7 +2312,7 @@
         "x_2128620231119540291_dji",
         "x_2128254845555753159_dji"
       ],
-      "generated_at": "2026-12-10T23:53:20.258743+00:00"
+      "generated_at": "2026-12-11T14:11:01.905733+00:00"
     },
     "DOW": {
       "asset_code": "DOW",
@@ -2387,61 +2322,61 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2130064800499798497_dow"
       ],
-      "generated_at": "2026-12-10T23:53:20.258822+00:00"
+      "generated_at": "2026-12-11T14:11:01.905815+00:00"
     },
     "DX": {
       "asset_code": "DX",
       "state": "BEARISH",
       "score": -1.0,
-      "confidence": 77,
-      "uncertainty": 23,
+      "confidence": 71,
+      "uncertainty": 29,
       "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.8944,
+      "total_weight": 0.5423,
       "bull_weight": 0.0,
-      "bear_weight": 0.8944,
+      "bear_weight": 0.5423,
       "reasons": [
         "Kanıt sayısı: 3",
         "Kaynak türü: X",
         "Yön skoru: -1.000",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.894",
-        "Toplam ağırlık: 0.894"
+        "Aşağı ağırlık: 0.542",
+        "Toplam ağırlık: 0.542"
       ],
       "evidence_ids": [
         "x_2121195693498859639_dx",
         "x_2121202200525324798_dx",
         "x_2125544346669687286_dx"
       ],
-      "generated_at": "2026-12-10T23:53:20.258900+00:00"
+      "generated_at": "2026-12-11T14:11:01.905893+00:00"
     },
     "DXY": {
       "asset_code": "DXY",
       "state": "BULLISH",
-      "score": 0.4611,
-      "confidence": 64,
-      "uncertainty": 36,
-      "evidence_count": 121,
+      "score": 0.4239,
+      "confidence": 62,
+      "uncertainty": 38,
+      "evidence_count": 122,
       "source_type_count": 2,
-      "total_weight": 11.5519,
-      "bull_weight": 7.9547,
-      "bear_weight": 2.6284,
+      "total_weight": 11.0261,
+      "bull_weight": 7.3655,
+      "bear_weight": 2.6919,
       "reasons": [
-        "Kanıt sayısı: 121",
+        "Kanıt sayısı: 122",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.461",
-        "Yukarı ağırlık: 7.955",
-        "Aşağı ağırlık: 2.628",
-        "Toplam ağırlık: 11.552"
+        "Yön skoru: +0.424",
+        "Yukarı ağırlık: 7.365",
+        "Aşağı ağırlık: 2.692",
+        "Toplam ağırlık: 11.026"
       ],
       "evidence_ids": [
         "rss_silver-holding-bull-trend-line-for-now_2_dxy",
@@ -2505,6 +2440,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-201126_0_dxy",
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-taking-stock_0_dxy",
         "rss_dollar-rally-outshines-hawkish-boe-comments_1_dxy",
+        "rss_us-inflation-stalls-in-november_0_dxy",
         "rss_dollar-surging-higher-ahead-of-nfp-today_0_dxy",
         "rss_gbpusd-strong-usd-outshines-boe-rate-hike_1_dxy",
         "rss_daily-market-outlook-november-6-2026_23_dxy",
@@ -2566,27 +2502,27 @@
         "x_2099894826732839274_dxy",
         "x_2101262710268657843_dxy"
       ],
-      "generated_at": "2026-12-10T23:53:20.259252+00:00"
+      "generated_at": "2026-12-11T14:11:01.906243+00:00"
     },
     "ES": {
       "asset_code": "ES",
       "state": "CONFLICT",
-      "score": -0.0408,
+      "score": -0.0308,
       "confidence": 45,
       "uncertainty": 55,
-      "evidence_count": 265,
+      "evidence_count": 266,
       "source_type_count": 3,
-      "total_weight": 27.531,
-      "bull_weight": 9.4684,
-      "bear_weight": 10.5908,
+      "total_weight": 27.1731,
+      "bull_weight": 9.3709,
+      "bear_weight": 10.2067,
       "reasons": [
-        "Kanıt sayısı: 265",
+        "Kanıt sayısı: 266",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.041",
-        "Yukarı ağırlık: 9.468",
-        "Aşağı ağırlık: 10.591",
-        "Toplam ağırlık: 27.531",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.89)"
+        "Yön skoru: -0.031",
+        "Yukarı ağırlık: 9.371",
+        "Aşağı ağırlık: 10.207",
+        "Toplam ağırlık: 27.173",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.92)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_0_es",
@@ -2774,6 +2710,7 @@
         "rss_copper-hit-hard-by-dollar-rally_10_es",
         "rss_daily-market-outlook-november-13-2026_2_es",
         "rss_sp500-daily-action-areas-price-targets-131126_0_es",
+        "rss_sp500-daily-action-areas-price-targets-111226_0_es",
         "rss_institutional-insights-goldman-sachs-regime-shock-factor-drawdown-systematic-de-leveraging_0_es",
         "rss_dollar-surging-higher-ahead-of-nfp-today_1_es",
         "rss_gbpusd-strong-usd-outshines-boe-rate-hike_2_es",
@@ -2855,7 +2792,7 @@
         "x_2101262710268657843_es",
         "x_2100484213787013153_es"
       ],
-      "generated_at": "2026-12-10T23:53:20.259949+00:00"
+      "generated_at": "2026-12-11T14:11:01.906931+00:00"
     },
     "ETHUSD": {
       "asset_code": "ETHUSD",
@@ -2874,7 +2811,7 @@
       "evidence_ids": [
         "rss_daily-market-outlook-november-6-2026_26_ethusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.260015+00:00"
+      "generated_at": "2026-12-11T14:11:01.906995+00:00"
     },
     "EUR": {
       "asset_code": "EUR",
@@ -2884,16 +2821,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1532,
-      "bull_weight": 0.1532,
+      "total_weight": 0.0929,
+      "bull_weight": 0.0929,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.153"
+        "Yetersiz toplam ağırlık: 0.093"
       ],
       "evidence_ids": [
         "x_2128170046484516969_eur"
       ],
-      "generated_at": "2026-12-10T23:53:20.260079+00:00"
+      "generated_at": "2026-12-11T14:11:01.907060+00:00"
     },
     "EURJPY": {
       "asset_code": "EURJPY",
@@ -2919,26 +2856,26 @@
         "rss_eurjpy-h4-heading-towards-50-fib-resistance-22nd-september-2026_0_eurjpy",
         "rss_eurjpy-h4-potential-bearish-reversal-19th-november-2026_0_eurjpy"
       ],
-      "generated_at": "2026-12-10T23:53:20.260150+00:00"
+      "generated_at": "2026-12-11T14:11:01.907131+00:00"
     },
     "EURUSD": {
       "asset_code": "EURUSD",
       "state": "NEUTRAL",
-      "score": -0.2166,
-      "confidence": 53,
-      "uncertainty": 47,
-      "evidence_count": 43,
+      "score": -0.1875,
+      "confidence": 52,
+      "uncertainty": 48,
+      "evidence_count": 44,
       "source_type_count": 2,
-      "total_weight": 5.0554,
-      "bull_weight": 1.8564,
+      "total_weight": 5.1792,
+      "bull_weight": 1.9802,
       "bear_weight": 2.9515,
       "reasons": [
-        "Kanıt sayısı: 43",
+        "Kanıt sayısı: 44",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.217",
-        "Yukarı ağırlık: 1.856",
+        "Yön skoru: -0.188",
+        "Yukarı ağırlık: 1.980",
         "Aşağı ağırlık: 2.951",
-        "Toplam ağırlık: 5.055"
+        "Toplam ağırlık: 5.179"
       ],
       "evidence_ids": [
         "rss_eurusd-h4-bearish-continuation-setup-30th-september-2026_0_eurusd",
@@ -2980,12 +2917,13 @@
         "rss_strong-us-gdp-fails-to-lift-dollar_1_eurusd",
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_6_eurusd",
         "rss_dollar-rally-outshines-hawkish-boe-comments_2_eurusd",
+        "rss_institutional-fx-insights-credit-agricole-fx-weekly-111226_1_eurusd",
         "rss_daily-market-outlook-november-6-2026_14_eurusd",
         "x_2101386089537650838_eurusd",
         "x_2099933329487212645_eurusd",
         "x_2100605488341676401_eurusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.260316+00:00"
+      "generated_at": "2026-12-11T14:11:01.907295+00:00"
     },
     "EVOG": {
       "asset_code": "EVOG",
@@ -2995,16 +2933,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_evog"
       ],
-      "generated_at": "2026-12-10T23:53:20.260378+00:00"
+      "generated_at": "2026-12-11T14:11:01.907355+00:00"
     },
     "EWJ": {
       "asset_code": "EWJ",
@@ -3023,7 +2961,7 @@
       "evidence_ids": [
         "x_2099485723246395586_ewj"
       ],
-      "generated_at": "2026-12-10T23:53:20.260442+00:00"
+      "generated_at": "2026-12-11T14:11:01.907419+00:00"
     },
     "EWT": {
       "asset_code": "EWT",
@@ -3042,7 +2980,7 @@
       "evidence_ids": [
         "x_2099485723246395586_ewt"
       ],
-      "generated_at": "2026-12-10T23:53:20.260505+00:00"
+      "generated_at": "2026-12-11T14:11:01.907481+00:00"
     },
     "EWY": {
       "asset_code": "EWY",
@@ -3061,104 +2999,104 @@
       "evidence_ids": [
         "x_2099485723246395586_ewy"
       ],
-      "generated_at": "2026-12-10T23:53:20.260577+00:00"
+      "generated_at": "2026-12-11T14:11:01.907543+00:00"
     },
     "FFB1 INDEX": {
       "asset_code": "FFB1 INDEX",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 70,
-      "uncertainty": 30,
+      "confidence": 65,
+      "uncertainty": 35,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.5136,
+      "total_weight": 0.3114,
+      "bull_weight": 0.3114,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.514",
+        "Yukarı ağırlık: 0.311",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.514"
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_ffb1 index",
         "x_2125621763581374522_ffb1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.260641+00:00"
+      "generated_at": "2026-12-11T14:11:01.907606+00:00"
     },
     "FFD1 INDEX": {
       "asset_code": "FFD1 INDEX",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 70,
-      "uncertainty": 30,
+      "confidence": 65,
+      "uncertainty": 35,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.5136,
+      "total_weight": 0.3114,
+      "bull_weight": 0.3114,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.514",
+        "Yukarı ağırlık: 0.311",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.514"
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_ffd1 index",
         "x_2125621763581374522_ffd1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.260705+00:00"
+      "generated_at": "2026-12-11T14:11:01.907668+00:00"
     },
     "FT1 INDEX": {
       "asset_code": "FT1 INDEX",
       "state": "NEUTRAL",
       "score": -0.1905,
-      "confidence": 34,
-      "uncertainty": 66,
+      "confidence": 29,
+      "uncertainty": 71,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.2079,
-      "bear_weight": 0.3057,
+      "total_weight": 0.3114,
+      "bull_weight": 0.126,
+      "bear_weight": 0.1854,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: -0.190",
-        "Yukarı ağırlık: 0.208",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.514"
+        "Yön skoru: -0.191",
+        "Yukarı ağırlık: 0.126",
+        "Aşağı ağırlık: 0.185",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_ft1 index",
         "x_2125621763581374522_ft1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.260768+00:00"
+      "generated_at": "2026-12-11T14:11:01.907748+00:00"
     },
     "FXI": {
       "asset_code": "FXI",
-      "state": "CONFLICT",
-      "score": 0.013,
-      "confidence": 32,
-      "uncertainty": 68,
-      "evidence_count": 8,
+      "state": "NEUTRAL",
+      "score": -0.2497,
+      "confidence": 43,
+      "uncertainty": 57,
+      "evidence_count": 9,
       "source_type_count": 1,
-      "total_weight": 1.5821,
-      "bull_weight": 0.6333,
-      "bear_weight": 0.6128,
+      "total_weight": 1.3502,
+      "bull_weight": 0.3839,
+      "bear_weight": 0.7211,
       "reasons": [
-        "Kanıt sayısı: 8",
+        "Kanıt sayısı: 9",
         "Kaynak türü: X",
-        "Yön skoru: +0.013",
-        "Yukarı ağırlık: 0.633",
-        "Aşağı ağırlık: 0.613",
-        "Toplam ağırlık: 1.582",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.97)"
+        "Yön skoru: -0.250",
+        "Yukarı ağırlık: 0.384",
+        "Aşağı ağırlık: 0.721",
+        "Toplam ağırlık: 1.350"
       ],
       "evidence_ids": [
+        "x_2120890198141891013_fxi",
         "x_2121289733607481470_fxi",
         "x_2122319858004300051_fxi",
         "x_2122324958605123773_fxi",
@@ -3168,7 +3106,7 @@
         "x_2099923632776724521_fxi",
         "x_2099485723246395586_fxi"
       ],
-      "generated_at": "2026-12-10T23:53:20.260866+00:00"
+      "generated_at": "2026-12-11T14:11:01.907849+00:00"
     },
     "GBPCAD": {
       "asset_code": "GBPCAD",
@@ -3187,7 +3125,7 @@
       "evidence_ids": [
         "rss_gbpcad-h4-could-we-see-a-reversal-from-here-3rd-november-2026_0_gbpcad"
       ],
-      "generated_at": "2026-12-10T23:53:20.260930+00:00"
+      "generated_at": "2026-12-11T14:11:01.907912+00:00"
     },
     "GBPCHF": {
       "asset_code": "GBPCHF",
@@ -3206,7 +3144,7 @@
       "evidence_ids": [
         "rss_gbpchf-h4-bearish-momentum-building-22nd-september-2026_0_gbpchf"
       ],
-      "generated_at": "2026-12-10T23:53:20.260993+00:00"
+      "generated_at": "2026-12-11T14:11:01.907974+00:00"
     },
     "GBPJPY": {
       "asset_code": "GBPJPY",
@@ -3233,7 +3171,7 @@
         "rss_gbpjpy-h4-sellers-defending-key-resistance-3rd-december-2026_0_gbpjpy",
         "rss_gbpjpy-h1-bearish-momentum-building-16th-november-2026_0_gbpjpy"
       ],
-      "generated_at": "2026-12-10T23:53:20.261067+00:00"
+      "generated_at": "2026-12-11T14:11:01.908048+00:00"
     },
     "GBPNZD": {
       "asset_code": "GBPNZD",
@@ -3252,7 +3190,7 @@
       "evidence_ids": [
         "rss_gbpnzd-h4-bullish-momentum-to-extend-9th-december-2026_0_gbpnzd"
       ],
-      "generated_at": "2026-12-10T23:53:20.261130+00:00"
+      "generated_at": "2026-12-11T14:11:01.908109+00:00"
     },
     "GBPUSD": {
       "asset_code": "GBPUSD",
@@ -3313,26 +3251,26 @@
         "x_2100680188094808325_gbpusd",
         "x_2099969862466469958_gbpusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.261282+00:00"
+      "generated_at": "2026-12-11T14:11:01.908257+00:00"
     },
     "GC": {
       "asset_code": "GC",
       "state": "NEUTRAL",
-      "score": 0.2491,
+      "score": 0.2439,
       "confidence": 66,
       "uncertainty": 34,
-      "evidence_count": 136,
+      "evidence_count": 138,
       "source_type_count": 3,
-      "total_weight": 18.0762,
-      "bull_weight": 10.1432,
-      "bear_weight": 5.6402,
+      "total_weight": 16.6512,
+      "bull_weight": 9.3863,
+      "bear_weight": 5.3251,
       "reasons": [
-        "Kanıt sayısı: 136",
+        "Kanıt sayısı: 138",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.249",
-        "Yukarı ağırlık: 10.143",
-        "Aşağı ağırlık: 5.640",
-        "Toplam ağırlık: 18.076"
+        "Yön skoru: +0.244",
+        "Yukarı ağırlık: 9.386",
+        "Aşağı ağırlık: 5.325",
+        "Toplam ağırlık: 16.651"
       ],
       "evidence_ids": [
         "rss_xauusd-h4-bullish-bounce-in-play-30th-september-2026_0_gc",
@@ -3438,6 +3376,8 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-18926_7_gc",
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-taking-stock_4_gc",
         "rss_daily-market-outlook-october-16-2026_0_gc",
+        "rss_xauusd-h4-sellers-still-in-control-11th-december-2026_0_gc",
+        "rss_daily-market-outlook-december-11-2026_1_gc",
         "rss_institutional-fx-insights-credit-agricole-fx-61126_8_gc",
         "rss_daily-market-outlook-november-6-2026_4_gc",
         "rss_emini-sp500-futures-daily-trade-setup_1_gc",
@@ -3472,55 +3412,45 @@
         "x_2101262710268657843_gc",
         "x_2100484213787013153_gc"
       ],
-      "generated_at": "2026-12-10T23:53:20.261671+00:00"
+      "generated_at": "2026-12-11T14:11:01.908640+00:00"
     },
     "GC1": {
       "asset_code": "GC1",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 62,
-      "uncertainty": 38,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2079,
-      "bull_weight": 0.2079,
+      "total_weight": 0.126,
+      "bull_weight": 0.126,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.208",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.208"
+        "Yetersiz toplam ağırlık: 0.126"
       ],
       "evidence_ids": [
         "x_2125621990430245267_gc1"
       ],
-      "generated_at": "2026-12-10T23:53:20.261742+00:00"
+      "generated_at": "2026-12-11T14:11:01.908704+00:00"
     },
     "GDX": {
       "asset_code": "GDX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.275,
-      "bull_weight": 0.275,
+      "total_weight": 0.1668,
+      "bull_weight": 0.1668,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.275",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.275"
+        "Yetersiz toplam ağırlık: 0.167"
       ],
       "evidence_ids": [
         "x_2123431630031495457_gdx"
       ],
-      "generated_at": "2026-12-10T23:53:20.261822+00:00"
+      "generated_at": "2026-12-11T14:11:01.908768+00:00"
     },
     "GER40": {
       "asset_code": "GER40",
@@ -3549,26 +3479,50 @@
         "x_2100878795649474742_ger40",
         "x_2099933329487212645_ger40"
       ],
-      "generated_at": "2026-12-10T23:53:20.261904+00:00"
+      "generated_at": "2026-12-11T14:11:01.908855+00:00"
+    },
+    "GOOG": {
+      "asset_code": "GOOG",
+      "state": "BULLISH",
+      "score": 1.0,
+      "confidence": 66,
+      "uncertainty": 34,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.3496,
+      "bull_weight": 0.3496,
+      "bear_weight": 0.0,
+      "reasons": [
+        "Kanıt sayısı: 1",
+        "Kaynak türü: X",
+        "Yön skoru: +1.000",
+        "Yukarı ağırlık: 0.350",
+        "Aşağı ağırlık: 0.000",
+        "Toplam ağırlık: 0.350"
+      ],
+      "evidence_ids": [
+        "x_2120892887802270022_goog"
+      ],
+      "generated_at": "2026-12-11T14:11:01.908922+00:00"
     },
     "GOOGL": {
       "asset_code": "GOOGL",
       "state": "NEUTRAL",
-      "score": -0.1362,
-      "confidence": 49,
-      "uncertainty": 51,
+      "score": -0.1736,
+      "confidence": 51,
+      "uncertainty": 49,
       "evidence_count": 17,
       "source_type_count": 2,
-      "total_weight": 2.0995,
-      "bull_weight": 0.4898,
-      "bear_weight": 0.7758,
+      "total_weight": 1.4807,
+      "bull_weight": 0.3521,
+      "bear_weight": 0.6091,
       "reasons": [
         "Kanıt sayısı: 17",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.136",
-        "Yukarı ağırlık: 0.490",
-        "Aşağı ağırlık: 0.776",
-        "Toplam ağırlık: 2.100"
+        "Yön skoru: -0.174",
+        "Yukarı ağırlık: 0.352",
+        "Aşağı ağırlık: 0.609",
+        "Toplam ağırlık: 1.481"
       ],
       "evidence_ids": [
         "rss_copper-slides-as-ai-fears-return_2_googl",
@@ -3589,51 +3543,46 @@
         "x_2099779043033862288_googl",
         "x_2099495801856917664_googl"
       ],
-      "generated_at": "2026-12-10T23:53:20.262014+00:00"
+      "generated_at": "2026-12-11T14:11:01.909026+00:00"
     },
     "HC1 INDEX": {
       "asset_code": "HC1 INDEX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_hc1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.262077+00:00"
+      "generated_at": "2026-12-11T14:11:01.909081+00:00"
     },
     "HG": {
       "asset_code": "HG",
       "state": "CONFLICT",
-      "score": -0.0909,
+      "score": -0.0663,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 57,
       "source_type_count": 3,
-      "total_weight": 5.6096,
-      "bull_weight": 2.0407,
-      "bear_weight": 2.5509,
+      "total_weight": 5.28,
+      "bull_weight": 2.0314,
+      "bear_weight": 2.3813,
       "reasons": [
         "Kanıt sayısı: 57",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.091",
-        "Yukarı ağırlık: 2.041",
-        "Aşağı ağırlık: 2.551",
-        "Toplam ağırlık: 5.610",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.80)"
+        "Yön skoru: -0.066",
+        "Yukarı ağırlık: 2.031",
+        "Aşağı ağırlık: 2.381",
+        "Toplam ağırlık: 5.280",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.85)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_13_hg",
@@ -3694,80 +3643,65 @@
         "x_2099850071575765447_hg",
         "x_2100168608965914827_hg"
       ],
-      "generated_at": "2026-12-10T23:53:20.262285+00:00"
+      "generated_at": "2026-12-11T14:11:01.909287+00:00"
     },
     "HG1": {
       "asset_code": "HG1",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 62,
-      "uncertainty": 38,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.2079,
-      "bull_weight": 0.2079,
-      "bear_weight": 0.0,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.208",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.208"
-      ],
-      "evidence_ids": [
-        "x_2125621990430245267_hg1"
-      ],
-      "generated_at": "2026-12-10T23:53:20.262354+00:00"
-    },
-    "HI1 INDEX": {
-      "asset_code": "HI1 INDEX",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
       "confidence": 20,
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.126,
+      "bull_weight": 0.126,
+      "bear_weight": 0.0,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.126"
+      ],
+      "evidence_ids": [
+        "x_2125621990430245267_hg1"
+      ],
+      "generated_at": "2026-12-11T14:11:01.909352+00:00"
+    },
+    "HI1 INDEX": {
+      "asset_code": "HI1 INDEX",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_hi1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.262414+00:00"
+      "generated_at": "2026-12-11T14:11:01.909407+00:00"
     },
     "HO1": {
       "asset_code": "HO1",
-      "state": "NEUTRAL",
-      "score": 0.1441,
-      "confidence": 25,
-      "uncertainty": 75,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2429,
+      "total_weight": 0.161,
       "bull_weight": 0.035,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: +0.144",
-        "Yukarı ağırlık: 0.035",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.243"
+        "Yetersiz toplam ağırlık: 0.161"
       ],
       "evidence_ids": [
         "x_2125621990430245267_ho1",
         "x_2097680790025093570_ho1"
       ],
-      "generated_at": "2026-12-10T23:53:20.262485+00:00"
+      "generated_at": "2026-12-11T14:11:01.909473+00:00"
     },
     "HSBIO": {
       "asset_code": "HSBIO",
@@ -3786,7 +3720,7 @@
       "evidence_ids": [
         "x_2099806214636933609_hsbio"
       ],
-      "generated_at": "2026-12-10T23:53:20.262544+00:00"
+      "generated_at": "2026-12-11T14:11:01.909530+00:00"
     },
     "HSCEI": {
       "asset_code": "HSCEI",
@@ -3807,26 +3741,26 @@
         "x_2099924455904718965_hscei",
         "x_2099923632776724521_hscei"
       ],
-      "generated_at": "2026-12-10T23:53:20.262608+00:00"
+      "generated_at": "2026-12-11T14:11:01.909593+00:00"
     },
     "HSI": {
       "asset_code": "HSI",
       "state": "NEUTRAL",
-      "score": -0.3209,
-      "confidence": 44,
-      "uncertainty": 56,
+      "score": -0.1843,
+      "confidence": 35,
+      "uncertainty": 65,
       "evidence_count": 12,
       "source_type_count": 1,
-      "total_weight": 0.67,
+      "total_weight": 0.5578,
       "bull_weight": 0.21,
-      "bear_weight": 0.425,
+      "bear_weight": 0.3128,
       "reasons": [
         "Kanıt sayısı: 12",
         "Kaynak türü: X",
-        "Yön skoru: -0.321",
+        "Yön skoru: -0.184",
         "Yukarı ağırlık: 0.210",
-        "Aşağı ağırlık: 0.425",
-        "Toplam ağırlık: 0.670"
+        "Aşağı ağırlık: 0.313",
+        "Toplam ağırlık: 0.558"
       ],
       "evidence_ids": [
         "x_2123045143821582838_hsi",
@@ -3842,7 +3776,7 @@
         "x_2099842902151373089_hsi",
         "x_2099849459396235640_hsi"
       ],
-      "generated_at": "2026-12-10T23:53:20.262704+00:00"
+      "generated_at": "2026-12-11T14:11:01.909688+00:00"
     },
     "HSTECH": {
       "asset_code": "HSTECH",
@@ -3881,7 +3815,7 @@
         "x_2099849459396235640_hstech",
         "x_2101390870801252712_hstech"
       ],
-      "generated_at": "2026-12-10T23:53:20.262823+00:00"
+      "generated_at": "2026-12-11T14:11:01.909804+00:00"
     },
     "HUBS": {
       "asset_code": "HUBS",
@@ -3900,7 +3834,7 @@
       "evidence_ids": [
         "x_2100866191891783967_hubs"
       ],
-      "generated_at": "2026-12-10T23:53:20.262884+00:00"
+      "generated_at": "2026-12-11T14:11:01.909864+00:00"
     },
     "HUT": {
       "asset_code": "HUT",
@@ -3910,16 +3844,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_hut"
       ],
-      "generated_at": "2026-12-10T23:53:20.262949+00:00"
+      "generated_at": "2026-12-11T14:11:01.909928+00:00"
     },
     "IBEX": {
       "asset_code": "IBEX",
@@ -3929,16 +3863,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1532,
+      "total_weight": 0.0929,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.153"
+        "Yetersiz toplam ağırlık: 0.093"
       ],
       "evidence_ids": [
         "x_2127529640558211166_ibex"
       ],
-      "generated_at": "2026-12-10T23:53:20.263015+00:00"
+      "generated_at": "2026-12-11T14:11:01.909986+00:00"
     },
     "IBM": {
       "asset_code": "IBM",
@@ -3948,113 +3882,98 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1585,
-      "bull_weight": 0.1585,
+      "total_weight": 0.0961,
+      "bull_weight": 0.0961,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.159"
+        "Yetersiz toplam ağırlık: 0.096"
       ],
       "evidence_ids": [
         "x_2126317987560866182_ibm"
       ],
-      "generated_at": "2026-12-10T23:53:20.263080+00:00"
+      "generated_at": "2026-12-11T14:11:01.910049+00:00"
     },
     "IFB1 INDEX": {
       "asset_code": "IFB1 INDEX",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
-      "bear_weight": 0.3057,
+      "bear_weight": 0.1854,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_ifb1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.263141+00:00"
+      "generated_at": "2026-12-11T14:11:01.910104+00:00"
     },
     "IFD1 INDEX": {
       "asset_code": "IFD1 INDEX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_ifd1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.263200+00:00"
+      "generated_at": "2026-12-11T14:11:01.910159+00:00"
     },
     "IXIC": {
       "asset_code": "IXIC",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2951,
+      "total_weight": 0.1789,
       "bull_weight": 0.0,
-      "bear_weight": 0.2951,
+      "bear_weight": 0.1789,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.295",
-        "Toplam ağırlık: 0.295"
+        "Yetersiz toplam ağırlık: 0.179"
       ],
       "evidence_ids": [
         "x_2122645205203448275_ixic"
       ],
-      "generated_at": "2026-12-10T23:53:20.263263+00:00"
+      "generated_at": "2026-12-11T14:11:01.910218+00:00"
     },
     "JGS1 INDEX": {
       "asset_code": "JGS1 INDEX",
       "state": "NEUTRAL",
       "score": -0.1905,
-      "confidence": 34,
-      "uncertainty": 66,
+      "confidence": 29,
+      "uncertainty": 71,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.2079,
-      "bear_weight": 0.3057,
+      "total_weight": 0.3114,
+      "bull_weight": 0.126,
+      "bear_weight": 0.1854,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: -0.190",
-        "Yukarı ağırlık: 0.208",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.514"
+        "Yön skoru: -0.191",
+        "Yukarı ağırlık: 0.126",
+        "Aşağı ağırlık: 0.185",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_jgs1 index",
         "x_2125621763581374522_jgs1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.263326+00:00"
+      "generated_at": "2026-12-11T14:11:01.910280+00:00"
     },
     "JP225": {
       "asset_code": "JP225",
@@ -4089,31 +4008,26 @@
         "x_2099842564405030912_jp225",
         "x_2099849459396235640_jp225"
       ],
-      "generated_at": "2026-12-10T23:53:20.263416+00:00"
+      "generated_at": "2026-12-11T14:11:01.910369+00:00"
     },
     "KM1 INDEX": {
       "asset_code": "KM1 INDEX",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
-      "bear_weight": 0.3057,
+      "bear_weight": 0.1854,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_km1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.263477+00:00"
+      "generated_at": "2026-12-11T14:11:01.910425+00:00"
     },
     "KOSPI": {
       "asset_code": "KOSPI",
@@ -4123,62 +4037,63 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1585,
-      "bull_weight": 0.1585,
+      "total_weight": 0.0961,
+      "bull_weight": 0.0961,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.159"
+        "Yetersiz toplam ağırlık: 0.096"
       ],
       "evidence_ids": [
         "x_2127356263310717399_kospi"
       ],
-      "generated_at": "2026-12-10T23:53:20.263535+00:00"
+      "generated_at": "2026-12-11T14:11:01.910482+00:00"
     },
     "KSTR": {
       "asset_code": "KSTR",
       "state": "BULLISH",
-      "score": 0.9035,
-      "confidence": 62,
-      "uncertainty": 38,
+      "score": 0.8503,
+      "confidence": 56,
+      "uncertainty": 44,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.3628,
-      "bull_weight": 0.3278,
+      "total_weight": 0.2338,
+      "bull_weight": 0.1988,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: +0.904",
-        "Yukarı ağırlık: 0.328",
+        "Yön skoru: +0.850",
+        "Yukarı ağırlık: 0.199",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.363"
+        "Toplam ağırlık: 0.234"
       ],
       "evidence_ids": [
         "x_2121289733607481470_kstr",
         "x_2099485723246395586_kstr"
       ],
-      "generated_at": "2026-12-10T23:53:20.263602+00:00"
+      "generated_at": "2026-12-11T14:11:01.910548+00:00"
     },
     "KWEB": {
       "asset_code": "KWEB",
-      "state": "NEUTRAL",
-      "score": -0.1979,
-      "confidence": 41,
-      "uncertainty": 59,
-      "evidence_count": 8,
+      "state": "BEARISH",
+      "score": -0.4076,
+      "confidence": 50,
+      "uncertainty": 50,
+      "evidence_count": 9,
       "source_type_count": 1,
-      "total_weight": 1.4964,
-      "bull_weight": 0.5476,
-      "bear_weight": 0.8438,
+      "total_weight": 1.2983,
+      "bull_weight": 0.332,
+      "bear_weight": 0.8612,
       "reasons": [
-        "Kanıt sayısı: 8",
+        "Kanıt sayısı: 9",
         "Kaynak türü: X",
-        "Yön skoru: -0.198",
-        "Yukarı ağırlık: 0.548",
-        "Aşağı ağırlık: 0.844",
-        "Toplam ağırlık: 1.496"
+        "Yön skoru: -0.408",
+        "Yukarı ağırlık: 0.332",
+        "Aşağı ağırlık: 0.861",
+        "Toplam ağırlık: 1.298"
       ],
       "evidence_ids": [
+        "x_2120890198141891013_kweb",
         "x_2121289733607481470_kweb",
         "x_2122324958605123773_kweb",
         "x_2123045143821582838_kweb",
@@ -4188,82 +4103,77 @@
         "x_2099923632776724521_kweb",
         "x_2099485723246395586_kweb"
       ],
-      "generated_at": "2026-12-10T23:53:20.263684+00:00"
+      "generated_at": "2026-12-11T14:11:01.910632+00:00"
     },
     "LA1": {
       "asset_code": "LA1",
       "state": "BULLISH",
-      "score": 0.5573,
-      "confidence": 51,
-      "uncertainty": 49,
+      "score": 0.5351,
+      "confidence": 45,
+      "uncertainty": 55,
       "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.5486,
-      "bull_weight": 0.3057,
+      "total_weight": 0.3464,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 3",
         "Kaynak türü: X",
-        "Yön skoru: +0.557",
-        "Yukarı ağırlık: 0.306",
+        "Yön skoru: +0.535",
+        "Yukarı ağırlık: 0.185",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.549"
+        "Toplam ağırlık: 0.346"
       ],
       "evidence_ids": [
         "x_2122696653589430629_la1",
         "x_2125621990430245267_la1",
         "x_2097680790025093570_la1"
       ],
-      "generated_at": "2026-12-10T23:53:20.263758+00:00"
+      "generated_at": "2026-12-11T14:11:01.910705+00:00"
     },
     "LLY": {
       "asset_code": "LLY",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 66,
-      "uncertainty": 34,
+      "confidence": 62,
+      "uncertainty": 38,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3498,
-      "bull_weight": 0.3498,
+      "total_weight": 0.2121,
+      "bull_weight": 0.2121,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 1",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.350",
+        "Yukarı ağırlık: 0.212",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.350"
+        "Toplam ağırlık: 0.212"
       ],
       "evidence_ids": [
         "x_2120825282382675992_lly"
       ],
-      "generated_at": "2026-12-10T23:53:20.263838+00:00"
+      "generated_at": "2026-12-11T14:11:01.910784+00:00"
     },
     "LN1": {
       "asset_code": "LN1",
-      "state": "BULLISH",
-      "score": 0.7118,
-      "confidence": 50,
-      "uncertainty": 50,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2429,
-      "bull_weight": 0.2079,
+      "total_weight": 0.161,
+      "bull_weight": 0.126,
       "bear_weight": 0.035,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: +0.712",
-        "Yukarı ağırlık: 0.208",
-        "Aşağı ağırlık: 0.035",
-        "Toplam ağırlık: 0.243"
+        "Yetersiz toplam ağırlık: 0.161"
       ],
       "evidence_ids": [
         "x_2125621990430245267_ln1",
         "x_2097680790025093570_ln1"
       ],
-      "generated_at": "2026-12-10T23:53:20.263913+00:00"
+      "generated_at": "2026-12-11T14:11:01.910852+00:00"
     },
     "LULU": {
       "asset_code": "LULU",
@@ -4282,31 +4192,26 @@
       "evidence_ids": [
         "x_2098088204415189100_lulu"
       ],
-      "generated_at": "2026-12-10T23:53:20.263973+00:00"
+      "generated_at": "2026-12-11T14:11:01.910912+00:00"
     },
     "MCHI": {
       "asset_code": "MCHI",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3166,
-      "bull_weight": 0.3166,
+      "total_weight": 0.192,
+      "bull_weight": 0.192,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.317",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.317"
+        "Yetersiz toplam ağırlık: 0.192"
       ],
       "evidence_ids": [
         "x_2122324958605123773_mchi"
       ],
-      "generated_at": "2026-12-10T23:53:20.264036+00:00"
+      "generated_at": "2026-12-11T14:11:01.910975+00:00"
     },
     "MCL": {
       "asset_code": "MCL",
@@ -4371,7 +4276,7 @@
         "x_2100935575255515273_mcl",
         "x_2100141950443626633_mcl"
       ],
-      "generated_at": "2026-12-10T23:53:20.264198+00:00"
+      "generated_at": "2026-12-11T14:11:01.911138+00:00"
     },
     "MES": {
       "asset_code": "MES",
@@ -4427,26 +4332,26 @@
         "x_2101748477520998591_mes",
         "x_2101692653117001881_mes"
       ],
-      "generated_at": "2026-12-10T23:53:20.264346+00:00"
+      "generated_at": "2026-12-11T14:11:01.911279+00:00"
     },
     "META": {
       "asset_code": "META",
       "state": "NEUTRAL",
-      "score": -0.2224,
-      "confidence": 42,
-      "uncertainty": 58,
+      "score": -0.191,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 10,
       "source_type_count": 1,
-      "total_weight": 0.9687,
+      "total_weight": 0.6838,
       "bull_weight": 0.105,
-      "bear_weight": 0.3204,
+      "bear_weight": 0.2356,
       "reasons": [
         "Kanıt sayısı: 10",
         "Kaynak türü: X",
-        "Yön skoru: -0.222",
+        "Yön skoru: -0.191",
         "Yukarı ağırlık: 0.105",
-        "Aşağı ağırlık: 0.320",
-        "Toplam ağırlık: 0.969"
+        "Aşağı ağırlık: 0.236",
+        "Toplam ağırlık: 0.684"
       ],
       "evidence_ids": [
         "x_2120825282382675992_meta",
@@ -4460,7 +4365,7 @@
         "x_2100333199557877983_meta",
         "x_2099495801856917664_meta"
       ],
-      "generated_at": "2026-12-10T23:53:20.264434+00:00"
+      "generated_at": "2026-12-11T14:11:01.911367+00:00"
     },
     "MGC": {
       "asset_code": "MGC",
@@ -4506,7 +4411,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_9_mgc",
         "x_2101965933841383709_mgc"
       ],
-      "generated_at": "2026-12-10T23:53:20.264553+00:00"
+      "generated_at": "2026-12-11T14:11:01.911484+00:00"
     },
     "MIR": {
       "asset_code": "MIR",
@@ -4516,16 +4421,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_mir"
       ],
-      "generated_at": "2026-12-10T23:53:20.264703+00:00"
+      "generated_at": "2026-12-11T14:11:01.911549+00:00"
     },
     "MNQ": {
       "asset_code": "MNQ",
@@ -4585,7 +4490,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-61126_7_mnq",
         "x_2101692653117001881_mnq"
       ],
-      "generated_at": "2026-12-10T23:53:20.264877+00:00"
+      "generated_at": "2026-12-11T14:11:01.911696+00:00"
     },
     "MRVL": {
       "asset_code": "MRVL",
@@ -4595,39 +4500,40 @@
       "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.1882,
-      "bull_weight": 0.1882,
+      "total_weight": 0.1279,
+      "bull_weight": 0.1279,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.188"
+        "Yetersiz toplam ağırlık: 0.128"
       ],
       "evidence_ids": [
         "x_2127529640558211166_mrvl",
         "x_2100184704137748866_mrvl"
       ],
-      "generated_at": "2026-12-10T23:53:20.264941+00:00"
+      "generated_at": "2026-12-11T14:11:01.911759+00:00"
     },
     "MSFT": {
       "asset_code": "MSFT",
       "state": "NEUTRAL",
-      "score": 0.1005,
-      "confidence": 48,
-      "uncertainty": 52,
-      "evidence_count": 19,
+      "score": 0.2445,
+      "confidence": 54,
+      "uncertainty": 46,
+      "evidence_count": 20,
       "source_type_count": 2,
-      "total_weight": 2.2226,
-      "bull_weight": 0.6675,
-      "bear_weight": 0.4441,
+      "total_weight": 1.8975,
+      "bull_weight": 0.8232,
+      "bear_weight": 0.3593,
       "reasons": [
-        "Kanıt sayısı: 19",
+        "Kanıt sayısı: 20",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.100",
-        "Yukarı ağırlık: 0.668",
-        "Aşağı ağırlık: 0.444",
-        "Toplam ağırlık: 2.223"
+        "Yön skoru: +0.244",
+        "Yukarı ağırlık: 0.823",
+        "Aşağı ağırlık: 0.359",
+        "Toplam ağırlık: 1.898"
       ],
       "evidence_ids": [
         "rss_institutional-insights-goldman-sachs-all-eyes-on-the-mid-terms_14_msft",
+        "x_2120892887802270022_msft",
         "x_2120825282382675992_msft",
         "x_2120833286805049668_msft",
         "x_2120889293094691087_msft",
@@ -4647,81 +4553,76 @@
         "x_2099779043033862288_msft",
         "x_2099495801856917664_msft"
       ],
-      "generated_at": "2026-12-10T23:53:20.265053+00:00"
+      "generated_at": "2026-12-11T14:11:01.911883+00:00"
     },
     "MU": {
       "asset_code": "MU",
       "state": "NEUTRAL",
-      "score": -0.2844,
-      "confidence": 36,
-      "uncertainty": 64,
+      "score": -0.2845,
+      "confidence": 31,
+      "uncertainty": 69,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.4283,
-      "bull_weight": 0.1532,
-      "bear_weight": 0.275,
+      "total_weight": 0.2597,
+      "bull_weight": 0.0929,
+      "bear_weight": 0.1668,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: -0.284",
-        "Yukarı ağırlık: 0.153",
-        "Aşağı ağırlık: 0.275",
-        "Toplam ağırlık: 0.428"
+        "Yön skoru: -0.285",
+        "Yukarı ağırlık: 0.093",
+        "Aşağı ağırlık: 0.167",
+        "Toplam ağırlık: 0.260"
       ],
       "evidence_ids": [
         "x_2123361954043437093_mu",
         "x_2127529640558211166_mu"
       ],
-      "generated_at": "2026-12-10T23:53:20.265128+00:00"
+      "generated_at": "2026-12-11T14:11:01.911959+00:00"
     },
     "MXCN": {
       "asset_code": "MXCN",
       "state": "BEARISH",
       "score": -1.0,
-      "confidence": 66,
-      "uncertainty": 34,
+      "confidence": 63,
+      "uncertainty": 37,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.3628,
+      "total_weight": 0.2338,
       "bull_weight": 0.0,
-      "bear_weight": 0.3628,
+      "bear_weight": 0.2338,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: -1.000",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.363",
-        "Toplam ağırlık: 0.363"
+        "Aşağı ağırlık: 0.234",
+        "Toplam ağırlık: 0.234"
       ],
       "evidence_ids": [
         "x_2121299405798277389_mxcn",
         "x_2099924455904718965_mxcn"
       ],
-      "generated_at": "2026-12-10T23:53:20.265195+00:00"
+      "generated_at": "2026-12-11T14:11:01.912025+00:00"
     },
     "MXIN": {
       "asset_code": "MXIN",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2951,
-      "bull_weight": 0.2951,
+      "total_weight": 0.1789,
+      "bull_weight": 0.1789,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.295",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.295"
+        "Yetersiz toplam ağırlık: 0.179"
       ],
       "evidence_ids": [
         "x_2122740382836371757_mxin"
       ],
-      "generated_at": "2026-12-10T23:53:20.265265+00:00"
+      "generated_at": "2026-12-11T14:11:01.912085+00:00"
     },
     "NAS100": {
       "asset_code": "NAS100",
@@ -4791,7 +4692,7 @@
         "x_2099495801856917664_nas100",
         "x_2101241193245868131_nas100"
       ],
-      "generated_at": "2026-12-10T23:53:20.265451+00:00"
+      "generated_at": "2026-12-11T14:11:01.912268+00:00"
     },
     "NBIS": {
       "asset_code": "NBIS",
@@ -4810,52 +4711,50 @@
       "evidence_ids": [
         "x_2098088204415189100_nbis"
       ],
-      "generated_at": "2026-12-10T23:53:20.265512+00:00"
+      "generated_at": "2026-12-11T14:11:01.912332+00:00"
     },
     "NDQ": {
       "asset_code": "NDQ",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 63,
-      "uncertainty": 37,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2477,
+      "total_weight": 0.1502,
       "bull_weight": 0.0,
-      "bear_weight": 0.2477,
+      "bear_weight": 0.1502,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.248",
-        "Toplam ağırlık: 0.248"
+        "Yetersiz toplam ağırlık: 0.150"
       ],
       "evidence_ids": [
         "x_2123915783772250545_ndq"
       ],
-      "generated_at": "2026-12-10T23:53:20.265582+00:00"
+      "generated_at": "2026-12-11T14:11:01.912395+00:00"
     },
     "NDX": {
       "asset_code": "NDX",
-      "state": "NEUTRAL",
-      "score": -0.2408,
-      "confidence": 43,
-      "uncertainty": 57,
-      "evidence_count": 33,
+      "state": "CONFLICT",
+      "score": -0.086,
+      "confidence": 36,
+      "uncertainty": 64,
+      "evidence_count": 35,
       "source_type_count": 1,
-      "total_weight": 8.0907,
-      "bull_weight": 2.9336,
-      "bear_weight": 4.8821,
+      "total_weight": 5.6047,
+      "bull_weight": 2.4779,
+      "bear_weight": 2.9601,
       "reasons": [
-        "Kanıt sayısı: 33",
+        "Kanıt sayısı: 35",
         "Kaynak türü: X",
-        "Yön skoru: -0.241",
-        "Yukarı ağırlık: 2.934",
-        "Aşağı ağırlık: 4.882",
-        "Toplam ağırlık: 8.091"
+        "Yön skoru: -0.086",
+        "Yukarı ağırlık: 2.478",
+        "Aşağı ağırlık: 2.960",
+        "Toplam ağırlık: 5.605",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.84)"
       ],
       "evidence_ids": [
+        "x_2120796758825632015_ndx",
+        "x_2120642306336252179_ndx",
         "x_2120827109253722477_ndx",
         "x_2121171383816249573_ndx",
         "x_2121002034212270538_ndx",
@@ -4890,27 +4789,27 @@
         "x_2130064800499798497_ndx",
         "x_2129640300830224633_ndx"
       ],
-      "generated_at": "2026-12-10T23:53:20.265734+00:00"
+      "generated_at": "2026-12-11T14:11:01.912551+00:00"
     },
     "NG": {
       "asset_code": "NG",
       "state": "CONFLICT",
-      "score": 0.0357,
+      "score": 0.0318,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 22,
       "source_type_count": 3,
-      "total_weight": 2.2908,
-      "bull_weight": 0.7357,
+      "total_weight": 2.2814,
+      "bull_weight": 0.7263,
       "bear_weight": 0.6538,
       "reasons": [
         "Kanıt sayısı: 22",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.036",
-        "Yukarı ağırlık: 0.736",
+        "Yön skoru: +0.032",
+        "Yukarı ağırlık: 0.726",
         "Aşağı ağırlık: 0.654",
-        "Toplam ağırlık: 2.291",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.89)"
+        "Toplam ağırlık: 2.281",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.90)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_12_ng",
@@ -4936,75 +4835,75 @@
         "x_2100605488341676401_ng",
         "x_2101386089537650838_ng"
       ],
-      "generated_at": "2026-12-10T23:53:20.265878+00:00"
+      "generated_at": "2026-12-11T14:11:01.912685+00:00"
     },
     "NG1": {
       "asset_code": "NG1",
       "state": "NEUTRAL",
       "score": 0.1905,
-      "confidence": 34,
-      "uncertainty": 66,
+      "confidence": 29,
+      "uncertainty": 71,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.3057,
-      "bear_weight": 0.2079,
+      "total_weight": 0.3114,
+      "bull_weight": 0.1854,
+      "bear_weight": 0.126,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: +0.190",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.514"
+        "Yön skoru: +0.191",
+        "Yukarı ağırlık: 0.185",
+        "Aşağı ağırlık: 0.126",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696653589430629_ng1",
         "x_2125621990430245267_ng1"
       ],
-      "generated_at": "2026-12-10T23:53:20.265951+00:00"
+      "generated_at": "2026-12-11T14:11:01.912755+00:00"
     },
     "NIFTY": {
       "asset_code": "NIFTY",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 66,
-      "uncertainty": 34,
+      "confidence": 62,
+      "uncertainty": 38,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3498,
-      "bull_weight": 0.3498,
+      "total_weight": 0.2121,
+      "bull_weight": 0.2121,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 1",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.350",
+        "Yukarı ağırlık: 0.212",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.350"
+        "Toplam ağırlık: 0.212"
       ],
       "evidence_ids": [
         "x_2120855909190525264_nifty"
       ],
-      "generated_at": "2026-12-10T23:53:20.266014+00:00"
+      "generated_at": "2026-12-11T14:11:01.912829+00:00"
     },
     "NIO": {
       "asset_code": "NIO",
       "state": "NEUTRAL",
       "score": -0.305,
-      "confidence": 45,
-      "uncertainty": 55,
+      "confidence": 43,
+      "uncertainty": 57,
       "evidence_count": 4,
       "source_type_count": 1,
-      "total_weight": 1.0748,
-      "bull_weight": 0.231,
-      "bear_weight": 0.5588,
+      "total_weight": 0.6517,
+      "bull_weight": 0.1401,
+      "bear_weight": 0.3388,
       "reasons": [
         "Kanıt sayısı: 4",
         "Kaynak türü: X",
         "Yön skoru: -0.305",
-        "Yukarı ağırlık: 0.231",
-        "Aşağı ağırlık: 0.559",
-        "Toplam ağırlık: 1.075"
+        "Yukarı ağırlık: 0.140",
+        "Aşağı ağırlık: 0.339",
+        "Toplam ağırlık: 0.652"
       ],
       "evidence_ids": [
         "x_2121289733607481470_nio",
@@ -5012,32 +4911,32 @@
         "x_2124878112697766374_nio",
         "x_2124877708006146244_nio"
       ],
-      "generated_at": "2026-12-10T23:53:20.266090+00:00"
+      "generated_at": "2026-12-11T14:11:01.912905+00:00"
     },
     "NK1 INDEX": {
       "asset_code": "NK1 INDEX",
       "state": "NEUTRAL",
       "score": 0.1905,
-      "confidence": 34,
-      "uncertainty": 66,
+      "confidence": 29,
+      "uncertainty": 71,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
-      "bull_weight": 0.3057,
-      "bear_weight": 0.2079,
+      "total_weight": 0.3114,
+      "bull_weight": 0.1854,
+      "bear_weight": 0.126,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
-        "Yön skoru: +0.190",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.514"
+        "Yön skoru: +0.191",
+        "Yukarı ağırlık: 0.185",
+        "Aşağı ağırlık: 0.126",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_nk1 index",
         "x_2125621763581374522_nk1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.266156+00:00"
+      "generated_at": "2026-12-11T14:11:01.912967+00:00"
     },
     "NOW": {
       "asset_code": "NOW",
@@ -5056,26 +4955,26 @@
       "evidence_ids": [
         "x_2100866191891783967_now"
       ],
-      "generated_at": "2026-12-10T23:53:20.266221+00:00"
+      "generated_at": "2026-12-11T14:11:01.913030+00:00"
     },
     "NQ": {
       "asset_code": "NQ",
       "state": "NEUTRAL",
-      "score": -0.2812,
-      "confidence": 68,
-      "uncertainty": 32,
-      "evidence_count": 153,
+      "score": -0.2745,
+      "confidence": 67,
+      "uncertainty": 33,
+      "evidence_count": 154,
       "source_type_count": 3,
-      "total_weight": 16.5565,
+      "total_weight": 16.299,
       "bull_weight": 5.5104,
-      "bear_weight": 10.1659,
+      "bear_weight": 9.9837,
       "reasons": [
-        "Kanıt sayısı: 153",
+        "Kanıt sayısı: 154",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.281",
+        "Yön skoru: -0.274",
         "Yukarı ağırlık: 5.510",
-        "Aşağı ağırlık: 10.166",
-        "Toplam ağırlık: 16.557"
+        "Aşağı ağırlık: 9.984",
+        "Toplam ağırlık: 16.299"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_1_nq",
@@ -5190,6 +5089,7 @@
         "rss_ftse-edges-higher-to-cap-strong-weekly-gains-as-aviva-and-energy-counter-tech-jitters_3_nq",
         "rss_copper-hit-hard-by-dollar-rally_8_nq",
         "rss_daily-market-outlook-november-13-2026_3_nq",
+        "rss_daily-market-outlook-december-11-2026_0_nq",
         "rss_institutional-insights-goldman-sachs-regime-shock-factor-drawdown-systematic-de-leveraging_1_nq",
         "rss_institutional-fx-insights-credit-agricole-fx-61126_6_nq",
         "rss_dollar-surging-higher-ahead-of-nfp-today_2_nq",
@@ -5232,27 +5132,26 @@
         "x_2101241193245868131_nq",
         "x_2101262710268657843_nq"
       ],
-      "generated_at": "2026-12-10T23:53:20.266648+00:00"
+      "generated_at": "2026-12-11T14:11:01.913453+00:00"
     },
     "NVDA": {
       "asset_code": "NVDA",
-      "state": "CONFLICT",
-      "score": -0.0952,
-      "confidence": 45,
-      "uncertainty": 55,
-      "evidence_count": 117,
+      "state": "NEUTRAL",
+      "score": -0.1527,
+      "confidence": 50,
+      "uncertainty": 50,
+      "evidence_count": 120,
       "source_type_count": 2,
-      "total_weight": 23.2213,
-      "bull_weight": 7.5408,
-      "bear_weight": 9.7511,
+      "total_weight": 16.2871,
+      "bull_weight": 5.0646,
+      "bear_weight": 7.5511,
       "reasons": [
-        "Kanıt sayısı: 117",
+        "Kanıt sayısı: 120",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.095",
-        "Yukarı ağırlık: 7.541",
-        "Aşağı ağırlık: 9.751",
-        "Toplam ağırlık: 23.221",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.77)"
+        "Yön skoru: -0.153",
+        "Yukarı ağırlık: 5.065",
+        "Aşağı ağırlık: 7.551",
+        "Toplam ağırlık: 16.287"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-november-25-2026_0_nvda",
@@ -5272,6 +5171,9 @@
         "rss_institutional-insights-goldman-sachs-our-thoughts-on-nvidia_0_nvda",
         "rss_copper-hit-hard-by-dollar-rally_1_nvda",
         "rss_daily-market-outlook-november-13-2026_0_nvda",
+        "x_2120807341729681781_nvda",
+        "x_2120645384305254612_nvda",
+        "x_2120646722154291616_nvda",
         "x_2120825282382675992_nvda",
         "x_2120833286805049668_nvda",
         "x_2120812667728237045_nvda",
@@ -5373,7 +5275,7 @@
         "x_2099564370527236412_nvda",
         "x_2101314942137733431_nvda"
       ],
-      "generated_at": "2026-12-10T23:53:20.267016+00:00"
+      "generated_at": "2026-12-11T14:11:01.913827+00:00"
     },
     "NZDJPY": {
       "asset_code": "NZDJPY",
@@ -5392,7 +5294,7 @@
       "evidence_ids": [
         "rss_nzdjpy-h4-potential-reversal-at-resistance-14th-october-2026_0_nzdjpy"
       ],
-      "generated_at": "2026-12-10T23:53:20.267084+00:00"
+      "generated_at": "2026-12-11T14:11:01.913891+00:00"
     },
     "NZDUSD": {
       "asset_code": "NZDUSD",
@@ -5433,7 +5335,7 @@
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_10_nzdusd",
         "rss_nzdusd-h4-sellers-taking-control-4th-december-2026_0_nzdusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.267193+00:00"
+      "generated_at": "2026-12-11T14:11:01.913996+00:00"
     },
     "OPEN": {
       "asset_code": "OPEN",
@@ -5452,7 +5354,7 @@
       "evidence_ids": [
         "x_2098088204415189100_open"
       ],
-      "generated_at": "2026-12-10T23:53:20.267254+00:00"
+      "generated_at": "2026-12-11T14:11:01.914056+00:00"
     },
     "ORCL": {
       "asset_code": "ORCL",
@@ -5462,16 +5364,16 @@
       "uncertainty": 61,
       "evidence_count": 7,
       "source_type_count": 1,
-      "total_weight": 1.264,
+      "total_weight": 0.7664,
       "bull_weight": 0.0,
-      "bear_weight": 0.2154,
+      "bear_weight": 0.1306,
       "reasons": [
         "Kanıt sayısı: 7",
         "Kaynak türü: X",
         "Yön skoru: -0.170",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.215",
-        "Toplam ağırlık: 1.264"
+        "Aşağı ağırlık: 0.131",
+        "Toplam ağırlık: 0.766"
       ],
       "evidence_ids": [
         "x_2125536268184392052_orcl",
@@ -5482,52 +5384,52 @@
         "x_2126317987560866182_orcl",
         "x_2128407681740218527_orcl"
       ],
-      "generated_at": "2026-12-10T23:53:20.267334+00:00"
+      "generated_at": "2026-12-11T14:11:01.914139+00:00"
     },
     "PDD": {
       "asset_code": "PDD",
       "state": "BEARISH",
       "score": -0.5523,
-      "confidence": 50,
-      "uncertainty": 50,
+      "confidence": 45,
+      "uncertainty": 55,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.516,
+      "total_weight": 0.3129,
       "bull_weight": 0.0,
-      "bear_weight": 0.285,
+      "bear_weight": 0.1728,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: -0.552",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.285",
-        "Toplam ağırlık: 0.516"
+        "Aşağı ağırlık: 0.173",
+        "Toplam ağırlık: 0.313"
       ],
       "evidence_ids": [
         "x_2123045143821582838_pdd",
         "x_2124877708006146244_pdd"
       ],
-      "generated_at": "2026-12-10T23:53:20.267411+00:00"
+      "generated_at": "2026-12-11T14:11:01.914208+00:00"
     },
     "PL": {
       "asset_code": "PL",
       "state": "CONFLICT",
-      "score": -0.0777,
+      "score": -0.0728,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 14,
       "source_type_count": 2,
-      "total_weight": 1.7445,
+      "total_weight": 1.7352,
       "bull_weight": 0.6188,
-      "bear_weight": 0.7544,
+      "bear_weight": 0.7451,
       "reasons": [
         "Kanıt sayısı: 14",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.078",
+        "Yön skoru: -0.073",
         "Yukarı ağırlık: 0.619",
-        "Aşağı ağırlık: 0.754",
-        "Toplam ağırlık: 1.745",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.82)"
+        "Aşağı ağırlık: 0.745",
+        "Toplam ağırlık: 1.735",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.83)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_14_pl",
@@ -5545,75 +5447,64 @@
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_13_pl",
         "cot_EV_COT_15d6bdbaf74bd856540b1e4a_pl"
       ],
-      "generated_at": "2026-12-10T23:53:20.267521+00:00"
+      "generated_at": "2026-12-11T14:11:01.914317+00:00"
     },
     "PLTR": {
       "asset_code": "PLTR",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
-      "confidence": 19,
-      "uncertainty": 81,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.275,
+      "total_weight": 0.1668,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.275"
+        "Yetersiz toplam ağırlık: 0.167"
       ],
       "evidence_ids": [
         "x_2123440100331982923_pltr"
       ],
-      "generated_at": "2026-12-10T23:53:20.267586+00:00"
+      "generated_at": "2026-12-11T14:11:01.914385+00:00"
     },
     "QCOM": {
       "asset_code": "QCOM",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.275,
+      "total_weight": 0.1668,
       "bull_weight": 0.0,
-      "bear_weight": 0.275,
+      "bear_weight": 0.1668,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.275",
-        "Toplam ağırlık: 0.275"
+        "Yetersiz toplam ağırlık: 0.167"
       ],
       "evidence_ids": [
         "x_2123361954043437093_qcom"
       ],
-      "generated_at": "2026-12-10T23:53:20.267650+00:00"
+      "generated_at": "2026-12-11T14:11:01.914443+00:00"
     },
     "QQQ": {
       "asset_code": "QQQ",
-      "state": "CONFLICT",
-      "score": -0.1293,
-      "confidence": 37,
-      "uncertainty": 63,
+      "state": "NEUTRAL",
+      "score": -0.1342,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 18,
       "source_type_count": 1,
-      "total_weight": 3.9754,
-      "bull_weight": 1.2172,
-      "bear_weight": 1.7311,
+      "total_weight": 2.4242,
+      "bull_weight": 0.7381,
+      "bear_weight": 1.0634,
       "reasons": [
         "Kanıt sayısı: 18",
         "Kaynak türü: X",
-        "Yön skoru: -0.129",
-        "Yukarı ağırlık: 1.217",
-        "Aşağı ağırlık: 1.731",
-        "Toplam ağırlık: 3.975",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.70)"
+        "Yön skoru: -0.134",
+        "Yukarı ağırlık: 0.738",
+        "Aşağı ağırlık: 1.063",
+        "Toplam ağırlık: 2.424"
       ],
       "evidence_ids": [
         "x_2121605772891009408_qqq",
@@ -5635,104 +5526,84 @@
         "x_2129640300830224633_qqq",
         "x_2100938629032055000_qqq"
       ],
-      "generated_at": "2026-12-10T23:53:20.267766+00:00"
+      "generated_at": "2026-12-11T14:11:01.914564+00:00"
     },
     "QS1": {
       "asset_code": "QS1",
-      "state": "NEUTRAL",
-      "score": 0.1441,
-      "confidence": 25,
-      "uncertainty": 75,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2429,
+      "total_weight": 0.161,
       "bull_weight": 0.035,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: +0.144",
-        "Yukarı ağırlık: 0.035",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.243"
+        "Yetersiz toplam ağırlık: 0.161"
       ],
       "evidence_ids": [
         "x_2125621990430245267_qs1",
         "x_2097680790025093570_qs1"
       ],
-      "generated_at": "2026-12-10T23:53:20.267853+00:00"
+      "generated_at": "2026-12-11T14:11:01.914656+00:00"
     },
     "QZ1 INDEX": {
       "asset_code": "QZ1 INDEX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_qz1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.267914+00:00"
+      "generated_at": "2026-12-11T14:11:01.914713+00:00"
     },
     "R1KG": {
       "asset_code": "R1KG",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122289362062671982_r1kg"
       ],
-      "generated_at": "2026-12-10T23:53:20.267976+00:00"
+      "generated_at": "2026-12-11T14:11:01.914789+00:00"
     },
     "R1KV": {
       "asset_code": "R1KV",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
-      "bear_weight": 0.3057,
+      "bear_weight": 0.1854,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122289362062671982_r1kv"
       ],
-      "generated_at": "2026-12-10T23:53:20.268039+00:00"
+      "generated_at": "2026-12-11T14:11:01.914868+00:00"
     },
     "RSKD": {
       "asset_code": "RSKD",
@@ -5742,35 +5613,35 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2129535903584649445_rskd"
       ],
-      "generated_at": "2026-12-10T23:53:20.268102+00:00"
+      "generated_at": "2026-12-11T14:11:01.914929+00:00"
     },
     "RTY": {
       "asset_code": "RTY",
       "state": "NEUTRAL",
-      "score": -0.2215,
+      "score": -0.2308,
       "confidence": 65,
       "uncertainty": 35,
       "evidence_count": 61,
       "source_type_count": 3,
-      "total_weight": 6.9641,
-      "bull_weight": 2.6931,
-      "bear_weight": 4.2359,
+      "total_weight": 6.8965,
+      "bull_weight": 2.6349,
+      "bear_weight": 4.2266,
       "reasons": [
         "Kanıt sayısı: 61",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.222",
-        "Yukarı ağırlık: 2.693",
-        "Aşağı ağırlık: 4.236",
-        "Toplam ağırlık: 6.964"
+        "Yön skoru: -0.231",
+        "Yukarı ağırlık: 2.635",
+        "Aşağı ağırlık: 4.227",
+        "Toplam ağırlık: 6.896"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_2_rty",
@@ -5835,7 +5706,7 @@
         "x_2099601023924875583_rty",
         "x_2099754168340602922_rty"
       ],
-      "generated_at": "2026-12-10T23:53:20.268316+00:00"
+      "generated_at": "2026-12-11T14:11:01.915149+00:00"
     },
     "RUSSELL": {
       "asset_code": "RUSSELL",
@@ -5845,38 +5716,39 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
+      "total_weight": 0.0866,
       "bull_weight": 0.0,
-      "bear_weight": 0.1428,
+      "bear_weight": 0.0866,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2130064800499798497_russell"
       ],
-      "generated_at": "2026-12-10T23:53:20.268376+00:00"
+      "generated_at": "2026-12-11T14:11:01.915232+00:00"
     },
     "RUT": {
       "asset_code": "RUT",
       "state": "CONFLICT",
-      "score": -0.0374,
-      "confidence": 33,
-      "uncertainty": 67,
-      "evidence_count": 21,
+      "score": 0.0734,
+      "confidence": 35,
+      "uncertainty": 65,
+      "evidence_count": 22,
       "source_type_count": 1,
-      "total_weight": 4.8218,
-      "bull_weight": 1.422,
-      "bear_weight": 1.6025,
+      "total_weight": 3.273,
+      "bull_weight": 1.2118,
+      "bear_weight": 0.9716,
       "reasons": [
-        "Kanıt sayısı: 21",
+        "Kanıt sayısı: 22",
         "Kaynak türü: X",
-        "Yön skoru: -0.037",
-        "Yukarı ağırlık: 1.422",
-        "Aşağı ağırlık: 1.602",
-        "Toplam ağırlık: 4.822",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.89)"
+        "Yön skoru: +0.073",
+        "Yukarı ağırlık: 1.212",
+        "Aşağı ağırlık: 0.972",
+        "Toplam ağırlık: 3.273",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.80)"
       ],
       "evidence_ids": [
+        "x_2120642306336252179_rut",
         "x_2121002034212270538_rut",
         "x_2122457520752988163_rut",
         "x_2122624586973864086_rut",
@@ -5899,31 +5771,26 @@
         "x_2128620231119540291_rut",
         "x_2128254845555753159_rut"
       ],
-      "generated_at": "2026-12-10T23:53:20.268497+00:00"
+      "generated_at": "2026-12-11T14:11:01.915363+00:00"
     },
     "S 1": {
       "asset_code": "S 1",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 62,
-      "uncertainty": 38,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2079,
+      "total_weight": 0.126,
       "bull_weight": 0.0,
-      "bear_weight": 0.2079,
+      "bear_weight": 0.126,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.208"
+        "Yetersiz toplam ağırlık: 0.126"
       ],
       "evidence_ids": [
         "x_2125621990430245267_s 1"
       ],
-      "generated_at": "2026-12-10T23:53:20.268566+00:00"
+      "generated_at": "2026-12-11T14:11:01.915428+00:00"
     },
     "SAP": {
       "asset_code": "SAP",
@@ -5942,7 +5809,7 @@
       "evidence_ids": [
         "x_2100866191891783967_sap"
       ],
-      "generated_at": "2026-12-10T23:53:20.268631+00:00"
+      "generated_at": "2026-12-11T14:11:01.915491+00:00"
     },
     "SEK": {
       "asset_code": "SEK",
@@ -5952,16 +5819,16 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1532,
-      "bull_weight": 0.1532,
+      "total_weight": 0.0929,
+      "bull_weight": 0.0929,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.153"
+        "Yetersiz toplam ağırlık: 0.093"
       ],
       "evidence_ids": [
         "x_2128170046484516969_sek"
       ],
-      "generated_at": "2026-12-10T23:53:20.268698+00:00"
+      "generated_at": "2026-12-11T14:11:01.915554+00:00"
     },
     "SH000905": {
       "asset_code": "SH000905",
@@ -5980,7 +5847,7 @@
       "evidence_ids": [
         "x_2099924455904718965_sh000905"
       ],
-      "generated_at": "2026-12-10T23:53:20.268755+00:00"
+      "generated_at": "2026-12-11T14:11:01.915609+00:00"
     },
     "SHSN300": {
       "asset_code": "SHSN300",
@@ -5999,26 +5866,26 @@
       "evidence_ids": [
         "x_2099924455904718965_shsn300"
       ],
-      "generated_at": "2026-12-10T23:53:20.268825+00:00"
+      "generated_at": "2026-12-11T14:11:01.915664+00:00"
     },
     "SI": {
       "asset_code": "SI",
       "state": "BULLISH",
-      "score": 0.4113,
-      "confidence": 74,
-      "uncertainty": 26,
+      "score": 0.4,
+      "confidence": 73,
+      "uncertainty": 27,
       "evidence_count": 29,
       "source_type_count": 3,
-      "total_weight": 3.5226,
-      "bull_weight": 2.3269,
-      "bear_weight": 0.8782,
+      "total_weight": 3.4255,
+      "bull_weight": 2.2391,
+      "bear_weight": 0.8688,
       "reasons": [
         "Kanıt sayısı: 29",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.411",
-        "Yukarı ağırlık: 2.327",
-        "Aşağı ağırlık: 0.878",
-        "Toplam ağırlık: 3.523"
+        "Yön skoru: +0.400",
+        "Yukarı ağırlık: 2.239",
+        "Aşağı ağırlık: 0.869",
+        "Toplam ağırlık: 3.425"
       ],
       "evidence_ids": [
         "rss_silver-holding-bull-trend-line-for-now_0_si",
@@ -6051,79 +5918,64 @@
         "x_2097680790025093570_si",
         "x_2099850071575765447_si"
       ],
-      "generated_at": "2026-12-10T23:53:20.268973+00:00"
+      "generated_at": "2026-12-11T14:11:01.915832+00:00"
     },
     "SI1": {
       "asset_code": "SI1",
-      "state": "NEUTRAL",
-      "score": 0.0,
-      "confidence": 17,
-      "uncertainty": 83,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.2079,
-      "bull_weight": 0.0,
-      "bear_weight": 0.0,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.208"
-      ],
-      "evidence_ids": [
-        "x_2125621990430245267_si1"
-      ],
-      "generated_at": "2026-12-10T23:53:20.269043+00:00"
-    },
-    "SMCI": {
-      "asset_code": "SMCI",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 64,
-      "uncertainty": 36,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.275,
-      "bull_weight": 0.0,
-      "bear_weight": 0.275,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.275",
-        "Toplam ağırlık: 0.275"
-      ],
-      "evidence_ids": [
-        "x_2123361954043437093_smci"
-      ],
-      "generated_at": "2026-12-10T23:53:20.269108+00:00"
-    },
-    "SMIC": {
-      "asset_code": "SMIC",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
       "confidence": 20,
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3278,
+      "total_weight": 0.126,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.328"
+        "Yetersiz toplam ağırlık: 0.126"
+      ],
+      "evidence_ids": [
+        "x_2125621990430245267_si1"
+      ],
+      "generated_at": "2026-12-11T14:11:01.915914+00:00"
+    },
+    "SMCI": {
+      "asset_code": "SMCI",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1668,
+      "bull_weight": 0.0,
+      "bear_weight": 0.1668,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.167"
+      ],
+      "evidence_ids": [
+        "x_2123361954043437093_smci"
+      ],
+      "generated_at": "2026-12-11T14:11:01.915975+00:00"
+    },
+    "SMIC": {
+      "asset_code": "SMIC",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1988,
+      "bull_weight": 0.0,
+      "bear_weight": 0.0,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.199"
       ],
       "evidence_ids": [
         "x_2121299405798277389_smic"
       ],
-      "generated_at": "2026-12-10T23:53:20.269172+00:00"
+      "generated_at": "2026-12-11T14:11:01.916034+00:00"
     },
     "SOL": {
       "asset_code": "SOL",
@@ -6143,151 +5995,138 @@
         "rss_daily-market-outlook-november-6-2026_27_sol",
         "x_2101390870801252712_sol"
       ],
-      "generated_at": "2026-12-10T23:53:20.269248+00:00"
+      "generated_at": "2026-12-11T14:11:01.916101+00:00"
     },
     "SOX": {
       "asset_code": "SOX",
-      "state": "NEUTRAL",
-      "score": -0.0176,
-      "confidence": 25,
-      "uncertainty": 75,
-      "evidence_count": 2,
+      "state": "BULLISH",
+      "score": 0.5517,
+      "confidence": 53,
+      "uncertainty": 47,
+      "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.454,
-      "bull_weight": 0.223,
-      "bear_weight": 0.231,
+      "total_weight": 0.6249,
+      "bull_weight": 0.4848,
+      "bear_weight": 0.1401,
       "reasons": [
-        "Kanıt sayısı: 2",
+        "Kanıt sayısı: 3",
         "Kaynak türü: X",
-        "Yön skoru: -0.018",
-        "Yukarı ağırlık: 0.223",
-        "Aşağı ağırlık: 0.231",
-        "Toplam ağırlık: 0.454"
+        "Yön skoru: +0.552",
+        "Yukarı ağırlık: 0.485",
+        "Aşağı ağırlık: 0.140",
+        "Toplam ağırlık: 0.625"
       ],
       "evidence_ids": [
+        "x_2120642306336252179_sox",
         "x_2124801663114379664_sox",
         "x_2124914368760414530_sox"
       ],
-      "generated_at": "2026-12-10T23:53:20.269323+00:00"
+      "generated_at": "2026-12-11T14:11:01.916176+00:00"
     },
     "SOXL": {
       "asset_code": "SOXL",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
-      "confidence": 19,
-      "uncertainty": 81,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.275,
+      "total_weight": 0.1668,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.275"
+        "Yetersiz toplam ağırlık: 0.167"
       ],
       "evidence_ids": [
         "x_2123426803889099253_soxl"
       ],
-      "generated_at": "2026-12-10T23:53:20.269387+00:00"
+      "generated_at": "2026-12-11T14:11:01.916236+00:00"
     },
     "SOXX": {
       "asset_code": "SOXX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.285,
-      "bull_weight": 0.285,
+      "total_weight": 0.1728,
+      "bull_weight": 0.1728,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.285",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.285"
+        "Yetersiz toplam ağırlık: 0.173"
       ],
       "evidence_ids": [
         "x_2123009789026562545_soxx"
       ],
-      "generated_at": "2026-12-10T23:53:20.269451+00:00"
+      "generated_at": "2026-12-11T14:11:01.916300+00:00"
     },
     "SPCE": {
       "asset_code": "SPCE",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 62,
-      "uncertainty": 38,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2154,
+      "total_weight": 0.1306,
       "bull_weight": 0.0,
-      "bear_weight": 0.2154,
+      "bear_weight": 0.1306,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.215",
-        "Toplam ağırlık: 0.215"
+        "Yetersiz toplam ağırlık: 0.131"
       ],
       "evidence_ids": [
         "x_2125536268184392052_spce"
       ],
-      "generated_at": "2026-12-10T23:53:20.269517+00:00"
+      "generated_at": "2026-12-11T14:11:01.916360+00:00"
     },
     "SPCX": {
       "asset_code": "SPCX",
       "state": "BULLISH",
       "score": 0.4826,
-      "confidence": 48,
-      "uncertainty": 52,
+      "confidence": 42,
+      "uncertainty": 58,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5316,
-      "bull_weight": 0.2566,
+      "total_weight": 0.3223,
+      "bull_weight": 0.1555,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: +0.483",
-        "Yukarı ağırlık: 0.257",
+        "Yukarı ağırlık: 0.156",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.532"
+        "Toplam ağırlık: 0.322"
       ],
       "evidence_ids": [
         "x_2123440100331982923_spcx",
         "x_2123755014875140117_spcx"
       ],
-      "generated_at": "2026-12-10T23:53:20.269584+00:00"
+      "generated_at": "2026-12-11T14:11:01.916431+00:00"
     },
     "SPX": {
       "asset_code": "SPX",
       "state": "CONFLICT",
-      "score": 0.0222,
-      "confidence": 33,
-      "uncertainty": 67,
-      "evidence_count": 83,
+      "score": 0.0508,
+      "confidence": 34,
+      "uncertainty": 66,
+      "evidence_count": 84,
       "source_type_count": 1,
-      "total_weight": 19.1495,
-      "bull_weight": 6.961,
-      "bear_weight": 6.5361,
+      "total_weight": 11.9602,
+      "bull_weight": 4.5702,
+      "bear_weight": 3.9629,
       "reasons": [
-        "Kanıt sayısı: 83",
+        "Kanıt sayısı: 84",
         "Kaynak türü: X",
-        "Yön skoru: +0.022",
-        "Yukarı ağırlık: 6.961",
-        "Aşağı ağırlık: 6.536",
-        "Toplam ağırlık: 19.150",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.94)"
+        "Yön skoru: +0.051",
+        "Yukarı ağırlık: 4.570",
+        "Aşağı ağırlık: 3.963",
+        "Toplam ağırlık: 11.960",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.87)"
       ],
       "evidence_ids": [
+        "x_2120642306336252179_spx",
         "x_2120833286805049668_spx",
         "x_2120928387745145136_spx",
         "x_2120827109253722477_spx",
@@ -6372,7 +6211,7 @@
         "x_2129912702856294608_spx",
         "x_2128962211670610072_spx"
       ],
-      "generated_at": "2026-12-10T23:53:20.269873+00:00"
+      "generated_at": "2026-12-11T14:11:01.916706+00:00"
     },
     "SPX500": {
       "asset_code": "SPX500",
@@ -6500,27 +6339,26 @@
         "x_2100162066757689550_spx500",
         "x_2101241193245868131_spx500"
       ],
-      "generated_at": "2026-12-10T23:53:20.270193+00:00"
+      "generated_at": "2026-12-11T14:11:01.917063+00:00"
     },
     "SPY": {
       "asset_code": "SPY",
-      "state": "CONFLICT",
-      "score": -0.0119,
-      "confidence": 32,
-      "uncertainty": 68,
+      "state": "NEUTRAL",
+      "score": -0.0286,
+      "confidence": 33,
+      "uncertainty": 67,
       "evidence_count": 6,
       "source_type_count": 1,
-      "total_weight": 1.3227,
-      "bull_weight": 0.516,
-      "bear_weight": 0.5317,
+      "total_weight": 0.8158,
+      "bull_weight": 0.3129,
+      "bear_weight": 0.3362,
       "reasons": [
         "Kanıt sayısı: 6",
         "Kaynak türü: X",
-        "Yön skoru: -0.012",
-        "Yukarı ağırlık: 0.516",
-        "Aşağı ağırlık: 0.532",
-        "Toplam ağırlık: 1.323",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.97)"
+        "Yön skoru: -0.029",
+        "Yukarı ağırlık: 0.313",
+        "Aşağı ağırlık: 0.336",
+        "Toplam ağırlık: 0.816"
       ],
       "evidence_ids": [
         "x_2123045143821582838_spy",
@@ -6530,105 +6368,90 @@
         "x_2124908183634477071_spy",
         "x_2100938629032055000_spy"
       ],
-      "generated_at": "2026-12-10T23:53:20.270276+00:00"
+      "generated_at": "2026-12-11T14:11:01.917148+00:00"
     },
     "SSNLF": {
       "asset_code": "SSNLF",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 63,
-      "uncertainty": 37,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.231,
+      "total_weight": 0.1401,
       "bull_weight": 0.0,
-      "bear_weight": 0.231,
+      "bear_weight": 0.1401,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.231",
-        "Toplam ağırlık: 0.231"
+        "Yetersiz toplam ağırlık: 0.140"
       ],
       "evidence_ids": [
         "x_2124876686781280715_ssnlf"
       ],
-      "generated_at": "2026-12-10T23:53:20.270348+00:00"
+      "generated_at": "2026-12-11T14:11:01.917207+00:00"
     },
     "STAR50": {
       "asset_code": "STAR50",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.285,
-      "bull_weight": 0.285,
+      "total_weight": 0.1728,
+      "bull_weight": 0.1728,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.285",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.285"
+        "Yetersiz toplam ağırlık: 0.173"
       ],
       "evidence_ids": [
         "x_2123045143821582838_star50"
       ],
-      "generated_at": "2026-12-10T23:53:20.270418+00:00"
+      "generated_at": "2026-12-11T14:11:01.917286+00:00"
     },
     "STOXX600": {
       "asset_code": "STOXX600",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122274827532706135_stoxx600"
       ],
-      "generated_at": "2026-12-10T23:53:20.270478+00:00"
+      "generated_at": "2026-12-11T14:11:01.917342+00:00"
     },
     "TCEHY": {
       "asset_code": "TCEHY",
       "state": "NEUTRAL",
       "score": -0.277,
-      "confidence": 44,
-      "uncertainty": 56,
+      "confidence": 38,
+      "uncertainty": 62,
       "evidence_count": 3,
       "source_type_count": 1,
-      "total_weight": 0.8338,
+      "total_weight": 0.5056,
       "bull_weight": 0.0,
-      "bear_weight": 0.231,
+      "bear_weight": 0.1401,
       "reasons": [
         "Kanıt sayısı: 3",
         "Kaynak türü: X",
         "Yön skoru: -0.277",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.231",
-        "Toplam ağırlık: 0.834"
+        "Aşağı ağırlık: 0.140",
+        "Toplam ağırlık: 0.506"
       ],
       "evidence_ids": [
         "x_2121299405798277389_tcehy",
         "x_2123422889621979607_tcehy",
         "x_2124876686781280715_tcehy"
       ],
-      "generated_at": "2026-12-10T23:53:20.270549+00:00"
+      "generated_at": "2026-12-11T14:11:01.917411+00:00"
     },
     "TEAM": {
       "asset_code": "TEAM",
@@ -6647,7 +6470,7 @@
       "evidence_ids": [
         "x_2100866191891783967_team"
       ],
-      "generated_at": "2026-12-10T23:53:20.270611+00:00"
+      "generated_at": "2026-12-11T14:11:01.917470+00:00"
     },
     "TLT": {
       "asset_code": "TLT",
@@ -6666,51 +6489,51 @@
       "evidence_ids": [
         "x_2098120943273119801_tlt"
       ],
-      "generated_at": "2026-12-10T23:53:20.270675+00:00"
+      "generated_at": "2026-12-11T14:11:01.917533+00:00"
     },
     "TP1 INDEX": {
       "asset_code": "TP1 INDEX",
       "state": "BEARISH",
       "score": -1.0,
-      "confidence": 70,
-      "uncertainty": 30,
+      "confidence": 65,
+      "uncertainty": 35,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5136,
+      "total_weight": 0.3114,
       "bull_weight": 0.0,
-      "bear_weight": 0.5136,
+      "bear_weight": 0.3114,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: -1.000",
         "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.514",
-        "Toplam ağırlık: 0.514"
+        "Aşağı ağırlık: 0.311",
+        "Toplam ağırlık: 0.311"
       ],
       "evidence_ids": [
         "x_2122696329784914104_tp1 index",
         "x_2125621763581374522_tp1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.270739+00:00"
+      "generated_at": "2026-12-11T14:11:01.917596+00:00"
     },
     "TSLA": {
       "asset_code": "TSLA",
       "state": "BEARISH",
-      "score": -0.4818,
+      "score": -0.49,
       "confidence": 65,
       "uncertainty": 35,
       "evidence_count": 13,
       "source_type_count": 2,
-      "total_weight": 1.2516,
+      "total_weight": 1.0015,
       "bull_weight": 0.07,
-      "bear_weight": 0.6731,
+      "bear_weight": 0.5607,
       "reasons": [
         "Kanıt sayısı: 13",
         "Kaynak türü: RSS, X",
-        "Yön skoru: -0.482",
+        "Yön skoru: -0.490",
         "Yukarı ağırlık: 0.070",
-        "Aşağı ağırlık: 0.673",
-        "Toplam ağırlık: 1.252"
+        "Aşağı ağırlık: 0.561",
+        "Toplam ağırlık: 1.002"
       ],
       "evidence_ids": [
         "rss_nasdaq-on-the-brink-ahead-of-major-tech-earnings-today_1_tsla",
@@ -6727,32 +6550,32 @@
         "x_2099601023924875583_tsla",
         "x_2099606357783515395_tsla"
       ],
-      "generated_at": "2026-12-10T23:53:20.270847+00:00"
+      "generated_at": "2026-12-11T14:11:01.917700+00:00"
     },
     "TSM": {
       "asset_code": "TSM",
       "state": "NEUTRAL",
       "score": 0.1732,
-      "confidence": 34,
-      "uncertainty": 66,
+      "confidence": 28,
+      "uncertainty": 72,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.5588,
-      "bull_weight": 0.3278,
-      "bear_weight": 0.231,
+      "total_weight": 0.3388,
+      "bull_weight": 0.1988,
+      "bear_weight": 0.1401,
       "reasons": [
         "Kanıt sayısı: 2",
         "Kaynak türü: X",
         "Yön skoru: +0.173",
-        "Yukarı ağırlık: 0.328",
-        "Aşağı ağırlık: 0.231",
-        "Toplam ağırlık: 0.559"
+        "Yukarı ağırlık: 0.199",
+        "Aşağı ağırlık: 0.140",
+        "Toplam ağırlık: 0.339"
       ],
       "evidence_ids": [
         "x_2121299405798277389_tsm",
         "x_2124876686781280715_tsm"
       ],
-      "generated_at": "2026-12-10T23:53:20.270919+00:00"
+      "generated_at": "2026-12-11T14:11:01.917771+00:00"
     },
     "TSMC": {
       "asset_code": "TSMC",
@@ -6762,89 +6585,79 @@
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.1428,
-      "bull_weight": 0.1428,
+      "total_weight": 0.0866,
+      "bull_weight": 0.0866,
       "bear_weight": 0.0,
       "reasons": [
-        "Yetersiz toplam ağırlık: 0.143"
+        "Yetersiz toplam ağırlık: 0.087"
       ],
       "evidence_ids": [
         "x_2128756517243384229_tsmc"
       ],
-      "generated_at": "2026-12-10T23:53:20.270979+00:00"
+      "generated_at": "2026-12-11T14:11:01.917859+00:00"
     },
     "TTF": {
       "asset_code": "TTF",
       "state": "BULLISH",
       "score": 1.0,
-      "confidence": 66,
-      "uncertainty": 34,
+      "confidence": 62,
+      "uncertainty": 38,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3498,
-      "bull_weight": 0.3498,
+      "total_weight": 0.2121,
+      "bull_weight": 0.2121,
       "bear_weight": 0.0,
       "reasons": [
         "Kanıt sayısı: 1",
         "Kaynak türü: X",
         "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.350",
+        "Yukarı ağırlık: 0.212",
         "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.350"
+        "Toplam ağırlık: 0.212"
       ],
       "evidence_ids": [
         "x_2120899705253011459_ttf"
       ],
-      "generated_at": "2026-12-10T23:53:20.271050+00:00"
+      "generated_at": "2026-12-11T14:11:01.917928+00:00"
     },
     "TWT1 INDEX": {
       "asset_code": "TWT1 INDEX",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 65,
-      "uncertainty": 35,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.3057,
+      "total_weight": 0.1854,
+      "bull_weight": 0.1854,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.306",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_twt1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.271112+00:00"
+      "generated_at": "2026-12-11T14:11:01.917984+00:00"
     },
     "TZT1": {
       "asset_code": "TZT1",
-      "state": "BEARISH",
-      "score": -0.7118,
-      "confidence": 50,
-      "uncertainty": 50,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2429,
+      "total_weight": 0.161,
       "bull_weight": 0.035,
-      "bear_weight": 0.2079,
+      "bear_weight": 0.126,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: -0.712",
-        "Yukarı ağırlık: 0.035",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.243"
+        "Yetersiz toplam ağırlık: 0.161"
       ],
       "evidence_ids": [
         "x_2125621990430245267_tzt1",
         "x_2097680790025093570_tzt1"
       ],
-      "generated_at": "2026-12-10T23:53:20.271178+00:00"
+      "generated_at": "2026-12-11T14:11:01.918046+00:00"
     },
     "UK100": {
       "asset_code": "UK100",
@@ -6905,7 +6718,7 @@
         "rss_daily-market-outlook-november-6-2026_22_uk100",
         "rss_ftse-breaches-historic-11000-milestone-on-global-anti-tech-rotation_0_uk100"
       ],
-      "generated_at": "2026-12-10T23:53:20.271325+00:00"
+      "generated_at": "2026-12-11T14:11:01.918192+00:00"
     },
     "UKOIL": {
       "asset_code": "UKOIL",
@@ -6940,50 +6753,45 @@
         "x_2097680790025093570_ukoil",
         "x_2099850071575765447_ukoil"
       ],
-      "generated_at": "2026-12-10T23:53:20.271416+00:00"
+      "generated_at": "2026-12-11T14:11:01.918282+00:00"
     },
     "UNH": {
       "asset_code": "UNH",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 64,
-      "uncertainty": 36,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.285,
+      "total_weight": 0.1728,
       "bull_weight": 0.0,
-      "bear_weight": 0.285,
+      "bear_weight": 0.1728,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.285",
-        "Toplam ağırlık: 0.285"
+        "Yetersiz toplam ağırlık: 0.173"
       ],
       "evidence_ids": [
         "x_2123188301842542624_unh"
       ],
-      "generated_at": "2026-12-10T23:53:20.271484+00:00"
+      "generated_at": "2026-12-11T14:11:01.918346+00:00"
     },
     "US10Y": {
       "asset_code": "US10Y",
       "state": "BULLISH",
-      "score": 0.4093,
-      "confidence": 62,
-      "uncertainty": 38,
+      "score": 0.4282,
+      "confidence": 63,
+      "uncertainty": 37,
       "evidence_count": 69,
       "source_type_count": 2,
-      "total_weight": 4.8594,
-      "bull_weight": 3.2103,
-      "bear_weight": 1.2211,
+      "total_weight": 4.2548,
+      "bull_weight": 2.8534,
+      "bear_weight": 1.0317,
       "reasons": [
         "Kanıt sayısı: 69",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.409",
-        "Yukarı ağırlık: 3.210",
-        "Aşağı ağırlık: 1.221",
-        "Toplam ağırlık: 4.859"
+        "Yön skoru: +0.428",
+        "Yukarı ağırlık: 2.853",
+        "Aşağı ağırlık: 1.032",
+        "Toplam ağırlık: 4.255"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-23-2026_3_us10y",
@@ -7056,7 +6864,7 @@
         "x_2099894826732839274_us10y",
         "x_2101262710268657843_us10y"
       ],
-      "generated_at": "2026-12-10T23:53:20.271718+00:00"
+      "generated_at": "2026-12-11T14:11:01.918577+00:00"
     },
     "US500": {
       "asset_code": "US500",
@@ -7081,7 +6889,7 @@
         "rss_sp500-daily-action-areas-price-targets-261126_1_us500",
         "rss_sp500-daily-action-areas-price-targets-21126_1_us500"
       ],
-      "generated_at": "2026-12-10T23:53:20.271801+00:00"
+      "generated_at": "2026-12-11T14:11:01.918642+00:00"
     },
     "USDCAD": {
       "asset_code": "USDCAD",
@@ -7119,27 +6927,27 @@
         "rss_usdcad-h4-possible-move-higher-23rd-october-2026_0_usdcad",
         "rss_usdcad-h4-bullish-momentum-to-continue-13th-november-2026_0_usdcad"
       ],
-      "generated_at": "2026-12-10T23:53:20.271906+00:00"
+      "generated_at": "2026-12-11T14:11:01.918747+00:00"
     },
     "USDCHF": {
       "asset_code": "USDCHF",
       "state": "CONFLICT",
-      "score": 0.0417,
-      "confidence": 34,
-      "uncertainty": 66,
-      "evidence_count": 24,
+      "score": 0.08,
+      "confidence": 35,
+      "uncertainty": 65,
+      "evidence_count": 25,
       "source_type_count": 1,
-      "total_weight": 2.9702,
-      "bull_weight": 1.4851,
+      "total_weight": 3.094,
+      "bull_weight": 1.6089,
       "bear_weight": 1.3614,
       "reasons": [
-        "Kanıt sayısı: 24",
+        "Kanıt sayısı: 25",
         "Kaynak türü: RSS",
-        "Yön skoru: +0.042",
-        "Yukarı ağırlık: 1.485",
+        "Yön skoru: +0.080",
+        "Yukarı ağırlık: 1.609",
         "Aşağı ağırlık: 1.361",
-        "Toplam ağırlık: 2.970",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.92)"
+        "Toplam ağırlık: 3.094",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.85)"
       ],
       "evidence_ids": [
         "rss_usdchf-h4-pullback-resistance-ahead-28th-october-2026_0_usdchf",
@@ -7164,29 +6972,30 @@
         "rss_usdchf-h4-falling-toward-fib-confluence-30th-october-2026_0_usdchf",
         "rss_institutional-fx-insights-credit-agricole-fx-weekly-25926_12_usdchf",
         "rss_swissy-pushes-higher-following-snb-meeting_0_usdchf",
+        "rss_usdchf-h4-bullish-continuation-setup-11th-december-2026_0_usdchf",
         "rss_usdchf-h4-strong-resistance-ahead-6th-november-2026_0_usdchf",
         "rss_usdchf-h4-bullish-momentum-to-extend-4th-december-2026_0_usdchf"
       ],
-      "generated_at": "2026-12-10T23:53:20.272027+00:00"
+      "generated_at": "2026-12-11T14:11:01.918886+00:00"
     },
     "USDJPY": {
       "asset_code": "USDJPY",
       "state": "BULLISH",
-      "score": 0.3668,
-      "confidence": 60,
-      "uncertainty": 40,
-      "evidence_count": 36,
+      "score": 0.3853,
+      "confidence": 61,
+      "uncertainty": 39,
+      "evidence_count": 37,
       "source_type_count": 2,
-      "total_weight": 4.1003,
-      "bull_weight": 2.599,
+      "total_weight": 4.2241,
+      "bull_weight": 2.7227,
       "bear_weight": 1.0951,
       "reasons": [
-        "Kanıt sayısı: 36",
+        "Kanıt sayısı: 37",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.367",
-        "Yukarı ağırlık: 2.599",
+        "Yön skoru: +0.385",
+        "Yukarı ağırlık: 2.723",
         "Aşağı ağırlık: 1.095",
-        "Toplam ağırlık: 4.100"
+        "Toplam ağırlık: 4.224"
       ],
       "evidence_ids": [
         "rss_usdjpy-h4-falling-towards-key-support-23rd-september-2026_0_usdjpy",
@@ -7219,6 +7028,7 @@
         "rss_usdjpy-soaring-on-dovish-boj-hike_0_usdjpy",
         "rss_usdjpy-h1-bearish-reversal-at-pullback-resistance-16th-october-2026_0_usdjpy",
         "rss_dollar-rally-outshines-hawkish-boe-comments_3_usdjpy",
+        "rss_usdjpy-h4-falling-toward-fib-support-11th-december-2026_0_usdjpy",
         "rss_usdjpy-h4-falling-toward-key-support-6th-november-2026_0_usdjpy",
         "rss_daily-market-outlook-november-6-2026_16_usdjpy",
         "x_2101057522383896857_usdjpy",
@@ -7226,7 +7036,7 @@
         "x_2100211641115697543_usdjpy",
         "x_2099969862466469958_usdjpy"
       ],
-      "generated_at": "2026-12-10T23:53:20.272178+00:00"
+      "generated_at": "2026-12-11T14:11:01.919038+00:00"
     },
     "USOUSD": {
       "asset_code": "USOUSD",
@@ -7284,26 +7094,26 @@
         "x_2098120943273119801_usousd",
         "x_2099894826732839274_usousd"
       ],
-      "generated_at": "2026-12-10T23:53:20.272326+00:00"
+      "generated_at": "2026-12-11T14:11:01.919183+00:00"
     },
     "VIX": {
       "asset_code": "VIX",
       "state": "NEUTRAL",
-      "score": 0.2893,
-      "confidence": 56,
-      "uncertainty": 44,
+      "score": 0.2997,
+      "confidence": 57,
+      "uncertainty": 43,
       "evidence_count": 51,
       "source_type_count": 2,
-      "total_weight": 7.5091,
-      "bull_weight": 4.6027,
-      "bear_weight": 2.4303,
+      "total_weight": 5.2744,
+      "bull_weight": 3.2208,
+      "bear_weight": 1.6399,
       "reasons": [
         "Kanıt sayısı: 51",
         "Kaynak türü: RSS, X",
-        "Yön skoru: +0.289",
-        "Yukarı ağırlık: 4.603",
-        "Aşağı ağırlık: 2.430",
-        "Toplam ağırlık: 7.509"
+        "Yön skoru: +0.300",
+        "Yukarı ağırlık: 3.221",
+        "Aşağı ağırlık: 1.640",
+        "Toplam ağırlık: 5.274"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-november-25-2026_3_vix",
@@ -7358,56 +7168,46 @@
         "x_2099815020443943051_vix",
         "x_2099880715236135080_vix"
       ],
-      "generated_at": "2026-12-10T23:53:20.272518+00:00"
+      "generated_at": "2026-12-11T14:11:01.919374+00:00"
     },
     "VVIX": {
       "asset_code": "VVIX",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 63,
-      "uncertainty": 37,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2265,
+      "total_weight": 0.1511,
       "bull_weight": 0.0,
-      "bear_weight": 0.2265,
+      "bear_weight": 0.1511,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.226",
-        "Toplam ağırlık: 0.226"
+        "Yetersiz toplam ağırlık: 0.151"
       ],
       "evidence_ids": [
         "x_2127117347760615589_vvix",
         "x_2098844844298993784_vvix"
       ],
-      "generated_at": "2026-12-10T23:53:20.272589+00:00"
+      "generated_at": "2026-12-11T14:11:01.919438+00:00"
     },
     "W 1": {
       "asset_code": "W 1",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
-      "confidence": 17,
-      "uncertainty": 83,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2079,
+      "total_weight": 0.126,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.208"
+        "Yetersiz toplam ağırlık: 0.126"
       ],
       "evidence_ids": [
         "x_2125621990430245267_w 1"
       ],
-      "generated_at": "2026-12-10T23:53:20.272658+00:00"
+      "generated_at": "2026-12-11T14:11:01.919501+00:00"
     },
     "WDAY": {
       "asset_code": "WDAY",
@@ -7426,7 +7226,7 @@
       "evidence_ids": [
         "x_2100866191891783967_wday"
       ],
-      "generated_at": "2026-12-10T23:53:20.272718+00:00"
+      "generated_at": "2026-12-11T14:11:01.919560+00:00"
     },
     "XAGUSD": {
       "asset_code": "XAGUSD",
@@ -7459,7 +7259,7 @@
         "rss_daily-market-outlook-november-6-2026_13_xagusd",
         "x_2099850071575765447_xagusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.272824+00:00"
+      "generated_at": "2026-12-11T14:11:01.919648+00:00"
     },
     "XAUUSD": {
       "asset_code": "XAUUSD",
@@ -7541,32 +7341,27 @@
         "x_2100208410771747060_xauusd",
         "x_2099894826732839274_xauusd"
       ],
-      "generated_at": "2026-12-10T23:53:20.273033+00:00"
+      "generated_at": "2026-12-11T14:11:01.919898+00:00"
     },
     "XB1": {
       "asset_code": "XB1",
-      "state": "BEARISH",
-      "score": -0.7118,
-      "confidence": 50,
-      "uncertainty": 50,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 2,
       "source_type_count": 1,
-      "total_weight": 0.2429,
+      "total_weight": 0.161,
       "bull_weight": 0.035,
-      "bear_weight": 0.2079,
+      "bear_weight": 0.126,
       "reasons": [
-        "Kanıt sayısı: 2",
-        "Kaynak türü: X",
-        "Yön skoru: -0.712",
-        "Yukarı ağırlık: 0.035",
-        "Aşağı ağırlık: 0.208",
-        "Toplam ağırlık: 0.243"
+        "Yetersiz toplam ağırlık: 0.161"
       ],
       "evidence_ids": [
         "x_2125621990430245267_xb1",
         "x_2097680790025093570_xb1"
       ],
-      "generated_at": "2026-12-10T23:53:20.273106+00:00"
+      "generated_at": "2026-12-11T14:11:01.919970+00:00"
     },
     "XIN9I": {
       "asset_code": "XIN9I",
@@ -7585,123 +7380,103 @@
       "evidence_ids": [
         "x_2099924455904718965_xin9i"
       ],
-      "generated_at": "2026-12-10T23:53:20.273179+00:00"
+      "generated_at": "2026-12-11T14:11:01.920028+00:00"
     },
     "XLK": {
       "asset_code": "XLK",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 64,
-      "uncertainty": 36,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.2657,
-      "bull_weight": 0.2657,
-      "bear_weight": 0.0,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.266",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.266"
-      ],
-      "evidence_ids": [
-        "x_2123711728970080531_xlk"
-      ],
-      "generated_at": "2026-12-10T23:53:20.273255+00:00"
-    },
-    "XLV": {
-      "asset_code": "XLV",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 64,
-      "uncertainty": 36,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.2657,
-      "bull_weight": 0.0,
-      "bear_weight": 0.2657,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.266",
-        "Toplam ağırlık: 0.266"
-      ],
-      "evidence_ids": [
-        "x_2123711728970080531_xlv"
-      ],
-      "generated_at": "2026-12-10T23:53:20.273335+00:00"
-    },
-    "XP1 INDEX": {
-      "asset_code": "XP1 INDEX",
-      "state": "BEARISH",
-      "score": -1.0,
-      "confidence": 65,
-      "uncertainty": 35,
-      "evidence_count": 1,
-      "source_type_count": 1,
-      "total_weight": 0.3057,
-      "bull_weight": 0.0,
-      "bear_weight": 0.3057,
-      "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: -1.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.306",
-        "Toplam ağırlık: 0.306"
-      ],
-      "evidence_ids": [
-        "x_2122696329784914104_xp1 index"
-      ],
-      "generated_at": "2026-12-10T23:53:20.273419+00:00"
-    },
-    "XU1 INDEX": {
-      "asset_code": "XU1 INDEX",
-      "state": "NEUTRAL",
+      "state": "INSUFFICIENT",
       "score": 0.0,
       "confidence": 20,
       "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.3057,
+      "total_weight": 0.1611,
+      "bull_weight": 0.1611,
+      "bear_weight": 0.0,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.161"
+      ],
+      "evidence_ids": [
+        "x_2123711728970080531_xlk"
+      ],
+      "generated_at": "2026-12-11T14:11:01.920091+00:00"
+    },
+    "XLV": {
+      "asset_code": "XLV",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1611,
+      "bull_weight": 0.0,
+      "bear_weight": 0.1611,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.161"
+      ],
+      "evidence_ids": [
+        "x_2123711728970080531_xlv"
+      ],
+      "generated_at": "2026-12-11T14:11:01.920154+00:00"
+    },
+    "XP1 INDEX": {
+      "asset_code": "XP1 INDEX",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1854,
+      "bull_weight": 0.0,
+      "bear_weight": 0.1854,
+      "reasons": [
+        "Yetersiz toplam ağırlık: 0.185"
+      ],
+      "evidence_ids": [
+        "x_2122696329784914104_xp1 index"
+      ],
+      "generated_at": "2026-12-11T14:11:01.920212+00:00"
+    },
+    "XU1 INDEX": {
+      "asset_code": "XU1 INDEX",
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
+      "evidence_count": 1,
+      "source_type_count": 1,
+      "total_weight": 0.1854,
       "bull_weight": 0.0,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +0.000",
-        "Yukarı ağırlık: 0.000",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.306"
+        "Yetersiz toplam ağırlık: 0.185"
       ],
       "evidence_ids": [
         "x_2122696329784914104_xu1 index"
       ],
-      "generated_at": "2026-12-10T23:53:20.273485+00:00"
+      "generated_at": "2026-12-11T14:11:01.920267+00:00"
     },
     "YM": {
       "asset_code": "YM",
       "state": "CONFLICT",
-      "score": -0.1562,
+      "score": -0.1084,
       "confidence": 45,
       "uncertainty": 55,
-      "evidence_count": 71,
+      "evidence_count": 72,
       "source_type_count": 3,
-      "total_weight": 8.4232,
-      "bull_weight": 3.4125,
-      "bear_weight": 4.7281,
+      "total_weight": 8.6042,
+      "bull_weight": 3.6945,
+      "bear_weight": 4.6271,
       "reasons": [
-        "Kanıt sayısı: 71",
+        "Kanıt sayısı: 72",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.156",
-        "Yukarı ağırlık: 3.413",
-        "Aşağı ağırlık: 4.728",
-        "Toplam ağırlık: 8.423",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.72)"
+        "Yön skoru: -0.108",
+        "Yukarı ağırlık: 3.695",
+        "Aşağı ağırlık: 4.627",
+        "Toplam ağırlık: 8.604",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.80)"
       ],
       "evidence_ids": [
         "rss_daily-market-outlook-september-30-2026_3_ym",
@@ -7766,6 +7541,7 @@
         "rss_copper-hit-hard-by-dollar-rally_12_ym",
         "rss_institutional-insights-goldman-sachs-regime-shock-factor-drawdown-systematic-de-leveraging_2_ym",
         "rss_daily-market-outlook-november-6-2026_2_ym",
+        "x_2120642306336252179_ym",
         "x_2123771178728722900_ym",
         "x_2127894010899447864_ym",
         "cot_EV_COT_fd4968d47f1aec95f4615279_ym",
@@ -7776,26 +7552,26 @@
         "x_2099969862466469958_ym",
         "x_2099601023924875583_ym"
       ],
-      "generated_at": "2026-12-10T23:53:20.273727+00:00"
+      "generated_at": "2026-12-11T14:11:01.920505+00:00"
     },
     "ZC": {
       "asset_code": "ZC",
       "state": "NEUTRAL",
-      "score": -0.1356,
+      "score": -0.1321,
       "confidence": 61,
       "uncertainty": 39,
       "evidence_count": 20,
       "source_type_count": 3,
-      "total_weight": 2.3096,
+      "total_weight": 2.3002,
       "bull_weight": 0.565,
-      "bear_weight": 0.8782,
+      "bear_weight": 0.8688,
       "reasons": [
         "Kanıt sayısı: 20",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: -0.136",
+        "Yön skoru: -0.132",
         "Yukarı ağırlık: 0.565",
-        "Aşağı ağırlık: 0.878",
-        "Toplam ağırlık: 2.310"
+        "Aşağı ağırlık: 0.869",
+        "Toplam ağırlık: 2.300"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_21_zc",
@@ -7819,26 +7595,26 @@
         "x_2097680790025093570_zc",
         "x_2099850071575765447_zc"
       ],
-      "generated_at": "2026-12-10T23:53:20.273865+00:00"
+      "generated_at": "2026-12-11T14:11:01.920625+00:00"
     },
     "ZL": {
       "asset_code": "ZL",
       "state": "NEUTRAL",
-      "score": -0.1733,
+      "score": -0.1681,
       "confidence": 51,
       "uncertainty": 49,
       "evidence_count": 12,
       "source_type_count": 2,
-      "total_weight": 1.497,
+      "total_weight": 1.4876,
       "bull_weight": 0.2475,
-      "bear_weight": 0.5069,
+      "bear_weight": 0.4976,
       "reasons": [
         "Kanıt sayısı: 12",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: -0.173",
+        "Yön skoru: -0.168",
         "Yukarı ağırlık: 0.248",
-        "Aşağı ağırlık: 0.507",
-        "Toplam ağırlık: 1.497"
+        "Aşağı ağırlık: 0.498",
+        "Toplam ağırlık: 1.488"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_24_zl",
@@ -7854,27 +7630,27 @@
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_17_zl",
         "cot_EV_COT_0cc77c336e14d845ab70538e_zl"
       ],
-      "generated_at": "2026-12-10T23:53:20.273967+00:00"
+      "generated_at": "2026-12-11T14:11:01.920725+00:00"
     },
     "ZM": {
       "asset_code": "ZM",
       "state": "CONFLICT",
-      "score": 0.0079,
-      "confidence": 44,
-      "uncertainty": 56,
+      "score": 0.0017,
+      "confidence": 43,
+      "uncertainty": 57,
       "evidence_count": 12,
       "source_type_count": 2,
-      "total_weight": 1.497,
-      "bull_weight": 0.3831,
+      "total_weight": 1.4876,
+      "bull_weight": 0.3738,
       "bear_weight": 0.3713,
       "reasons": [
         "Kanıt sayısı: 12",
         "Kaynak türü: COT, RSS",
-        "Yön skoru: +0.008",
-        "Yukarı ağırlık: 0.383",
+        "Yön skoru: +0.002",
+        "Yukarı ağırlık: 0.374",
         "Aşağı ağırlık: 0.371",
-        "Toplam ağırlık: 1.497",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.97)"
+        "Toplam ağırlık: 1.488",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.99)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_25_zm",
@@ -7890,51 +7666,46 @@
         "rss_institutional-insights-goldman-sachs-risk-appetite-positioning-asymmetry-ai-financing-reality_18_zm",
         "cot_EV_COT_f91ba83761332b27406e33e3_zm"
       ],
-      "generated_at": "2026-12-10T23:53:20.274069+00:00"
+      "generated_at": "2026-12-11T14:11:01.920843+00:00"
     },
     "ZN": {
       "asset_code": "ZN",
-      "state": "BULLISH",
-      "score": 1.0,
-      "confidence": 62,
-      "uncertainty": 38,
+      "state": "INSUFFICIENT",
+      "score": 0.0,
+      "confidence": 20,
+      "uncertainty": 80,
       "evidence_count": 1,
       "source_type_count": 1,
-      "total_weight": 0.2154,
-      "bull_weight": 0.2154,
+      "total_weight": 0.1306,
+      "bull_weight": 0.1306,
       "bear_weight": 0.0,
       "reasons": [
-        "Kanıt sayısı: 1",
-        "Kaynak türü: X",
-        "Yön skoru: +1.000",
-        "Yukarı ağırlık: 0.215",
-        "Aşağı ağırlık: 0.000",
-        "Toplam ağırlık: 0.215"
+        "Yetersiz toplam ağırlık: 0.131"
       ],
       "evidence_ids": [
         "x_2125585121201811926_zn"
       ],
-      "generated_at": "2026-12-10T23:53:20.274143+00:00"
+      "generated_at": "2026-12-11T14:11:01.920911+00:00"
     },
     "ZS": {
       "asset_code": "ZS",
       "state": "CONFLICT",
-      "score": 0.0997,
+      "score": 0.0956,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 18,
       "source_type_count": 3,
-      "total_weight": 2.062,
-      "bull_weight": 0.7007,
+      "total_weight": 2.0527,
+      "bull_weight": 0.6913,
       "bear_weight": 0.495,
       "reasons": [
         "Kanıt sayısı: 18",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.100",
-        "Yukarı ağırlık: 0.701",
+        "Yön skoru: +0.096",
+        "Yukarı ağırlık: 0.691",
         "Aşağı ağırlık: 0.495",
-        "Toplam ağırlık: 2.062",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.71)"
+        "Toplam ağırlık: 2.053",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.72)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_22_zs",
@@ -7956,27 +7727,27 @@
         "x_2097680790025093570_zs",
         "x_2099850071575765447_zs"
       ],
-      "generated_at": "2026-12-10T23:53:20.274264+00:00"
+      "generated_at": "2026-12-11T14:11:01.921025+00:00"
     },
     "ZW": {
       "asset_code": "ZW",
       "state": "CONFLICT",
-      "score": 0.032,
+      "score": 0.0374,
       "confidence": 45,
       "uncertainty": 55,
       "evidence_count": 16,
       "source_type_count": 3,
-      "total_weight": 1.8145,
+      "total_weight": 1.8052,
       "bull_weight": 0.565,
-      "bear_weight": 0.5069,
+      "bear_weight": 0.4976,
       "reasons": [
         "Kanıt sayısı: 16",
         "Kaynak türü: COT, RSS, X",
-        "Yön skoru: +0.032",
+        "Yön skoru: +0.037",
         "Yukarı ağırlık: 0.565",
-        "Aşağı ağırlık: 0.507",
-        "Toplam ağırlık: 1.815",
-        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.90)"
+        "Aşağı ağırlık: 0.498",
+        "Toplam ağırlık: 1.805",
+        "ÇELİŞKİ: her iki taraf da anlamlı güçte (oran: 0.88)"
       ],
       "evidence_ids": [
         "rss_dollar-pushing-higher-on-hawkish-fed-speak_23_zw",
@@ -7996,7 +7767,7 @@
         "x_2097680790025093570_zw",
         "x_2099850071575765447_zw"
       ],
-      "generated_at": "2026-12-10T23:53:20.274377+00:00"
+      "generated_at": "2026-12-11T14:11:01.921139+00:00"
     }
   },
   "protocol_rules": {
