@@ -1,0 +1,262 @@
+[
+  {
+    "tweet_id": "2117648082502611303",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Commodities",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWNlp76boAA6ZQs.jpg",
+      "http://nitter.meowing.monster/pic/media%2FHVpngbabkAUQdhN.jpg"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990223+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir emtia veya finansal varlık ismi geçmemektedir; genel emtia piyasası için net bir akış verisi sunulmamıştır.",
+    "confidence": 0.2
+  },
+  {
+    "tweet_id": "2117647922573820113",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Asia CTAs Short/Neutral the entire region",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWNlhS0bkAA7wYH.jpg",
+      "http://nitter.meowing.monster/pic/media%2FHVpnXbwbkAIVSIj.jpg"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990268+00:00",
+    "varliklar": [],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Asya bölgesindeki CTA'ların genel olarak short/neutral pozisyonda olduğu belirtilmektedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2117646414532821221",
+    "username": "wayneterprises",
+    "text": "November during US midterm election years strongest for China and Asia stocks on average Buy the dip? $FXI $KWEB $CNXT $KSTR $BABA",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHRDhLdQbUAIXPu-.png"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990320+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "YUKARI",
+        "gerekce": "ABD ara seçim yılları kasım döngüsü ve dip alım fırsatı beklentisiyle kurumsal akış yönü yukarı.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "YUKARI",
+        "gerekce": "Asya ve Çin hisselerindeki mevsimsel güç ile dip toplama stratejisi destekleniyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "CNXT",
+        "isim": "VanEck ChiNext ETF",
+        "yon": "YUKARI",
+        "gerekce": "Çin piyasalarındaki döngüsel güç nedeniyle long yönlü değerlendiriliyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "KSTR",
+        "isim": "KraneShares S&P China 500 Index ETF",
+        "yon": "YUKARI",
+        "gerekce": "Kasım ayı Çin hisseleri sezon etkisine bağlı olarak dip fırsatı sunuyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "YUKARI",
+        "gerekce": "Çin sepetindeki güçlü korelasyon ve mevsimsel dip alım potansiyeli taşıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wayne Enterprise kurallarına göre, Kasım ayının Çin ve Asya hisseleri için tarihi güçlü sezonselliği, kurumsal dip toplama stratejisini desteklemektedir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2117645968346841438",
+    "username": "wayneterprises",
+    "text": "JPM grid on market outcomes of midterm elections Since 1970, $SPX averaged +0.4% day after midterms (up 10/14 times). 1-year later, $SPX / $SPY is up every single time (since 1950) at an average return of +15%",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWNi8PQbkAAcc0L.png"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990354+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Ara seçimler sonrası tarihsel ortalama %15 getiri ve %100 pozitif olasılık.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "YUKARI",
+        "gerekce": "Ara seçim döngüleri ve tarihsel veriler doğrultusunda güçlü kurumsal yukarı yönlü akış.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "JPMorgan ara seçim verilerine göre S&P 500 (SPX/SPY) 1 yıllık vadede tarihi olarak her zaman yükselmiş olup, kurumsal para akışı yukarı yönlüdür.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2117660186295107891",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Cierre en video Texas es el estado clave para los temores de que los demócratas pongan trabas a los centros de datos y esto o…",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2117652304153161728%2FX8ZA-Iva%3Fformat%3Djpg%26name%3D800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990378+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni veri merkezleri ve politik regülasyonlar üzerine genel bir yorum içermekte olup, doğrudan finansal varlık veya CTA akış verisi barındırmamaktadır.",
+    "confidence": 0.2
+  },
+  {
+    "tweet_id": "2117564289460441170",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE – SPX: aumenta la incertidumbre y los 7.500 puntos se convierten en la gran referencia. https://jjmontoya.substack.com/p/morning-note-3-de-noviembre-spx-aumenta?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.541 puntos (−0,5%), después de retroceder un 1,61% desde su máximo intradía. La presión vendedora volvió a estar acompañada de un importante repunte de la volatilidad: el VIX subió un 8,9%, hasta 21,14, mientras que el VVIX avanzó un 3,8%, hasta 110,47. Sin embargo, la señal más relevante llegó desde el mercado de opciones: las volatilidades implícitas del SPX a strikes fijos aumentaron en toda la curva de vencimientos. Al mediodía, el encarecimiento se concentraba principalmente en las opciones que vencen esta semana. Posteriormente, la subida se extendió también a los plazos más largos. Esto es importante porque refleja que el mercado está incorporando una prima de riesgo más amplia y no únicamente asociada a los acontecimientos inmediatos. Hoy tenemos las elecciones de mitad de mandato en Estados Unidos, otro catalizador que podría provocar movimientos importantes. En el mapa de gamma, el SPX continúa en un entorno de gamma negativa por debajo de 7.700, con importantes posiciones cortas de puts de los dealers en los strikes 7.600, 7.550 y 7.500. Las opciones descuentan un movimiento implícito de ±0,66% (±50 puntos) para hoy y de ±1,22% (±92 puntos) hasta el cierre de mañana, desde la referencia actual de 7.540 puntos. 👉 Mi principal preocupación sigue siendo una ruptura contundente de los 7.500 puntos. Si ocurre mientras la volatilidad continúa subiendo, las coberturas de los dealers podrían intensificar las ventas y acelerar las caídas.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWMZOFTXsAA2gwA.png"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990408+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "-0.5% kapanış, VIX %8.9 artışla 21.14 ve negatif gamma bölgesi (7.700 altı) baskıyı artırıyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %8.9 ve VVIX %3.8 yükselerek piyasada artan risk primini ve volatiliteyi teyit ediyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "SPX 7.541 seviyesinden gerilerken VIX ve opsiyon volatilitelerindeki sert artış, piyasanın geniş bir risk primi fiyatladığını gösteriyor.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2117538720777666942",
+    "username": "JuanJesusMontoy",
+    "text": "JPMorgan Trading Desk: cómo reaccionarían los mercados según el resultado de las elecciones en EE. UU. Según la mesa de negociación de JPMorgan, estos son los cuatro escenarios electorales y sus posibles efectos sobre el S&P 500: - 🔵 Ola azul (victoria demócrata en ambas cámaras): probabilidad del 66%. El SPX podría moverse entre una caída del 0,25% y una subida del 0,50%. - 🔵🔴 Congreso dividido (Cámara de Representantes demócrata y Senado republicano): probabilidad del 26%. El SPX podría subir entre un 0,5% y un 1%. - 🔴 Ola roja (victoria republicana en ambas cámaras): probabilidad del 7%. El SPX podría subir entre un 1% y un 1,25%. - 🔴🔵 Congreso dividido (Cámara de Representantes republicana y Senado demócrata): probabilidad del 1%. El SPX podría avanzar entre un 0,25% y un 0,75%. Conclusión: Según estas estimaciones de JPMorgan, el mercado podría reaccionar positivamente en tres de los cuatro escenarios. La victoria demócrata en ambas cámaras sería el único escenario que contempla también una ligera caída del S&P 500.",
+    "images": [],
+    "analyzed_at": "2026-12-11T21:19:58.990434+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "JPMorgan senaryolarına göre 4 olası seçim sonucunun 3'ünde yükseliş bekleniyor; piyasa genel olarak pozitif eğilimli.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "JPMorgan işlem masası verilerine göre ABD seçim senaryolarının çoğunluğu S&P 500 için yukarı yönlü fiyatlama potansiyeli barındırıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2117545751219748895",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: 🗳️ EE. UU. vota hoy Desde 1950, el S&P 500 ha cerrado en verde los 12 meses posteriores a todas las elecciones de medio mandato. ¿Se repite la historia con la Fed, la IA y el petróleo apretando? @misterpuertas https://www.bisontrade.com/blog/elecciones-medio-mandato-wall-street/",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2117545702133788672%2FM9_k0FdO%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990466+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "1950'den beri ara seçimler sonrası 12 ay yeşil kapama tarihi verisi ve Fed/yapay zeka dinamikleri destekli.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD ara seçimleri ve makro dinamikler ışığında S&P 500 tarihi olarak yükseliş eğilimi gösteriyor. Kurumsal akışlar ve seans açılışları takip edilmelidir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2117533812305306046",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/0tv9o9u1acszbqJlXJRYMl?si=ZoZCXlAgTvi6Hi-AOLzQLw&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T21:19:58.990489+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca bir Podcast/Spotify bölümüne ait bağlantı içermekte olup, herhangi bir finansal varlık veya CTA veri panosu barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2117715949549687096",
+    "username": "JuanJesusMontoy",
+    "text": "🗳️ ¿Las elecciones de EE. UU. podrían impulsar al S&P 500? 📊 Goldman Sachs analiza 13 elecciones de mitad de mandato desde 1974: ▪️ De agosto a las elecciones: 0% de rentabilidad mediana. ▪️ En los 3 meses posteriores: +6%. 📈 Históricamente, despejar la incertidumbre electoral ha favorecido a la bolsa. ¿Se repetirá el patrón esta vez?",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWOjbk6XIAA2wkc.jpg"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990514+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Seçim belirsizliği kalkınca tarihi olarak 3 ayda %6 getiri potansiyeli var.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD ara seçimlerinin belirsizliği ortadan kaldırmasıyla S&P 500 borsasında tarihsel olarak pozitif bir momentum beklenmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2117703647052362164",
+    "username": "JuanJesusMontoy",
+    "text": "🗳️ Elecciones en EE. UU.: ¿rebote del SPX por compresión de volatilidad? Si el resultado electoral no sorprende al mercado, parte de la incertidumbre podría desaparecer y provocar una caída de la volatilidad implícita. 📉 Menor volatilidad → ajustes de cobertura de los dealers (vanna) → posibles compras de futuros → apoyo al SPX. ⚠️ No es automático: dependerá del posicionamiento de los dealers y de cómo reaccione el mercado. La clave no será solo que caiga la volatilidad, sino que mejore la estructura del mercado.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWOYPf0XsAAhRQu.jpg"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990538+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Seçim belirsizliğinin azalması ve volatilite düşüşü ile dealer hedge ayarları SPX vadeli alımlarını tetikleyebilir.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD seçimleri sonrası beklenen volatilite düşüşü ve dealer pozisyonlanması SPX için yukarı yönlü likidite fırsatı yaratabilir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2117659286016794638",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 🔴 \"¿Rebote fiable o trampa en Wall Street?\" @JuanJesusMontoy analiza en Pulso de Mercados el peligro del régimen de gamma negativa en el S&P 500: 📉 Los dealers amplifican las ventas por debajo de 7.700. ⚠️ Riesgo de órdenes automáticas de venta por CTAs si cae de 7.500. 🗳️ El factor elecciones en EEUU. 📺 Entrevista completa👇",
+    "images": [
+      "http://nitter.meowing.monster/pic/amplify_video_thumb%2F2117658891752296448%2Fimg%2FZ8M2UZmoWC5rKXIB.jpg"
+    ],
+    "analyzed_at": "2026-12-11T21:19:58.990562+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Negatif gamma rejimi, 7.700 altı dealer satışları ve 7.500 altında CTA otomatik satış riski baskısı.",
+        "skor": 0.2
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "S&P 500'de negatif gamma ve 7.500 altındaki olası CTA tetiklenmeleri aşağı yönlü riskleri artırmaktadır.",
+    "confidence": 0.85
+  }
+]
