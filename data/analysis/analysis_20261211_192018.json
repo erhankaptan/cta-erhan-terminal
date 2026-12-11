@@ -1,0 +1,307 @@
+[
+  {
+    "tweet_id": "2118256544211185736",
+    "username": "wayneterprises",
+    "text": "lol",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482267+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya veri bulunmamaktadır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118344065909395530",
+    "username": "JuanJesusMontoy",
+    "text": "💻 Semiconductores: ¿empiezan a resultar atractivos? Según Goldman Sachs, la valoración de los semiconductores se ha reducido más de un 40% en los últimos dos meses: han pasado de cotizar a 28 veces sus beneficios esperados a unas 16 veces. Además, el sector cotiza con uno de los mayores descuentos frente al S&P 500 de los últimos quince años. NVIDIA, según la nota, cotiza alrededor de 10 veces beneficios, una valoración que podría empezar a atraer compradores. Pero unas valoraciones más bajas no garantizan un rebote inmediato. Para que la recuperación tecnológica gane confianza, será importante que dejen de caer compañías como CoreWeave (CRWV) y otros proveedores de infraestructura en la nube para IA. Por ahora, seguimos pendientes de esas señales de estabilización.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXesxCXEAE1j2j.jpg"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482318+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Yarı iletken sektörü S&P 500'e kıyasla 15 yılın en büyük indiriminde, kurumsal net akış ve likidite onayı bekleniyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "NVIDIA",
+        "yon": "YUKARI",
+        "gerekce": "F/K oranı 10'a geriledi; değerleme cazip ancak Londra/NY seans açılışı ve silkeleme iğnesi beklenmeli.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "CRWV",
+        "isim": "CoreWeave",
+        "yon": "AŞAĞI",
+        "gerekce": "Altyapı şirketlerindeki düşüş durana kadar kurumsal akış zayıf, dip tuzağı için likidite temizliği şart.",
+        "skor": 0.3
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Yarı iletkenlerde değerlemeler %40 düşmesine rağmen, kurumsal akış ve altyapı hisselerindeki (CRWV) düşüş durana kadar temkinli duruş korunmalı; seans açılışı ve likidite temizliği bekleniyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2118294404809011209",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 5 DE NOVIEMBRE – SPX: se desploma la volatilidad tras las elecciones y los 7.700 vuelven a ser decisivos. https://jjmontoya.substack.com/p/morning-note-5-de-noviembre-spx-se?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.689 puntos (+1,6%), protagonizando una fuerte recuperación después de la victoria demócrata en la Cámara de Representantes y el Senado. El descenso del petróleo y de las rentabilidades de los bonos del Tesoro también contribuyó a mejorar el sentimiento del mercado. Sin embargo, lo más importante fue la reacción de la volatilidad: VIX: 16,60 (−20,2%). VVIX: 90,41 (−15,8%). Volatilidades implícitas a strikes fijos: fuerte descenso, especialmente en los vencimientos más cercanos. Esta combinación confirma que una parte importante de la prima de incertidumbre electoral ha desaparecido del mercado de opciones. Como veníamos comentando, si las elecciones terminaban resolviéndose sin una sorpresa que mantuviera elevada la incertidumbre, existía la posibilidad de una importante compresión de volatilidad capaz de proporcionar apoyo adicional a las acciones. Y eso es precisamente lo que estamos observando. Sin embargo, el SPX continúa encontrando dificultades para superar los 7.700 puntos, donde coinciden dos referencias importantes del mapa de gamma: el Gamma Flip y el Volatility Trigger. 👉 Mi lectura: la caída de la volatilidad es una señal muy favorable, pero recuperar y consolidarse por encima de 7.700 sería la confirmación que necesitamos para aumentar la confianza en la continuidad del rebote. Además, hay otra cuestión interesante: el call skew del SPX se sitúa en el percentil 70,80, mientras que el put skew está en el percentil 47,60. Y fuera del índice, una de las compañías que tengo especialmente en el radar es Alibaba (BABA), que comienza a mostrar un comportamiento alcista importante.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWWvTTYW4AAFSDU.jpg"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482341+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Seçim belirsizliğinin kalkmasıyla volatilitenin düşmesi ve %1.6'lık güçlü toparlanma pozitif akışı destekliyor.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Seçim belirsizliğinin azalması ve VIX'teki sert düşüş, SPX'te volatilite sıkışması yaratarak yukarı yönlü hareketi destekliyor.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118267638216347657",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/1JdlWxtyqW21EqwT9EitHV?si=R_HfEgvxQzyeDYHTS1_pbQ&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482357+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni sadece bir Spotify podcast bölümü bağlantısı içermektedir ve herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118264021656785326",
+    "username": "misterpuertas",
+    "text": "RT by @misterpuertas: Las bolsas celebran el resultado de las elecciones en EE. UU.: el Ibex 35 se apunta un 3% y lidera Europa, el Dow Jones sube un 3,03% y el petróleo se desploma. Pero ojo, bajo la superficie hay rotación de flujo, por @misterpuertas https://www.bisontrade.com/blog/centros-de-datos-ia-elecciones/",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2118263926169206784%2F6wgOZ21A%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482377+00:00",
+    "varliklar": [
+      {
+        "sembol": "IBEX",
+        "isim": "Ibex 35",
+        "yon": "YUKARI",
+        "gerekce": "Seçim sonuçlarıyla %3 artışla Avrupa'yı lider olarak taşıyor, güçlü kurumsal para akışı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "ABD seçimleri sonrası %3.03 yükseliş gösterdi, yukarı yönlü güçlü akış.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "CL",
+        "isim": "Petroleo",
+        "yon": "AŞAĞI",
+        "gerekce": "Seçim sonrası piyasa hareketleriyle birlikte petrolde sert düşüş ve çöküş.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD seçim sonuçları küresel borsalarda (Ibex 35 ve Dow Jones) sert yükselişlere yol açarken, emtia tarafında petrol fiyatlarında düşüş gözlemleniyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2118390929757458915",
+    "username": "wayneterprises",
+    "text": "sheesh $SOXL $300 to $45 in 4 months $SOXL has been the closest barometer to the avg retail trader's performance last couple years",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482399+00:00",
+    "varliklar": [
+      {
+        "sembol": "SOXL",
+        "isim": "Direxion Daily Semiconductor Bull 3X Shares",
+        "isim_tr": "Direxion Günlük Yarı İletken Boğa 3X Hisseleri",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat 4 ayda sert düşüş yaşayarak perakende yatırımcının zayıf performansını ve yoğun satış baskısını teyit ediyor.",
+        "skor": 0.2
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yarı iletken kaldıraçlı ETF'i SOXL'deki sert çöküş, perakende yatırımcıların piyasada ciddi zarar yazdığını ve kurumsal baskının aşağı yönlü olduğunu gösteriyor.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118389415387251128",
+    "username": "wayneterprises",
+    "text": "bro",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482414+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118377711039336536",
+    "username": "wayneterprises",
+    "text": "when America was founded voting was a privilege not a universal right like it is now",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482429+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni finansal varlık içermemektedir, makro veya piyasa verisi bulunmuyor.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2118376101298999451",
+    "username": "wayneterprises",
+    "text": "living through history kinda sucks",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482441+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118363209656832152",
+    "username": "wayneterprises",
+    "text": "Image",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXvy8mbYAAWjU0.png",
+      "http://nitter.meowing.monster/pic/media%2FHWTDwpgWwAA8K7d.jpg"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482452+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118354326859252031",
+    "username": "wayneterprises",
+    "text": "Top 20 most popular stocks on social media over the last week Has been a good contra indi for awhile $RDDT $INTC $GOOG $AMD $AAPL $PLTR $AMZN $SNDK",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXnuX7bIAAuIdc.png",
+      "http://nitter.meowing.monster/pic/media%2FHV4yVIebgAAfP1Y.png"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482482+00:00",
+    "varliklar": [
+      {
+        "sembol": "RDDT",
+        "isim": "Reddit Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Sosyal medyada popüler hisseler contrarian sinyal üretmektedir, kurumsal akış beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "INTC",
+        "isim": "Intel Corp.",
+        "yon": "NÖTR",
+        "gerekce": "Sosyal medya popülaritesi tepe tuzağı riski taşıyor, net akış teyidi gerekli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GOOG",
+        "isim": "Alphabet Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Perakende ilgi artışı zayıf kurumsal akış ile çelişebilir, likidite iğnesi beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AMD",
+        "isim": "Advanced Micro Devices",
+        "yon": "NÖTR",
+        "gerekce": "Popülerite bazlı contrarian yaklaşım, kurumsal net akış z skoru izlenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AAPL",
+        "isim": "Apple Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Sosyal medya coşkusu ters indikatör olarak çalışıyor, acele edilmemeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "PLTR",
+        "isim": "Palantir Technologies",
+        "yon": "NÖTR",
+        "gerekce": "Yüksek sosyal ilgi likidite temizliği riskini artırıyor, stoplar geniş tutulmalı.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon.com Inc.",
+        "yon": "NÖTR",
+        "gerekce": "Perakende yığılması nedeniyle kurumsal onay ve seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "SNDK",
+        "isim": "SanDisk Corp.",
+        "yon": "NÖTR",
+        "gerekce": "Sosyal medya trendi contrarian sinyal üretmektedir, net akış verisi kritik.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Sosyal medyada en popüler hisselerin ters indikatör olarak çalışması, kurumsal net akış ve likidite iğnelerinin beklenmesi gerektiğini gösteriyor.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2118424647960350802",
+    "username": "JuanJesusMontoy",
+    "text": "🚨 UBS: los minoristas podrían estar cerca de capitular, pero mañana los fondos de control de riesgo podrían vender más de 100.000 M$. La mesa cree que aún no hemos visto el mínimo: podría llegar el lunes durante la sesión asiática, con poca liquidez en futuros…..",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482496+00:00",
+    "varliklar": [],
+    "genel_yon": "AŞAĞI",
+    "ozet": "UBS raporuna göre risk kontrol fonlarının yüksek tutarlı satış yapma riski ve Asya seansındaki düşük likidite nedeniyle piyasalarda dip seviye henüz görülmedi.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2118403791619764709",
+    "username": "JuanJesusMontoy",
+    "text": "📊 Las opciones del SPX todavía descuentan un movimiento de ±55 puntos hasta el cierre. El siguiente soporte por posicionamiento en opciones 0DTE se sitúa en los 7.350 puntos. Nivel clave a vigilar en el tramo final de la sesión….. 😬",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482513+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "0DTE opsiyonlarında 7.350 desteği ve ±55 puanlık hareket beklentisi izleniyor; seans sonu likiditesi beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX için 7.350 desteği ve opsiyon bazlı ±55 puanlık hareket alanı kritik takip ediliyor; seans sonu dalgalanmasına karşı temkinli olunmalı.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2118386952042865012",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Crónica de cierre en video Hoy si que se están dando momentos de pánico en mercado. Una tormenta de ventas en la tecnología f…",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2118386339540303872%2F9QYCEM-r%3Fformat%3Djpg%26name%3D800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T19:20:18.482525+00:00",
+    "varliklar": [],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Tweet metninde teknoloji sektöründe panik satışları ve fırtına olduğu belirtilmektedir ancak spesifik bir finansal varlık veya CTA tablosu verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118358727619145996",
+    "username": "JuanJesusMontoy",
+    "text": "Gif",
+    "images": [],
+    "analyzed_at": "2026-12-11T19:20:18.482536+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya tablo verisi bulunmamaktadır.",
+    "confidence": 0.0
+  }
+]
