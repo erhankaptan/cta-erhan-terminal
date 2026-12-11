@@ -1,0 +1,421 @@
+[
+  {
+    "tweet_id": "2119158194471674172",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube Explicación y reflexión con datos de lo ocurrido esta semana en los mercados... Y preguntandonos dónde puede estar el rebote. https://youtu.be/EVmAaCcEHqA",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWhaGHNXQAAyM_B.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255583+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir spesifik finansal varlık veya CTA pano verisi bulunmamaktadır, sadece bir YouTube video bağlantısı paylaşılmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2119388750719426685",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/0IZGo3BI29fQ9ebnZhgYv1?si=ONnge7cWSuefFktR3LNAOA&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T16:20:23.255623+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İlgili tweet ve metinde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2119483533722824865",
+    "username": "JuanJesusMontoy",
+    "text": "INFORME SEMANAL JJ. MONTOYA. SPX: rebote insuficiente, gamma negativa y una semana que puede traer nuevos mínimos. 📊 Hoy el informe de la newsletter es GRATIS. Tras una semana de fuertes caídas, repasamos los niveles clave del SPX, la volatilidad y las posibles ventas de CTA y fondos de control de volatilidad. Las claves para preparar la próxima semana. 👇 Léelo aquí: Análisis del mercado: 👉🔗📌⬇️⬇️⬇️ https://jjmontoya.substack.com/p/informe-semanal-jj-montoya-spx-rebote-7a5?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.377 puntos (+0,3%), cerca de los mínimos de la sesión, después de perder buena parte de la recuperación que había protagonizado durante la jornada. El Nasdaq 100 avanzó un 1,4%, hasta 26.990 puntos, aunque terminó retrocediendo 119 puntos básicos desde su máximo intradía, mostrando que el rebote perdió fuerza conforme avanzaba la sesión. La volatilidad se moderó después del informe de empleo: - VIX: 24,77 (−12,1%). - VVIX: 122,80 (−9%). Volatilidades implícitas a strikes fijos: fuerte descenso, especialmente en los vencimientos más próximos. Sin embargo, hay un detalle importante: los operadores continúan manteniendo protección en los vencimientos más largos, por lo que la caída de volatilidad no implica que haya desaparecido la preocupación por nuevas correcciones. De cara a la próxima semana, considero especialmente importante la zona de 7.400 puntos. Recuperarla sería una primera señal constructiva, mientras que un nuevo retroceso hacia la Put Wall de 7.300 volvería a poner a prueba la capacidad del mercado para estabilizarse. Además, seguimos en un régimen de gamma negativa, donde los ajustes de cobertura pueden amplificar tanto las caídas como los rebotes. El posicionamiento de los dealers añade un elemento adicional de riesgo: mantienen importantes posiciones largas en calls de 7.400 y grandes posiciones cortas en puts de 7.300 y 7.100. En el strike 7.000 acumulan aproximadamente 64.000 contratos de puts vendidos, una concentración especialmente significativa. Y hay otra señal que no debemos ignorar: ⚠️ El put skew del SPX se encuentra en el percentil 92. Esto indica que las puts de protección frente a caídas presentan un encarecimiento relativo elevado respecto a su distribución histórica. Las opciones descuentan para la próxima semana un movimiento aproximado de ±190 puntos (±2,58%), lo que deja un rango orientativo de 7.187–7.567 puntos, tomando como referencia el cierre del viernes. 👉 Mi lectura: el descenso de la volatilidad es positivo, pero el rebote del SPX todavía no ofrece suficientes garantías. No descartaría nuevos mínimos, especialmente si el índice vuelve a perder 7.300 y las volatilidades implícitas comienzan a subir nuevamente.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWnp1x2XEAA79qk.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255648+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Yetersiz tepki, negatif gama ve 7.400 altında yeni dip riski taşıyor.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Gün içi zirvesinden gerilemesi tepkinin zayıfladığını gösteriyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "NÖTR",
+        "gerekce": "İstihdam raporu sonrası gerilese de uzun vadeli korumalar sürüyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "SPX ve Nasdaq'taki tepki alımları zayıf kalırken, negatif gama ve uzun vadeli opsiyon korumaları aşağı yönlü baskının devam ettiğini gösteriyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2119537556597731442",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Rebote \"falso\" el viernes en Wall Street. - Noticias que pueden ayudar. - Niveles clave de cara a la semana. https://youtu.be/tiXkdWxmWMU",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWobrIfWcAAbsmn.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255662+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA tablosu bulunmamaktadır. Sadece YouTube video bağlantısı yer almaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2119796975180914780",
+    "username": "wayneterprises",
+    "text": "Hedge funds biggest reduction in gross flows in last 8 years at this time of the year either a massive crash is coming or they're about to be forced to re-gross into year end. Gut tells me it's the latter",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWsHD5ZacAE0-BB.png"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255675+00:00",
+    "varliklar": [],
+    "genel_yon": "YUKARI",
+    "ozet": "Hedge fonların son 8 yılın en büyük brüt akış azaltımını yapması, yıl sonuna doğru zorunlu bir yeniden pozisyonlanmayı (re-gross) tetikleyebilir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2119795543207751852",
+    "username": "wayneterprises",
+    "text": "Top buys/sells by the Chinese into offshore equities this past week $BABA was #1 top sold last week and pumped +7.3%. #2 this week with Xiaomi $XIACY at #1 (+9.2% over last 5-days)",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWsGiSfaUAEmwzr.png",
+      "http://nitter.mizuki.st/pic/media%2FHWIMLE1aEAAxRMH.png"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255691+00:00",
+    "varliklar": [
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding",
+        "yon": "YUKARI",
+        "gerekce": "En çok satılan varlık olmasına rağmen %7.3 pompalandı; kurumsal mal toplama / dip tuzağı sinyali.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "XIACY",
+        "isim": "Xiaomi Corp.",
+        "yon": "YUKARI",
+        "gerekce": "Son 5 günde %9.2 artışla Çinli fonların odak noktası, güçlü momentum devam ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Çinli yatırımcıların offshore hisselerdeki alım-satım dengesinde fiyat düşerken veya satılırken yaşanan yukarı yönlü tepkiler kurumsal mal toplama (dip tuzağı) potansiyeli taşımaktadır.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2119795160670523499",
+    "username": "wayneterprises",
+    "text": "Another week of net selling by the Chinese of offshore equities -$0.4B despite offshore outperformance $FXI +5.6%, $KWEB +7.4% vs. $ASHR +0.7%, $CNXT +1.0%, $KSTR +3.7% vs. $SPY -3.2%, $QQQ -5.65%",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWsF9EfbYAAbwmy.png",
+      "http://nitter.mizuki.st/pic/media%2FHWILlYXbIAA0e8y.png"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255716+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "YUKARI",
+        "gerekce": "Offshore Çin hisseleri %5.6 artarken net satışa rağmen güçlü performans gösterdi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KWEB China Internet ETF",
+        "yon": "YUKARI",
+        "gerekce": "Haftalık %7.4 yükselişle offshore Çin sepetinde güçlü ayrışma sergiliyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "ASHR",
+        "isim": "X-trackers Harvest CSI 300 China A-Shares ETF",
+        "yon": "NÖTR",
+        "gerekce": "Yerel Çin hisseleri %0.7 ile sınırlı getiri sağladı, kararsız akış.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "CNXT",
+        "isim": "VanEck ChiNext ETF",
+        "yon": "NÖTR",
+        "gerekce": "Haftalık %1.0 getiriyle zayıf kurumsal para akışı bölgesinde.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "KSTR",
+        "isim": "KraneShares CSI China Interneting Step ETF",
+        "yon": "YUKARI",
+        "gerekce": "%3.7 getiri ile offshore rallisine katılım gösteriyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Haftalık %3.2 düşüş, kurumsal satış ve aşağı yönlü baskıya işaret ediyor.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "%5.65 sert düşüş ile teknoloji tarafında derin satış baskısı var.",
+        "skor": 0.15
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Çin offshore hisseleri ABD endekslerine (SPY, QQQ) kıyasla güçlü bir outperformance sergilese de genel Çin net satışları nedeniyle seçici ve dikkatli olunmalıdır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2119798881181421922",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 9 DE NOVIEMBRE – SPX: el petróleo impulsa el rebote, pero la volatilidad sigue enviando señales de cautela. https://jjmontoya.substack.com/p/morning-note-9-de-noviembre-spx-el?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX avanza aproximadamente un 0,85%, hasta los 7.442 puntos, después de un fin de semana marcado por una elevada incertidumbre y una sesión nocturna de importantes oscilaciones. Los futuros estadounidenses llegaron a retroceder cerca de un 1% durante la noche, pero posteriormente recuperaron terreno hasta situarse en los máximos de la mañana. Uno de los principales factores de apoyo es el petróleo, que cae un 4,2% y cotiza por debajo de los 90 dólares. Este descenso está favoreciendo el comportamiento de la renta variable, incluso a pesar de la debilidad de algunas grandes tecnológicas, como Nvidia, que retrocede aproximadamente un 6%. La volatilidad también está mostrando una evolución interesante. El VIX cae alrededor de un 9%, hasta la zona de 23 puntos, pero las volatilidades implícitas del SPX a strikes fijos están aumentando, especialmente en los vencimientos más próximos. Esta divergencia es importante. El mercado está rebotando y el VIX está descendiendo, pero las opciones que estamos siguiendo a strikes fijos continúan encareciéndose. Por tanto, todavía no estamos observando una relajación uniforme del riesgo en el mercado de opciones. El SPX continúa en un régimen de gamma negativa, donde los ajustes de cobertura de los dealers pueden amplificar los movimientos tanto al alza como a la baja. Las dos referencias principales son: - 7.500 puntos: primera resistencia importante. - 7.300 puntos: Put Wall y principal referencia estructural inferior. Las opciones descuentan un movimiento implícito aproximado de ±0,74% (±55 puntos), equivalente a un rango orientativo de 7.387–7.497 puntos, tomando como referencia los 7.442 actuales. 👉 Mi lectura: el rebote es positivo, especialmente por la caída del petróleo, pero la subida de las volatilidades a strikes fijos y la persistencia de la gamma negativa aconsejan mantener la cautela. Los 7.500 serán la primera gran prueba para los compradores.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWsJO-9XYAEpJ_Q.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255744+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX %0.85 artışla 7.442 puanda seyrediyor; petrolün düşüşü hisse senedi piyasasını destekliyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "CL",
+        "isim": "Petróleo (Crude Oil)",
+        "yon": "AŞAĞI",
+        "gerekce": "Petrol %4.2 düşüşle 90 doların altında işlem görüyor, piyasaya destek sağlıyor.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Büyük teknoloji hisselerindeki zayıflıkla birlikte yaklaşık %6 geriledi.",
+        "skor": 0.35
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX %9 düşüşle 23 bölgerine gerilese de sabit strike opsiyonlarında volatilite artıyor.",
+        "skor": 0.4
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX petrolün desteğiyle %0.85 toparlanırken, VIX düşüşte ancak opsiyon piyasasındaki volatilite artışı riskin tamamen kalkmadığını gösteriyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2119766519534219585",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Gráfico de mi amigo @JuanJesusMontoy No me creo que haya gente que siga mirando de espaldas a las opciones… han venido para quedarse. EL JUEVES SE REGISTRO EL MAYOR MOVIMIENTO DE PUTS DE LA HISTORIA.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWrsaWUXAAAy2pw.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255757+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık (emtia, endeks veya hisse) adı geçmemektedir. Sadece opsiyon piyasasındaki rekor put hareketine değinilmiştir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2119850621788701087",
+    "username": "wayneterprises",
+    "text": "actually might be the bear case under trump",
+    "images": [],
+    "analyzed_at": "2026-12-11T16:20:23.255769+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni makro düzeyde ayı piyasası senaryosuna işaret etmekte olup, spesifik bir finansal varlık veya CTA akış verisi içermemektedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2119839723531456515",
+    "username": "wayneterprises",
+    "text": "> she was a Chinese spy > China made the Republicans lose the midterms > Xi has a terminal illness he's hiding > China controls South Korea's president > China wants war with Japan > China's AI progress is because of distillation > the Chinese are decades away from lithography",
+    "images": [],
+    "analyzed_at": "2026-12-11T16:20:23.255782+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni jeopolitik iddialar ve Çin gündemi içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2119828344539582765",
+    "username": "JuanJesusMontoy",
+    "text": "Guau! 🤩 Vaya movimiento del SPX! 🚀 El índice ya ha recorrido casi los 190 puntos de movimiento implícito esperado para toda la semana y se acerca al límite superior del rango previsto, situado en los 7.567 puntos. ⚡ La gamma negativa funciona en ambos sentidos: igual que amplifica las caídas, también puede acelerar las subidas. Y hoy lo estamos viendo!",
+    "images": [],
+    "analyzed_at": "2026-12-11T16:20:23.255795+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Negatif gamma etkisi ve beklenen hareketin üst sınırına yaklaşan güçlü yukarı yönlü ivme.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX'te negatif gamma kaynaklı güçlü bir yukarı yönlü ivme ve beklenen aralığın üst sınırına yaklaşma görülmektedir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2119921823223845105",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - El petróleo se desploma ante el optimismo en Irán. - Wall Street rebota y Nvidia es un lastre. - Previa a los datos de IPC. https://youtu.be/HJjOQEY0r_s",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWt5axMXkAAnFZE.jpg"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255811+00:00",
+    "varliklar": [
+      {
+        "sembol": "OIL",
+        "isim": "Petróleo",
+        "yon": "AŞAĞI",
+        "gerekce": "İran iyimserliğiyle petrol seans bazında sert düşüşte, kurumsal net akış ve momentum baskılanıyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPX",
+        "isim": "Wall Street",
+        "yon": "YUKARI",
+        "gerekce": "Wall Street genel olarak tepki alımıyla yükseliyor, kurumsal para akışı destekleyici.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Nvidia endeks üzerinde baskı (lastre) yaratıyor, zayıf akış ve tepe tuzağı riski var.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "İran kaynaklı iyimserlikle petrol düşüşte, Wall Street tepki verirken Nvidia piyasayı baskılıyor; IPC verileri öncesi temkinli duruş hakim.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2119915613007040765",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street al alza con gran fuerza: SPX +2,35%, NDX +3,40%, Dow +2,15% y Russell +3,15%. La reducción de los diferenciales de crédito impulsó al alza las acciones a medida que disminuía el temor a la financiación del gasto en IA. Esto es lo que UBS dijo esta mañana: «Las señales de capitulación del 5 de noviembre, el respaldo excepcionalmente fuerte del capital real y el posicionamiento extremadamente bajo de los fondos de cobertura y los sistemas crean una configuración alcista cada vez más asimétrica después del lunes». El SPX logró recuperar su nivel de cierre previo a las elecciones, pero cerró por debajo de los 7.600 puntos. El NDX lo intentó, pero cerró por debajo de la media de 200 sesiones. NVDA tuvo una mala jornada tras la noticia sobre Huang. La pérdida de NVDA fue la ganancia de AMD. Además, la caída de NVDA lastró a las Mag7, que hoy tuvieron un rendimiento notablemente inferior al del SPX 493. La cesta Broad AI tuvo un rendimiento muy superior durante la jornada. Las acciones del sector energético terminaron en números rojos debido al desplome del petróleo, mientras que los sectores industrial y tecnológico obtuvieron mejores resultados, recuperando los niveles de cierre del miércoles por la noche. Los mercados crediticios mejoraron hoy, con una reducción de los diferenciales de grado de inversión y una recuperación del riesgo crediticio de las grandes empresas de hiperescala, cuyos diferenciales se acercaron a los mínimos de un mes. El riesgo crediticio de los fabricantes de chips es ahora mayor que el de las grandes empresas de computación en la nube. Los diferenciales de CDS para centros de datos se redujeron ligeramente hoy, situándose de nuevo por debajo de los 500 puntos básicos. En cambio, los bonos del Tesoro estadounidense (TSY) sufrieron ventas a medida que se recuperaba el interés de los inversores por las acciones y los bonos corporativos, lo que redujo el atractivo de los bonos gubernamentales como refugio seguro. Estas ventas elevaron las rentabilidades en toda la curva, siendo el tramo corto el que presentó el peor comportamiento. Un intenso calendario de subastas aumentó la presión sobre el mercado hoy. El Tesoro venderá 58.000 millones de dólares en bonos a 3 años esta tarde, seguidos de 42.000 millones de dólares en bonos a 10 años mañana y 25.000 millones de dólares en bonos a 30 años el jueves. Se trata de un calendario concentrado debido al festivo del miércoles en el mercado de bonos estadounidense (Día de los Veteranos). Hoy, la presión sobre el tramo corto fue doble: los datos de inflación (estimaciones de la Fed de Nueva York) y las declaraciones de la Reserva Federal. Todo ello elevó las expectativas de una subida de tipos de interés hasta el 80% para diciembre. Tras unos días de gran volatilidad, el dólar volvió esta tarde a los niveles previos a las elecciones, después de retroceder desde los máximos alcanzados el viernes. El oro se disparó durante la noche y mantuvo las ganancias posteriores a las elecciones, situándose en torno a los 4.100 dólares. Bitcoin volvió a mostrar inestabilidad. Se mantuvo estable durante todo el fin de semana, después de su fuerte caída del jueves, para luego desplomarse nuevamente hasta los 73.500 dólares ayer por la noche. Hoy logró recuperarse, aunque todavía se encuentra por debajo del nivel alcanzado al cierre de la sesión bursátil del viernes. Todo ello estuvo acompañado de una fuerte caída del precio del petróleo, tras los titulares optimistas respecto a Irán.",
+    "images": [],
+    "analyzed_at": "2026-12-11T16:20:23.255833+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü alım (+%2,35), kredi farklarının daralması ve kurumsal destekle yükseliş yönlü asimetrik konfigürasyon.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "YUKARI",
+        "gerekce": "Yüksek oranlı artış (+%3,40), yapay zeka finansman korkularının azalmasıyla güçlü akış destekliyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones Industrial Average",
+        "yon": "YUKARI",
+        "gerekce": "Seans kapanışında güçlü ralli (+%2,15), kurumsal para akışı pozitif yönlü baskıyı koruyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "RTY",
+        "isim": "Russell 2000 Index",
+        "yon": "YUKARI",
+        "gerekce": "Endeks bazında güçlü performans (+%3,15), sermaye akışları yukarı yönlü sinyal üretiyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp.",
+        "yon": "AŞAĞI",
+        "gerekce": "Huang haberleri ve negatif fiyat hareketiyle zayıf seans, kurumsal çıkış baskısı altında.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "AMD",
+        "isim": "Advanced Micro Devices",
+        "yon": "YUKARI",
+        "gerekce": "NVDA'nın kaybından pozitif yararlandı, kurumsal para akışı bu varlığa yöneldi.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "CL",
+        "isim": "Crude Oil (Petrol)",
+        "yon": "AŞAĞI",
+        "gerekce": "Enerji hisselerini aşağı çeken sert petrol düşüşü, kısa vadeli net akış negatif.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street endeksleri güçlü alımlarla kapandı; kredi farklarının daralması ve kurumsal fon desteği piyasada asimetrik bir yükseliş konfigürasyonu yaratıyor.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2119833885009691097",
+    "username": "misterpuertas",
+    "text": "El mercado de crédito empieza a mostrar más preocupación por los fabricantes de chips que por las grandes tecnológicas que invierten en IA. Por primera vez en tres meses, los CDS de los fabricantes de semiconductores cotizan por encima de los de los hiperescaladores, ante la expectativa de que estas compañías tengan que recurrir cada vez más a la deuda para financiar la expansión de la IA en 2027. Oracle destaca como la compañía con mayor riesgo percibido (310 puntos básicos), seguida de Broadcom (195), AMD (150) y Nvidia (140), mientras que Microsoft se mantiene en apenas 50 puntos básicos.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWsprq-WIAA5Uk5.png"
+    ],
+    "analyzed_at": "2026-12-11T16:20:23.255854+00:00",
+    "varliklar": [
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle",
+        "yon": "AŞAĞI",
+        "gerekce": "310 bps CDS ile en yüksek riskli şirket; borçlanma baskısı ve kurumsal satış baskısı altında.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "AVGO",
+        "isim": "Broadcom",
+        "yon": "AŞAĞI",
+        "gerekce": "195 bps CDS seviyesiyle yarı iletken üreticileri arasında artan borç ve risk endişesini yansıtıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "AMD",
+        "isim": "Advanced Micro Devices",
+        "yon": "AŞAĞI",
+        "gerekce": "150 bps CDS oranıyla çip üreticilerindeki kredi endişelerinden negatif etkileniyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "140 bps CDS ile çip sektöründeki genel maliyet ve borçlanma endişelerine paralel zayıf seyir.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "YUKARI",
+        "gerekce": "50 bps gibi çok düşük CDS seviyesiyle hiperescalistler arasında güçlü ve güvenli duruşunu koruyor.",
+        "skor": 0.6
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Kredi piyasaları, yapay zeka yatırımları ve borçlanma baskısı nedeniyle büyük teknoloji devlerinden ziyade çip üreticilerinde risk algısının arttığını gösteriyor. Oracle ve Broadcom en yüksek riskli tarafta yer alıyor.",
+    "confidence": 0.85
+  }
+]

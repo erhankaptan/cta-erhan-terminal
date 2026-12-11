@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ftse-erases-weekly-gains-as-stagnant-uk-gdp-and-oil-plunge",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Erases Weekly Gains as Stagnant UK GDP and Oil Plunge",
+    "title_tr": "Stagnan İngiltere GSYİH ve Petrol Düşüşüyle FTSE Haftalık Kazançlarını Sildi",
+    "content_en": "FTSE Erases Weekly Gains as Stagnant UK GDP and Oil Plunge London's benchmark FTSE 100 endured a sharp risk-off retreat on Friday, December 11, 2026, sliding more than 1% into the 10,720–10,750 range from Thursday’s close near 10,877. Pulling back decisively f...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, 11 Aralık 2026 Cuma günü sert bir riskten kaçış dalgası yaşayarak Perşembe günkü 10.877 seviyesindeki kapanışından %1'den fazla düşüşle 10.720–10.750 aralığına geriledi.",
+    "url": "https://www.tickmill.com/blog/ftse-erases-weekly-gains-as-stagnant-uk-gdp-and-oil-plunge",
+    "published_at": "Fri, 11 Dec 2026 16:55:00 +0000",
+    "fetched_at": "2026-12-11T16:20:24.362737+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere'de büyümenin durması ve petrol fiyatlarındaki sert düşüş piyasalarda risk iştahını azalttı. Bu durum genel olarak riskli varlıklar üzerinde baskı oluştururken endekslerde aşağı yönlü hareketleri tetikledi.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Zayıf GSYİH verileri ve riskten kaçış dalgası endeksi baskıladı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "Petrol fiyatlarındaki sert düşüş piyasa genelindeki olumsuz havayı destekledi.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-11T16:20:26.133710+00:00"
+  }
+]
