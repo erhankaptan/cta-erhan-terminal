@@ -1,0 +1,357 @@
+[
+  {
+    "tweet_id": "2117765793404596561",
+    "username": "wayneterprises",
+    "text": "2 ways to be a successful systematic trader from home 1) be one of the 1st participants in a new market before boys with better infra join 2) feature engineering on bespoke datasets (transforming publicly available data doesn't count)",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.436793+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni metodolojik tavsiyeler içermekte olup herhangi bir finansal varlık veya CTA akış verisi içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2117755150861475949",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Estacionalmente alcista Wall Street tras elecciones de medio mandato... ¿Qué pasará? - Sólidos resultados económicos que aumentan la tensión de los intereses de la deuda. - La CLAVE para que el rebote IA sea sostenido. https://youtu.be/xCahJhLS7Es",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWPHEp5XcAA5ghC.jpg"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.436830+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir CTA tablosu veya doğrudan varlık sembolü bulunmamaktadır; içerik genel bir Wall Street ve yapay zeka değerlendirmesidir.",
+    "confidence": 0.2
+  },
+  {
+    "tweet_id": "2117749305331089479",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street mixto: S&P 500 +0,36%, Nasdaq 100 +0,68%, Dow Jones -0,38% y Russell 2000 +0,23%. La sesión empezó tensa por el lado asiático, con Corea atravesando dificultades. Sin embargo, Wall Street logró recuperarse de la caída de ayer, liderado por la IA y el Nasdaq 100. El Dow Jones se desvinculó del resto de los principales índices y cerró en rojo. El S&P 500 también subió, pero mostró una gran debilidad bajo el capó. Los índices de volatilidad del Nasdaq vuelven a cotizar con una prima significativa respecto a los del S&P 500. Y aunque los CDS ofrecieron algo de alivio, aquí parece estar una de las claves para que el rebote pueda ser sostenido. El principal catalizador macroeconómico para los bonos hoy fue un informe JOLTS mejor de lo esperado, que los operadores interpretaron como una señal de resiliencia del mercado laboral, lo que podría dar a la Reserva Federal margen para subir aún más los tipos de interés. Los rendimientos a 10 años volvieron a rozar el 5%. De cara al futuro, la atención principal se centra en el anuncio trimestral de refinanciación del miércoles. Los operadores están divididos sobre si el secretario del Tesoro, Bessent, indicará una reducción en el tamaño de las subastas a largo plazo. Cinco acontecimientos recientes, incluido un sutil cambio en el lenguaje de la declaración de refinanciación de agosto, han alimentado las especulaciones sobre un recorte de la oferta que sería alcista para los bonos. El dólar cayó ligeramente, mientras que el oro cotiza ahora mismo por debajo de los 4.000 dólares. Por su parte, el Bitcoin se recuperó de la debilidad de ayer, en medio de rumores de que las salidas de efectivo de Binance se han ralentizado, aunque se mantiene por debajo de los 80.000 dólares. Mientras tanto, el WTI y el Brent experimentaron una sesión de fuertes vaivenes provocados por los titulares del día, aunque terminaron cerrando ligeramente al alza, prácticamente planos.",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.436863+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "S&P 500 %0,36 yükseldi ancak kaput altında zayıflık gösterdi; net akış ve likidite takibi şart.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka liderliğinde %0,68 artış kaydetti, kurumsal para akışı destekliyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "Diğer endekslerden ayrışarak %0,38 düşüşle kırmızıda kapattı, kurumsal satış baskısı var.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Seansı %0,23 artışla sınırlı bir yükselişle tamamladı.",
+        "skor": 0.55
+      },
+      {
+        "sembol": "US10Y",
+        "isim": "US 10-Year Treasury Yield",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü JOLTS verisi sonrası tahvil faizleri yeniden %5 sınırına dayandı.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Dolar seans boyunca hafif bir geri çekilme yaşadı.",
+        "skor": 0.45
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wall Street, Nasdaq ve AI liderliğinde karışık bir seansı geride bırakırken; tahvil faizleri %5'e dayandı ve piyasa refinansman duyurusuna odaklandı.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2117985806354993302",
+    "username": "wayneterprises",
+    "text": "China latest 1-week/1-month earnings revisions Earnings revisions hint at a Stagflation trade emerging in China. Though after the US midterms it's likely we see positive price action throughout China in the short-term as the Trump trade risk fades $FXI $BABA $KWEB",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWSYDVfaoAAuIAr.png",
+      "http://nitter.meowing.monster/pic/media%2FHVzk_pXaIAAuYVK.png"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.436885+00:00",
+    "varliklar": [
+      {
+        "sembol": "FXI",
+        "isim": "iShares China Large-Cap ETF",
+        "yon": "YUKARI",
+        "gerekce": "Trump ticareti riskinin azalmasıyla kısa vadede olumlu fiyat hareketi bekleniyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "YUKARI",
+        "gerekce": "Çin genelindeki kısa vadeli pozitif fiyat beklentisiyle paralel yükseliş potansiyeli.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "KWEB",
+        "isim": "KraneShares CSI China Internet ETF",
+        "yon": "YUKARI",
+        "gerekce": "Seçim sonrası risklerin hafiflemesiyle Çin varlıklarında kısa vadeli toparlanma öngörülüyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Çin'de stagflasyon sinyalleri olsaም da, ABD ara seçimleri sonrasında Trump ticareti riskinin azalmasıyla kısa vadede Çin varlıklarında pozitif fiyat hareketi beklenmektedir.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2117984014925713874",
+    "username": "wayneterprises",
+    "text": "China onshore getting a jumpstart from the Midterms Dem sweep. Nov is the strongest month for Chinese equities during midterm years Star50 $KSTR $58800 +10.3% overnight ChiNext $CNXT $399006 +6.4%",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.436905+00:00",
+    "varliklar": [
+      {
+        "sembol": "KSTR",
+        "isim": "Star50 ETF",
+        "yon": "YUKARI",
+        "gerekce": "Midterms Dem etkisi ve +%10.3 gece yarısı sıçraması ile güçlü kurumsal akış sinyali.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "CNXT",
+        "isim": "ChiNext",
+        "yon": "YUKARI",
+        "gerekce": "Çin yerleşik piyasalarındaki güçlü Kasım rallisi ve +%6.4 artışla long yönlü destek.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wayne Enterprise kurallarına göre Çin hisseleri Kasım sezonsallığı ve siyasi gelişmelerle kurumsal long akışı desteklemektedir.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2117837786850234629",
+    "username": "wayneterprises",
+    "text": "is we getting $5000?",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.436921+00:00",
+    "varliklar": [
+      {
+        "sembol": "ETH",
+        "isim": "Ethereum",
+        "yon": "YUKARI",
+        "gerekce": "Tweet'teki 5000 hedefi psikolojik direnç ve kurumsal akış beklentisini yansıtıyor, long yönlü takip.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet metnindeki 5000 dolar beklentisi, piyasada özellikle Ethereum gibi varlıklar için yukarı yönlü kurumsal iştahı ve psikolojik hedefleri işaret etmektedir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2117833095487606801",
+    "username": "wayneterprises",
+    "text": "Image",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWQN-gdaQAAagZo.jpg"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.436935+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya tablo verisi yer almadığı için analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2117981216771043767",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 4 DE NOVIEMBRE – SPX: fuerte rebote tras las elecciones, compresión de volatilidad y los 7.700 en el punto de mira. https://jjmontoya.substack.com/p/morning-note-4-de-noviembre-spx-fuerte?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró ayer en 7.569 puntos (+0,4%), mientras que la volatilidad se mantuvo relativamente elevada. El VIX terminó en 20,82 y el VVIX en 107,40. Durante la sesión, las volatilidades implícitas del SPX a strikes fijos mostraron un comportamiento desigual: subieron con fuerza en los vencimientos del 4 de noviembre, mientras que los vencimientos posteriores a esta semana registraron ligeros descensos. Esta configuración reflejaba que buena parte de la incertidumbre del mercado estaba concentrada en las elecciones de mitad de mandato. Sin embargo, esta mañana el escenario ha cambiado considerablemente. Tras la victoria demócrata en ambas cámaras del Congreso, los futuros estadounidenses llegaron a registrar fuertes caídas durante la noche, antes de protagonizar una recuperación muy importante. El futuro del S&P 500 cayó hasta 7.489 puntos y posteriormente rebotó hasta 7.682, situándose con una subida del 1,12% en el momento de redactar esta nota. La recuperación está acompañada de una fuerte relajación de la volatilidad: el VIX retrocede aproximadamente un 12,5%, hasta la zona de 18. Además, las volatilidades implícitas a strikes fijos están cayendo con fuerza respecto a ayer, eliminando parte de la prima de incertidumbre que incorporaban antes de las elecciones. 👉 Mi lectura: la fuerte compresión de volatilidad está proporcionando un viento de cola importante para el rebote. Sin embargo, todavía necesitamos comprobar si el SPX consigue superar el Volatility Trigger de 7.650 y recuperar el Gamma Flip de 7.700 para confirmar una mejora más sólida de la estructura del mercado.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWSUQ52XMAE1v6k.jpg"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.436958+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Seçim sonrası sert düşüşün ardından güçlü rebot, 7.682 seviyesine toparlanma ve VIX'te %12.5 düşüşle kurumsal alım baskısı.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Seçim belirsizliğinin dağılmasıyla birlikte volatilite baskılanmış, VIX 20.82'den 18 bölgesine gerilemiştir.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "VVIX",
+        "isim": "CBOE VIX of VIX Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Opsiyon piyasasındaki volatilite beklentilerinin düşmesiyle birlikte VVIX (107.40) tarafında gevşeme görülmektedir.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Seçim sonuçlarının ardından S&P 500 (SPX) tarafında görülen sert iğne atışı (dip tuzağı) sonrasında güçlü bir kurumsal toparlanma ve volatilite (VIX) sıkışması yaşanmaktadır.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2117914072234521027",
+    "username": "JuanJesusMontoy",
+    "text": "🌪️ La volatilidad se comprime y da apoyo al rebote. La volatilidad implícita está bajando con fuerza respecto a ayer, comparando las mismas opciones. Esto refleja menos tensión y puede ayudar al SPX a rebotar. Aun así, sigue bastante por encima de los niveles del jueves 29 de octubre, cuando empezó a complicarse la situación. Esto tiene dos lecturas: todavía hay nervios, pero, si la incertidumbre sigue bajando, la volatilidad podría continuar cayendo y apoyar el rebote. Además, las primas aún elevadas pueden atraer a vendedores de opciones que las consideren atractivas para el riesgo que asumen. El alivio es positivo, pero ganaría fuerza si la compresión continúa y el SPX recupera niveles.",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.436977+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "İmplied volatilitenin düşmesi ve primlerin cazibesi SPX için tepki ve kurumsal mal toplama potansiyeli yaratıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Volatilitenin sıkışması ve düşen ima edilen volatilite, SPX için bir rahatlama ve tepki alımı (dip tuzağı/mal toplama) zeminini destekliyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2117901797750718544",
+    "username": "JuanJesusMontoy",
+    "text": "😬👀🤨",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWOYPf0XsAAhRQu.jpg"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.436991+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya tablo verisi bulunmadığından analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118025492573909114",
+    "username": "misterpuertas",
+    "text": "La victoria demócrata introduce nuevas incertidumbres para la expansión de los centros de datos. La nueva gobernadora de Texas ha anunciado que mantendrá congelados los permisos para nuevos proyectos hasta aprobar una regulación más completa. Esto podría retrasar hasta 2028 instalaciones previstas inicialmente para 2027. Goldman Sachs identifica dos consecuencias: - Perjudicados: fabricantes de equipos, sistemas de refrigeración, componentes eléctricos y desarrolladores de nuevos centros de datos, ante posibles retrasos y exceso de pedidos. - Beneficiados: hiperescaladores y propietarios de capacidad informática ya operativa, porque una oferta más limitada podría elevar los precios de la computación. La paradoja es que restringir la construcción de centros de datos podría beneficiar a quienes ya disponen de capacidad instalada.",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.437003+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Teksas'taki veri merkezi izinlerinin dondurulması belirsizlik yaratırken, bu durum yeni geliştiricileri olumsuz, mevcut kapasite sahiplerini ise olumlu etkilemektedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2117981598100697286",
+    "username": "misterpuertas",
+    "text": "Estamos en directo analizando la situación del mercado... https://x.com/i/broadcasts/2LPLeNvmdMENmq",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWRFaEOXsAE4Kp4%3Fformat%3Dwebp%26name%3Dmedium"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.437015+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca canlı yayın bağlantısı içermekte olup, herhangi bir finansal varlık veya CTA panosu verisi barındırmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2117914274337091912",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/4HrVvNOanBTLIaUembC8GV?si=P-tolGfDT-OJ7qJ9m50psA&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.437026+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA tablosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118110574458311122",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Los demócratas arrasan en las elecciones, loq ue el mercado descuenta ahora. - Seria amenaza para el futuro de la IA y los centros de datos... ¿Positivo o negativo? - Niveles clave tras el evento y caída de volatilidad. https://youtu.be/4P3ZtJ8zJ-4",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWUKVbXWsAAANnT.jpg"
+    ],
+    "analyzed_at": "2026-12-11T20:19:52.437037+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA tablosu bulunmamaktadır; içerik yapay zeka ve seçimler üzerine bir YouTube videosu paylaşımıdır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118105051289809170",
+    "username": "misterpuertas",
+    "text": "Cierra Wall Street al alza: SPX +1,58%, NDX +0,91%, Dow +3,03% y Russell +1,58%. Se vio un gran rebote en los mercados, principalmente por el cierre de coberturas y la caída de la volatilidad tras las elecciones, aunque también hubo factores políticos que ayudaron a buena parte del mercado. El Dow Jones fue el índice más fuerte, seguido del SPX, que chocó con los 7.700 puntos, y del Russell 2000. El NDX subió, pero fue de más a menos, mostrando una gran división entre los valores de IA. Se produjo una rotación desde las empresas vinculadas a la IA hacia las antiguas máquinas de hacer dinero, con las megacapitalizaciones tecnológicas liderando el repunte. AMZN se disparó más de un 8%, mientras que AAPL y MSFT (ambas alcanzando nuevos máximos históricos) subieron más de un 6% cada una. Esto impulsó al Mag7 más de un 3%, registrando su mejor jornada desde agosto. Goldman describió una clara rotación hacia las empresas de hiperescala, utilizando los semiconductores como fuente de financiación. ¿Por qué? Si la capacidad de procesamiento es más escasa porque no se puede aumentar, se puede vender a un precio más alto. Si no puedes aumentar la capacidad de producción, gastarás menos, lo que, a su vez, puede llevarte a recomprar acciones nuevamente. Las acciones del sector de consumo discrecional alcanzaron sus niveles más altos desde mayo, con 183 de los 185 miembros del índice S&P 1500 de consumo discrecional registrando ganancias. El VIX volvió a caer por debajo de 17 a medida que se deshacían las coberturas (con beneficios), impulsando al mercado al alza. Los diferenciales de CDS de los hyperscalers se comprimieron (rotación) y los diferenciales de IG se estrecharon. Sin embargo, los vinculados a los centros de datos siguen en máximos. El desplome del petróleo arrastró a la baja las expectativas de inflación implícitas en Estados Unidos, con los rendimientos de los bonos a 10 años cayendo a sus niveles más bajos desde agosto. Aunque los sólidos datos macroeconómicos hacen que el mercado asigne una probabilidad del 80% a una subida de tipos en diciembre. El dólar sufrió su peor caída en una sola jornada desde principios de septiembre, lo que, junto con el cierre de posiciones cortas, ayudó al oro y a la plata, que subieron un 3% y un 5%, respectivamente. El movimiento de Bitcoin fue más complejo, con una debilidad inicial durante la noche (debido a la creciente desconfianza de los criptoescépticos). Sin embargo, a medida que la rotación tecnológica se aceleró, la mayor criptomoneda se disparó al alza, superando nuevamente los 80.000 dólares. Todo ello estuvo acompañado de una gran caída del precio del petróleo, a medida que los mercados interpretaban la victoria demócrata como un paso significativo hacia una resolución más rápida del conflicto actual con Irán.",
+    "images": [],
+    "analyzed_at": "2026-12-11T20:19:52.437063+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Seçim sonrası volatilite düşüşü ve kapanan hedge pozisyonlarıyla güçlü yükseliş, 7.700 direncini test etti.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Megacap teknoloji liderliğinde yükseldi ancak yapay zeka hisselerinde iç bölünme görüldü.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "YM",
+        "isim": "Dow Jones",
+        "yon": "YUKARI",
+        "gerekce": "+%3.03'lük sert artışla günün en güçlü endeksi oldu, kurumsal akış destekli.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "YUKARI",
+        "gerekce": "Genel piyasa rallisine ayak uydurarak +%1.58 prim yaptı.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "AMZN",
+        "isim": "Amazon",
+        "yon": "YUKARI",
+        "gerekce": "Hipereskaletör rotasyonu ve güçlü alımlarla %8'den fazla fırladı.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "AAPL",
+        "isim": "Apple",
+        "yon": "YUKARI",
+        "gerekce": "Tüm zamanların en yüksek seviyesine ulaşarak %6+ prim yaptı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "YUKARI",
+        "gerekce": "Yeni tarihi zirvelere ulaşarak %6'nın üzerinde değer kazandı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Seçim belirsizliğinin azalmasıyla 17 seviyesinin altına geriledi.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Seçim sonrası volatilite düşüşü ve hedge kapanışlarıyla Wall Street genelinde güçlü bir ralli yaşandı; Dow ve megacap teknoloji hisseleri öncülüğünde kurumsal para risk iştahını artırdı.",
+    "confidence": 0.88
+  }
+]
