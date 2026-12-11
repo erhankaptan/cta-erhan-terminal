@@ -1,0 +1,235 @@
+[
+  {
+    "tweet_id": "2118614564312883317",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/1E02CYQHXnSIi2lHYmZ8VU?si=6-PL9h9VSf-yxu-o8spwDg&utm_source=copy-link",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.825989+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118759502183030811",
+    "username": "wayneterprises",
+    "text": "China 3Q'26 Earnings Season update. A Shares now fully reported - All China: 83% reported, -11% earnings growth yoy (Ex-Financials +9%) - A Shares: 100% reported, -9% yoy (Ex-Financials +11%) - Offshore: 35% reported, -18% yoy (Ex-Financials -1%) Other notables: - Semis 92% reported, >1000% yoy - Software 76% reported, -86% yoy - Tech Hardware 92% reported, +43% yoy - Autos 89% reported, -24% yoy - Insurance 82% reported, -116% yoy - Utes 88% reported, -42% yoy",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWdXX8QaYAAf9AE.jpg",
+      "http://nitter.meowing.monster/pic/media%2FHV59jKKbsAA0wBl.jpg"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826028+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Çin 3Ç bilanço dönemi verileri paylaşılmış olup, makro veri ağırlıklı bu metinde doğrudan CTA panosu veya kurumsal net fon akışı (1w Net Flow z) verisi bulunmadığı için varlık çıkarılamamıştır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118758041139200462",
+    "username": "wayneterprises",
+    "text": "Weekly China recap. Lots of market saving activities took place: - Both offshore MXCN (+5.3%) and onshore CSI 300 $ASHR (+1.7%) rose this week despite turmoil in US equities ($SPY last 5D -2.7%, $QQQ -5.1%) - National Team buying the dip and 11/3 marked a record high in daily net in-flows into the top 10 favored ETFs of 77B yuan (~$11.5B USD). Favored ETFs are a collection of ETFs that track the CSI 300, 500, and 1000 + SSE 50 index - $NVDA Blackwell GPUs in China have 3x'd in the last 4 months, and an 8-GPU server now goes for 16M yuan (~$2.4M USD) which in the US typically sells for ~$500k - PBoC cuts relending rate for share buybacks to 1% from 1.25%, effective 11/4 https://www.xinhuanet.com/20261104/09c8b4a5cc9344f3b82e55c423d131f2/c.html - PBoC conducts 100B yuan Securities, Funds, and Insurance Companies Swap Facility (SFISF) operations on 11/3, 31 institutions participated https://paper.people.com.cn/rmrbhwb/pc/content/202611/06/content_30189802.html - CSRC outlines further support through buyback-rule revisions and will guide securities firms on adjustments to margin financing requirements https://www.csrc.gov.cn/csrc/c101981/c5980074/5980074/files/%E9%99%84%E4%BB%B62%EF%BC%9A%E3%80%8A%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E8%82%A1%E4%BB%BD%E5%9B%9E%E8%B4%AD%E8%A7%84%E5%88%99%EF%BC%88%E5%BE%81%E6%B1%82%E6%84%8F%E8%A7%81%E7%A8%BF%EF%BC%89%E3%80%8B%E4%BF%AE%E8%AE%A2%E8%AF%B4%E6%98%8E.pdf - DeepSeek plans to pretrain its next-gen model, DeepSeek V5, using Huawei Ascend chips. Ascend 960DT is expected to be ready in Q1 2027 - CNBC reports Kimi is looking to rent $NVDA Blackwell GPUs from a European cloud provider & is interested in using the chips for both inference and training. It's reported that Kimi is offering to pay 30%~50% more upfront than buyers outside China - Premier Li Qiang chaired a State Council executive meeting on 11/6 and pledged to strengthen capital market stabilization mechanisms http://politics.people.com.cn/n1/2026/1106/c1024-40829399.html - SASAC holds a symposium to further advance SOE reforms https://www.cnfin.com/gs-lb/detail/20261106/4491796_1.html - PBoC raised the reserve requirement ratio for FX deposits by 2 percentage points (4% to 6%) effective 11/15 signaling discomfort with recent rapid yuan appreciation - HKEX announced plans to extend after hours derivatives trading from March 2027 - SZSE announced revisions to ChiNext index methodology https://www.chnfund.com/article/AR29e367fe-4313-7463-9a7d-3a24c2d88260 - Both official and unofficial PMIs softened sequentially in Oct. Official PMIs come in below Consensus, Unofficial (RatingDog Mfg PMI) came in exactly at Consensus (52.0) - 3Q earnings update: 83% reported, earnings -11% yoy",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826061+00:00",
+    "varliklar": [
+      {
+        "sembol": "ASHR",
+        "isim": "CSI 300 ETF",
+        "yon": "YUKARI",
+        "gerekce": "Ulusal takım alımları ve rekor fon girişleriyle destekleniyor, Çin hisseleri güçlü duruş sergiliyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPY",
+        "isim": "SPDR S&P 500 ETF Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "ABD hisselerindeki çalkantı ve son 5 günde %-2.7'lik düşüş baskı yaratıyor.",
+        "skor": 0.3
+      },
+      {
+        "sembol": "QQQ",
+        "isim": "Invesco QQQ Trust",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknoloji ağırlıklı endeks son 5 günde %-5.1 gerileyerek zayıf görünüm sergiliyor.",
+        "skor": 0.2
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corporation",
+        "yon": "YUKARI",
+        "gerekce": "Çin'deki Blackwell GPU talebi ve fiyat artışları güçlü kurumsal talebe işaret ediyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Çin piyasaları PBoC teşvikleri ve ulusal fon alımlarıyla desteklenirken, ABD hisseleri satış baskısı altında ayrışmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2118728722425741699",
+    "username": "wayneterprises",
+    "text": "Chinese twitter ranges from deep thoughts like this to the most vile stuff you'll ever read",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826082+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni herhangi bir finansal varlık veya CTA panosu verisi içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118728786787312046",
+    "username": "wayneterprises",
+    "text": "R to @wayneterprises: lmao",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826099+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118729077549105549",
+    "username": "wayneterprises",
+    "text": "R to @wayneterprises: also stuff like this. There is so much real life alpha here I won't be surprised if this post gets deleted soon",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWW7pKDbAAAVuuR.jpg"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826116+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA pano verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118742243205120191",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Crónica de cierre. Los mercados tras la carnicería de ayer intentan el rebote como suele ser habitual en estos casos, pero a…",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826133+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA tablosu bulunmamaktadır. Piyasalar dünkü düşüşün ardından olağan tepki çabasındadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118696916448075818",
+    "username": "misterpuertas",
+    "text": "RT @carpatos: Peor día ayer para el Nasdaq desde el covid, cuando eso sucede los rebotes estarán muy bien, pero hay que tener en cuenta que…",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826156+00:00",
+    "varliklar": [
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 Futures",
+        "yon": "AŞAĞI",
+        "gerekce": "Covid'den beri en kötü gününü yaşayan Nasdaq'ta kurumsal akış zayıf, dip tuzağı için seans açılışı ve iğne beklenmeli.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Nasdaq'ta yaşanan sert düşüş sonrası kurumsal para akışı yakından izleniyor. Erken tepki alımları yerine likidite temizliği ve seans açılışları beklenmeli.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2118654309365895373",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/6LCd2QHClRj8TtwnANY8aK?si=RwpaYK6iQSe-Uxm4CbQ7hg&utm_source=copy-link",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2118654351774507008%2Fr0UBTC8d%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826173+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İlgili tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118814680651272593",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - La tensión demócrata sobre los centros de datos será CLAVE. - Sólidos datos de empleo que añaden presión a las subidas de tipos. - Lo que hace falta para que el rebote de Wall Street sea sostenido. https://youtu.be/CTwVQ3qDN4U",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWd91lHXAAAEsxJ.jpg"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826194+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Güçlü istihdam verileri faiz baskısı yaratıyor; Wall Street'in kalıcı yükselişi için likidite ve akış teyidi beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Demokratların veri merkezi politikaları ve güçlü istihdam verileri piyasada faiz baskısı yaratırken, Wall Street için seans içi silkeleme ve likidite temizliği beklenmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2118763359512166425",
+    "username": "misterpuertas",
+    "text": "Los fondos sistemáticos estaban cerca del percentil 95 de exposición a renta variable durante las últimas dos semanas, considerando conjuntamente las estrategias de Volatility Control, CTA y Risk Parity. Los ETF apalancados en manos de inversores minoristas habían alcanzado el percentil 98 de activos bajo gestión, reflejando un posicionamiento extraordinariamente elevado. El desplome ha obligado a estas estrategias a reducir exposición de forma mecánica: - 72.000 millones de dólares vendidos por fondos de control de volatilidad en una sola sesión. - 117.000 millones de dólares de reducción de exposición durante la última semana en estas estrategias. - 48.000 millones de dólares de ajustes de cierre en ETF apalancados, amplificando la presión vendedora. Vía McEligott",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826212+00:00",
+    "varliklar": [],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Sistemik fonlar ve volatilite kontrol stratejileri aşırı yüksek pozisyonlanma sonrasında zorunlu likidasyon sürecine girmiştir.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118992603458789443",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: Desde 1937, el SP500 ha corregido con un ritmo notablemente regular cada 7 años. La caída promedio de fin de ciclo ha sido del -27%. Esa lógica llevaría a este final de ciclo al 2028 o 2029. Pero son solo datos, y estos se pueden romper.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWL74CsXQAARdiT.png"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826241+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "1937'den beri her 7 yılda bir ortalama %27'lik döngü sonu düzeltmesi yaşanması olası risk barındırıyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "S&P 500'ün tarihsel 7 yıllık döngü düzeltme istatistikleri, ilerleyen dönemde %27'lik olası bir düşüş riskine işaret ediyor.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2119079619634536950",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: No estamos en 2008 ni en 2020. No hay crisis financiera ni shock externo que paralice la economía. Hay una parte muy importan…",
+    "images": [],
+    "analyzed_at": "2026-12-11T17:20:13.826276+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2119044895768003028",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Las 4 claves de la semana en video Han pasado cosas esta semana que no podemos obviar. Van a dejar dudoso y volátil al mercad…",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2119044507593310208%2Fzdgt6bsT%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826293+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır. Piyasada belirsizlik hakimdir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2119008073935474816",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Disponible también en Spotify: https://open.spotify.com/episode/7fMp4uJ1CvheucCWW5GXKT?si=7FkA5BqmTl6zQ0gsso7I7w&utm_source=copy-link",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2119008075176914944%2FyfLuTybI%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T17:20:13.826308+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İncelenen tweet metninde herhangi bir finansal varlık, CTA panosu verisi veya piyasa enstrümanı bulunmamaktadır.",
+    "confidence": 1.0
+  }
+]
