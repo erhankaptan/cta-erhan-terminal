@@ -1,0 +1,300 @@
+[
+  {
+    "tweet_id": "2118355049378099434",
+    "username": "JuanJesusMontoy",
+    "text": "La gamma negativa puede amplificar los movimientos del mercado en ambas direcciones, tanto las caídas como las subidas…..",
+    "images": [],
+    "analyzed_at": "2026-12-11T18:19:44.969444+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir spesifik finansal varlık veya CTA veri panosu bulunmamaktadır; sadece negatif gammanın piyasa hareketlerini amplifye edeceği belirtilmiştir.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118418319141179461",
+    "username": "misterpuertas",
+    "text": "👉 Nuevo podcats de Fivo&Naxi En este episodio, junto a @rtomasbolsa repasamos lo que significa la nueva CUENTA FINANCIA EUROPA. ¿Ganga fiscal o trampa? Lo que todo inversor DEBE SABER. https://youtu.be/A5OFdK8vyas",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWYWxZLWMAAt16u.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969469+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118386346188218475",
+    "username": "misterpuertas",
+    "text": "👉 Nuevo podcast junto a @rtomasbolsa En este podcast hablamos de la Cuenta Financia Europa, que és, sus ventajas y también sus inconvenientes. ¿Es una buena opicoón para los inversores españoles? Respondemos. https://www.youtube.com/@fivoynaxipodcast",
+    "images": [
+      "http://nitter.meowing.monster/pic/amplify_video_thumb%2F2118385973457231872%2Fimg%2FsVs_w12r_ZNUseHs.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969481+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni yalnızca Avrupa Finans Hesabı konulu bir podcast duyurusu içermekte olup, herhangi bir finansal varlık, emtia veya vadeli işlem verisi barındırmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118391647893369301",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: A las 20:00 en el canal... ¡Qué se me ha pasado poner la hora!",
+    "images": [],
+    "analyzed_at": "2026-12-11T18:19:44.969491+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2118364690006839689",
+    "username": "misterpuertas",
+    "text": "NASDAQ 100 cayendo a los minimos de julio... Ahora si que los sistemáticos están haciendo una buena limpieza de posicionamiento... Había riesgo de que las caídas se aceleraran y cuando el poscionamiento sea limitado, habrá riesgo de que las subidas se aceleren.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXxEKVX0AEAdO5.png"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969504+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "NASDAQ 100",
+        "yon": "YUKARI",
+        "gerekce": "Temmuz dip seviyelerine düşüş ve sistematik pozisyon temizliği, sınırlı pozisyonlanma sonrası yukarı yönlü sert hareket riskini doğuruyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "NASDAQ 100 endeksi Temmuz diplerine gerilerken sistematik fonlar pozisyon temizliği yapıyor; pozisyonların sınırlanması, olası yükselişlerin hızlanması için zemin hazırlıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2118361699153482099",
+    "username": "misterpuertas",
+    "text": "Fijaros en este dato: El S&P 500 cae un 2,2%, a pesar de que 265 de sus componentes cotizan al alza.",
+    "images": [],
+    "analyzed_at": "2026-12-11T18:19:44.969516+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyat %2.2 düşerken iç bileşenlerin zıt hareketi kararsızlık yaratıyor, seans açılışı beklenmeli.",
+        "skor": 0.6
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "S&P 500 endeksindeki %2.2'lik düşüş kurumsal akış belirsizliğiyle birleştiğinde likidite temizliği beklenmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2118357584579379356",
+    "username": "misterpuertas",
+    "text": "Caen un 8% los semis y un 3.8% el NASDAQ100... Las caídas se están acelerando muy rápidamente en la tecnología. Al ser una rápida liquidación, todo está en riesgo.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXq_jqWYAA8xFU.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969529+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "NASDAQ 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Teknolojide %3.8 düşüş ve hızlı likidasyon, kurumsal net akışın bozulduğunu ve satışların hızlandığını teyit ediyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SMH",
+        "isim": "Semiconductors",
+        "yon": "AŞAĞI",
+        "gerekce": "Yarı iletkenlerdeki %8'lik sert düşüş, teknoloji sektöründeki derin kurumsal çıkışı ve risk iştahının azaldığını gösteriyor.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Teknoloji hisseleri ve yarı iletkenlerde yaşanan sert düşüşler ve hızlı likidasyon, piyasada genel bir riskten kaçış ve aşağı yönlü kurumsal baskı yaratmaktadır.",
+    "confidence": 0.88
+  },
+  {
+    "tweet_id": "2118346662561169482",
+    "username": "misterpuertas",
+    "text": "Société Générale destaca que Tether se ha convertido discretamente en uno de los mayores compradores de oro físico del mundo. Desde 2023, el gigante de las stablecoins ha acumulado 87,5 toneladas de oro, situándose como el quinto mayor comprador neto a escala mundial, solo por detrás de tres bancos centrales y un ETF. Las reservas de oro de Tether han crecido a una tasa anualizada del 31% desde principios de 2023, frente al 13,6% de los ETF y apenas el 1,8% de los bancos centrales.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWXhD3gWIAAFjaQ.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969541+00:00",
+    "varliklar": [
+      {
+        "sembol": "GC",
+        "isim": "Gold",
+        "yon": "YUKARI",
+        "gerekce": "Tether'in devasa fiziksel altın alımları güçlü kurumsal fon akışı ve uzun vadeli yukarı yönlü baskı yaratmaktadır.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Société Générale verilerine göre Tether, yıllık %31'lik büyüme hızıyla dünyanın en büyük fiziksel altın alıcılarından biri haline gelmiştir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2118503633117716987",
+    "username": "wayneterprises",
+    "text": "hahahaha it took 1 day",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWZv05KawAEhY2b.jpg",
+      "http://nitter.meowing.monster/pic/media%2FHWXvy8mbYAAWjU0.png"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969551+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni herhangi bir finansal varlık veya CTA panosu verisi içermediğinden işlem yapılamaz.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2118481586492428338",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube - Las elecciones derrumban la confian en la IA rápidamente. - La mayor péridda de capitalización bursátil de la historia americana. - ¿Capitulación? Causas y aceleración de la caída y claves para el rebote. https://youtu.be/zwr9Ut03Bag",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWZbiTbXcAAU2Ih.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969562+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir CTA panosu verisi veya doğrudan finansal varlık bulunmamaktadır, içerik genel piyasa düşüşü ve yapay zeka güven kaybı üzerinedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118474702385451223",
+    "username": "misterpuertas",
+    "text": "Wall Street cierra una jornada de liquidaciones masivas: S&P 500 -4,36%, Nasdaq 100 -6,36%, Dow Jones -3,44% y Russell 2000 -4,45%. Día histórico en los mercados estadounidenses, con la mayor pérdida de valor de la historia. El Nasdaq 100 volvió a caer por debajo de su media móvil de 200 días por primera vez desde abril. La caída comenzó en los semiconductores (-10%) y terminó trasladándose incluso a los valores más fuertes del mercado. De hecho, todos los sectores del S&P 500 cerraron en rojo, con el tecnológico a la cabeza, registrando una espectacular caída de alrededor del 7%. El S&P 500 retrocedió hacia su media móvil de 200 días. La cesta Broad AI sufrió una auténtica debacle, acumulando ya una caída de alrededor del 12% respecto a los niveles previos a las elecciones, mientras que el S&P 500 excluyendo la IA todavía conserva ganancias. La rotación hacia activos refugio es visible, pero modesta. El S&P 500 equiponderado está superando a su homólogo ponderado por capitalización bursátil y hoy cayó «solo» un 3%. El índice VIX se disparó hasta alcanzar su nivel más alto desde principios de abril. La debacle en el mercado de bonos corporativos se intensificó rápidamente durante la jornada, con los diferenciales de los CDS de centros de datos disparándose por encima de los 500 puntos básicos, un máximo histórico. Los CDS de los hiperescaladores se ampliaron ligeramente, pero los diferenciales de crédito de grado de inversión (IG) volvieron a registrar un repunte más notable. Los bonos del Tesoro estadounidense se dispararon, convirtiéndose en el principal activo refugio en medio del desplome bursátil. El dólar logró registrar algunas ganancias tras una complicada sesión asiática. El oro destacó entre los metales preciosos durante la noche, pero posteriormente experimentó cierta presión vendedora, probablemente como consecuencia de las liquidaciones masivas. Bitcoin siguió la trayectoria del sector tecnológico y registró fuertes caídas. Por último, el precio del petróleo experimentó un rebote técnico desde su media móvil de 200 sesiones.",
+    "images": [],
+    "analyzed_at": "2026-12-11T18:19:44.969577+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "S&P 500 %4,36 düşüşle kritik 200 günlük hareketli ortalamasına geriledi.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 %6,36 düşüşle 200 günlük ortalamanın altına indi.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "DJI",
+        "isim": "Dow Jones",
+        "yon": "AŞAĞI",
+        "gerekce": "Dow Jones %3,44 oranında sert bir düşüş kaydetti.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "RUT",
+        "isim": "Russell 2000",
+        "yon": "AŞAĞI",
+        "gerekce": "Russell 2000 %4,45 oranında değer kaybetti.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX endeksi Nisan başından bu yana en yüksek seviyesine fırladı.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Wall Street genelinde devasa tasfiyeler yaşandı; tüm endeksler sert düşerken VIX endeksi fırladı ve teknoloji sektörü çöktü.",
+    "confidence": 0.95
+  },
+  {
+    "tweet_id": "2118651284274213271",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 6 DE NOVIEMBRE – SPX: desplome tecnológico, volatilidad disparada y los 7.300 a prueba antes del NFP. https://jjmontoya.substack.com/p/morning-note-6-de-noviembre-spx-desplome?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.354 puntos (−4,4%), borrando completamente el rebote posterior a las elecciones estadounidenses y registrando una de sus peores sesiones de los últimos meses. La presión vendedora se concentró especialmente en las compañías vinculadas a la infraestructura de inteligencia artificial, ante las preocupaciones de que un Congreso controlado por los demócratas pueda limitar la expansión de centros de datos. El Nasdaq 100 se desplomó un 6,4%, hasta 26.630 puntos, mientras que los semiconductores volvieron a sufrir fuertes ventas. La reacción del mercado de opciones fue especialmente intensa: - VIX: 28,18 (+69,7%), después de alcanzar 28,36 durante la sesión. - VVIX: 134,99 (+49,3%). Volatilidad implícita a strikes fijos: fuerte subida en todos los vencimientos, especialmente en los más próximos. Skew de calls y puts: ambos al alza, reflejando un mayor encarecimiento relativo de las opciones que cubren movimientos extremos en ambas direcciones. La combinación confirma que el mercado ha pasado rápidamente de una fuerte compresión de volatilidad tras las elecciones a un nuevo episodio de tensión. En el momento de redactar estas líneas, el SPX presenta un rebote indicativo de aproximadamente el 0,35%, hacia los 7.380 puntos. El índice intenta mantenerse por encima de su media móvil de 200 sesiones, situada en 7.322 puntos, muy cerca de la Put Wall de 7.300. Hoy tendremos además el informe de empleo estadounidense (NFP), un acontecimiento que podría generar nuevos movimientos importantes. Las opciones descuentan aproximadamente ±90 puntos (±1,22%), tomando como referencia los 7.380 actuales. 👉 Mi lectura: el mercado intenta estabilizarse después del desplome, pero seguimos en un entorno de gamma negativa. La zona de 7.300–7.322 será la primera gran referencia inferior. Si se pierde acompañada de una nueva expansión de volatilidad, aumentaría el riesgo de que las ventas se aceleren.",
+    "images": [
+      "http://nitter.meowing.monster/pic/media%2FHWb13JoXIAAHQhZ.jpg"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969593+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "-4.4% düşüş, yapay zeka altyapı endişeleri ve volatilite patlamasıyla baskı altında.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "-6.4% sert çöküş, teknoloji ve yarı iletken hisselerinde yoğunlaşan satış baskısı.",
+        "skor": 0.9
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "28.18 seviyesine %69.7 patlama, piyasada ani risk ve gerginlik fiyatlaması.",
+        "skor": 0.95
+      },
+      {
+        "sembol": "VVIX",
+        "isim": "VIX of VIX",
+        "yon": "YUKARI",
+        "gerekce": "134.99 seviyesine %49.3 artış, opsiyon piyasasında aşırı türbülans göstergesi.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "SPX ve Nasdaq 100 teknoloji hisselerindeki sert satışlarla çökerken, VIX ve VVIX volatilitenin patladığını teyit ediyor; piyasa kısa vadede savunmada.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2118641433578287125",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video Tras el grave desplome de ayer, con la espoleta del cambio de gobernador en Texas, a una gobernador hostil…",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2118622890010542080%2FIPZr9c8H%3Fformat%3Djpg%26name%3D800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969607+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık (emtia, endeks veya hisse) adı geçmemektedir. Teksas'taki yönetici değişikliği ve piyasa düşüşü bağlamında veri eksikliği nedeniyle işlem yapılmamalıdır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2118606257070248304",
+    "username": "JuanJesusMontoy",
+    "text": "Mesa GS DERIVADOS: La caída de la bolsa provocó una fuerte búsqueda de protección, especialmente mediante opciones con vencimientos cercanos. Los inversores estaban dispuestos a pagar mucho más por cubrirse frente a nuevas bajadas. Al mismo tiempo, quienes ya tenían coberturas aprovecharon el desplome para recoger beneficios o ajustarlas. Por ejemplo, se cerraron posiciones que ganaban con la subida del VIX. La tensión fue extrema: el indicador de pánico de volatilidad de la mesa alcanzó 9,3 sobre 10, y la volatilidad del propio VIX registró su segunda mayor subida diaria de la historia. Es decir, aumentó mucho la incertidumbre sobre cuánto podría moverse el miedo del mercado. Las opciones descontaban un movimiento aproximado del 1,43% en cualquier dirección hasta la siguiente sesión, frente al 0,91% que descontaban al cierre anterior hasta el final de la semana. La idea clave: convivían inversores comprando protección con otros recogiendo beneficios de sus coberturas. El nivel de tensión era muy elevado, pero ese dato por sí solo no confirma que la caída haya terminado.",
+    "images": [],
+    "analyzed_at": "2026-12-11T18:19:44.969617+00:00",
+    "varliklar": [
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX volatilitesinde rekor artış, piyasada panik ve aşırı koruma talebi olduğunu gösteriyor.",
+        "skor": 0.9
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Borsadaki sert düşüş aşırı koruma talebini ve VIX'te tarihi sıçramayı tetikledi; panik yüksek ancak düşüşün bittiği kesin değil.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2118632052954194394",
+    "username": "misterpuertas",
+    "text": "RT @carpatos: Apertura en video Tras el grave desplome de ayer, con la espoleta del cambio de gobernador en Texas, a una gobernador hostil…",
+    "images": [
+      "http://nitter.meowing.monster/pic/card_img%2F2118622890010542080%2FIPZr9c8H%3Fformat%3Djpg%26name%3D800x320_1"
+    ],
+    "analyzed_at": "2026-12-11T18:19:44.969625+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir vadeli işlem veya finansal varlık sembolü geçmediğinden varlık çıkarılamamıştır.",
+    "confidence": 0.5
+  }
+]
