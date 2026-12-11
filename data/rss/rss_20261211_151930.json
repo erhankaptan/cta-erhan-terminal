@@ -1,0 +1,29 @@
+[
+  {
+    "id": "institutional-insights-bofa-flow-show-111226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: BofA Flow Show 11/12/26",
+    "title_tr": "Kurumsal Yatırımcı Görüşleri: BofA Akış Raporu",
+    "content_en": "BOFA GLOBAL RESEARCH BRIEFING: THE FLOW SHOW — \"OFF CLOUD 9\"Michael Hartnett reiterates his risk-off stance—staying long US Dollar, long yield curve flatteners, and lightening exposure to crowded \"Cloud 9\" large-cap quality havens—arguing that h...",
+    "content_tr": "BOFA KÜRESEL ARAŞTIRMA BİLGİLENDİRMESİ: AKIŞ ŞOVU — 'BULUT 9'DAN İNİŞ' Michael Hartnett, riskten kaçınma duruşunu yineliyor; ABD Doları'nda uzun kalmayı, verim eğrisi düzleştiricilerinde uzun pozisyon almayı ve kalabalıklaşmış 'Bulut 9' büyük sermayeli kalite limanlarındaki pozisyonları hafifletmeyi savunuyor.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-bofa-flow-show-111226",
+    "published_at": "Fri, 11 Dec 2026 15:18:00 +0000",
+    "fetched_at": "2026-12-11T15:19:30.384381+00:00",
+    "translation_hash": "",
+    "yorum": "BofA'nın riskten kaçınma ve güvenli limanlara yönelme stratejisi piyasalarda temkinli bir havaya yol açıyor. ABD Doları'na olan talep artarken, büyük ölçekli varlıklardan çıkışlar gözleniyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen ABD Doları karşısında baskı altında kalması bekleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-11T15:19:32.199662+00:00"
+  }
+]

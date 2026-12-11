@@ -1,0 +1,389 @@
+[
+  {
+    "tweet_id": "2120157523215073552",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Commodities CTAs now short Oil + Copper, long Nat Gas",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWxPuHdawAAd45R.jpg",
+      "http://nitter.mizuki.st/pic/media%2FHWNlp76boAA6ZQs.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187250+00:00",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Oil",
+        "yon": "AŞAĞI",
+        "gerekce": "CTA akışları ve doğrudan sinyal doğrultusunda short pozisyon yönünde.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "HG",
+        "isim": "Copper",
+        "yon": "AŞAĞI",
+        "gerekce": "Bakır tarafında CTA'ların net short pozisyonda olduğu belirtiliyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "NG",
+        "isim": "Nat Gas",
+        "yon": "YUKARI",
+        "gerekce": "Doğal gaz tarafında kurumsal akış ve CTA pozisyonlanması long yönde.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Wayne Enterprise CTA verilerine göre emtia grubunda Petrol ve Bakır için short, Doğal Gaz için ise long yönlü kurumsal akışlar hakimdir.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120157095668690992",
+    "username": "wayneterprises",
+    "text": "Latest CTA signal + flows for Asia CTAs flip from short to neutral $HSCEI",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWxPb2fb0AAlA3y.png",
+      "http://nitter.mizuki.st/pic/media%2FHWNlhS0bkAA7wYH.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187300+00:00",
+    "varliklar": [
+      {
+        "sembol": "HSCEI",
+        "isim": "Hang Seng China Enterprises Index",
+        "yon": "NÖTR",
+        "gerekce": "Asya CTA akışları short pozisyondan nötre döndü, kurumsal kararsızlık hakim.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Asya CTA akışları short yönden nötr seviyeye evrildi. Kurumsal para akışında net bir yön baskısı yok, likidite ve seans açılışları beklenmeli.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2120099304685654424",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 10 DE NOVIEMBRE – SPX: fuerte rebote, volatilidad a la baja y los 7.600 como primera gran prueba antes del IPC. https://jjmontoya.substack.com/p/morning-note-10-de-noviembre-spx?r=3q4ztp ⚡ TL;DR El SPX cerró en 7.550 puntos (+2,35%), protagonizando una fuerte recuperación después de las importantes ventas de la semana pasada. El índice terminó cerca de su máximo intradía de 7.577 puntos, recuperando la zona de 7.500 y mostrando una mejora importante del sentimiento de mercado. La amplitud de la sesión fue especialmente significativa. El SPX llegó a cotizar en 7.422 puntos y alcanzó un máximo de 7.577, recorriendo 155 puntos durante la jornada. Para ponerlo en contexto, las opciones descontaban al cierre del viernes un movimiento aproximado de ±190 puntos para toda esta semana. Es decir, el rango recorrido durante una sola sesión equivale a aproximadamente el 82% de esa amplitud semanal de 190 puntos. El Nasdaq 100 avanzó un 3,4%, hasta 27.908 puntos, con los semiconductores entre los principales protagonistas de la recuperación. El descenso del petróleo, después de moderarse los temores a nuevos ataques contra Irán, también contribuyó a mejorar el sentimiento. Pero la señal más importante llegó desde el mercado de opciones: - VIX: 19,92 (−22,3%). - VVIX: 98,43 (−19,3%). Volatilidad implícita a strikes fijos: compresión en la mayor parte de la curva. Vencimientos más próximos: ligero repunte de volatilidad ante el IPC de hoy. Esta última divergencia merece atención. Aunque el mercado ha reducido considerablemente la prima de riesgo general, las opciones de muy corto plazo continúan incorporando incertidumbre por el dato de inflación. Además, seguimos en un régimen de gamma negativa, donde los movimientos pueden amplificarse en ambas direcciones. El mapa presenta dos referencias inmediatas: 7.500 — Put Wall. 7.600 — Volatility Trigger. Por encima encontramos el Gamma Flip de 7.625, una referencia estructural importante para evaluar una mejora de la estabilidad del mercado. Las opciones descuentan para hoy un movimiento aproximado de ±0,77% (±58 puntos), con un rango orientativo de 7.502–7.618 puntos, tomando como referencia los 7.560 actuales. 👉 Mi lectura: la recuperación del lunes fue importante y la fuerte caída de volatilidad constituye una señal favorable. Sin embargo, el IPC puede volver a provocar movimientos bruscos. Recuperar 7.600 y posteriormente 7.625, acompañado de una nueva compresión de volatilidad, sería una confirmación importante para dar continuidad al rebote.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWwZ_ozWkAAKmTB.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187334+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.550'de güçlü kapandı (+%2,35), volatilite düştü ve 7.600 ilk test.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Nasdaq 100 %3,4 artışla 27.908'e yükseldi, yarı iletkenler öncülük etti.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX 19,92 seviyesine gerileyerek %22,3 düşüş kaydetti.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "VVIX",
+        "isim": "VIX of VIX",
+        "yon": "AŞAĞI",
+        "gerekce": "VVIX 98,43 seviyesine gerileyerek %19,3 düşüş gösterdi.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Piyasalarda güçlü toparlanma gözlenirken, SPX ve Nasdaq 100 artış kaydetti; volatilite endeksleri (VIX, VVIX) ise sert düşüş yaşadı.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120108525888135423",
+    "username": "misterpuertas",
+    "text": "El NASDAQ se encuentra en sus niveles más bajos de valoración desde los mínimos provocados por la COVID-19.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWwjd9AW4AEJTVD.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187356+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "NASDAQ",
+        "yon": "YUKARI",
+        "gerekce": "COVID diplerine yakın değerlendirilen NASDAQ, kurumsal dip toplama potansiyeli taşıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "NASDAQ'ın COVID seviyelerine gerilemesi, kurumsal fonlar için güçlü bir dip toplama ve uzun vadeli long fırsatı olarak değerlendirilmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2120177305762803756",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Si este contenido te interesa, puedes unirte al canal de Telegram gratuito con actualizaciones y gráficos a diario: https://t.me/misterpuertas",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2119832354743263232%2F2YeJ0O8E%3Fformat%3Djpg%26name%3D420x420_2"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187375+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, sadece Telegram kanalına yönlendirme yapılmaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120100461109825955",
+    "username": "misterpuertas",
+    "text": "El negocio de los modelos de IA se está convirtiendo rápidamente en un negocio de volumen. Los modelos de peso abierto representan ahora el 72 % de los tokens en OpenRouter, pero solo captan el 27 % del gasto. Los laboratorios chinos, por sí solos, representan el 69 % de los tokens. TS Lombard argumenta que, a medida que los modelos se vuelven cada vez más intercambiables, el valor se desplaza hacia la distribución y la computación de bajo costo.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWwcIiMWQAAd2Av.png"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187394+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir vadeli işlem varlığı veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120087846467801103",
+    "username": "misterpuertas",
+    "text": "Nada refleja mejor el apetito por el riesgo que pagar múltiplos récord por empresas que venden jabón y sopa. La diferencia entre el PER del sector de consumo básico y el del S&P 500 se sitúa en 6,05 puntos, apenas por debajo del máximo histórico de 6,23 registrado el 5 de noviembre de 2026 y muy por encima de la media histórica de 1,03. Cuando los sectores defensivos cotizan con una prima tan elevada respecto al índice, significa que la rotación desde las compañías de crecimiento hacia sectores defensivos ya se ha producido, independientemente de si los inversores han participado en ella o no.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWwQqLoXsAAlbEN.png"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187412+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Defansif sektörler rekor primle işlem görüyor, kurumsal para büyümeden defansife dönüyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yatırımcıların rekor çarpanlarla defansif sektörlere yönelmesi, S&P 500 genelinde kurumsal risk iştahının azaldığını gösteriyor.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2120083689132437539",
+    "username": "misterpuertas",
+    "text": "La inflación de octubre en Estados Unidos será decisiva para determinar si la Fed vuelve a subir los tipos de interés en diciembre, una posibilidad que el mercado ya descuenta con una probabilidad cercana al 86%. Goldman Sachs espera un IPC subyacente moderado, del 0,16% mensual, frente al 0,22% del consenso, gracias a la caída de los seguros médicos, los coches usados y la moderación de los alquileres. Sin embargo, hay dos problemas importantes: - La inflación podría parecer artificialmente baja: los cambios metodológicos y los ajustes estadísticos derivados del cierre del Gobierno de 2025 distorsionan la lectura. - La Fed podría no confiar plenamente en esa moderación: el PCE subyacente, su indicador de inflación preferido, seguiría mostrando mayores presiones inflacionistas. ¿Qué implicaciones tiene para Wall Street? Por JPM: - IPC subyacente ≤0,16%: podría provocar un rebote bursátil y reducir las expectativas de una subida de tipos en diciembre. - Entre 0,17% y 0,24%: apenas cambiaría las expectativas del mercado. - IPC ≥0,25%: reforzaría las expectativas de subida de tipos y podría desencadenar nuevas ventas en bolsa, especialmente con los CTA ya posicionados como vendedores.",
+    "images": [],
+    "analyzed_at": "2026-12-11T15:19:29.187437+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 / Wall Street",
+        "yon": "NÖTR",
+        "gerekce": "Ekim ayı TÜFE verisi ve Fed'in faiz artışı beklentileri nedeniyle kurumsallar kararsız, veri ve seans açılışı beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "ABD ekim ayı enflasyon verileri ve Fed'in aralık ayı faiz kararı beklentileri piyasada yön arayışına neden oluyor. Kurumsal akışlar belirsizliğini korurken, kritik veri sonrası Londra/New York seans açılışları ve likidite hamleleri takip edilmelidir.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2120081004719468734",
+    "username": "misterpuertas",
+    "text": "R to @misterpuertas: Diaponible también en Spotify: https://open.spotify.com/episode/4j3NGJvBUnZxJOr02eokiq?si=0aZcNcB-T7qGUQtzZ01Riw&utm_source=copy-link",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2120081047128039424%2Fc-_8B87j%3Fformat%3Djpg%26name%3D800x419"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187456+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "İlgili tweet ve metinde herhangi bir finansal varlık, CTA panosu verisi veya piyasa enstrümanı bulunmamaktadır. Sadece bir podcast/Spotify bağlantısı paylaşılmıştır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2120537216598565102",
+    "username": "wayneterprises",
+    "text": "Latest forward free cash flow estimates for US hyperscalers vs Tencent $TCEHY and Alibaba $BABA Tencent 3Q earnings on 11/18, Alibaba on 11/19",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW2pD8LbEAAgd4k.png"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187477+00:00",
+    "varliklar": [
+      {
+        "sembol": "TCEHY",
+        "isim": "Tencent Holdings",
+        "yon": "NÖTR",
+        "gerekce": "3Ç kazanç dönemi öncesi kurumsal nakit akışı ve beklentiler izleniyor, yön için seans açılışı beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group",
+        "yon": "NÖTR",
+        "gerekce": "19 Kasım kazanç raporu öncesi net akışlar kararsız, likidite temizliği takip edilmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "ABD'li devler ile Tencent ve Alibaba'nın serbest nakit akışı tahminleri karşılaştırılıyor; kazanç takvimi öncesi kurumsal para akışı nötr ve kararsız seyrediyor.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2120536449879769524",
+    "username": "wayneterprises",
+    "text": "EPS estimates for Alibaba $BABA have been downgraded for >20 months Seems to have bottomed. 3Q might be the quarter it finally inflects. Earnings on 11/19",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW2n7tSa0AAvivU.png"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187496+00:00",
+    "varliklar": [
+      {
+        "sembol": "BABA",
+        "isim": "Alibaba Group Holding Ltd",
+        "yon": "YUKARI",
+        "gerekce": "20 aydır düşen EPS tahminleri dipte ve 3Ç'de kırılma bekleniyor. Kurumsal akış dönüş sinyali veriyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Alibaba ($BABA) uzun süreli EPS aşağı revizyonlarının sonuna gelmiş görünüyor; 3Ç bilanço dönemiyle birlikte dip dönüşü ve kurumsal mal toplama potansiyeli yüksek.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2120229088728424518",
+    "username": "wayneterprises",
+    "text": "the question is are we still in the experimental phase of AI or are we close to the moment AI replaces jobs",
+    "images": [],
+    "analyzed_at": "2026-12-11T15:19:29.187512+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık, MTA veya hisse senedi bulunmamaktadır; genel olarak yapay zekanın iş gücüne etkisi sorgulanmaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2120199646048026963",
+    "username": "wayneterprises",
+    "text": "More Anthropic $ANT updates based on latest S-1 - ARR based on Oct now $81B. If this holds and I assume there's no addtl. Revenue pick-up from Fable 5.2 released yesterday (it's very good), then 4Q Revenues should come in at ~$20.25B (+893% yoy from +1,127% yoy in 3Q). Full year revenue growth of +1,067%. This is about ~$5B lower than what I was initially forecasting, but good chance Revenue pick-up from Fable 5.2 gets it there - Goldman just said they expect $600B in Revenues by 2030, which is materially lower than the napkin math estimates I had before.. safe to say there's a good chance they're sandbagging. Underpromise, overdeliver. Future is uncertain, but I think this has to be the Bear/min case - Total contractual commitments +$5.5B between filings, from $895.4B to now $900.9B, and commitments through 2030 increase by +$4.1B to $451.6B (from $447.5B) - Minimum spend for $MSFT goes up +$2.3B to $47.2B, and they now disclose the max spend at $MSFT of $49.2B - $34.9B Aug agreement with Lambda ($HUT is the developer, $NVDA and $SMCI own equity in Lambda) now terminable because Lambda missed the deadline to secure a facility lease - It is very likely Lambda missing the deadline is due to an unresolved, govt-directed electricity approval process in Texas (https://www.reuters.com/technology/anthropic-signs-35-billion-cloud-deal-with-nvidia-backed-lambda-source-says-2026-08-31). I think this is material as it gives $ANT an out on its contractual commitment. For now, neither Lambda or $ANT has given termination notice, but there is evidence this mechanism exists with its other contractual commitments (can happen with $44.6B with Nscale, others uncertain). The main takeaway is that they aren't fully on the hook for all of their contractual commitments if a Dem Congress starts clamping down on Data center development - Latest breakdown of strategic private placement: $GOOG ($10B), $NVDA ($10B), $AMD ($2.5B), $AVGO ($1B), $MU ($1B), $MSFT ($1B), $TSMC ($0.5B)",
+    "images": [
+      "http://nitter.mizuki.st/pic/card_img%2F2118246053858201601%2FBEdfmyLo%3Fformat%3Djpg%26name%3D800x419",
+      "http://nitter.mizuki.st/pic/media%2FHWIri9cakAAZ_dt.png"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187540+00:00",
+    "varliklar": [
+      {
+        "sembol": "ANT",
+        "isim": "Anthropic",
+        "yon": "YUKARI",
+        "gerekce": "ARR büyümesi ve yıllık gelir artışı beklentisi güçlü, kurumsal taahhütler artışta.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "MSFT",
+        "isim": "Microsoft",
+        "yon": "YUKARI",
+        "gerekce": "Minimum ve maksimum harcama taahhütlerinin artması güçlü kurumsal talebe işaret ediyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "HUT",
+        "isim": "Hut 8 Corp (Lambda Developer)",
+        "yon": "NÖTR",
+        "gerekce": "Tesis kiralama gecikmesi ve fesih ihtimali nedeniyle belirsizlik yüksek, likidite beklenmeli.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "YUKARI",
+        "gerekce": "Sektörel yapay zeka harcamaları ve ekosistem ortaklıkları güçlü kalmaya devam ediyor.",
+        "skor": 0.82
+      },
+      {
+        "sembol": "SMCI",
+        "isim": "Super Micro Computer",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka altyapı ve donanım talebindeki büyüme eğilimi destekliyor.",
+        "skor": 0.78
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wayne Enterprise CTA kurallarına göre yapay zeka sektörü genelinde gelir artışları ve kurumsal taahhütler güçlü long yönlü akışı desteklerken, bazı altyapı ortaklıklarında yaşanan gecikmeler kısa vadeli nötr izleme gerektiriyor.",
+    "confidence": 0.82
+  },
+  {
+    "tweet_id": "2120286802175000758",
+    "username": "JuanJesusMontoy",
+    "text": "RT by @JuanJesusMontoy: 👉 Video YouTube - La inflación sigue superando las estimaciones y se espera subida de tipos en diciembre. - El rebote de Wall Street se frena antes de niveles clave. - Nvidia pierde 2 billones de capitalización bursátil desde máximos. https://youtu.be/Gbz8D-NzZb4",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHWzFVLNWEAA2nqM.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187562+00:00",
+    "varliklar": [
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia",
+        "yon": "AŞAĞI",
+        "gerekce": "Piyasa değeri kaybı ve Wall Street'in dirençle karşılaşması satış baskısını artırıyor, kısa vadeli temkinli olunmalı.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "SPX",
+        "isim": "Wall Street / S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "Enflasyon baskısı ve faiz artırım beklentileriyle rallinin direnç seviyelerinde frenlenmesi satıcılı seyre işaret ediyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Enflasyon verilerinin beklentileri aşması ve faiz artış beklentileri Wall Street'teki toparlanmayı frenlerken, Nvidia tarafındaki kayıplar risk iştahını baskılıyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2120481562365976807",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 11 DE NOVIEMBRE – SPX: recupera los 7.500, la volatilidad se comprime y los 7.600 vuelven a ser decisivos. https://jjmontoya.substack.com/p/morning-note-11-de-noviembre-spx?r=3q4ztp&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true ⚡ TL;DR El SPX cerró en 7.521 puntos (−0,4%), después de poner a prueba la Put Wall de 7.500, marcar un mínimo intradía de 7.470 y conseguir recuperar esa referencia antes del cierre. Aunque el índice terminó en negativo, la recuperación desde los mínimos fue una señal interesante: los compradores consiguieron defender la zona después de una sesión con oscilaciones cercanas al 1%. El Nasdaq 100 retrocedió un 0,6%, hasta 27.741 puntos, mientras que la volatilidad mostró una ligera relajación: - VIX: 19,77 (−0,8%), después de alcanzar 21,61 durante la sesión. - VVIX: 98,00 (−0,4%). Volatilidad implícita a strikes fijos: descenso generalizado en los distintos strikes y vencimientos. Hay un detalle especialmente importante: las volatilidades implícitas de los vencimientos del 16 al 18 de noviembre descendieron. Estos vencimientos incluyen acontecimientos relevantes relacionados con los resultados de Nvidia y el vencimiento de los derivados del VIX. La reducción de las primas sugiere una menor valoración del riesgo en esas fechas, aunque todavía quedan catalizadores importantes por delante. Esta mañana, el escenario vuelve a mejorar. El SPX presenta una referencia indicativa de 7.585 puntos (+0,85%), mientras que el VIX retrocede hacia 18,5. Los resultados de CoreWeave (CRWV) están contribuyendo al mejor sentimiento del mercado. La compañía sube aproximadamente un 13,7% fuera de horario, un movimiento importante, aunque todavía dentro del ±17,8% descontado por sus opciones. Seguimos en un régimen de gamma negativa, que puede amplificar tanto los rebotes como las caídas. Las principales referencias son: - 7.500: Put Wall y principal soporte estructural. - 7.600: Volatility Trigger y primera gran resistencia. - 7.630: Gamma Flip, frontera del régimen de gamma. Las opciones descuentan para hoy un movimiento implícito de ±0,53% (±40 puntos), equivalente a un rango orientativo de 7.545–7.625 puntos, tomando como referencia los 7.585 actuales. 👉 Mi lectura: la recuperación de 7.500 y la caída generalizada de las volatilidades a strikes fijos son señales constructivas. Sin embargo, todavía necesitamos superar 7.600 y posteriormente 7.630 para confirmar una mejora más sólida de la estructura del mercado.",
+    "images": [
+      "http://nitter.mizuki.st/pic/media%2FHW10wP4WUAA-72i.jpg"
+    ],
+    "analyzed_at": "2026-12-11T15:19:29.187588+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.500 desteğini savunarak toparlandı ve sabah seansında 7.585 seviyesine yükselerek long sinyal üretti.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Nasdaq 100 27.741 puana geriledi; zayıf seyre rağmen kurumsal akış teyidi beklenmeli.",
+        "skor": 0.45
+      },
+      {
+        "sembol": "VIX",
+        "isim": "CBOE Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VIX 19,77 seviyesine geriledi ve volatilite primlerindeki düşüş risk iştahını destekliyor.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "VVIX",
+        "isim": "VIX Volatility Index",
+        "yon": "AŞAĞI",
+        "gerekce": "VVIX 98,00 seviyesine gerileyerek volatilite volatilitesinde hafif bir rahatlama gösterdi.",
+        "skor": 0.4
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Nvidia Corp",
+        "yon": "YUKARI",
+        "gerekce": "Şirket bilançosu öncesi opsiyon primlerindeki düşüş ve beklentiler kurumsal ilgiyi koruyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Wayne Enterprise kurallarına göre, SPX 7.500 put duvarını test edip toparlanarak dip seviyelerden güçlü bir dönüş yaptı. Volatilitenin gerilemesi ve sabah seansındaki yukarı yönlü referanslar long yönlü fırsatları öne çıkarıyor.",
+    "confidence": 0.82
+  }
+]
