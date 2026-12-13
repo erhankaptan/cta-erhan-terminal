@@ -151,11 +151,21 @@ def _stooq_fiyat_cek(root: str, fetched_at: str):
 
     sembol = f"{root.lower()}.f"
     url = f"https://stooq.com/q/d/l/?s={sembol}&i=d"
+    # DUZELTME (2026-12-13, Reis'in canli test sonucu -- tum semboller
+    # HTTPError ile basarisiz oldu): varsayilan urllib User-Agent'i
+    # ("Python-urllib/3.x") birçok sitede (Stooq dahil olabilir) bot
+    # olarak algilanip engelleniyor -- tarayici gibi gorunen bir
+    # User-Agent header'i ekliyoruz, YENİ bir veri kaynağı/format DEĞİL,
+    # sadece isteğin kendisini normal bir tarayıcı isteğine benzetiyoruz.
+    istek = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(url, timeout=15) as resp:
+        with urllib.request.urlopen(istek, timeout=15) as resp:
             metin = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        print(f"[ATLA] STOOQ/{root}: HTTP {e.code} {e.reason}")
+        return None
     except (urllib.error.URLError, OSError, TimeoutError) as e:
-        print(f"[ATLA] STOOQ/{root}: erişilemedi ({type(e).__name__})")
+        print(f"[ATLA] STOOQ/{root}: erişilemedi ({type(e).__name__}: {e})")
         return None
 
     satirlar = [s for s in metin.strip().splitlines() if s.strip()]
