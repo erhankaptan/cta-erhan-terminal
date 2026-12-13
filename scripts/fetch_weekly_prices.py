@@ -30,6 +30,29 @@ TOPLU (batch) `yf.download()` cagrisiyla hepsi BIR istekte cekiliyor
 (yfinance'in kendi, zaten var olan toplu API'si -- yeni bir veri
 kaynagi/format icat edilmedi), ayrica rate-limit/gecici hata icin
 3 denemeli, artan bekleme sureli (5s/15s/30s) retry eklendi.
+
+GUNCELLEME (2026-12-13, Reis'in talimati -- Yahoo bulut IP'lerini TOPLU
+cagriyla bile engellemeye devam etti, gercek GitHub Actions logunda
+dogrulandi): ARTIK 3 KATMANLI, ONCELIK SIRALI kaynak zinciri var:
+  1. MERKEZ (data/merkez_weekly_prices.json) -- Reis'in kendi IBKR/TWS
+     tabanli terminali bu dosyayi KENDI tarafinda uretip repoya commit
+     eder, biz burada SADECE okuruz (bu script o dosyaya YAZMAZ). Bulut
+     bu makineye dogrudan erisemedigi icin PUSH'u Reis'in makinesi
+     yapar -- bkz. asagidaki MERKEZ_FILE sozlesmesi. "Bayat" (7 gunden
+     eski as_of) MERKEZ verisi KULLANILMAZ, fail-closed Yahoo'ya duser.
+  2. Yahoo (mevcut toplu+retry mantigi) -- MERKEZ'in kapsamadigi
+     semboller icin.
+  3. Stooq (son care, best-effort) -- Yahoo da basarisiz olursa, tek
+     tek CSV indirme (stooq.com'un KENDI dokumante ettigi surekli
+     futures konvansiyonu: kok+'.f', orn. es.f/cl.f/gc.f -- yeni bir
+     format ICAT EDILMEDI). ONEMLI DURUSTLUK NOTU: bu ortamdan canli
+     Stooq erisimi test EDILEMEDI (sandbox agi kisitli) -- bu yuzden
+     Stooq cagrisi TAMAMEN fail-closed: hata/beklenmeyen format/CSV
+     parse sorunu olursa SESSIZCE None doner, hicbir sey FABRIKASYON
+     edilmez, sadece "Veri Yok" olarak kalir (Yahoo'nun bugune kadarki
+     hata disipliniyle AYNI).
+Her kaynaktan gelen deger "kaynak" alaniyla ISARETLENIR (seffaflik --
+hangi fiyatin nereden geldigi rapor/log'da gorulebilir).
 """
 from __future__ import annotations
 
@@ -45,6 +68,10 @@ if str(PROJECT_ROOT) not in sys.path:
 
 DATA_DIR = PROJECT_ROOT / "data"
 OUT_FILE = DATA_DIR / "weekly_prices.json"
+# MERKEZ'in (Reis'in kendi makinesindeki IBKR/TWS terminali) commit edip
+# push ettiği dosya -- bu script buraya ASLA YAZMAZ, sadece okur.
+MERKEZ_FILE = DATA_DIR / "merkez_weekly_prices.json"
+MERKEZ_MAX_YAS_GUN = 7  # bu kadar gunden eski as_of -> "bayat", kullanilmaz
 
 from master_source.asset_catalog import ASSET_CATALOG  # noqa: E402
 
@@ -64,6 +91,95 @@ def load_existing() -> dict:
         return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError):
         return {}
+
+
+def load_merkez(fetched_at: str) -> dict:
+    """MERKEZ'in (Reis'in IBKR/TWS tabanli terminali) KENDI tarafinda
+    uretip repoya commit ettigi dosyayi okur -- bu script o dosyaya HIC
+    YAZMAZ. Beklenen format (Reis'e iletildi):
+        {"ES": {"price": 6050.25, "as_of": "2026-12-12"}, ...}
+    "as_of" MERKEZ_MAX_YAS_GUN'den eskiyse (bayat) KULLANILMAZ, fail-closed
+    bir sonraki kaynaga (Yahoo) birakilir -- sessizce eski deger
+    "guncelmis gibi" sunulmaz."""
+    if not MERKEZ_FILE.exists():
+        return {}
+    try:
+        data = json.loads(MERKEZ_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+
+    bugun = datetime.now(timezone.utc).date()
+    taze = {}
+    for root, info in data.items():
+        if root not in ROOT_SYMBOLS or not isinstance(info, dict):
+            continue
+        fiyat = info.get("price")
+        as_of = info.get("as_of")
+        if fiyat is None or not as_of:
+            continue
+        try:
+            as_of_tarih = datetime.strptime(as_of, "%Y-%m-%d").date()
+        except (ValueError, TypeError):
+            continue
+        if (bugun - as_of_tarih).days > MERKEZ_MAX_YAS_GUN:
+            print(f"[ATLA] MERKEZ/{root}: {as_of} bayat (>{MERKEZ_MAX_YAS_GUN} gün) -- kullanılmadı")
+            continue
+        try:
+            taze[root] = {
+                "price": round(float(fiyat), 4),
+                "as_of": as_of,
+                "fetched_at": fetched_at,
+                "kaynak": "MERKEZ",
+            }
+        except (TypeError, ValueError):
+            continue
+    return taze
+
+
+def _stooq_fiyat_cek(root: str, fetched_at: str):
+    """Son çare, best-effort: Stooq'un kendi dokümante ettiği sürekli
+    futures sembol kuralı (kök+'.f', örn. es.f/cl.f/gc.f) ile tek sembol
+    CSV indirir. DÜRÜSTLÜK NOTU: bu kural TÜM 26 ürün için (özellikle
+    6E/6J gibi CME kodlu döviz vadelileri ve yeni eklenen BZ/RB/HO/PA/DX
+    için) bu ortamdan CANLI DOĞRULANAMADI -- bu yüzden TAMAMEN fail-closed:
+    herhangi bir hata/beklenmeyen CSV formatı/eksik sütun durumunda
+    SESSİZCE None döner, hiçbir fiyat FABRİKASYON edilmez."""
+    import urllib.request
+    import urllib.error
+
+    sembol = f"{root.lower()}.f"
+    url = f"https://stooq.com/q/d/l/?s={sembol}&i=d"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            metin = resp.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        print(f"[ATLA] STOOQ/{root}: erişilemedi ({type(e).__name__})")
+        return None
+
+    satirlar = [s for s in metin.strip().splitlines() if s.strip()]
+    if len(satirlar) < 2 or not satirlar[0].lower().startswith("date"):
+        print(f"[ATLA] STOOQ/{root}: beklenmeyen format/sembol bulunamadı")
+        return None
+    sutunlar = satirlar[-1].split(",")
+    if len(sutunlar) < 5:
+        print(f"[ATLA] STOOQ/{root}: eksik sütun")
+        return None
+    try:
+        close_price = float(sutunlar[4])
+        as_of = sutunlar[0]
+        datetime.strptime(as_of, "%Y-%m-%d")  # format doğrulama
+    except (ValueError, IndexError):
+        print(f"[ATLA] STOOQ/{root}: fiyat/tarih parse edilemedi")
+        return None
+
+    return {
+        "price": round(close_price, 4),
+        "as_of": as_of,
+        "fetched_at": fetched_at,
+        "kaynak": "STOOQ",
+    }
 
 
 RETRY_BEKLEME_SANIYE = [5, 15, 30]  # rate-limit/gecici hata icin artan bekleme
@@ -100,24 +216,28 @@ def _topla_indir(tickers: list):
     return None
 
 
-def fetch_all() -> dict:
+def fetch_all(roots: list, fetched_at: str) -> dict:
+    """Yahoo katmani -- ARTIK TUM ROOT_SYMBOLS'u degil, sadece MERKEZ'in
+    kapsamadigi `roots` listesini ceker (gereksiz Yahoo cagrisi yapmamak
+    icin)."""
+    if not roots:
+        return {}
     try:
         import yfinance as yf  # noqa: F401 (import kontrolü için)
     except ImportError:
         print("[FATAL] yfinance kurulu değil -- pip install -r requirements.txt")
         return {}
 
-    fetched_at = datetime.now(timezone.utc).isoformat()
     results = {}
 
-    tickers = [f"{root}=F" for root in ROOT_SYMBOLS]
+    tickers = [f"{root}=F" for root in roots]
     data = _topla_indir(tickers)
     if data is None:
         return results  # fail-closed: hic veri yok, mevcut dosya aynen korunur
 
     tek_sembol = len(tickers) == 1
 
-    for root in ROOT_SYMBOLS:
+    for root in roots:
         ticker = f"{root}=F"
         try:
             sub = data if tek_sembol else data[ticker]
@@ -132,10 +252,11 @@ def fetch_all() -> dict:
                 "price": round(close_price, 4),
                 "as_of": as_of,
                 "fetched_at": fetched_at,
+                "kaynak": "YAHOO",
             }
-            print(f"[OK] {ticker}: {close_price:.4f}  (as_of={as_of})")
+            print(f"[OK] YAHOO/{ticker}: {close_price:.4f}  (as_of={as_of})")
         except Exception as e:
-            print(f"[HATA] {ticker}: {type(e).__name__}: {e}")
+            print(f"[HATA] YAHOO/{ticker}: {type(e).__name__}: {e}")
             continue
 
     return results
@@ -143,13 +264,32 @@ def fetch_all() -> dict:
 
 def main() -> int:
     print("=" * 60)
-    print("CTA ERHAN — Haftalık Fiyat Çekimi (Yahoo Finance)")
+    print("CTA ERHAN — Haftalık Fiyat Çekimi (MERKEZ → Yahoo → Stooq)")
     print(f"Zaman : {datetime.now(timezone.utc).isoformat()}")
     print(f"Sembol: {len(ROOT_SYMBOLS)} ({', '.join(ROOT_SYMBOLS)})")
     print("=" * 60)
 
+    fetched_at = datetime.now(timezone.utc).isoformat()
     existing = load_existing()
-    fresh = fetch_all()
+
+    # 1) MERKEZ (Reis'in kendi terminali, varsa ve tazeyse ONCELIKLI)
+    merkez = load_merkez(fetched_at)
+    fresh = dict(merkez)
+
+    # 2) Yahoo -- MERKEZ'in kapsamadigi semboller icin
+    eksik = [r for r in ROOT_SYMBOLS if r not in fresh]
+    if eksik:
+        fresh.update(fetch_all(eksik, fetched_at))
+
+    # 3) Stooq -- Yahoo da basarisiz olursa son care, best-effort
+    hala_eksik = [r for r in ROOT_SYMBOLS if r not in fresh]
+    stooq_basarili = 0
+    for root in hala_eksik:
+        veri = _stooq_fiyat_cek(root, fetched_at)
+        if veri:
+            fresh[root] = veri
+            stooq_basarili += 1
+            print(f"[OK] STOOQ/{root}: {veri['price']}  (as_of={veri['as_of']})")
 
     # Bu calistirmada basarili olanlar eskinin uzerine yazar, basarisiz
     # olanlar icin eski kayit (varsa) KORUNUR -- fail-closed, veri
@@ -161,8 +301,11 @@ def main() -> int:
     OUT_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
 
     basarisiz = [r for r in ROOT_SYMBOLS if r not in fresh]
+    merkez_sayi = len(merkez)
+    yahoo_sayi = len(fresh) - merkez_sayi - stooq_basarili
     print("=" * 60)
-    print(f"Bu çalıştırmada başarılı: {len(fresh)}/{len(ROOT_SYMBOLS)}")
+    print(f"Bu çalıştırmada başarılı: {len(fresh)}/{len(ROOT_SYMBOLS)}"
+          f"  (MERKEZ: {merkez_sayi}, Yahoo: {yahoo_sayi}, Stooq: {stooq_basarili})")
     if basarisiz:
         print(f"[UYARI] Bu çalıştırmada çekilemeyenler: {', '.join(basarisiz)} "
               f"-- dosyada eski değer varsa (varsa) o kalır, yoksa hiç girilmez.")
