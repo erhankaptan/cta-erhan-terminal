@@ -39,6 +39,13 @@ on:
 permissions:
   contents: write
 
+# EKLENDI (2026-12-13): iki calistirmanin ayni anda push etmeye calismasini
+# onlemek icin (git race condition) - hicbiri iptal edilmiyor, sirayla calisiyor.
+concurrency:
+  group: cta-erhan-pipeline
+  cancel-in-progress: false
+
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
