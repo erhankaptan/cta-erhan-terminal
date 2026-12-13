@@ -147,8 +147,35 @@ def _ucgen_buyuk(s: str) -> str:
     return f"{_UCGEN_BUYUK_BASLA}{s}{_UCGEN_BUYUK_BITIR}"
 
 
+# ============================================================
+# MAVİ VURGU + KUTU — Reis'in talimatı (2026-12-13, 3. tur ekran
+# görüntüsüne göre): kategori başlıkları ve ürün isimleri birbirinden
+# ve gövde metninden ayırt edilmiyor. Kırmızı/yeşil YÖN anlamına
+# geldiği için (yukarı/aşağı), karıştırılmasın diye NÖTR bir üçüncü
+# renk (mavi) kullanılıyor -- sadece KİMLİK/ayrıştırma için, yön
+# anlamı YOK. Kutu (border) sadece e-postada mümkün -- Telegram
+# kutu/border DESTEKLEMİYOR (platform sınırı), orada sessizce kalın
+# metne düşer.
+# ============================================================
+_MAVI_BASLA = "\x0F"     # kategori başlıkları -- mavi metin
+_MAVI_BITIR = "\x10"
+_KUTU_BASLA = "\x11"     # ürün isimleri -- mavi çerçeveli kutu
+_KUTU_BITIR = "\x12"
+
+
+def _mavi(s: str) -> str:
+    return f"{_MAVI_BASLA}{s}{_MAVI_BITIR}"
+
+
+def _kutu(s: str) -> str:
+    return f"{_KUTU_BASLA}{s}{_KUTU_BITIR}"
+
+
 def _weekly_telegram_icin_temizle(s: str) -> str:
-    for ch in (_BUYUK_BASLA, _BUYUK_BITIR, _UCGEN_BUYUK_BASLA, _UCGEN_BUYUK_BITIR):
+    for ch in (
+        _BUYUK_BASLA, _BUYUK_BITIR, _UCGEN_BUYUK_BASLA, _UCGEN_BUYUK_BITIR,
+        _MAVI_BASLA, _MAVI_BITIR, _KUTU_BASLA, _KUTU_BITIR,
+    ):
         s = s.replace(ch, "")
     return _telegram_icin_temizle(s)
 
@@ -471,7 +498,7 @@ def _format_product_lines(p: dict) -> list:
     # 1) Başlık satırı -- sadece kod + isim (Reis'in 2. tur talimatı:
     # iki sistem artık ayrı satırlarda, başlıkta ok/yıldız/güven YOK)
     lines = [
-        f"  {_vurgu2(p['code'])} — <b>{p['name_tr']}</b>",
+        f"  {_vurgu2(p['code'])} — {_kutu('<b>' + p['name_tr'] + '</b>')}",
     ]
 
     # 2) Mikro kontratlar -- KALIN, açıklama cümlesi YOK (Reis'in 2. tur
@@ -639,7 +666,7 @@ def build_weekly_message() -> str:
         if not items:
             continue
         items.sort(key=lambda p: p["stars"], reverse=True)
-        lines.append(f"═══ <b>{asset_class.upper()} ({len(items)})</b> ═══")
+        lines.append(f"═══ {_mavi(f'<b>{asset_class.upper()} ({len(items)})</b>')} ═══")
         for p in items:
             lines.extend(_format_product_lines(p))
             lines.append("")
@@ -689,6 +716,16 @@ def main() -> int:
         # (taban <pre> punto 13px, 2x ~= 26px).
         .replace(_UCGEN_BUYUK_BASLA, '<span style="font-size:26px">')
         .replace(_UCGEN_BUYUK_BITIR, "</span>")
+        # 3. tur (2026-12-13): kategori başlıkları -- mavi (nötr, YÖN
+        # anlamı yok, sadece ayrıştırma/kimlik rengi).
+        .replace(_MAVI_BASLA, '<span style="color:#1565c0;font-weight:900">')
+        .replace(_MAVI_BITIR, "</span>")
+        # 3. tur: ürün isimleri -- mavi çerçeveli kutu (Reis'in talimatı:
+        # "bir kare içine al, mavi şerit çek etrafına"). Telegram border
+        # DESTEKLEMEDİĞİ için (platform sınırı) orada sessizce düşer,
+        # sadece kalın metin kalır.
+        .replace(_KUTU_BASLA, '<span style="border:2px solid #1565c0;border-radius:4px;padding:1px 7px;display:inline-block;">')
+        .replace(_KUTU_BITIR, "</span>")
     )
     html_msg = f"""
     <html>

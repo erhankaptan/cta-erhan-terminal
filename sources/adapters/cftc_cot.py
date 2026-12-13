@@ -37,6 +37,16 @@ PRODUCT_TO_CFTC_MARKET: Dict[str, Dict[str, str]] = {
     "ZW":  {"report": "DISAGG", "market": "WHEAT-SRW - CHICAGO BOARD OF TRADE"},
     "ZS":  {"report": "DISAGG", "market": "SOYBEANS - CHICAGO BOARD OF TRADE"},
     "ZM":  {"report": "DISAGG", "market": "SOYBEAN MEAL - CHICAGO BOARD OF TRADE"},
+    # EKLENEN (2026-12-13, Reis'in bulgusu: "neden hala 21 ürün var" --
+    # asset_catalog.py'ye eklenen 5 yeni ürün burada, CFTC'den VERİ
+    # ÇEKEN ayrı tabloda unutulmuştu, bu yüzden hiç fetch edilmiyorlardı.
+    # Market isimleri asset_catalog.py'deki ile AYNI, CFTC'nin resmi
+    # sayfalarından doğrulanmış (bkz. o dosyadaki yorum).
+    "BZ":  {"report": "DISAGG", "market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE"},
+    "RB":  {"report": "DISAGG", "market": "GASOLINE RBOB - NEW YORK MERCANTILE EXCHANGE"},
+    "HO":  {"report": "DISAGG", "market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE"},
+    "PA":  {"report": "DISAGG", "market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE"},
+    "DX":  {"report": "TFF", "market": "USD INDEX - ICE FUTURES U.S."},
     "ZL":  {"report": "DISAGG", "market": "SOYBEAN OIL - CHICAGO BOARD OF TRADE"},
 }
 
