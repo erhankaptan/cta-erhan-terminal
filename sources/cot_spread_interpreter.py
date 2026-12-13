@@ -165,7 +165,14 @@ def compute_spread_signal(
         "primary_category": primary_cat,
         "spread_now": spread_now,
         "spread_change": spread_change,
+        # EKLENEN (2026-12-13, haftalık COT raporu -- Reis'in talimatı: ham
+        # Δ rakamı yerine YÜZDESEL değişim gösterilsin). spread_prev zaten
+        # yukarıda HESAPLANMIŞ bir ara değer -- yeni bir hesap değil, sadece
+        # dışarıya (rapor katmanına) da açılıyor, böylece % = change/prev
+        # oranı invente edilmeden buradan türetilebiliyor.
+        "spread_prev": spread_prev,
         "traders_spread_now": traders_spread_now,
+        "traders_spread_prev": traders_spread_prev,
         "traders_spread_change": traders_spread_change,
         "pct_of_oi": pct_of_oi,
         "used_metric": used_metric,

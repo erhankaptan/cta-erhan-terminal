@@ -338,6 +338,28 @@ def _sign_triangle(value):
     return "▬"
 
 
+# ============================================================
+# YÜZDESEL DEĞİŞİM — Reis'in talimatı (2026-12-13, 5. tur): Spread Δ
+# ve OI Δ HAM rakam olarak yazılması "hiçbir işe yaramaz" -- bunun
+# yerine ÖNCEKİ HAFTAYA göre YÜZDESEL değişim, yön rengine (yeşil/
+# kırmızı) uygun ok ve renkli yazıyla gösterilsin. prev değeri 0 veya
+# yoksa (bölme hatası/yanıltıcı % olmasın diye) fail-closed HAM Δ'ya
+# düşülür -- yeni bir eşik/format İCAT EDİLMİYOR, sadece gösterim
+# rakamdan yüzdeye çevriliyor.
+# ============================================================
+def _yuzde_degisim_str(change, prev, ondalik: int = 1) -> Optional[str]:
+    if change is None or prev is None or prev == 0:
+        return None
+    pct = (change / abs(prev)) * 100.0
+    tri = _sign_triangle(change)
+    metin = f"%{pct:+.{ondalik}f}"
+    if change > 0:
+        metin = _yesil(metin)
+    elif change < 0:
+        metin = _kirmizi(metin)
+    return f"{tri} {metin}"
+
+
 def _direction_arrow(cot_yon: str) -> str:
     if cot_yon == "YUKSELIS":
         return _tri_up()
@@ -451,6 +473,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "net": cta_now.get("net"),
         "change_net": cta_now.get("change_net"),
         "oi": oi_now,
+        "oi_prev": oi_prev,
         "oi_change": oi_change,
         "cot_yon": latest.get("cot_yon", "NOTR"),
         "consensus": consensus,
@@ -461,7 +484,9 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "cot_stars": _cot_star_count(consensus),
         "price": price_info,
         "spread_now": spread_sig.get("spread_now"),
+        "spread_prev": spread_sig.get("spread_prev"),
         "spread_change": spread_sig.get("spread_change"),
+        "traders_spread_prev": spread_sig.get("traders_spread_prev"),
         "traders_spread_change": spread_sig.get("traders_spread_change"),
         "used_metric": spread_sig.get("used_metric"),
         "net_oi_scenario": spread_sig.get("net_oi_scenario"),
@@ -549,23 +574,36 @@ def _format_product_lines(p: dict) -> list:
     for i, parca in enumerate(_yorum_parcalari(p)):
         lines.append(f"    <b>{parca}</b>" if i == 0 else f"    {parca}")
 
-    # 5) Spread -- Δ yoksa (ilk hafta) HAM değer gösterilir (Reis'in 5.
-    # maddesi), hepsi KALIN, açıklayıcı not kaldırıldı (2. tur, c. maddesi)
+    # 5) Spread -- 5. tur talimatı: HAM Δ yerine ÖNCEKİ HAFTAYA göre
+    # YÜZDESEL değişim, yön rengine uygun ok+renkle. Δ/prev yoksa (ilk
+    # hafta) HAM değer gösterilir (Reis'in 5. maddesi, fail-closed).
+    spread_pct = _yuzde_degisim_str(p["spread_change"], p.get("spread_prev"))
+    traders_spread_pct = _yuzde_degisim_str(p["traders_spread_change"], p.get("traders_spread_prev"))
     if p["used_metric"] == "DEGISIM" and p["spread_change"] is not None:
-        tri = _sign_triangle(p["spread_change"])
-        lines.append(f"    <b>Spread Δ: {tri} {p['spread_change']:+.0f}</b>")
+        if spread_pct is not None:
+            lines.append(f"    <b>Spread Δ: {spread_pct}</b>")
+        else:
+            tri = _sign_triangle(p["spread_change"])
+            lines.append(f"    <b>Spread Δ: {tri} {p['spread_change']:+.0f}</b>")
     elif p["used_metric"] == "TRADER_SAYISI" and p["traders_spread_change"] is not None:
-        tri = _sign_triangle(p["traders_spread_change"])
-        lines.append(f"    <b>Spread Δ (trader sayısı): {tri} {p['traders_spread_change']:+.0f}</b>")
+        if traders_spread_pct is not None:
+            lines.append(f"    <b>Spread Δ (trader sayısı): {traders_spread_pct}</b>")
+        else:
+            tri = _sign_triangle(p["traders_spread_change"])
+            lines.append(f"    <b>Spread Δ (trader sayısı): {tri} {p['traders_spread_change']:+.0f}</b>")
     elif p.get("spread_now") is not None:
         lines.append(f"    <b>Spread: {p['spread_now']:.0f}</b>")
     else:
         lines.append("    <b>Spread: Veri Yok</b>")
 
-    # 6) OI -- aynı mantık
+    # 6) OI -- aynı mantık (yüzdesel)
+    oi_pct = _yuzde_degisim_str(p["oi_change"], p.get("oi_prev"))
     if p["oi_change"] is not None:
-        tri = _sign_triangle(p["oi_change"])
-        lines.append(f"    <b>OI Δ: {tri} {p['oi_change']:+.0f}</b>")
+        if oi_pct is not None:
+            lines.append(f"    <b>OI Δ: {oi_pct}</b>")
+        else:
+            tri = _sign_triangle(p["oi_change"])
+            lines.append(f"    <b>OI Δ: {tri} {p['oi_change']:+.0f}</b>")
     elif p.get("oi") is not None:
         lines.append(f"    <b>OI: {p['oi']:.0f}</b>")
     else:
@@ -711,6 +749,19 @@ def build_weekly_message() -> str:
         "ℹ️ Yıldız/güven, Karar Motoru'nun (COT+Radar+Tickmill) güven %"
         " skoruna dayanır. Yön ve trend saf COT (Leveraged Funds) verisine"
         " dayanır — ikisi farklı kaynaklar, karıştırılmamalıdır."
+    )
+    # 5. tur talimatı: "OI artması" ve "Spread azalması" ne demek, 2
+    # cümleyle özetle -- cot_spread_interpreter.py'nin kendi dokümante
+    # ettiği teoriden (bkz. dosya başı docstring), yeni bir yorum
+    # İCAT EDİLMİYOR.
+    lines.append(
+        "ℹ️ OI (açık pozisyon) artması, piyasaya net yeni para/kontrat"
+        " girdiğini — katılımın büyüdüğünü gösterir."
+    )
+    lines.append(
+        "ℹ️ Spread azalması, tacirlerin dengeli (long+short) hedge"
+        " pozisyonlarını çözüp net bir yöne kaydığını — yani kararsız"
+        " paranın yönlü hale geldiğini gösterir."
     )
 
     _save_weekly_state(state_to_save, now_label)
