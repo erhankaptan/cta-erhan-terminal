@@ -33,26 +33,28 @@ kaynagi/format icat edilmedi), ayrica rate-limit/gecici hata icin
 
 GUNCELLEME (2026-12-13, Reis'in talimati -- Yahoo bulut IP'lerini TOPLU
 cagriyla bile engellemeye devam etti, gercek GitHub Actions logunda
-dogrulandi): ARTIK 3 KATMANLI, ONCELIK SIRALI kaynak zinciri var:
+dogrulandi): ARTIK 2 KATMANLI, ONCELIK SIRALI kaynak zinciri var:
   1. MERKEZ (data/merkez_weekly_prices.json) -- Reis'in kendi IBKR/TWS
-     tabanli terminali bu dosyayi KENDI tarafinda uretip repoya commit
-     eder, biz burada SADECE okuruz (bu script o dosyaya YAZMAZ). Bulut
-     bu makineye dogrudan erisemedigi icin PUSH'u Reis'in makinesi
-     yapar -- bkz. asagidaki MERKEZ_FILE sozlesmesi. "Bayat" (7 gunden
-     eski as_of) MERKEZ verisi KULLANILMAZ, fail-closed Yahoo'ya duser.
+     tabanli terminali (veya herhangi bir terminali) bu dosyayi KENDI
+     tarafinda uretip repoya commit eder, biz burada SADECE okuruz (bu
+     script o dosyaya YAZMAZ). Bulut bu makineye dogrudan erisemedigi
+     icin PUSH'u Reis'in makinesi yapar -- bkz. asagidaki MERKEZ_FILE
+     sozlesmesi. "Bayat" (7 gunden eski as_of) MERKEZ verisi
+     KULLANILMAZ, fail-closed Yahoo'ya duser.
   2. Yahoo (mevcut toplu+retry mantigi) -- MERKEZ'in kapsamadigi
      semboller icin.
-  3. Stooq (son care, best-effort) -- Yahoo da basarisiz olursa, tek
-     tek CSV indirme (stooq.com'un KENDI dokumante ettigi surekli
-     futures konvansiyonu: kok+'.f', orn. es.f/cl.f/gc.f -- yeni bir
-     format ICAT EDILMEDI). ONEMLI DURUSTLUK NOTU: bu ortamdan canli
-     Stooq erisimi test EDILEMEDI (sandbox agi kisitli) -- bu yuzden
-     Stooq cagrisi TAMAMEN fail-closed: hata/beklenmeyen format/CSV
-     parse sorunu olursa SESSIZCE None doner, hicbir sey FABRIKASYON
-     edilmez, sadece "Veri Yok" olarak kalir (Yahoo'nun bugune kadarki
-     hata disipliniyle AYNI).
 Her kaynaktan gelen deger "kaynak" alaniyla ISARETLENIR (seffaflik --
 hangi fiyatin nereden geldigi rapor/log'da gorulebilir).
+
+DENENIP ELENEN (2026-12-13, Reis'in talimatiyla KALDIRILDI): ucuncu bir
+katman olarak Stooq (stooq.com) denendi -- CANLI GitHub Actions
+testinde (gercek log) once "HTTPError" (varsayilan User-Agent
+engellenmis olabilir), sonra User-Agent eklenince "This site requires
+JavaScript" bot-koruma sayfasi donduğu goruldu. Yani Stooq'un CSV
+indirme uc noktasi artik JS tabanli bir bot-korumasinin (Cloudflare
+benzeri) ARKASINDA -- duz bir HTTP istegiyle (hicbir header/sembol
+duzeltmesiyle) ASILAMAZ. Bu YUZDEN KALDIRILDI, baska bir kaynak
+denenmek istenirse (orn. API-key'li bir servis) ayrica konusulmali.
 """
 from __future__ import annotations
 
@@ -138,65 +140,6 @@ def load_merkez(fetched_at: str) -> dict:
     return taze
 
 
-def _stooq_fiyat_cek(root: str, fetched_at: str):
-    """Son çare, best-effort: Stooq'un kendi dokümante ettiği sürekli
-    futures sembol kuralı (kök+'.f', örn. es.f/cl.f/gc.f) ile tek sembol
-    CSV indirir. DÜRÜSTLÜK NOTU: bu kural TÜM 26 ürün için (özellikle
-    6E/6J gibi CME kodlu döviz vadelileri ve yeni eklenen BZ/RB/HO/PA/DX
-    için) bu ortamdan CANLI DOĞRULANAMADI -- bu yüzden TAMAMEN fail-closed:
-    herhangi bir hata/beklenmeyen CSV formatı/eksik sütun durumunda
-    SESSİZCE None döner, hiçbir fiyat FABRİKASYON edilmez."""
-    import urllib.request
-    import urllib.error
-
-    sembol = f"{root.lower()}.f"
-    url = f"https://stooq.com/q/d/l/?s={sembol}&i=d"
-    # DUZELTME (2026-12-13, Reis'in canli test sonucu -- tum semboller
-    # HTTPError ile basarisiz oldu): varsayilan urllib User-Agent'i
-    # ("Python-urllib/3.x") birçok sitede (Stooq dahil olabilir) bot
-    # olarak algilanip engelleniyor -- tarayici gibi gorunen bir
-    # User-Agent header'i ekliyoruz, YENİ bir veri kaynağı/format DEĞİL,
-    # sadece isteğin kendisini normal bir tarayıcı isteğine benzetiyoruz.
-    istek = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(istek, timeout=15) as resp:
-            metin = resp.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        print(f"[ATLA] STOOQ/{root}: HTTP {e.code} {e.reason}")
-        return None
-    except (urllib.error.URLError, OSError, TimeoutError) as e:
-        print(f"[ATLA] STOOQ/{root}: erişilemedi ({type(e).__name__}: {e})")
-        return None
-
-    satirlar = [s for s in metin.strip().splitlines() if s.strip()]
-    if len(satirlar) < 2 or not satirlar[0].lower().startswith("date"):
-        # TEŞHİS (2026-12-13, Reis'in talimatı -- sembol formatı
-        # doğrulanamadığı için neyin döndüğünü GÖRMEMİZ lazım): ilk
-        # 150 karakteri logla, böylece bir sonraki denemede gerçek
-        # neden (yanlış sembol mü, hata sayfası mı) netleşir.
-        print(f"[ATLA] STOOQ/{root}: beklenmeyen format/sembol bulunamadı -- "
-              f"yanıt (ilk 150 krk): {metin[:150]!r}")
-        return None
-    sutunlar = satirlar[-1].split(",")
-    if len(sutunlar) < 5:
-        print(f"[ATLA] STOOQ/{root}: eksik sütun")
-        return None
-    try:
-        close_price = float(sutunlar[4])
-        as_of = sutunlar[0]
-        datetime.strptime(as_of, "%Y-%m-%d")  # format doğrulama
-    except (ValueError, IndexError):
-        print(f"[ATLA] STOOQ/{root}: fiyat/tarih parse edilemedi")
-        return None
-
-    return {
-        "price": round(close_price, 4),
-        "as_of": as_of,
-        "fetched_at": fetched_at,
-        "kaynak": "STOOQ",
-    }
-
-
 RETRY_BEKLEME_SANIYE = [5, 15, 30]  # rate-limit/gecici hata icin artan bekleme
 
 
@@ -279,7 +222,7 @@ def fetch_all(roots: list, fetched_at: str) -> dict:
 
 def main() -> int:
     print("=" * 60)
-    print("CTA ERHAN — Haftalık Fiyat Çekimi (MERKEZ → Yahoo → Stooq)")
+    print("CTA ERHAN — Haftalık Fiyat Çekimi (MERKEZ → Yahoo)")
     print(f"Zaman : {datetime.now(timezone.utc).isoformat()}")
     print(f"Sembol: {len(ROOT_SYMBOLS)} ({', '.join(ROOT_SYMBOLS)})")
     print("=" * 60)
@@ -296,16 +239,6 @@ def main() -> int:
     if eksik:
         fresh.update(fetch_all(eksik, fetched_at))
 
-    # 3) Stooq -- Yahoo da basarisiz olursa son care, best-effort
-    hala_eksik = [r for r in ROOT_SYMBOLS if r not in fresh]
-    stooq_basarili = 0
-    for root in hala_eksik:
-        veri = _stooq_fiyat_cek(root, fetched_at)
-        if veri:
-            fresh[root] = veri
-            stooq_basarili += 1
-            print(f"[OK] STOOQ/{root}: {veri['price']}  (as_of={veri['as_of']})")
-
     # Bu calistirmada basarili olanlar eskinin uzerine yazar, basarisiz
     # olanlar icin eski kayit (varsa) KORUNUR -- fail-closed, veri
     # kaybı değil "gecikmiş veri açıkça etiketli" tercih edilir.
@@ -317,10 +250,10 @@ def main() -> int:
 
     basarisiz = [r for r in ROOT_SYMBOLS if r not in fresh]
     merkez_sayi = len(merkez)
-    yahoo_sayi = len(fresh) - merkez_sayi - stooq_basarili
+    yahoo_sayi = len(fresh) - merkez_sayi
     print("=" * 60)
     print(f"Bu çalıştırmada başarılı: {len(fresh)}/{len(ROOT_SYMBOLS)}"
-          f"  (MERKEZ: {merkez_sayi}, Yahoo: {yahoo_sayi}, Stooq: {stooq_basarili})")
+          f"  (MERKEZ: {merkez_sayi}, Yahoo: {yahoo_sayi})")
     if basarisiz:
         print(f"[UYARI] Bu çalıştırmada çekilemeyenler: {', '.join(basarisiz)} "
               f"-- dosyada eski değer varsa (varsa) o kalır, yoksa hiç girilmez.")
