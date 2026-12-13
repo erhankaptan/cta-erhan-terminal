@@ -47,6 +47,29 @@ verdiği 9 maddelik geri bildirim):
      genişletildi, Dolar Endeksi (DX) eklendi -- bkz. asset_catalog.py.
   9. Tek yatay "yorum cümlesi" yerine kalın-ilk-satır + alt alta
      istiflenmiş bilgi satırları.
+
+GÜNCELLEME 2 (2026-12-13, aynı gün ikinci tur geri bildirim):
+  a. Spread/OI/Son Fiyat satırları da KALIN.
+  b. Mikro kontrat satırı (örn. MES) artık ES gibi KALIN, açıklama
+     cümlesi tamamen kaldırıldı -- sadece sembol+isim, alt alta.
+  c. "(bu hafta — Δ için ikinci rapor gerekli)" notları kaldırıldı.
+  d. Konsensüs "Uyumlu" yazısı artık YÖNE göre renkleniyor (yukarı
+     yönlüyse yeşil, aşağı yönlüyse kırmızı); "Karışık"/"Çelişkili"
+     nötr/siyah kalıyor (Reis'in açık talimatı).
+  e. "Güven %XX" yazısı kalın VE e-postada daha büyük punto (Telegram
+     boyut desteklemediği için orada sadece kalın kalıyor -- platform
+     sınırlaması, bkz. _buyuk()).
+  f. Yön/değişim üçgenleri (▲/▼) e-postada 2 katı büyüklükte.
+  g. İKİ AYRI, net etiketli sistem: "Karar Motoru" (confidence'a dayalı
+     yön + 0-5 yıldız) ve "COT Raporu Yönü" (saf COT yönü + YENİ bir
+     3 yıldızlı sistem). COT'un 3 yıldızı YENİ bir eşik İCAT ETMİYOR --
+     zaten var olan "consensus" alanının (Dealer/Asset Manager/
+     Leveraged Funds'tan kaçının ana yönle aynı olduğu) DOĞRUDAN sayıya
+     çevrilmiş hali: Uyumlu(3/3)=3 yıldız, Karışık(2/3)=2 yıldız,
+     Çelişkili(1/3)=1 yıldız. Karar Motoru'nun kendi yönü (yeşil/kırmızı
+     ok) calculate_signal()'ın zaten hesapladığı final_score'un
+     işaretinden geliyor -- bu da yeni bir hesap değil, var olanı
+     okumak.
 """
 from __future__ import annotations
 
@@ -96,6 +119,38 @@ try:
     KARAR_MOTORU_AVAILABLE = True
 except Exception:
     KARAR_MOTORU_AVAILABLE = False
+
+
+# ============================================================
+# "BÜYÜK PUNTO" SENTINEL'LERİ — Reis'in talimatı (2026-12-13, 2. tur):
+# "Güven %XX" yazısı KALIN + BİRAZ daha büyük, yön üçgenleri (▲/▼) ise
+# İKİ KATI büyük olsun -- ikisi FARKLI büyüklük istediği için 2 AYRI
+# sentinel çifti. send_report.py'nin PAYLAŞILAN 6 sentinel'ine
+# (vurgu2/yeşil/kırmızı) DOKUNMUYORUZ -- bu dosyaya ÖZEL, 2 yeni çift
+# ekliyoruz. Telegram boyut DESTEKLEMEDİĞİ için (platformun kendi
+# sınırı, icat değil), bu sentinel'ler Telegram'a giderken KENDİ
+# temizleyicimizle (bkz. _weekly_telegram_icin_temizle) silinir --
+# send_report.py'nin _telegram_icin_temizle'ı bu yeni karakterleri
+# TANIMAZ, bu yüzden önce biz temizleriz.
+# ============================================================
+_BUYUK_BASLA = "\x07"       # Güven yazısı -- "biraz daha büyük"
+_BUYUK_BITIR = "\x08"
+_UCGEN_BUYUK_BASLA = "\x0B"  # yön üçgenleri (▲/▼) -- "iki katına çıkar"
+_UCGEN_BUYUK_BITIR = "\x0E"
+
+
+def _buyuk(s: str) -> str:
+    return f"{_BUYUK_BASLA}{s}{_BUYUK_BITIR}"
+
+
+def _ucgen_buyuk(s: str) -> str:
+    return f"{_UCGEN_BUYUK_BASLA}{s}{_UCGEN_BUYUK_BITIR}"
+
+
+def _weekly_telegram_icin_temizle(s: str) -> str:
+    for ch in (_BUYUK_BASLA, _BUYUK_BITIR, _UCGEN_BUYUK_BASLA, _UCGEN_BUYUK_BITIR):
+        s = s.replace(ch, "")
+    return _telegram_icin_temizle(s)
 
 
 ASSET_CLASS_ORDER = [
@@ -219,11 +274,12 @@ def _trend_label(history: list) -> str:
 # ============================================================
 
 def _tri_up() -> str:
-    return _yesil("▲")
+    # 2026-12-13, 2. tur: e-postada 2 katı büyüklük (bkz. _ucgen_buyuk()).
+    return _ucgen_buyuk(_yesil("▲"))
 
 
 def _tri_down() -> str:
-    return _kirmizi("▼")
+    return _ucgen_buyuk(_kirmizi("▼"))
 
 
 def _sign_triangle(value):
@@ -257,25 +313,57 @@ def _trend_display(trend: str):
     return f"{icon} {TREND_ETIKET[trend]}"
 
 
+def _karar_motoru_arrow(final_score) -> str:
+    """Karar Motoru'nun KENDİ yönü -- calculate_signal()'ın zaten
+    hesapladığı final_score'un işaretinden (yeni bir hesap değil)."""
+    if not isinstance(final_score, (int, float)):
+        return "▬"
+    if final_score > 0:
+        return _tri_up()
+    if final_score < 0:
+        return _tri_down()
+    return "▬"
+
+
+# ============================================================
+# COT'UN KENDİ 3 YILDIZI (Reis'in talimatı, 2026-12-13 2. tur:
+# "her yıldız bir sınıfı temsil ediyor" -- Dealer/Asset Manager/
+# Leveraged Funds'tan kaçı ana yönle AYNI, o kadar yıldız). YENİ bir
+# eşik İCAT EDİLMEDİ -- zaten var olan "consensus" alanı (cot_
+# interpreter.py / cftc_cot.py'nin aynı 3-kategori karşılaştırması)
+# DOĞRUDAN sayıya çevriliyor: Uyumlu(3/3)=3, Karışık(2/3)=2,
+# Çelişkili(1/3)=1.
+# ============================================================
+COT_YILDIZ_SAYISI = {"UYUMLU": 3, "KARISIK": 2, "CELISKILI": 1}
+
+
+def _cot_star_count(consensus) -> int:
+    return COT_YILDIZ_SAYISI.get(consensus, 0)
+
+
 # ============================================================
 # KARAR MOTORU GÜVEN % → YILDIZ (Reis'in onayladığı A şıkkı)
 # ============================================================
 
 def _confidence_stars(code: str):
-    """Dönüş: (yıldız 0-5, güven% veya None). Motor kullanılamıyorsa/
-    patlarsa fail-closed: 0 yıldız + None (uydurma yok)."""
+    """Dönüş: (yıldız 0-5, güven% veya None, final_score veya None).
+    Motor kullanılamıyorsa/patlarsa fail-closed: hepsi None/0 (uydurma
+    yok). final_score, Karar Motoru'nun KENDİ yön okunu (_karar_motoru_
+    arrow) çizmek için -- ayrı bir hesap değil, aynı calculate_signal()
+    çağrısının zaten döndürdüğü alan."""
     if not KARAR_MOTORU_AVAILABLE:
-        return 0, None
+        return 0, None, None
     try:
         sig = _karar_motoru_hesapla(code)
         conf = sig.get("confidence")
+        final_score = sig.get("final_score")
         if conf is None:
-            return 0, None
+            return 0, None, final_score
         # Reis'in onayladığı %20/40/60/80 bantları -- YENİ bir eşik DEĞİL,
         # aynı star_rating() güven%/100 girdisiyle çağrılıyor.
-        return star_rating(conf / 100.0), conf
+        return star_rating(conf / 100.0), conf, final_score
     except Exception:
-        return 0, None
+        return 0, None, None
 
 
 # ============================================================
@@ -306,7 +394,8 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
     )
 
     trend = _trend_label(history)
-    stars, confidence = _confidence_stars(code)
+    stars, confidence, final_score = _confidence_stars(code)
+    consensus = latest.get("consensus")
     price_info = prices.get(root)
 
     return {
@@ -320,10 +409,12 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "oi": oi_now,
         "oi_change": oi_change,
         "cot_yon": latest.get("cot_yon", "NOTR"),
-        "consensus": latest.get("consensus"),
+        "consensus": consensus,
         "trend": trend,
         "stars": stars,
         "confidence": confidence,
+        "final_score": final_score,
+        "cot_stars": _cot_star_count(consensus),
         "price": price_info,
         "spread_now": spread_sig.get("spread_now"),
         "spread_change": spread_sig.get("spread_change"),
@@ -342,7 +433,12 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
 def _yorum_parcalari(p: dict) -> list:
     """Mevcut bilgileri (trend, konsensüs, net/OI senaryosu) öncelik
     sırasıyla liste olarak döner. Hiçbiri yoksa fail-closed tek satır.
-    İlk eleman çağıran tarafta KALIN basılır."""
+    İlk eleman çağıran tarafta KALIN basılır.
+
+    2. tur (Reis'in d. maddesi): "Konsensüs: Uyumlu" yazısı artık
+    YÖNE göre renkleniyor (yukarı=yeşil, aşağı=kırmızı); "Karışık"/
+    "Çelişkili" renklenmiyor, nötr/siyah kalıyor -- Reis'in açık
+    talimatı budur, yeni bir kural İCAT EDİLMEDİ."""
     parcalar = []
 
     trend_disp = _trend_display(p["trend"])
@@ -351,7 +447,12 @@ def _yorum_parcalari(p: dict) -> list:
 
     konsensus_etiket = KONSENSUS_ETIKET.get(p["consensus"])
     if konsensus_etiket:
-        parcalar.append(f"Konsensüs: {konsensus_etiket}")
+        if p["consensus"] == "UYUMLU" and p["cot_yon"] == "YUKSELIS":
+            parcalar.append(f"Konsensüs: {_yesil(konsensus_etiket)}")
+        elif p["consensus"] == "UYUMLU" and p["cot_yon"] == "DUSUS":
+            parcalar.append(f"Konsensüs: {_kirmizi(konsensus_etiket)}")
+        else:
+            parcalar.append(f"Konsensüs: {konsensus_etiket}")
 
     senaryo_etiket = SENARYO_ETIKET.get(p["net_oi_scenario"])
     if senaryo_etiket:
@@ -367,52 +468,67 @@ def _yorum_parcalari(p: dict) -> list:
 # ============================================================
 
 def _format_product_lines(p: dict) -> list:
-    arrow = _direction_arrow(p["cot_yon"])
-    star_str = "⭐" * p["stars"] if p["stars"] else "☆"
-    conf_str = f"Güven %{p['confidence']:.0f}" if p["confidence"] is not None else "Güven: Veri Yok"
-
-    # 1) Başlık satırı -- isim artık KALIN (Reis'in 2. maddesi)
+    # 1) Başlık satırı -- sadece kod + isim (Reis'in 2. tur talimatı:
+    # iki sistem artık ayrı satırlarda, başlıkta ok/yıldız/güven YOK)
     lines = [
-        f"  {_vurgu2(p['code'])} — <b>{p['name_tr']}</b>  {arrow} {star_str}  ({conf_str})",
+        f"  {_vurgu2(p['code'])} — <b>{p['name_tr']}</b>",
     ]
 
-    # 2) Mikro kontratlar -- sessizce yutulmuyor (Reis'in 4. maddesi)
+    # 2) Mikro kontratlar -- KALIN, açıklama cümlesi YOK (Reis'in 2. tur
+    # talimatı: "açıklamayı kaldır, ES MES alt alta olsun")
     for micro_code, micro_name in p.get("micros", []):
-        lines.append(
-            f"    ↳ {micro_code} — {micro_name} "
-            f"(yukarıdaki veriler bu ürün için de geçerlidir)"
-        )
+        lines.append(f"    ↳ <b>{micro_code}</b> — <b>{micro_name}</b>")
 
-    # 3) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
+    # 3) İKİ AYRI SİSTEM (Reis'in 2. tur talimatı, g. maddesi):
+    #    - Karar Motoru: confidence'a dayalı yön + 0-5 yıldız
+    #    - COT Raporu Yönü: saf COT yönü + 3 yıldızlı konsensüs sayısı
+    km_arrow = _karar_motoru_arrow(p.get("final_score"))
+    km_star_str = "⭐" * p["stars"] if p["stars"] else "☆"
+    # NOT: <b> yerine DOĞRUDAN _buyuk() kullanılıyor -- iç içe <b> ile
+    # çakışmasın diye (<b> email'de 16px/900'e dönüyor, _buyuk() kendi
+    # font-size+weight'ini veriyor, nested olursa ic span disardakini
+    # ezer ve "biraz daha büyük" etkisi kaybolurdu).
+    conf_str = (
+        _buyuk(f"Güven %{p['confidence']:.0f}")
+        if p["confidence"] is not None else "Güven: Veri Yok"
+    )
+    lines.append(f"    <b>Karar Motoru:</b> {km_arrow} {km_star_str}  ({conf_str})")
+
+    cot_arrow = _direction_arrow(p["cot_yon"])
+    cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"
+    lines.append(f"    <b>COT Raporu Yönü:</b> {cot_arrow} {cot_star_str}")
+
+    # 4) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
     for i, parca in enumerate(_yorum_parcalari(p)):
         lines.append(f"    <b>{parca}</b>" if i == 0 else f"    {parca}")
 
-    # 4) Spread -- Δ yoksa (ilk hafta) HAM değer gösterilir (Reis'in 5. maddesi)
+    # 5) Spread -- Δ yoksa (ilk hafta) HAM değer gösterilir (Reis'in 5.
+    # maddesi), hepsi KALIN, açıklayıcı not kaldırıldı (2. tur, c. maddesi)
     if p["used_metric"] == "DEGISIM" and p["spread_change"] is not None:
         tri = _sign_triangle(p["spread_change"])
-        lines.append(f"    Spread Δ: {tri} {p['spread_change']:+.0f}")
+        lines.append(f"    <b>Spread Δ: {tri} {p['spread_change']:+.0f}</b>")
     elif p["used_metric"] == "TRADER_SAYISI" and p["traders_spread_change"] is not None:
         tri = _sign_triangle(p["traders_spread_change"])
-        lines.append(f"    Spread Δ (trader sayısı): {tri} {p['traders_spread_change']:+.0f}")
+        lines.append(f"    <b>Spread Δ (trader sayısı): {tri} {p['traders_spread_change']:+.0f}</b>")
     elif p.get("spread_now") is not None:
-        lines.append(f"    Spread: {p['spread_now']:.0f} (bu hafta — Δ için ikinci rapor gerekli)")
+        lines.append(f"    <b>Spread: {p['spread_now']:.0f}</b>")
     else:
-        lines.append("    Spread: Veri Yok")
+        lines.append("    <b>Spread: Veri Yok</b>")
 
-    # 5) OI -- aynı mantık
+    # 6) OI -- aynı mantık
     if p["oi_change"] is not None:
         tri = _sign_triangle(p["oi_change"])
-        lines.append(f"    OI Δ: {tri} {p['oi_change']:+.0f}")
+        lines.append(f"    <b>OI Δ: {tri} {p['oi_change']:+.0f}</b>")
     elif p.get("oi") is not None:
-        lines.append(f"    OI: {p['oi']:.0f} (bu hafta — Δ için ikinci rapor gerekli)")
+        lines.append(f"    <b>OI: {p['oi']:.0f}</b>")
     else:
-        lines.append("    OI: Veri Yok")
+        lines.append("    <b>OI: Veri Yok</b>")
 
-    # 6) Son fiyat
+    # 7) Son fiyat
     if p["price"]:
-        lines.append(f"    Son Fiyat: {p['price']['price']:.2f} ({p['price']['as_of']} kapanış)")
+        lines.append(f"    <b>Son Fiyat: {p['price']['price']:.2f} ({p['price']['as_of']} kapanış)</b>")
     else:
-        lines.append("    Son Fiyat: Veri Yok")
+        lines.append("    <b>Son Fiyat: Veri Yok</b>")
 
     return lines
 
@@ -566,6 +682,13 @@ def main() -> int:
         .replace(_YESIL_BITIR, "</span>")
         .replace(_KIRMIZI_BASLA, '<span style="color:#c62828;font-weight:700">')
         .replace(_KIRMIZI_BITIR, "</span>")
+        # 2. tur (2026-12-13): "Güven" -- kalın + biraz daha büyük.
+        .replace(_BUYUK_BASLA, '<span style="font-size:17px;font-weight:900">')
+        .replace(_BUYUK_BITIR, "</span>")
+        # 2. tur (2026-12-13): yön üçgenleri (▲/▼) -- iki katı büyük
+        # (taban <pre> punto 13px, 2x ~= 26px).
+        .replace(_UCGEN_BUYUK_BASLA, '<span style="font-size:26px">')
+        .replace(_UCGEN_BUYUK_BITIR, "</span>")
     )
     html_msg = f"""
     <html>
@@ -579,7 +702,7 @@ def main() -> int:
 
     email_basarili = send_email(subject, html_msg)
 
-    telegram_msg = _telegram_icin_temizle(msg)
+    telegram_msg = _weekly_telegram_icin_temizle(msg)
     if not email_basarili:
         telegram_msg = telegram_msg + "\n\n[EMAIL GÖNDERİMİ BAŞARISIZ]"
 
