@@ -609,9 +609,10 @@ def _format_product_lines(p: dict) -> list:
     else:
         lines.append("    <b>OI: Veri Yok</b>")
 
-    # 7) Son fiyat
+    # 7) Son fiyat -- her urunde ayri tarih/saat tekrar etmiyor, rapor
+    # basligindaki genel tarih zaten yeterli (Reis'in talebi, 2026-12-13).
     if p["price"]:
-        lines.append(f"    <b>Son Fiyat: {p['price']['price']:.2f} ({p['price']['as_of']} kapanış)</b>")
+        lines.append(f"    <b>Son Fiyat: {p['price']['price']:.2f}</b>")
     else:
         lines.append("    <b>Son Fiyat: Veri Yok</b>")
 
