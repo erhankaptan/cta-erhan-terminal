@@ -29,6 +29,24 @@ format burada İCAT EDİLMEDİ -- star_rating() (Reis'in onayladığı %20/
 40/60/80 bantları), cot_interpreter.py'nin consensus'u, cot_spread_
 interpreter.py'nin spread/Net-OI senaryosu hep PROJENİN KENDİ var olan,
 onaylı kodu.
+
+GÜNCELLEME (2026-12-13, Reis'in gerçek e-posta çıktısına bakarak
+verdiği 9 maddelik geri bildirim):
+  1. Kategori başlığına ürün sayısı eklendi.
+  2. Ürün ismi (name_tr) artık her satırda KALIN.
+  3. "Yetersiz Geçmiş" yazısı KALDIRILDI -- trend karşılaştıracak
+     ikinci rapor yoksa o satır TAMAMEN atlanır (fail-silent).
+  4. Mikro kontratlar artık ana ürünün altına küçük bir satırla
+     (sembol+isim+not) ekleniyor, sessizce yutulmuyor.
+  5. Spread/OI için DEĞİŞİM (Δ) yoksa (ilk hafta) HAM değer gösterilir,
+     "Veri Yok" yerine.
+  6. ⚠️ ve karışık 🟢⬆️/🔴⬇️ ikonları kaldırıldı, HER yönde/işarette
+     (COT yönü, Spread Δ, OI Δ, trend) TEK bir renkli üçgen seti
+     kullanılıyor: yeşil ▲ / kırmızı ▼.
+  7-8. Enerji (Brent, RBOB, Isıtma Yağı) ve Kıymetli Metal (Paladyum)
+     genişletildi, Dolar Endeksi (DX) eklendi -- bkz. asset_catalog.py.
+  9. Tek yatay "yorum cümlesi" yerine kalın-ilk-satır + alt alta
+     istiflenmiş bilgi satırları.
 """
 from __future__ import annotations
 
@@ -84,11 +102,13 @@ ASSET_CLASS_ORDER = [
     "Hisse Endeksi", "Enerji", "Kıymetli Metal", "Baz Metal", "Döviz", "Tarım",
 ]
 
+# NOT (Reis'in 3. maddesi): "YETERSIZ_GECMIS" burada KASITLI OLARAK yok --
+# trend karşılaştıracak ikinci rapor olmadığında hiçbir metin basılmaz,
+# o satır sessizce atlanır (bkz. _trend_display / _yorum_parcalari).
 TREND_ETIKET = {
-    "ARTIYOR": "📈 Pozisyon Yükseliş Yönlü",
-    "AZALIYOR": "📉 Pozisyon Düşüş Yönlü",
-    "KARARSIZ": "➡️ Kararsız",
-    "YETERSIZ_GECMIS": "— Yetersiz Geçmiş (henüz karşılaştırılacak ikinci rapor yok)",
+    "ARTIYOR": "Pozisyon Yükseliş Yönlü",
+    "AZALIYOR": "Pozisyon Düşüş Yönlü",
+    "KARARSIZ": "Kararsız",
 }
 
 KONSENSUS_ETIKET = {
@@ -113,15 +133,33 @@ SENARYO_ETIKET = {
 # ============================================================
 
 def _canonical_products() -> dict:
-    """root_symbol -> (canonical_code, name_tr, asset_class).
+    """root_symbol -> (canonical_code, name_tr, asset_class, micros).
     Mikro/ana aynı kök sembolü paylaşıyorsa (ör. ES/MES) ANA kontrat
-    (code == root_symbol olan) tercih edilir."""
+    (code == root_symbol olan) tercih edilir. Mikrolar artık SESSİZCE
+    YUTULMUYOR (Reis'in 4. maddesi) -- `micros` listesinde (kod, isim)
+    olarak saklanıp ana ürünün altına küçük bir not satırı olarak
+    ekleniyor (bkz. _format_product_lines)."""
     by_root = {}
+    micros_by_root: dict = {}
     for code, a in ASSET_CATALOG.items():
         root = a.get("root_symbol", code)
-        if root not in by_root or code == root:
+        if code == root:
             by_root[root] = (code, a.get("name_tr", code), a.get("asset_class", "Diğer"))
-    return by_root
+        else:
+            micros_by_root.setdefault(root, []).append((code, a.get("name_tr", code)))
+
+    # Ana kontratı (code == root) olmayan ama root_symbol'ü farklı bir
+    # koda işaret eden bir kayıt yoksa (kataloğun kendi tutarlılığı
+    # gereği olmamalı) fail-closed: o kökte gördüğümüz ilk kaydı kullan.
+    for code, a in ASSET_CATALOG.items():
+        root = a.get("root_symbol", code)
+        if root not in by_root:
+            by_root[root] = (code, a.get("name_tr", code), a.get("asset_class", "Diğer"))
+
+    result = {}
+    for root, (code, name_tr, asset_class) in by_root.items():
+        result[root] = (code, name_tr, asset_class, micros_by_root.get(root, []))
+    return result
 
 
 # ============================================================
@@ -174,12 +212,49 @@ def _trend_label(history: list) -> str:
     return "KARARSIZ"
 
 
+# ============================================================
+# TEK TİP RENKLİ ÜÇGEN SETİ (Reis'in 6. maddesi: ⚠️ ve karışık ikonlar
+# kaldırıldı -- COT yönü, Spread Δ, OI Δ, trend HEPSİ AYNI işareti
+# kullanır: yeşil ▲ / kırmızı ▼ / nötr ▬)
+# ============================================================
+
+def _tri_up() -> str:
+    return _yesil("▲")
+
+
+def _tri_down() -> str:
+    return _kirmizi("▼")
+
+
+def _sign_triangle(value):
+    """Pozitifse yeşil ▲, negatifse kırmızı ▼, sıfırsa nötr ▬.
+    None girilirse None döner (çağıran taraf "Veri Yok" yazar)."""
+    if value is None:
+        return None
+    if value > 0:
+        return _tri_up()
+    if value < 0:
+        return _tri_down()
+    return "▬"
+
+
 def _direction_arrow(cot_yon: str) -> str:
     if cot_yon == "YUKSELIS":
-        return _yesil("🟢⬆️")
+        return _tri_up()
     if cot_yon == "DUSUS":
-        return _kirmizi("🔴⬇️")
-    return "⚪➡️"
+        return _tri_down()
+    return "▬"
+
+
+def _trend_display(trend: str):
+    """Trend için üçgen+etiket döner; karşılaştıracak ikinci rapor
+    yoksa (YETERSIZ_GECMIS) None döner -- çağıran taraf satırı
+    TAMAMEN ATLAR, "Veri Yok" gibi bir metin BASILMAZ (Reis'in 3.
+    maddesi)."""
+    if trend not in TREND_ETIKET:
+        return None
+    icon = {"ARTIYOR": _tri_up(), "AZALIYOR": _tri_down(), "KARARSIZ": "▬"}[trend]
+    return f"{icon} {TREND_ETIKET[trend]}"
 
 
 # ============================================================
@@ -250,40 +325,41 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "stars": stars,
         "confidence": confidence,
         "price": price_info,
+        "spread_now": spread_sig.get("spread_now"),
         "spread_change": spread_sig.get("spread_change"),
         "traders_spread_change": spread_sig.get("traders_spread_change"),
         "used_metric": spread_sig.get("used_metric"),
         "net_oi_scenario": spread_sig.get("net_oi_scenario"),
+        "micros": [],  # build_weekly_message doldurur
     }
 
 
 # ============================================================
-# YORUMLANMIŞ ÖZET CÜMLESİ
+# YORUM PARÇALARI (Reis'in 9. maddesi: tek yatay paragraf YERİNE,
+# hangi bilgi önce geliyorsa o KALIN, altında alt alta devam eder)
 # ============================================================
 
-def _yorum_cumlesi(p: dict) -> str:
-    trend_parca = {
-        "ARTIYOR": "Leveraged Funds net long'u artırıyor",
-        "AZALIYOR": "Leveraged Funds net short'a kayıyor",
-        "KARARSIZ": "Leveraged Funds net pozisyonu kararsız seyrediyor",
-        "YETERSIZ_GECMIS": "Leveraged Funds pozisyon geçmişi henüz yetersiz",
-    }.get(p["trend"], "")
+def _yorum_parcalari(p: dict) -> list:
+    """Mevcut bilgileri (trend, konsensüs, net/OI senaryosu) öncelik
+    sırasıyla liste olarak döner. Hiçbiri yoksa fail-closed tek satır.
+    İlk eleman çağıran tarafta KALIN basılır."""
+    parcalar = []
 
-    konsensus_parca = {
-        "UYUMLU": "Dealer/Asset Manager/Leveraged Funds yönü uyumlu",
-        "KARISIK": "kategoriler arası görüş karışık",
-        "CELISKILI": "kategoriler arası görüş çelişkili",
-    }.get(p["consensus"], "")
+    trend_disp = _trend_display(p["trend"])
+    if trend_disp:
+        parcalar.append(trend_disp)
+
+    konsensus_etiket = KONSENSUS_ETIKET.get(p["consensus"])
+    if konsensus_etiket:
+        parcalar.append(f"Konsensüs: {konsensus_etiket}")
 
     senaryo_etiket = SENARYO_ETIKET.get(p["net_oi_scenario"])
-
-    parcalar = [x for x in (trend_parca, konsensus_parca) if x]
-    cumle = ", ".join(parcalar)
     if senaryo_etiket:
-        cumle += f" ({senaryo_etiket})"
-    if p["price"]:
-        cumle += f". Son kapanış: {p['price']['price']:.2f}"
-    return (cumle + "." ) if cumle else "Yorum için yeterli veri yok."
+        parcalar.append(senaryo_etiket)
+
+    if not parcalar:
+        parcalar.append("Yorum için yeterli veri yok.")
+    return parcalar
 
 
 # ============================================================
@@ -294,29 +370,50 @@ def _format_product_lines(p: dict) -> list:
     arrow = _direction_arrow(p["cot_yon"])
     star_str = "⭐" * p["stars"] if p["stars"] else "☆"
     conf_str = f"Güven %{p['confidence']:.0f}" if p["confidence"] is not None else "Güven: Veri Yok"
-    trend_str = TREND_ETIKET.get(p["trend"], "—")
-    konsensus_str = KONSENSUS_ETIKET.get(p["consensus"], "Veri Yok")
 
-    if p["price"]:
-        price_str = f"{p['price']['price']:.2f} ({p['price']['as_of']} kapanış)"
-    else:
-        price_str = "Veri Yok"
-
-    if p["used_metric"] == "DEGISIM" and p["spread_change"] is not None:
-        spread_str = f"{p['spread_change']:+.0f}"
-    elif p["used_metric"] == "TRADER_SAYISI" and p["traders_spread_change"] is not None:
-        spread_str = f"trader sayısı {p['traders_spread_change']:+.0f}"
-    else:
-        spread_str = "Veri Yok"
-
-    oi_str = f"{p['oi_change']:+.0f}" if p["oi_change"] is not None else "Veri Yok"
-
+    # 1) Başlık satırı -- isim artık KALIN (Reis'in 2. maddesi)
     lines = [
-        f"  {_vurgu2(p['code'])} — {p['name_tr']}  {arrow} {star_str}  ({conf_str})",
-        f"    {trend_str}  |  Konsensüs: {konsensus_str}",
-        f"    Spread Δ: {spread_str}  |  OI Δ: {oi_str}  |  Son Fiyat: {price_str}",
-        f"    <i>{_yorum_cumlesi(p)}</i>",
+        f"  {_vurgu2(p['code'])} — <b>{p['name_tr']}</b>  {arrow} {star_str}  ({conf_str})",
     ]
+
+    # 2) Mikro kontratlar -- sessizce yutulmuyor (Reis'in 4. maddesi)
+    for micro_code, micro_name in p.get("micros", []):
+        lines.append(
+            f"    ↳ {micro_code} — {micro_name} "
+            f"(yukarıdaki veriler bu ürün için de geçerlidir)"
+        )
+
+    # 3) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
+    for i, parca in enumerate(_yorum_parcalari(p)):
+        lines.append(f"    <b>{parca}</b>" if i == 0 else f"    {parca}")
+
+    # 4) Spread -- Δ yoksa (ilk hafta) HAM değer gösterilir (Reis'in 5. maddesi)
+    if p["used_metric"] == "DEGISIM" and p["spread_change"] is not None:
+        tri = _sign_triangle(p["spread_change"])
+        lines.append(f"    Spread Δ: {tri} {p['spread_change']:+.0f}")
+    elif p["used_metric"] == "TRADER_SAYISI" and p["traders_spread_change"] is not None:
+        tri = _sign_triangle(p["traders_spread_change"])
+        lines.append(f"    Spread Δ (trader sayısı): {tri} {p['traders_spread_change']:+.0f}")
+    elif p.get("spread_now") is not None:
+        lines.append(f"    Spread: {p['spread_now']:.0f} (bu hafta — Δ için ikinci rapor gerekli)")
+    else:
+        lines.append("    Spread: Veri Yok")
+
+    # 5) OI -- aynı mantık
+    if p["oi_change"] is not None:
+        tri = _sign_triangle(p["oi_change"])
+        lines.append(f"    OI Δ: {tri} {p['oi_change']:+.0f}")
+    elif p.get("oi") is not None:
+        lines.append(f"    OI: {p['oi']:.0f} (bu hafta — Δ için ikinci rapor gerekli)")
+    else:
+        lines.append("    OI: Veri Yok")
+
+    # 6) Son fiyat
+    if p["price"]:
+        lines.append(f"    Son Fiyat: {p['price']['price']:.2f} ({p['price']['as_of']} kapanış)")
+    else:
+        lines.append("    Son Fiyat: Veri Yok")
+
     return lines
 
 
@@ -355,8 +452,9 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
         if old.get("stars") == p["stars"] and old.get("trend") == p["trend"] and old.get("cot_yon") == p["cot_yon"]:
             continue
         arrow = _direction_arrow(p["cot_yon"])
+        trend_disp = _trend_display(p["trend"]) or "Trend: Veri Yok"
         change_lines.append(
-            (p["stars"], f"  • {p['code']}: {TREND_ETIKET.get(p['trend'], '—')} {arrow} "
+            (p["stars"], f"  • {p['code']}: {trend_disp} {arrow} "
                          f"{'⭐' * p['stars'] if p['stars'] else '☆'}")
         )
 
@@ -394,13 +492,14 @@ def build_weekly_message() -> str:
     all_history = _load_all_history()
 
     current = {}
-    for root, (code, name_tr, asset_class) in by_root.items():
+    for root, (code, name_tr, asset_class, micros) in by_root.items():
         entry = _build_product_entry(root, code, name_tr, asset_class, prices, all_history)
         if entry is not None:
+            entry["micros"] = micros
             current[root] = entry
 
     if not current:
-        return "⚠️ <b>CTA ERHAN — HAFTALIK COT RAPORU</b>\n\nHiçbir ürün için COT verisi bulunamadı."
+        return "📋 <b>CTA ERHAN — HAFTALIK COT RAPORU</b>\n\nHiçbir ürün için COT verisi bulunamadı."
 
     prev_state = _load_last_weekly_state()
 
@@ -424,7 +523,7 @@ def build_weekly_message() -> str:
         if not items:
             continue
         items.sort(key=lambda p: p["stars"], reverse=True)
-        lines.append(f"═══ <b>{asset_class.upper()}</b> ═══")
+        lines.append(f"═══ <b>{asset_class.upper()} ({len(items)})</b> ═══")
         for p in items:
             lines.extend(_format_product_lines(p))
             lines.append("")
@@ -482,7 +581,7 @@ def main() -> int:
 
     telegram_msg = _telegram_icin_temizle(msg)
     if not email_basarili:
-        telegram_msg = telegram_msg + "\n\n⚠️ EMAIL GÖNDERİMİ BAŞARISIZ"
+        telegram_msg = telegram_msg + "\n\n[EMAIL GÖNDERİMİ BAŞARISIZ]"
 
     send_telegram(telegram_msg)
 

@@ -1,8 +1,17 @@
 """
 CTA ERHAN TERMİNALİ — Asset Catalog
 ====================================
-25 futures kontratının kanonik tanımı.
+30 futures kontratının (26 farklı kök sembol) kanonik tanımı.
 Alias'lar, Türkçe isimler, varlık sınıfları ve CFTC eşleştirmeleri.
+
+GÜNCELLEME (2026-12-13, Reis'in talimatı): Enerji ve Kıymetli Metal
+kategorileri genişletildi (Brent, RBOB Benzin, Isıtma Yağı, Paladyum),
+ayrıca Dolar Endeksi (DXY) eklendi. CFTC market_and_exchange_names
+değerleri CFTC'nin resmi haftalık rapor sayfalarından TEK TEK
+doğrulanmıştır (uydurma/tahmini isim YOK). Bu 5 yeni ürün hem bu
+dosyaya hem de sources/ingestion.py'deki TUM_URUNLER listesine
+eklendi -- yani hem haftalık COT raporunda hem de günlük rapor
+pipeline'ında görünürler (Reis'in açık onayı, 2026-12-13).
 
 Bu dosya SADECE VERİ içerir. Kod çalıştırmaz.
 """
@@ -81,7 +90,7 @@ ASSET_CATALOG: Dict[str, Dict] = {
     },
 
     # --------------------------------------------------------
-    # ENERJİ (3)
+    # ENERJİ (6)
     # --------------------------------------------------------
     "CL": {
         "name_tr": "Ham Petrol",
@@ -116,9 +125,36 @@ ASSET_CATALOG: Dict[str, Dict] = {
         "cftc_market": "HENRY HUB LAST DAY FIN - NEW YORK MERCANTILE EXCHANGE",
         "cftc_report": "DISAGG",
     },
+    "BZ": {
+        "name_tr": "Brent Petrol",
+        "name_en": "Brent Crude Oil",
+        "asset_class": "Enerji",
+        "root_symbol": "BZ",
+        "aliases": ["brent", "brent crude", "brent petrol", "ice brent"],
+        "cftc_market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE",
+        "cftc_report": "DISAGG",
+    },
+    "RB": {
+        "name_tr": "RBOB Benzin",
+        "name_en": "RBOB Gasoline",
+        "asset_class": "Enerji",
+        "root_symbol": "RB",
+        "aliases": ["rbob", "gasoline", "benzin", "rbob gasoline"],
+        "cftc_market": "GASOLINE RBOB - NEW YORK MERCANTILE EXCHANGE",
+        "cftc_report": "DISAGG",
+    },
+    "HO": {
+        "name_tr": "Isıtma Yağı",
+        "name_en": "Heating Oil (NY Harbor ULSD)",
+        "asset_class": "Enerji",
+        "root_symbol": "HO",
+        "aliases": ["heating oil", "ulsd", "ny harbor", "isıtma yağı"],
+        "cftc_market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE",
+        "cftc_report": "DISAGG",
+    },
 
     # --------------------------------------------------------
-    # METALLER (5)
+    # METALLER (6)
     # --------------------------------------------------------
     "GC": {
         "name_tr": "Altın",
@@ -168,9 +204,18 @@ ASSET_CATALOG: Dict[str, Dict] = {
         "cftc_market": "PLATINUM - NEW YORK MERCANTILE EXCHANGE",
         "cftc_report": "DISAGG",
     },
+    "PA": {
+        "name_tr": "Paladyum",
+        "name_en": "Palladium",
+        "asset_class": "Kıymetli Metal",
+        "root_symbol": "PA",
+        "aliases": ["palladium", "paladyum"],
+        "cftc_market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE",
+        "cftc_report": "DISAGG",
+    },
 
     # --------------------------------------------------------
-    # DÖVİZ (6)
+    # DÖVİZ (7)
     # --------------------------------------------------------
     "6E": {
         "name_tr": "Euro FX",
@@ -224,6 +269,15 @@ ASSET_CATALOG: Dict[str, Dict] = {
         "root_symbol": "6S",
         "aliases": ["franc", "chf", "usdchf", "6s", "swissy"],
         "cftc_market": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE",
+        "cftc_report": "TFF",
+    },
+    "DX": {
+        "name_tr": "Dolar Endeksi",
+        "name_en": "US Dollar Index",
+        "asset_class": "Döviz",
+        "root_symbol": "DX",
+        "aliases": ["dollar index", "dxy", "usd index", "dolar endeksi"],
+        "cftc_market": "USD INDEX - ICE FUTURES U.S.",
         "cftc_report": "TFF",
     },
 
@@ -318,10 +372,11 @@ if __name__ == "__main__":
     total = len(ASSET_CATALOG)
     print(f"Toplam kontrat: {total}")
 
-    if total != 25:
-        print(f"UYARI: BEKLENEN 25, BULUNAN: {total}")
+    EXPECTED = 30
+    if total != EXPECTED:
+        print(f"UYARI: BEKLENEN {EXPECTED}, BULUNAN: {total}")
     else:
-        print("OK: 25 kontrat tam")
+        print(f"OK: {EXPECTED} kontrat tam")
 
     from collections import Counter
     classes = Counter(a["asset_class"] for a in ASSET_CATALOG.values())

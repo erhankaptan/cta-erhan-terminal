@@ -9,9 +9,10 @@ saat sonra cekeriz hepsi rakamlarin oturmus olur") yfinance ile
 cekilir. Bu script Cuma 22:30 UTC (~17:30 New York) calisacak sekilde
 weekly_cot_report.yml tarafindan tetiklenir.
 
-KAPSAM: master_source/asset_catalog.py'deki 25 urunun ROOT SEMBOLLERI
+KAPSAM: master_source/asset_catalog.py'deki TUM urunlerin ROOT SEMBOLLERI
 (mikrolar -- MES/MNQ/MCL/MGC -- ana urunle AYNI CFTC piyasasini/fiyatini
-paylastigi icin TEKRAR cekilmiyor, 21 benzersiz kok kaliyor).
+paylastigi icin TEKRAR cekilmiyor; benzersiz kok sayisi kataloga gore
+degisebilir, kod ASSET_CATALOG'u DINAMIK okur, sabit sayi varsaymaz).
 
 FAIL-CLOSED (bu projenin genel kurali): bir sembol basarisiz olursa/
 Yahoo'dan veri gelmezse SADECE o sembol atlanir, diger semboller ve

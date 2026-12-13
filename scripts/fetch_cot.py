@@ -9,7 +9,8 @@ cekiliyordu -- GitHub Actions pipeline'inin (bulut) bundan HABERI bile
 yoktu, data/snapshots/latest.json'a hic COT kanit'i girmiyordu.
 
 Bu script, CFTC'nin GENEL/UCRETSIZ API'sinden (publicreporting.cftc.gov)
-25 urunun COT verisini DOGRUDAN ceker -- sources/adapters/cftc_cot.py +
+TUM_URUNLER listesindeki (sources/ingestion.py) urunlerin COT verisini
+DOGRUDAN ceker -- sources/adapters/cftc_cot.py +
 sources/ingestion.py'de zaten var olan, test edilmis kod yolunu kullanir
 (run_ingestion_pipelineForProduct). Reis'in makinesine/MERKEZ'e HIC
 ihtiyac yok -- bu da COT'u gercekten otonom/bulut-ici hale getirir.
