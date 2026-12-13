@@ -171,10 +171,27 @@ def _kutu(s: str) -> str:
     return f"{_KUTU_BASLA}{s}{_KUTU_BITIR}"
 
 
+# ============================================================
+# BAŞLIK (RAPOR TİTLE) SENTINEL'İ — Reis'in talimatı (2026-12-13,
+# 4. tur): rapor başlığı büyütülsün VE kırmızı olsun. Ayrı bir
+# sentinel -- ne _buyuk() (sadece büyüklük) ne _kirmizi() (sadece
+# renk, boyut yok) tek başına yeterli; ikisini birleştiren TEK bir
+# span kullanmak, iç içe <b> ile boyut çakışmasını (bkz. yukarıdaki
+# not) de önlüyor.
+# ============================================================
+_BASLIK_BASLA = "\x13"
+_BASLIK_BITIR = "\x14"
+
+
+def _baslik(s: str) -> str:
+    return f"{_BASLIK_BASLA}{s}{_BASLIK_BITIR}"
+
+
 def _weekly_telegram_icin_temizle(s: str) -> str:
     for ch in (
         _BUYUK_BASLA, _BUYUK_BITIR, _UCGEN_BUYUK_BASLA, _UCGEN_BUYUK_BITIR,
         _MAVI_BASLA, _MAVI_BITIR, _KUTU_BASLA, _KUTU_BITIR,
+        _BASLIK_BASLA, _BASLIK_BITIR,
     ):
         s = s.replace(ch, "")
     return _telegram_icin_temizle(s)
@@ -495,16 +512,19 @@ def _yorum_parcalari(p: dict) -> list:
 # ============================================================
 
 def _format_product_lines(p: dict) -> list:
-    # 1) Başlık satırı -- sadece kod + isim (Reis'in 2. tur talimatı:
-    # iki sistem artık ayrı satırlarda, başlıkta ok/yıldız/güven YOK)
+    # 1) Başlık satırı -- kod ARTIK isimle BİRLİKTE aynı mavi kutunun
+    # içinde (Reis'in 4. tur talimatı: "ürün kodlarını da o mavi
+    # çerçeve içine alalım").
     lines = [
-        f"  {_vurgu2(p['code'])} — {_kutu('<b>' + p['name_tr'] + '</b>')}",
+        f"  {_kutu('<b>' + p['code'] + ' — ' + p['name_tr'] + '</b>')}",
     ]
 
     # 2) Mikro kontratlar -- KALIN, açıklama cümlesi YOK (Reis'in 2. tur
-    # talimatı: "açıklamayı kaldır, ES MES alt alta olsun")
+    # talimatı). 4. tur talimatı: ana ürünle AYNI hizadan ("2 boşluk")
+    # başlasın, "↳" oku ve fazladan girinti kaldırıldı -- ES/MES vb.
+    # tam alt alta, aynı sütundan.
     for micro_code, micro_name in p.get("micros", []):
-        lines.append(f"    ↳ <b>{micro_code}</b> — <b>{micro_name}</b>")
+        lines.append(f"  <b>{micro_code}</b> — <b>{micro_name}</b>")
 
     # 3) İKİ AYRI SİSTEM (Reis'in 2. tur talimatı, g. maddesi):
     #    - Karar Motoru: confidence'a dayalı yön + 0-5 yıldız
@@ -642,7 +662,7 @@ def build_weekly_message() -> str:
             current[root] = entry
 
     if not current:
-        return "📋 <b>CTA ERHAN — HAFTALIK COT RAPORU</b>\n\nHiçbir ürün için COT verisi bulunamadı."
+        return f"📋 <b>{_baslik('CTA ERHAN — HAFTALIK COT RAPORU')}</b>\n\nHiçbir ürün için COT verisi bulunamadı."
 
     prev_state = _load_last_weekly_state()
 
@@ -656,8 +676,9 @@ def build_weekly_message() -> str:
 
     lines = _build_changes_box(prev_state, current, now_label)
     lines.extend([
-        "📋 <b>CTA ERHAN — HAFTALIK COT RAPORU</b>",
-        f"🕐 {now_tr}",
+        # 4. tur talimatı: başlık büyük + kırmızı, tarih/saat büyük + kalın.
+        f"📋 <b>{_baslik('CTA ERHAN — HAFTALIK COT RAPORU')}</b>",
+        f"🕐 <b>{_buyuk(now_tr)}</b>",
         "",
     ])
 
@@ -666,9 +687,22 @@ def build_weekly_message() -> str:
         if not items:
             continue
         items.sort(key=lambda p: p["stars"], reverse=True)
-        lines.append(f"═══ {_mavi(f'<b>{asset_class.upper()} ({len(items)})</b>')} ═══")
-        for p in items:
+        # 4. tur talimatı: kategori başlığı biraz daha büyük -- <b> İÇİNE
+        # DEĞİL, DIŞINA sarılıyor (bkz. _baslik ile aynı iç-içe-boyut
+        # çakışması notu), böylece _mavi'nin kendi font-size'ı kazanır.
+        lines.append(f"═══ <b>{_mavi(f'{asset_class.upper()} ({len(items)})')}</b> ═══")
+        for idx, p in enumerate(items):
             lines.extend(_format_product_lines(p))
+            if idx < len(items) - 1:
+                # Her ürünü ayır -- yarım genişlik MAVİ çizgi (Reis'in
+                # 4. tur talimatı: "altına mavi bir çizgi çek yarıya
+                # kadar, bunu bütün ürünlerde yap").
+                lines.append(_mavi("─" * 24))
+            else:
+                # Kategorinin SON ürününden sonra -- tam genişlik, KALIN
+                # KIRMIZI çizgi (kategoriyi ayırmak için, mavi çizgiden
+                # farklı/daha belirgin).
+                lines.append(_kirmizi("━" * 48))
             lines.append("")
 
     lines.append(f"📈 Toplam: <b>{len(current)}</b> ürün")
@@ -717,15 +751,22 @@ def main() -> int:
         .replace(_UCGEN_BUYUK_BASLA, '<span style="font-size:26px">')
         .replace(_UCGEN_BUYUK_BITIR, "</span>")
         # 3. tur (2026-12-13): kategori başlıkları -- mavi (nötr, YÖN
-        # anlamı yok, sadece ayrıştırma/kimlik rengi).
-        .replace(_MAVI_BASLA, '<span style="color:#1565c0;font-weight:900">')
+        # anlamı yok, sadece ayrıştırma/kimlik rengi). 4. tur: "biraz
+        # daha büyült" -- font-size eklendi (<b> DIŞARIDA sarıldığı
+        # için bu span'in boyutu artık ezilmiyor, bkz. build_weekly_
+        # message'daki kategori başlığı satırı).
+        .replace(_MAVI_BASLA, '<span style="color:#1565c0;font-weight:900;font-size:19px">')
         .replace(_MAVI_BITIR, "</span>")
-        # 3. tur: ürün isimleri -- mavi çerçeveli kutu (Reis'in talimatı:
-        # "bir kare içine al, mavi şerit çek etrafına"). Telegram border
-        # DESTEKLEMEDİĞİ için (platform sınırı) orada sessizce düşer,
-        # sadece kalın metin kalır.
+        # 3. tur: ürün isimleri (4. tur'dan itibaren kod+isim birlikte)
+        # -- mavi çerçeveli kutu (Reis'in talimatı: "bir kare içine al,
+        # mavi şerit çek etrafına"). Telegram border DESTEKLEMEDİĞİ için
+        # (platform sınırı) orada sessizce düşer, sadece kalın metin kalır.
         .replace(_KUTU_BASLA, '<span style="border:2px solid #1565c0;border-radius:4px;padding:1px 7px;display:inline-block;">')
         .replace(_KUTU_BITIR, "</span>")
+        # 4. tur (2026-12-13): rapor başlığı -- büyük + kırmızı (<b>
+        # DIŞARIDA sarıldığı için bu span'in boyutu ezilmiyor).
+        .replace(_BASLIK_BASLA, '<span style="font-size:21px;font-weight:900;color:#c62828">')
+        .replace(_BASLIK_BITIR, "</span>")
     )
     html_msg = f"""
     <html>

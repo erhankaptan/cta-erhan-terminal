@@ -20,11 +20,22 @@ pipeline etkilenmez. Hicbir fiyat TAHMIN EDILMEZ veya eskiden
 KOPYALANMAZ -- eski bir basarili cekim varsa dosyada KALIR ama kendi
 gercek `as_of` tarihiyle birlikte (rapor bu tarihi gosterip gecikmeyi
 ACIKCA belli eder, sessizce "guncel" gibi sunmaz).
+
+DUZELTME (2026-12-13, Reis'in bulgusu "neden Son Fiyat: Veri Yok"):
+Onceki surum 26 sembolu TEK TEK, ayri ayri `yf.Ticker(...).history()`
+cagrisiyla cekiyordu -- GitHub Actions'in paylasimli bulut IP'sinden
+bu kadar ardisik istek Yahoo'nun rate-limit'ine (YFRateLimitError:
+"Too Many Requests") takildi, 26/26 basarisiz oldu. Simdi TEK bir
+TOPLU (batch) `yf.download()` cagrisiyla hepsi BIR istekte cekiliyor
+(yfinance'in kendi, zaten var olan toplu API'si -- yeni bir veri
+kaynagi/format icat edilmedi), ayrica rate-limit/gecici hata icin
+3 denemeli, artan bekleme sureli (5s/15s/30s) retry eklendi.
 """
 from __future__ import annotations
 
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -55,9 +66,43 @@ def load_existing() -> dict:
         return {}
 
 
+RETRY_BEKLEME_SANIYE = [5, 15, 30]  # rate-limit/gecici hata icin artan bekleme
+
+
+def _topla_indir(tickers: list):
+    """Tek TOPLU yf.download() cagrisi -- 26 ayri istek yerine 1 istek,
+    rate-limit riski cok daha dusuk. Rate-limit/gecici hatada, ayni
+    toplu cagriyi RETRY_BEKLEME_SANIYE kadar bekleyip tekrar dener."""
+    import yfinance as yf
+
+    son_hata = None
+    for deneme, bekleme in enumerate([0] + RETRY_BEKLEME_SANIYE):
+        if bekleme:
+            print(f"[BEKLE] {bekleme}s sonra yeniden denenecek (deneme {deneme + 1})...")
+            time.sleep(bekleme)
+        try:
+            data = yf.download(
+                tickers=" ".join(tickers),
+                period="5d",
+                interval="1d",
+                group_by="ticker",
+                threads=False,
+                progress=False,
+                auto_adjust=True,
+            )
+            if data is not None and not data.empty:
+                return data
+            son_hata = "boş veri döndü"
+        except Exception as e:
+            son_hata = f"{type(e).__name__}: {e}"
+            print(f"[UYARI] Toplu indirme denemesi {deneme + 1} başarısız: {son_hata}")
+    print(f"[HATA] Toplu indirme {1 + len(RETRY_BEKLEME_SANIYE)} denemede de başarısız: {son_hata}")
+    return None
+
+
 def fetch_all() -> dict:
     try:
-        import yfinance as yf
+        import yfinance as yf  # noqa: F401 (import kontrolü için)
     except ImportError:
         print("[FATAL] yfinance kurulu değil -- pip install -r requirements.txt")
         return {}
@@ -65,16 +110,24 @@ def fetch_all() -> dict:
     fetched_at = datetime.now(timezone.utc).isoformat()
     results = {}
 
+    tickers = [f"{root}=F" for root in ROOT_SYMBOLS]
+    data = _topla_indir(tickers)
+    if data is None:
+        return results  # fail-closed: hic veri yok, mevcut dosya aynen korunur
+
+    tek_sembol = len(tickers) == 1
+
     for root in ROOT_SYMBOLS:
         ticker = f"{root}=F"
         try:
-            hist = yf.Ticker(ticker).history(period="5d", interval="1d")
-            if hist is None or hist.empty:
+            sub = data if tek_sembol else data[ticker]
+            sub = sub.dropna(subset=["Close"]) if "Close" in sub else sub.dropna()
+            if sub is None or sub.empty:
                 print(f"[UYARI] {ticker}: veri dönmedi")
                 continue
-            last_row = hist.iloc[-1]
+            last_row = sub.iloc[-1]
             close_price = float(last_row["Close"])
-            as_of = hist.index[-1].strftime("%Y-%m-%d")
+            as_of = sub.index[-1].strftime("%Y-%m-%d")
             results[root] = {
                 "price": round(close_price, 4),
                 "as_of": as_of,
