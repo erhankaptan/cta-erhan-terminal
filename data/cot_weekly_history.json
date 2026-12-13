@@ -754,5 +754,185 @@
         "retrieved_at": "2026-12-13T18:34:43.349124+00:00"
       }
     }
+  ],
+  "BZ": [
+    {
+      "report_date": "2026-12-08",
+      "report_week": "2026 Report Week 49",
+      "market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 212803,
+      "cta_proxy": {
+        "long": 3396,
+        "short": 1602,
+        "net": 1794,
+        "change_long": -462,
+        "change_short": 1219,
+        "change_net": -1681,
+        "spread": 1023,
+        "traders_spread": 4
+      },
+      "dealer": {
+        "long": 68922,
+        "short": 44,
+        "net": 68878
+      },
+      "institutional": {
+        "long": 13015,
+        "short": 46856,
+        "net": -33841
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-13T20:28:25.883176+00:00"
+      }
+    }
+  ],
+  "RB": [
+    {
+      "report_date": "2026-12-08",
+      "report_week": "2026 Report Week 49",
+      "market": "GASOLINE RBOB - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 323011,
+      "cta_proxy": {
+        "long": 87129,
+        "short": 9845,
+        "net": 77284,
+        "change_long": 582,
+        "change_short": -2995,
+        "change_net": 3577,
+        "spread": 42508,
+        "traders_spread": 46
+      },
+      "dealer": {
+        "long": 42883,
+        "short": 41530,
+        "net": 1353
+      },
+      "institutional": {
+        "long": 75697,
+        "short": 153025,
+        "net": -77328
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-13T20:28:26.868714+00:00"
+      }
+    }
+  ],
+  "HO": [
+    {
+      "report_date": "2026-12-08",
+      "report_week": "2026 Report Week 49",
+      "market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 272898,
+      "cta_proxy": {
+        "long": 27743,
+        "short": 25369,
+        "net": 2374,
+        "change_long": -2477,
+        "change_short": 2719,
+        "change_net": -5196,
+        "spread": 26141,
+        "traders_spread": 29
+      },
+      "dealer": {
+        "long": 61451,
+        "short": 5624,
+        "net": 55827
+      },
+      "institutional": {
+        "long": 65385,
+        "short": 139766,
+        "net": -74381
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-13T20:28:27.845837+00:00"
+      }
+    }
+  ],
+  "PA": [
+    {
+      "report_date": "2026-12-08",
+      "report_week": "2026 Report Week 49",
+      "market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 27347,
+      "cta_proxy": {
+        "long": 4602,
+        "short": 20847,
+        "net": -16245,
+        "change_long": 7,
+        "change_short": -1206,
+        "change_net": 1213,
+        "spread": 796,
+        "traders_spread": 16
+      },
+      "dealer": {
+        "long": 9701,
+        "short": 737,
+        "net": 8964
+      },
+      "institutional": {
+        "long": 3407,
+        "short": 1007,
+        "net": 2400
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-13T20:28:46.864166+00:00"
+      }
+    }
+  ],
+  "DX": [
+    {
+      "report_date": "2026-12-08",
+      "report_week": "2026 Report Week 49",
+      "market": "USD INDEX - ICE FUTURES U.S.",
+      "open_interest": 53106,
+      "cta_proxy": {
+        "long": 15798,
+        "short": 19578,
+        "net": -3780,
+        "change_long": -2954,
+        "change_short": -720,
+        "change_net": -2234,
+        "spread": 2314,
+        "traders_spread": 8
+      },
+      "dealer": {
+        "long": 4436,
+        "short": 25034,
+        "net": -20598
+      },
+      "institutional": {
+        "long": 23550,
+        "short": 1815,
+        "net": 21735
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-13T20:29:08.471539+00:00"
+      }
+    }
   ]
 }
