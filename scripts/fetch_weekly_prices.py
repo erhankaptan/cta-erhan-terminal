@@ -170,7 +170,12 @@ def _stooq_fiyat_cek(root: str, fetched_at: str):
 
     satirlar = [s for s in metin.strip().splitlines() if s.strip()]
     if len(satirlar) < 2 or not satirlar[0].lower().startswith("date"):
-        print(f"[ATLA] STOOQ/{root}: beklenmeyen format/sembol bulunamadı")
+        # TEŞHİS (2026-12-13, Reis'in talimatı -- sembol formatı
+        # doğrulanamadığı için neyin döndüğünü GÖRMEMİZ lazım): ilk
+        # 150 karakteri logla, böylece bir sonraki denemede gerçek
+        # neden (yanlış sembol mü, hata sayfası mı) netleşir.
+        print(f"[ATLA] STOOQ/{root}: beklenmeyen format/sembol bulunamadı -- "
+              f"yanıt (ilk 150 krk): {metin[:150]!r}")
         return None
     sutunlar = satirlar[-1].split(",")
     if len(sutunlar) < 5:
