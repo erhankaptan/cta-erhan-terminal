@@ -12,3 +12,8 @@ streamlit==1.40.0
 # native'de muhtemelen baska bir paketin transitive bagimliligi olarak
 # sessizce kuruluydu.
 python-dotenv==1.0.1
+# EKLENEN (2026-12-13, haftalık COT raporu — Reis'in talimatı): her
+# ürünün Cuma kapanış fiyatını Yahoo Finance üzerinden çekmek için.
+# API key gerektirmez, GitHub Actions'ın bulut runner'ından sorunsuz
+# çalışır (Reis'in Windows makinesine/MERKEZ'e bağımlı değil).
+yfinance==0.2.54

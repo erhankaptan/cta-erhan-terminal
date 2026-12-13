@@ -39,13 +39,6 @@ on:
 permissions:
   contents: write
 
-# EKLENDI (2026-12-13): iki calistirmanin ayni anda push etmeye calismasini
-# onlemek icin (git race condition) - hicbiri iptal edilmiyor, sirayla calisiyor.
-concurrency:
-  group: cta-erhan-pipeline
-  cancel-in-progress: false
-
-
 jobs:
   pipeline:
     runs-on: ubuntu-latest
@@ -120,6 +113,18 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: python scripts/fetch_cot.py
+
+      # EKLENEN (2026-12-13, haftalık COT raporu — Reis'in bulgusu):
+      # data/evidence.db .gitignore'da (*.db), yani her çalıştırma SIFIR
+      # bir evidence.db ile başlıyor -- hiçbir yerde GEÇMİŞ haftaların
+      # COT'u birikmiyordu. Bu adım o anki evidence.db'deki her ürünün
+      # en yeni COT kaydını KALICI (gitignore'da OLMAYAN, asagidaki
+      # "Commit and push" adımıyla commit'lenen) data/cot_weekly_history.json
+      # dosyasına ekler -- aynı report_date zaten varsa atlar.
+      - name: Accumulate COT weekly history (persistent)
+        timeout-minutes: 2
+        continue-on-error: true
+        run: python scripts/accumulate_cot_weekly_history.py
 
       # Kanıt Havuzunu İnşa Et
       - name: Build evidence pool
