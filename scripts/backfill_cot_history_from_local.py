@@ -49,6 +49,43 @@ EVIDENCE_DB_PATH = Path(
 MAX_HISTORY_PER_PRODUCT = 8  # accumulate_cot_weekly_history.py ile AYNI sabit
 
 
+def _flatten(meta: dict):
+    """Yerel container'in evidence.db'sindeki HAM (ic ice: categories +
+    interpreter) metadata_json'ini, send_weekly_cot_report.py'nin
+    bekledigi DUZ (flat: cta_proxy/cot_yon/consensus ust seviyede)
+    semaya cevirir -- OLMAYAN/UYDURULAN bir alan YOK, sadece var olan
+    (categories[primary_category] + interpreter) alanlari DUZLESTIRIYOR.
+    DUZELTME (2026-12-14, ilk backfill denemesi bozuk cikti -- Spread
+    kayboldu, yon/yildizlar sifirlandi -- cunku HAM (ic ice) sema
+    oldugu gibi yazilmisti): artik DOGRU sekilde duzlestiriliyor.
+    Eksik/bozuksa None doner (fail-closed, o kayit atlanir)."""
+    report_date = meta.get("report_date")
+    if not report_date or not isinstance(meta, dict):
+        return None
+
+    categories = meta.get("categories") or {}
+    interp = meta.get("interpreter") or {}
+    primary_cat = interp.get("primary_category") or "LEVERAGED_FUNDS"
+    cat = categories.get(primary_cat) or {}
+
+    return {
+        "report_date": report_date,
+        "report_type": meta.get("report_type"),
+        "market": meta.get("market"),
+        "open_interest": meta.get("open_interest"),
+        "cta_proxy": {
+            "long": cat.get("long"),
+            "short": cat.get("short"),
+            "net": cat.get("net"),
+            "spread": cat.get("spread"),
+            "traders_spread": cat.get("traders_spread"),
+        },
+        "cot_yon": interp.get("cot_yon", "NOTR"),
+        "consensus": interp.get("consensus"),
+        "momentum": interp.get("momentum"),
+    }
+
+
 def load_existing() -> dict:
     if not HISTORY_FILE.exists():
         return {}
@@ -88,14 +125,15 @@ def main() -> int:
         if not code:
             continue
         try:
-            meta = json.loads(row["metadata_json"] or "{}")
+            raw_meta = json.loads(row["metadata_json"] or "{}")
         except (TypeError, json.JSONDecodeError):
             okunamayan += 1
             continue
-        if not isinstance(meta, dict) or not meta.get("report_date"):
+        flat = _flatten(raw_meta) if isinstance(raw_meta, dict) else None
+        if flat is None:
             okunamayan += 1
             continue
-        by_product.setdefault(code, []).append(meta)
+        by_product.setdefault(code, []).append(flat)
 
     history = load_existing()
     toplam_kayit = 0
