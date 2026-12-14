@@ -1,0 +1,117 @@
+[
+  {
+    "id": "nzdusd-h4-overlap-resistance-ahead-14th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "NZDUSD H4 | Overlap resistance ahead",
+    "title_tr": "NZDUSD H4 | Direnç seviyesine doğru yükseliş",
+    "content_en": "Title: NZDUSD H4 | Overlap resistance ahead Type: Bearish reversal Preference: The price is rising toward the pivot at 0.5435, an overlap resistance. A reversal from this level could lead the price toward the 1st support at 0.5364, a pullback support. Alternative S...",
+    "content_tr": "Başlık: NZDUSD H4 | Örtüşen direnç önümüzde. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, bir örtüşen direnç olan 0.5435 pivot seviyesine doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 1. destek seviyesi olan 0.5364'e doğru taşıyabilir. Alternatif Senaryo: 0.5435 seviyesinin yukarı yönlü kırılması durumunda 0.5475 direnci hedeflenebilir.",
+    "url": "https://www.tickmill.com/blog/nzdusd-h4-overlap-resistance-ahead-14th-december-2026",
+    "published_at": "Mon, 14 Dec 2026 11:52:00 +0000",
+    "fetched_at": "2026-12-14T04:11:53.758066+00:00",
+    "translation_hash": "",
+    "yorum": "NZDUSD paritesi kritik direnç bölgesine yaklaşırken aşağı yönlü sinyaller veriyor. Bu dirençten olası bir dönüş paritede satış baskısını artırabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "NZDUSD",
+        "isim": "Yeni Zelanda Doları / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Örtüşen direnç seviyesinden aşağı yönlü dönüş bekleniyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-14T04:11:55.579360+00:00"
+  },
+  {
+    "id": "usdcad-h4-falling-toward-strong-support-14th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCAD H4 | Falling toward strong support",
+    "title_tr": "USDCAD H4 | Güçlü desteğe doğru düşüş",
+    "content_en": "Title: USDCAD H4 | Falling toward strong support Type: Bullish bounce Preference: The price is falling toward the pivot at 1.4286, an overlap support that aligns with the 50% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resist...",
+    "content_tr": "Başlık: USDCAD H4 | Güçlü desteğe doğru düşüş. Tür: Yükseliş tepkisi. Tercih: Fiyat, %50 Fibonacci düzeltmesiyle aynı hizada olan bir örtüşme desteği konumundaki 1.4286 pivot seviyesine doğru düşüyor. Bu seviyeden yaşanacak bir tepki, fiyatı ilk dirence doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdcad-h4-falling-toward-strong-support-14th-december-2026",
+    "published_at": "Mon, 14 Dec 2026 11:58:00 +0000",
+    "fetched_at": "2026-12-14T04:11:53.758089+00:00",
+    "translation_hash": "",
+    "yorum": "USDCAD paritesi kritik 1.4286 destek seviyesine yaklaşırken, bu bölgeden olası bir yukarı yönlü tepki alımı beklenmektedir. Teknik göstergeler, bu seviyenin güçlü bir dönüş bölgesi olabileceğini işaret ediyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDCAD",
+        "isim": "USDCAD",
+        "yon": "YUKARI",
+        "gerekce": "Önemli destek ve Fibonacci seviyesinden yükseliş tepkisi bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-14T04:11:59.620745+00:00"
+  },
+  {
+    "id": "audusd-h4-heading-toward-pullback-resistance-14th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "AUDUSD H4 | Heading toward pullback resistance",
+    "title_tr": "AUDUSD H4 | Geri çekilme direncine doğru ilerliyor",
+    "content_en": "Title: AUDUSD H4 | Heading toward pullback resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 0.6565, a pullback resistance that aligns with the 61.8% Fibonacci retracement. A reversal from this level could lead the price toward t...",
+    "content_tr": "Başlık: AUDUSD H4 | Geri çekilme direncine doğru ilerliyor. Tür: Ayı piyasası dönüşü. Tercih: Fiyat, %61.8 Fibonacci düzeltmesi ile uyumlu olan 0.6565 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek olası bir dönüş, fiyatı aşağı yönlü hareket ettirebilir.",
+    "url": "https://www.tickmill.com/blog/audusd-h4-heading-toward-pullback-resistance-14th-december-2026",
+    "published_at": "Mon, 14 Dec 2026 11:47:00 +0000",
+    "fetched_at": "2026-12-14T04:11:53.758104+00:00",
+    "translation_hash": "",
+    "yorum": "Parite kritik direnç bölgesine yaklaşırken aşağı yönlü bir dönüş sinyali veriyor. Bu durum kısa vadeli satış baskısını artırabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "AUDUSD",
+        "isim": "Avustralya Doları / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın %61.8 Fibonacci ve 0.6565 direncinden dönme ihtimali var.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-14T04:12:03.744227+00:00"
+  },
+  {
+    "id": "usousd-h4-potential-bearish-continuation-14th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USOUSD H4 | Potential bearish continuation",
+    "title_tr": "USOUSD H4 | Olası düşüşün devamı",
+    "content_en": "Title: USOUSD H4 | Potential bearish continuation Type: Bearish reversal Preference: The price is rising toward the pivot at 80.83, a pullback resistance that aligns with the 38.2% Fibonacci retracement. A reversal from this level could lead the price toward the 1s...",
+    "content_tr": "Başlık: USOUSD H4 | Olası düşüşün devamı. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, %38.2 Fibonacci düzeltmesiyle uyumlu olan 80.83 seviyesindeki pivot (geri çekilme direnci) bölgesine doğru yükseliyor. Bu seviyeden yaşanabilecek olası bir dönüş, fiyatı ilk hedeflere doğru baskılayabilir.",
+    "url": "https://www.tickmill.com/blog/usousd-h4-potential-bearish-continuation-14th-december-2026",
+    "published_at": "Mon, 14 Dec 2026 11:55:00 +0000",
+    "fetched_at": "2026-12-14T04:11:53.758120+00:00",
+    "translation_hash": "",
+    "yorum": "Petrol fiyatlarında direnç bölgesine doğru yaşanan bu toparlanma, satış baskısının devam etmesi durumunda yeni bir düşüş dalgasını tetikleyebilir. Kısa vadede zayıf görünüm korunmaktadır.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USOUSD",
+        "isim": "Ham Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın 80.83 direncine doğru geri çekilme yaşaması ve bu seviyeden düşüş dönüşü beklenmesi.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "Genel petrol piyasasındaki düşüş eğilimi ile paralellik göstermesi.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-14T04:12:08.154210+00:00"
+  }
+]
