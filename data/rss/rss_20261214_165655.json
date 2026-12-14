@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ftse-flat-as-bp-north-sea-exit-and-financials-offset-mining-drag-ahead-of-boe-decision",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Flat as BP North Sea Exit and Financials Offset Mining Drag Ahead of BoE Decision",
+    "title_tr": "BoE Kararı Öncesi BP'nin Kuzey Denizi'nden Çıkışı ve Finansal Hisselerin Madencilik Düşüşünü Dengelemesiyle FTSE Yatay Seyretti",
+    "content_en": "FTSE Flat as BP North Sea Exit and Financials Offset Mining Drag Ahead of BoE DecisionLondon's benchmark FTSE 100 ended little changed on Monday, December 14, 2026, closing around 10,790–10,800—broadly in line with Friday’s finish near 10,791—as investors kept...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, yatırımcıların temkinli davranmasıyla 14 Aralık 2026 Pazartesi günü çok az değişerek 10.790–10.800 civarında kapandı ve Cuma günkü 10.791 seviyesine paralel bir seyir izledi.",
+    "url": "https://www.tickmill.com/blog/ftse-flat-as-bp-north-sea-exit-and-financials-offset-mining-drag-ahead-of-boe-decision",
+    "published_at": "Mon, 14 Dec 2026 17:11:00 +0000",
+    "fetched_at": "2026-12-14T16:56:55.248370+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere Merkez Bankası'nın (BoE) yaklaşan faiz kararı öncesinde piyasalarda genel bir kararsızlık hakim. Finans ve enerji sektörlerindeki hareketlilik, madencilik hisselerindeki kayıpları dengelerken piyasa NÖTR bir görünüm sergiliyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "NÖTR",
+        "gerekce": "BoE kararı beklenirken endeks yatay seyir izliyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-14T16:56:56.992620+00:00"
+  }
+]
