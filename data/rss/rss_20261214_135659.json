@@ -1,0 +1,213 @@
+[
+  {
+    "id": "daily-market-outlook-december-14-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 14, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 14 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 14, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive – Relief Rally Into Central Bank Week Global equity markets opened the week with a tentative relief bid on Monday morning, attempting to stabil...",
+    "content_tr": "Günlük Piyasa Görünümü, 14 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group. Munnelly'nin Makro Notu – Merkez Bankası Haftasına Doğru Rahatlama Rallisi. Küresel hisse senedi piyasaları, pazartesi sabahı temkinli bir rahatlama alımıyla haftaya başlayarak istikrar kazanmaya çalıştı.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-14-2026",
+    "published_at": "Mon, 14 Dec 2026 09:30:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.277982+00:00",
+    "translation_hash": "",
+    "yorum": "Küresel piyasalar merkez bankası kararları öncesinde temkinli bir iyimserlik sergiliyor. Risk iştahındaki bu hafif toparlanma endeksleri olumlu etkiliyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Piyasalardaki rahatlama rallisi hisse senedi endekslerini destekliyor.",
+        "skor": 0.6
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Risk iştahındaki hafif artış teknoloji endeksine olumlu yansıyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:01.065748+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-141226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 14/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 14/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 14/12/26 ***QUOTING ES1!(Z CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P 500 günlük işlem bölgeleri ve fiyat hedefleri. Nakit US500 eşdeğer seviyeleri için ES1! (Z kontrat seviyeleri) alıntılanmaktadır, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler. Aylık boğa ayı bölgesi 7075/7100. Aylık OPEX direnç 7593, destek 6929. Aralık OPEX çağrı...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-141226",
+    "published_at": "Mon, 14 Dec 2026 08:29:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.278008+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için kritik aylık ve haftalık eşikler takip ediliyor. Boğa ve ayı bölgeleri arasındaki denge piyasanın yönü açısından belirleyici olacaktır.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Aylık boğa-ayı bölgesi ve OPEX seviyeleri yukarı yönlü potansiyeli destekliyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:05.344095+00:00"
+  },
+  {
+    "id": "crude-bounces-back-following-friday-plunge",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Crude Bounces Back Following Friday Plunge",
+    "title_tr": "Cuma Günkü Düşüşün Ardından Petrol Toparlandı",
+    "content_en": "Oversupply FearsOil prices are a touch firmer today with the futures market up around 3.5% off Friday’s lows as of writing. The futures market had last week fallen to its lowest level since August as strength in USD and fears of a supply-surplus next year combined ...",
+    "content_tr": "Arz Fazlası Endişeleri: Petrol fiyatları, Cuma günkü dip seviyelerinden yaklaşık %3,5'lik bir artışla bugün biraz daha güçlü seyrediyor. Vadeli işlem piyasası geçtiğimiz hafta, ABD dolarındaki güçlenme ve gelecek yıl arz fazlası oluşacağı korkularının birleşmesiyle Ağustos ayından bu yana en düşük seviyesine gerilemişti.",
+    "url": "https://www.tickmill.com/blog/crude-bounces-back-following-friday-plunge",
+    "published_at": "Mon, 14 Dec 2026 10:21:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.278039+00:00",
+    "translation_hash": "",
+    "yorum": "Petrol fiyatları Cuma günkü sert düşüşün ardından tepki alımlarıyla toparlanma çabasında. Ancak küresel arz fazlası endişeleri ve güçlü dolar baskısı orta vadeli temkinli duruşu koruyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "CL",
+        "isim": "Ham Petrol",
+        "yon": "YUKARI",
+        "gerekce": "Cuma günkü dip seviyelerden sonra yaklaşık yüzde 3.5'lik toparlanma kaydetti.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:09.717031+00:00"
+  },
+  {
+    "id": "dollar-boe-boj-on-watch-this-week",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "US Dollar: BOE & BOJ On Watch This Week",
+    "title_tr": "ABD Doları: Bu Hafta BOE ve BOJ İzleniyor",
+    "content_en": "USD Back at HighsThe Dollar is starting the week on a strong footing as traders mull over the details of last week’s firmly hawkish FOMC meeting. The Fed hiked rates by a further .25%, as expected, while signalling the likelihood of further tightening to come. Inde...",
+    "content_tr": "Dolar Yüksek Seviyelerde Geri Döndü. Dolar, yatırımcıların geçen haftaki şahin FOMC toplantısının detaylarını değerlendirmesiyle güne güçlü bir başlangıç yapıyor. Fed, beklendiği üzere faizleri %0,25 oranında artırırken, ilerleyen dönemde ek sıkılaştırma sinyalleri de verdi. Bu durum, döviz piyasalarında dolar lehine hareketleri tetikledi.",
+    "url": "https://www.tickmill.com/blog/dollar-boe-boj-on-watch-this-week",
+    "published_at": "Mon, 14 Dec 2026 09:50:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.278057+00:00",
+    "translation_hash": "",
+    "yorum": "Fed'in şahin duruşu Doları güçlü tutarken, İngiltere Merkez Bankası (BOE) ve Japonya Merkez Bankası (BOJ) kararları piyasalarda oynaklığı artırabilir. Döviz ve emtia piyasalarında bu merkez bankası hamleleri yakından takip edilmelidir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Dolar Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Fed'in şahin duruşu ve faiz artırımı beklentileri Dolar'ı destekliyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "6E",
+        "isim": "Euro / ABD Doları Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlenen ABD Doları karşısında Euro baskı altında kalıyor.",
+        "skor": 0.75
+      },
+      {
+        "sembol": "6J",
+        "isim": "Japon Yeni / ABD Doları Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "BOJ'un izlenecek olması ve güçlü Dolar, Yeni zayıflatıyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini / ABD Doları Vadeli",
+        "yon": "AŞAĞI",
+        "gerekce": "BOE kararları öncesinde Dolar'ın genel gücü Sterlin'i olumsuz etkiliyor.",
+        "skor": 0.7
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Güçlü Dolar ve yüksek faiz beklentileri altın fiyatlarını baskılıyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:14.920195+00:00"
+  },
+  {
+    "id": "spx-weekly-market-outlook-options-statistical-setups",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "SPX Weekly Market Outlook, Options & Statistical Setups",
+    "title_tr": "SPX Haftalık Piyasa Görünümü, Opsiyonlar ve İstatistiksel Kurulumlar",
+    "content_en": "...",
+    "content_tr": "Bu hafta piyasalarda volatilite beklentileri ön plana çıkarken, hisse senedi endeksleri ve emtia piyasalarında teknik seviyeler test edilmektedir. Opsiyon piyasasındaki dağılımlar, yatırımcıların olası hareketlere karşı pozisyon aldığını göstermektedir. Makroekonomik veriler ve teknik göstergeler ışığında piyasa yön arayışını sürdürmektedir.",
+    "url": "https://www.tickmill.com/blog/spx-weekly-market-outlook-options-statistical-setups",
+    "published_at": "Mon, 14 Dec 2026 09:11:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.278105+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar belirsizlik ve teknik dirençler arasında dalgalı bir seyir izlemektedir. Yatırımcıların risk iştahına göre varlık sınıflarında ayrışmalar görülebilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "SPX500",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Piyasa genelindeki konsolidasyon ve yön arayışı nedeniyle nötr seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Teknik seviyelerde yatay hareket potansiyeli bulunuyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:19.446996+00:00"
+  },
+  {
+    "id": "institutiional-insights-goldman-sachs-us-weekly-kickstart-141226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutiional Insights: Goldman Sachs US Weekly kickStart 14/12/26",
+    "title_tr": "Kurumsal Görüşler: Goldman Sachs ABD Haftalık Başlangıç 14.12.26",
+    "content_en": "GOLDMAN SACHS PORTFOLIO STRATEGY RESEARCH BRIEFING: US WEEKLY KICKSTART — \"CONTINUED DEFENSIVE OUTPERFORMANCE HINGES MORE ON EARNINGS AND AI THAN ON VALUATIONS\"Goldman Sachs’ US Equity Sentiment Indicator declined sharply from +0.7 to -0.4 this week—pulle...",
+    "content_tr": "GOLDMAN SACHS PORTFÖY STRATEJİSİ ARAŞTIRMA ÖZETİ: ABD HAFTALIK BAŞLANGIÇ — \"SAVUNMACI HİSSELERİN ÜSTÜN PERFORMANSININ DEVAMI, DEĞERLEMELERDEN ÇOK KAZANÇ VE YAPAY ZEKA GELİŞMELERİNE BAĞLI\" Goldman Sachs'ın ABD Hisse Senedi Duyarlılık Göstergesi bu hafta +0.7'den -0.4'e keskin bir düşüş yaşadı.",
+    "url": "https://www.tickmill.com/blog/institutiional-insights-goldman-sachs-us-weekly-kickstart-141226",
+    "published_at": "Mon, 14 Dec 2026 11:06:00 +0000",
+    "fetched_at": "2026-12-14T13:56:59.278118+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasa duyarlılığındaki bu keskin düşüş, yatırımcıların temkinli davranmasına yol açabilir. Yapay zeka ve kazanç raporları önümüzdeki dönemde piyasanın yönünü belirlemede kritik rol oynayacak.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 E-mini",
+        "yon": "NÖTR",
+        "gerekce": "Duyarlılık göstergesindeki düşüş endeks üzerinde kararsızlık yaratıyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 E-mini",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka odaklı beklentiler teknoloji hisselerini desteklemeye devam ediyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-14T13:57:23.796763+00:00"
+  }
+]
