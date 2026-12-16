@@ -90,6 +90,13 @@ def load_merkez_snapshot(path=None) -> int:
                 continue
             categories = obs.get("categories", {})
             oi = _safe_get(obs, "open_interest", default=entry.get("open_interest"))
+            # EKLENDI (2026-12-16, Yapisal COT/Konsantrasyon/Akis modulu --
+            # Overlap Index metrigi icin): MERKEZ'in export'unda rapor-
+            # seviyesinde zaten VAR olan "traders_total" alani eskiden
+            # metadata'ya TASINMIYORDU (sadece categories ici traders_long/
+            # short/spread taniniyordu). Yeni bir alan UYDURULMADI -- sadece
+            # zaten var olan kaynaktan okunup metadata'ya EKLENIYOR.
+            traders_total = _safe_get(obs, "traders_total", default=entry.get("traders_total"))
 
             interp = interpret(categories, report_type=report_type, prev_categories=prev_categories)
             # EKLENDI (2026-12-08, Reis'in "boyle mi olmasi lazimdi" bulgusu
@@ -137,6 +144,7 @@ def load_merkez_snapshot(path=None) -> int:
                 "report_variant": report_variant,
                 "market": market_name,
                 "open_interest": oi,
+                "traders_total": traders_total,
                 "categories": categories,
                 "interpreter": interp,
                 "spread_interpreter": spread_interp,

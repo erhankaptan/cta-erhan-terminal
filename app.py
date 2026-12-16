@@ -2103,6 +2103,132 @@ with tab_pano:
             st.metric("Açık Pozisyon (OI)", f"{oi:,}" if isinstance(oi, (int, float)) else str(oi))
             st.caption("⚠️ COT doğrudan CTA pozisyonu değildir. Non-Reportable ters indikatör olarak değerlendirilir.")
 
+            # EKLENDI (2026-12-16, Reis talebi -- "Yapisal COT, Konsantrasyon
+            # ve Akis Analitigi Modulu", gorev tanimi: 01ebd035-attachment.txt):
+            # mevcut COT RAPORU DEGISTIRILMEDEN, ek bir alt bolum. Tum hesap
+            # mantigi sources/cot_structural.py'de (UI'dan bagimsiz, ayrica
+            # test edilebilir) -- burada sadece cagrilip gosteriliyor.
+            # Fail-closed: tum blok try/except icinde, bir hata olursa SADECE
+            # bu bolum "Veri Yok" benzeri bir uyari gosterir, sayfanin geri
+            # kalani ETKILENMEZ.
+            st.markdown("---")
+            st.markdown("##### 🧩 Ek Yapısal COT & Akış Bölümü")
+            try:
+                from sources.cot_structural import compute_structural_section
+
+                _prev_cot = next(
+                    (c for c in cot_records[1:] if c.get("metadata", {}).get("categories")),
+                    None,
+                )
+                _prev_categories = (
+                    _prev_cot.get("metadata", {}).get("categories") if _prev_cot else None
+                )
+                _traders_total = metadata.get("traders_total")
+
+                _struct = compute_structural_section(
+                    selected_product,
+                    report_type,
+                    categories,
+                    oi,
+                    traders_total=_traders_total,
+                    prev_categories=_prev_categories,
+                )
+
+                _net_oi = _struct["net_oi"]
+                _spread_net = _struct["spread_net"]
+                _avg = _struct["avg_contracts"]
+                _overlap = _struct["overlap"]
+                _cot_idx = _struct["cot_index"]
+                _nonrep = _struct["nonreportable"]
+                _phys = _struct["physical_units"]
+
+                _c1, _c2, _c3 = st.columns(3)
+                with _c1:
+                    st.metric(
+                        "Net/OI (%)",
+                        f"{_net_oi['pct']*100:+.1f}%" if _net_oi.get("pct") is not None else "Veri Yok",
+                        help="<%5 düşük/nötr · %5-%20 orta · ≥%20 uç/kalabalık",
+                    )
+                with _c2:
+                    st.metric(
+                        "Spread/|Net| (x)",
+                        f"{_spread_net['x']:.1f}x" if _spread_net.get("x") is not None else "Veri Yok",
+                        help="<1.5x düşük · 1.5-5.0x orta · >5.0x yüksek",
+                    )
+                with _c3:
+                    st.metric(
+                        "Overlap Index (x)",
+                        f"{_overlap['value']:.2f}x" if _overlap.get("value") is not None else "Veri Yok",
+                        help="<1.15x düşük · 1.15-1.40x orta · >1.40x yüksek (traders_total gerektirir)",
+                    )
+
+                _c4, _c5, _c6 = st.columns(3)
+                with _c4:
+                    st.metric(
+                        "Long Avg (kontrat/trader)",
+                        f"{_avg['long_avg']:,.0f}" if _avg.get("long_avg") is not None else "Veri Yok",
+                    )
+                with _c5:
+                    st.metric(
+                        "Short Avg (kontrat/trader)",
+                        f"{_avg['short_avg']:,.0f}" if _avg.get("short_avg") is not None else "Veri Yok",
+                    )
+                with _c6:
+                    if _cot_idx.get("value") is not None:
+                        st.metric(
+                            f"COT Index ({_cot_idx.get('weeks_available')} hafta)",
+                            f"%{_cot_idx['value']:.0f}",
+                            help="≤%15 alt uç/tükenme · %15-%85 orta bant · ≥%85 üst uç/doygunluk. "
+                                 "Pencere şu an kısıtlı — evidence.db zamanla biriktikçe daha anlamlı hale gelir.",
+                        )
+                    else:
+                        st.metric("COT Index", "Veri Yok")
+
+                if _avg.get("delta_note"):
+                    _DELTA_NOTE_TR = {
+                        "BUYUK_OYUNCU_KONSANTRASYONU": "📌 Büyük oyuncu konsantrasyonu: kontrat hacmi arttı, trader sayısı artmadı.",
+                        "KATILIM_GENISLEMESI": "📈 Katılım genişlemesi: hem kontrat hem trader sayısı arttı.",
+                        "TASFIYE_COZULME": "📉 Tasfiye/çözülme: hem kontrat hem trader sayısı azaldı.",
+                        "KUCUK_OYUNCU_GIRISI_BUYUK_OYUNCU_CIKISI": "🔀 Küçük oyuncu girişi / büyük oyuncu çıkışı.",
+                    }
+                    st.caption(_DELTA_NOTE_TR.get(_avg["delta_note"], _avg["delta_note"]))
+
+                if _nonrep.get("pct") is not None:
+                    st.caption(
+                        f"👤 Nonreportable (küçük oyuncu) Net/OI: {_nonrep['pct']*100:+.1f}% "
+                        f"({_nonrep['band'].replace('_', ' ').title()}) — ters (contrarian) filtre olarak değerlendirilir."
+                    )
+
+                if _phys:
+                    st.caption(
+                        f"🛢️ Fiziksel birim: Long taraf ≈ {_phys['total']:,.0f} {_phys['unit']} "
+                        f"(kontrat başı {_phys['contract_size']:,} {_phys['unit']})"
+                    )
+
+                st.caption("ℹ️ Top4/Top8 Yoğunlaşma Oranları ve Post-Cutoff Δ OI: şu an veri kaynağı/köprüsü yok → Veri Yok.")
+
+                _sonuc = _struct["sonuc"]
+                _SONUC_RENK = {
+                    "VERI_YOK": "#999999",
+                    "KOR_NOKTA": "#FF9800",
+                    "DOYGUNLUK": "#F44336",
+                    "TUKENME": "#F44336",
+                    "TAZE_AKIS": "#4CAF50",
+                    "SUPURME_BOLGESI": "#FFC107",
+                    "KONSANTRASYON": "#2196F3",
+                    "NOTR": "#9E9E9E",
+                }
+                _renk = _SONUC_RENK.get(_sonuc["code"], "#9E9E9E")
+                st.markdown(
+                    f'<div style="border-left:4px solid {_renk}; padding:10px 14px; '
+                    f'background:rgba(255,255,255,0.03); border-radius:4px; margin-top:8px;">'
+                    f'<b>🎯 Somut Sonuç &amp; Uyarı:</b><br>{_html.escape(_sonuc["text"])}'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+            except Exception as _struct_err:
+                st.caption(f"⚠️ Yapısal COT bölümü hesaplanamadı: {_struct_err}")
+
         # DUZELTME (2026-12-08, 18. tur, Reis talebi): bu uyari/bilgi
         # metinleri KARAR MOTORU'nun metrik kutularinin hemen altindan
         # alinip COT RAPORU'nun en altina tasindi -- COT/spread ile ilgili
