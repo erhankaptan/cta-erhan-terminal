@@ -17,12 +17,15 @@ kesinti OI'si" icin SADECE tam tarih esleyen gunluk kaydi kullanilir,
 en yakin tarihe YUVARLAMA yapilmaz (yanlis bir OI'yi dogruymus gibi
 gostermemek icin).
 
-NOT (rollover): on-vade (front-month) sozlesme rollunde gunluk OI
-degerleri sert duser/yukselir (gercek bir piyasa olayi, veri hatasi
-degil) -- bu modul bunu DUZELTMEYE/YORUMLAMAYA calismiyor, ham degerleri
-oldugu gibi doner. Yorum (Kor Nokta Uyarisi mi, roll mu) caller'a
-(cot_structural.py'nin Somut Sonuc'u) ve nihayetinde Reis'in kendi
-degerlendirmesine birakilir.
+ROLLOVER TESPITI (2026-12-16, Reis talebi -- "otomatik olmali, ben aklimda
+tutamam"): cme_oi_history.json'un "term_structure" alani her sembol icin
+MERKEZ'in zaten hesapladigi front_expiry/front_oi/next_expiry/next_oi
+degerlerini tutuyor (ES icin canli dogrulandi). Roll'u tespit etmek icin
+YENI bir tarih/esik/takvim UYDURULMADI -- sadece bu GERCEK, zaten var olan
+degerler karsilastiriliyor: next_oi >= front_oi ise, pozisyonlarin
+COGUNLUGU zaten sonraki vadeye tasinmis demektir -- ON VADENIN gunluk OI
+serisindeki dusus gercek bir pozisyon azalmasi degil, roll'dur. Bu YALNIZCA
+bir KARSILASTIRMA (buyuk/kucuk), rastgele bir yuzde/gun esigi DEGIL.
 """
 from __future__ import annotations
 
@@ -90,3 +93,34 @@ def get_oi_on_date(symbol: str, date_str: str) -> Optional[float]:
             except (TypeError, ValueError):
                 return None
     return None
+
+
+def get_term_structure(symbol: str) -> Optional[Dict[str, Any]]:
+    """{"front_expiry", "front_oi", "next_expiry", "next_oi", "updated_at_utc"}
+    -- urun yoksa/bozuksa None (fail-closed)."""
+    symbol_u = (symbol or "").upper().strip()
+    symbol_u = _SYMBOL_ALIASES.get(symbol_u, symbol_u)
+    doc = _load()
+    if not doc:
+        return None
+    ts = (doc.get("term_structure") or {}).get(symbol_u)
+    if not isinstance(ts, dict):
+        return None
+    return ts
+
+
+def is_rollover_in_progress(symbol: str) -> Optional[bool]:
+    """True: sonraki vadenin OI'si on vadeninkine esit veya fazlaysa
+    (pozisyonlarin cogunlugu zaten tasinmis -- GERCEK veri karsilastirmasi,
+    UYDURULMUS bir tarih/esik DEGIL). False: tasinmamis/normal. None:
+    term_structure bu urun icin yok -- caller bunu "bilinmiyor" olarak
+    ele almali (rollover oldugunu VARSAYMAMALI)."""
+    ts = get_term_structure(symbol)
+    if not ts:
+        return None
+    front_oi, next_oi = ts.get("front_oi"), ts.get("next_oi")
+    try:
+        front_oi, next_oi = float(front_oi), float(next_oi)
+    except (TypeError, ValueError):
+        return None
+    return next_oi >= front_oi

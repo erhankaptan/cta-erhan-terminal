@@ -256,12 +256,23 @@ def metric_cot_index(product: str) -> Dict[str, Any]:
 # 6) Post-Cutoff Delta OI (%) -- gunluk OI koprusu su an yok -> girdi
 #    verilmezse UNKNOWN. Kopru kurulduğunda bu fonksiyon degismeden kullanilir.
 # ---------------------------------------------------------------------------
-def metric_post_cutoff_oi(cutoff_oi: Any, latest_daily_oi: Any) -> Dict[str, Any]:
+def metric_post_cutoff_oi(
+    cutoff_oi: Any, latest_daily_oi: Any, rollover_in_progress: Optional[bool] = None,
+) -> Dict[str, Any]:
+    """rollover_in_progress: sources/cme_oi_loader.py'nin is_rollover_in_progress()
+    sonucu (GERCEK term_structure karsilastirmasi, bkz. o modulun dokstring'i).
+    True ise, OI dususu vade gecisinden (roll) kaynaklaniyor demektir --
+    bu YANLIS bir "Kor Nokta/Guncellik Uyarisi" TETIKLENMESIN diye band
+    "ROLLOVER" olarak isaretlenir (deger/yuzde yine dogru hesaplanip
+    donulur, SADECE yorum/band degisir -- Reis'in %5 esigi DEGISTIRILMEDI)."""
     c, l = _f(cutoff_oi), _f(latest_daily_oi)
     if c is None or l is None or c == 0:
         return {"value": None, "pct": None, "band": "UNKNOWN"}
     pct = (l - c) / c * 100.0
-    band = "KOR_NOKTA_UYARISI" if abs(pct) >= POST_CUTOFF_OI_ALERT_PCT else "NORMAL"
+    if rollover_in_progress:
+        band = "ROLLOVER"
+    else:
+        band = "KOR_NOKTA_UYARISI" if abs(pct) >= POST_CUTOFF_OI_ALERT_PCT else "NORMAL"
     return {"value": l - c, "pct": pct, "band": band}
 
 
@@ -423,6 +434,7 @@ def compute_structural_section(
     cutoff_oi: Any = None,
     latest_daily_oi: Any = None,
     delta_price: Any = None,
+    rollover_in_progress: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Tek bir urun icin TUM yapisal metrikleri + Somut Sonuc'u hesaplar.
     HICBIR exception firlatmaz -- her alt metrik kendi icinde fail-closed."""
@@ -433,7 +445,7 @@ def compute_structural_section(
     avg_contracts = metric_avg_contracts(categories, report_type, prev_categories)
     overlap = metric_overlap_index(categories, traders_total)
     cot_index = metric_cot_index(product)
-    post_cutoff_oi = metric_post_cutoff_oi(cutoff_oi, latest_daily_oi)
+    post_cutoff_oi = metric_post_cutoff_oi(cutoff_oi, latest_daily_oi, rollover_in_progress)
     top_conc = metric_top_concentration(categories)
     oi_price_matrix = metric_oi_price_matrix(
         (_f(latest_daily_oi) - _f(cutoff_oi))

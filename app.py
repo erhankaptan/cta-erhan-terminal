@@ -2131,11 +2131,19 @@ with tab_pano:
                 # merkez_data volume, GEX ile birebir ayni yontem). Fail-
                 # closed: dosya/tarih yoksa None -> metrik UNKNOWN doner,
                 # uydurulmaz.
-                from sources.cme_oi_loader import get_oi_on_date, get_latest_oi
+                from sources.cme_oi_loader import (
+                    get_oi_on_date, get_latest_oi, is_rollover_in_progress, get_term_structure,
+                )
 
                 _cutoff_oi = get_oi_on_date(selected_product, report_date)
                 _latest_oi_row = get_latest_oi(selected_product)
                 _latest_daily_oi = _latest_oi_row.get("oi") if _latest_oi_row else None
+                # EKLENDI (2026-12-16, Reis talebi -- "otomatik olmali, ben
+                # aklimda tutamam"): roll tespiti cme_oi_loader.py'deki
+                # GERCEK term_structure karsilastirmasiyla (next_oi >=
+                # front_oi) yapiliyor, hicbir tarih/esik UYDURULMADI.
+                _rollover = is_rollover_in_progress(selected_product)
+                _ts = get_term_structure(selected_product)
 
                 _struct = compute_structural_section(
                     selected_product,
@@ -2146,6 +2154,7 @@ with tab_pano:
                     prev_categories=_prev_categories,
                     cutoff_oi=_cutoff_oi,
                     latest_daily_oi=_latest_daily_oi,
+                    rollover_in_progress=_rollover,
                 )
 
                 _net_oi = _struct["net_oi"]
@@ -2226,12 +2235,25 @@ with tab_pano:
                 # degilse/retention disindaysa) acikca "Veri Yok" de.
                 _post_cutoff = _struct["post_cutoff_oi"]
                 if _post_cutoff.get("pct") is not None:
-                    _pc_renk = "🟠" if _post_cutoff.get("band") == "KOR_NOKTA_UYARISI" else "ℹ️"
-                    st.caption(
-                        f"{_pc_renk} Post-Cutoff Δ OI: Sali kesintisinden bu yana OI "
-                        f"{_post_cutoff['pct']:+.1f}% değişti "
-                        f"({'Kör Nokta/Güncellik Uyarısı' if _post_cutoff.get('band') == 'KOR_NOKTA_UYARISI' else 'normal'})."
-                    )
+                    if _post_cutoff.get("band") == "ROLLOVER":
+                        _ts_txt = ""
+                        if _ts and _ts.get("front_oi") is not None and _ts.get("next_oi") is not None:
+                            _ts_txt = (
+                                f" (ön vade {_ts['front_expiry']}: OI {_ts['front_oi']:,.0f} · "
+                                f"sonraki vade {_ts['next_expiry']}: OI {_ts['next_oi']:,.0f})"
+                            )
+                        st.caption(
+                            f"🔄 Post-Cutoff Δ OI: {_post_cutoff['pct']:+.1f}% — ancak bu değişim "
+                            f"**vade geçişinden (roll)** kaynaklanıyor, pozisyon kapanışı değil"
+                            f"{_ts_txt} → Kör Nokta Uyarısı bilerek bastırıldı."
+                        )
+                    else:
+                        _pc_renk = "🟠" if _post_cutoff.get("band") == "KOR_NOKTA_UYARISI" else "ℹ️"
+                        st.caption(
+                            f"{_pc_renk} Post-Cutoff Δ OI: Sali kesintisinden bu yana OI "
+                            f"{_post_cutoff['pct']:+.1f}% değişti "
+                            f"({'Kör Nokta/Güncellik Uyarısı' if _post_cutoff.get('band') == 'KOR_NOKTA_UYARISI' else 'normal'})."
+                        )
                 else:
                     st.caption("ℹ️ Post-Cutoff Δ OI: bu ürün için günlük OI verisi yok → Veri Yok.")
 
