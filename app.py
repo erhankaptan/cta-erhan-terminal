@@ -1881,6 +1881,62 @@ with tab_pano:
                     return '<span style="color:#666;">—</span>'
                 return f'<span style="color:#DDDDDD;">{v:+.2f}{suffix}</span>'
 
+            # EKLENDI (2026-12-16, Reis talebi -- "Net/OI ve Spread/|Net|
+            # satirlarini sade, hizli karar verdirir hale getir"): format
+            # degisikligi (Net/OI -> yuzde, Spread/|Net| -> çarpan/x) +
+            # her iki satirin altina ince, tek-bar gosterge. Esikler
+            # UYDURULMADI -- Reis'in kendi COT modulu spesifikasyonunda
+            # (ayni gun) zaten yazili olan bantlar kullanildi: Net/OI
+            # icin |%5| "dusuk/notr" sinirini "Ince Net" tanimi icin, %20
+            # "uc/kalabalik" sinirinin biraz ustunu (%30) bar'in gorsel
+            # olcek sinirini icin aldik (bar sinirsiz patlamiyor, sadece
+            # oraya kadar doluyor -- deger daha buyukse bar ucta kalir,
+            # sayisal deger degismez).
+            def _fmt_net_oi_pct(v):
+                if v is None:
+                    return '<span style="color:#666;">—</span>'
+                color = "#00E676" if v > 0 else ("#FF3B3B" if v < 0 else "#999")
+                return f'<span style="color:{color};font-weight:700;">{v * 100:+.1f}%</span>'
+
+            def _fmt_spread_net_x(v):
+                if v is None:
+                    return '<span style="color:#666;">—</span>'
+                return f'<span style="color:#DDDDDD;font-weight:700;">{v:.1f}x</span>'
+
+            _NET_OI_BAR_MAX = 0.30  # ±%30 gorsel olcek siniri (esik degil, sadece bar genisligi)
+            _SPREAD_NET_BAR_MAX = 10.0  # 0-10x gorsel olcek siniri
+            _INCE_NET_EsIK = 0.05  # Reis'in kendi spesinde Net/OI icin "dusuk/notr" siniri
+
+            def _bar_net_oi(cat):
+                v = cat_data[cat]["net_over_oi"]
+                if v is None:
+                    return '<div style="height:5px;"></div>'
+                _clamped = max(-_NET_OI_BAR_MAX, min(_NET_OI_BAR_MAX, v))
+                _pos = 50 + (_clamped / _NET_OI_BAR_MAX) * 50
+                _color = "#00E676" if v > 0 else ("#FF3B3B" if v < 0 else "#999")
+                return (
+                    '<div style="position:relative;height:5px;background:#222;border-radius:2px;margin:1px 2px;">'
+                    '<div style="position:absolute;left:50%;top:-1px;width:1px;height:7px;background:#555;"></div>'
+                    f'<div style="position:absolute;left:{_pos:.1f}%;top:-2px;width:3px;height:9px;'
+                    f'background:{_color};border-radius:1px;transform:translateX(-50%);"></div>'
+                    '</div>'
+                )
+
+            def _bar_spread_net(cat):
+                _noi = cat_data[cat]["net_over_oi"]
+                _son = cat_data[cat]["spread_over_net"]
+                if _noi is not None and abs(_noi) < _INCE_NET_EsIK:
+                    return '<span style="color:#FFC107;font-size:11px;">İnce Net</span>'
+                if _son is None:
+                    return '<div style="height:5px;"></div>'
+                _fill = max(0.0, min(1.0, abs(_son) / _SPREAD_NET_BAR_MAX)) * 100
+                return (
+                    '<div style="position:relative;height:5px;background:#222;border-radius:2px;margin:1px 2px;">'
+                    f'<div style="position:absolute;left:0;top:0;width:{_fill:.1f}%;height:100%;'
+                    'background:#30D5C8;border-radius:2px;"></div>'
+                    '</div>'
+                )
+
             # DUZELTME (2026-12-08, Reis talebi -- tablo TRANSPOZE):
             # ESKIDEN kategoriler satir, metrikler sutundu (11 sutun ->
             # yatay scroll gerekiyordu). SIMDI kategoriler UST SUTUN
@@ -1948,10 +2004,20 @@ with tab_pano:
                 ("Δ Short", lambda cat: _fmt_delta(cat_data[cat]["d_short"])),
                 ("Δ Net", lambda cat: _fmt_delta(cat_data[cat]["d_net"])),
                 ("Spread", _cell_spread),
-                ("Spread/|Net|", lambda cat: _fmt_ratio(cat_data[cat]["spread_over_net"])),
-                ("Net/OI", lambda cat: _fmt_ratio(cat_data[cat]["net_over_oi"])),
+                ("Spread/|Net|", lambda cat: _fmt_spread_net_x(cat_data[cat]["spread_over_net"])),
+                ("__bar_spread_net__", _bar_spread_net),
+                ("Net/OI", lambda cat: _fmt_net_oi_pct(cat_data[cat]["net_over_oi"])),
+                ("__bar_net_oi__", _bar_net_oi),
                 ("Trader L/S/Sp", _cell_trader),
             ]
+
+            # EKLENDI (2026-12-16): satir basligi yaninda kisa not/tooltip
+            # (native HTML title= -- uzerine gelince gorunur, ekstra yer
+            # kaplamaz). Sadece Reis'in belirttigi 2 satir icin.
+            _row_notes = {
+                "Net/OI": "0'a yakınsa net yoğunluk hafif, uçlarda kalabalık/sıkışma riski artar.",
+                "Spread/|Net|": "Yüksekse net yön ince/spread ağırlıklı (süpürme zemini); düşükse net yön daha baskın.",
+            }
 
             header_cells = "".join(
                 f'<th style="padding:7px 8px;text-align:center;color:#FFC107;font-size:14px;font-weight:700;">{cat_labels.get(cat, cat)}</th>'
@@ -1960,13 +2026,29 @@ with tab_pano:
 
             body_rows_html = []
             for label, fn in metric_rows:
+                # "__bar_...__" ile baslayan satirlar ince gosterge barlaridir --
+                # etiket sutununda bos kalir, ustteki metrik satirina gorsel
+                # olarak yapismis gibi dursun diye dikey padding/line-height
+                # dusuruldu.
+                _is_bar_row = label.startswith("__bar_")
+                if _is_bar_row:
+                    value_cells = "".join(
+                        f'<td style="padding:0 8px 6px 8px;text-align:center;">{fn(cat)}</td>'
+                        for cat in cat_order
+                    )
+                    body_rows_html.append(f'<tr><td style="padding:0 8px;"></td>{value_cells}</tr>')
+                    continue
+
                 value_cells = "".join(
                     f'<td style="padding:7px 8px;text-align:center;font-size:14px;">{fn(cat)}</td>'
                     for cat in cat_order
                 )
+                _note = _row_notes.get(label)
+                _title_attr = f' title="{_note}"' if _note else ""
+                _hint = ' <span style="color:#555;font-size:11px;">ⓘ</span>' if _note else ""
                 body_rows_html.append(
                     f'<tr>'
-                    f'<td style="padding:7px 8px;color:#FFFFFF;font-weight:700;font-size:15px;">{label}</td>'
+                    f'<td{_title_attr} style="padding:7px 8px;color:#FFFFFF;font-weight:700;font-size:15px;cursor:{"help" if _note else "default"};">{label}{_hint}</td>'
                     f'{value_cells}'
                     f'</tr>'
                 )
@@ -1994,7 +2076,7 @@ with tab_pano:
               </table>
             </div>
             '''
-            components.html(table_html, height=420, scrolling=False)
+            components.html(table_html, height=460, scrolling=False)
 
             # EKLENDI (2026-12-08, Reis talebi -- "kurumsal ayrisma
             # ozeti"): Asset Manager vs Leveraged Funds (TFF) veya
