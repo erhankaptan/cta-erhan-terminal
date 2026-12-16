@@ -15,6 +15,11 @@ services:
       # (ayri Docker stack'i) KENDI runtime_state volume'une yazdigi
       # cta_kokboru_export.json'u koprulecegiz (COT'ta yapilanin ayni yontemi).
       - CTA_ERHAN_KOKBORU_EXPORT_PATH=/mnt/cta_terminal_kokboru/cta_kokboru_export.json
+      # GEX -- (2026-12-16, Reis talebi -- "GEX + Spread Cakismasi"
+      # baglantisi): merkez_cme_gex servisinin AYNI merkez_data
+      # volume'une yazdigi cme_gex.json, COT kopru­susunun aynen
+      # yaninda, salt-okunur subpath ile.
+      - CTA_ERHAN_GEX_EXPORT_PATH=/mnt/merkez_gex/cme_gex.json
     ports:
       - "8504:8504"
     volumes:
@@ -42,6 +47,14 @@ services:
         volume:
           nocopy: true
           subpath: cta_kokboru_export.json
+      # GEX -- ayni merkez_data volume'u, cme_gex.json dosyasina ozel subpath.
+      - type: volume
+        source: merkez_data
+        target: /mnt/merkez_gex/cme_gex.json
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: cme_gex.json
     restart: unless-stopped
 
   cta_erhan_sync:

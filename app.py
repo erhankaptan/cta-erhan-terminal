@@ -256,6 +256,7 @@ EGZOTIK = {
 # fiyat + gunluk degisim yuzdesi (yesil/kirmizi). Secili urun session_
 # state'te tutulur, satirina tiklamak onu secer (buton = secim mekanizmasi).
 from sources.price_loader import get_price_data
+from sources.gex_loader import get_gex_data
 
 if "selected_product" not in st.session_state:
     st.session_state["selected_product"] = next(iter(product_categories.values()))[0]
@@ -1687,9 +1688,34 @@ with tab_pano:
                     "YUKSEK_ARTAN": "Reversal",
                 }.get(_dte.get("strategy"), "Veri Yok")
 
+                # DUZELTME (2026-12-16, Reis talebi -- GEX koprusu): GEX
+                # verisi artik merkez_cme_gex servisinden gercekten geliyor
+                # (bkz. sources/gex_loader.py). Burada SADECE ham sayilar
+                # gosteriliyor -- "cakisma" (confluence) ESIGI/MANTIGI hala
+                # Reis'in onayini bekliyor (cot_spread_interpreter.py'deki
+                # compute_gex_spread_confluence() stub'i kasitli olarak
+                # degistirilmedi), o yuzden burada yeni bir esik/karar
+                # UYDURULMUYOR -- sadece gercek GEX rakamlari bagli oldugunu
+                # kanitlamak icin gosteriliyor.
+                _gex = get_gex_data(selected_product)
+
                 row4 = st.columns(2)
                 row4[0].metric("⚡ 0DTE Altın Kural", _dte_label)
-                row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
+                if _gex:
+                    _net_gex_v = _gex.get("net_gex")
+                    row4[1].metric(
+                        "🧲 GEX Rejimi",
+                        _gex.get("gex_regime") or "Veri Yok",
+                        (f"Net GEX {_net_gex_v:+,.0f}" if isinstance(_net_gex_v, (int, float)) else None),
+                    )
+                else:
+                    row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
+
+                if _gex:
+                    row5 = st.columns(3)
+                    row5[0].metric("📞 Call Wall", _fmt_num(_gex.get("call_wall")))
+                    row5[1].metric("📱 Put Wall", _fmt_num(_gex.get("put_wall")))
+                    row5[2].metric("🧲 Magnet/Pin Strike", _fmt_num(_gex.get("magnet_strike")))
 
                 with st.expander("📋 Detay (metin açıklamaları)", expanded=False):
                     if _gf:
@@ -1734,7 +1760,20 @@ with tab_pano:
                             f"⚡ **0DTE Altın Kural ({_dte.get('piyasa_karakteri', '')}):** {_dte.get('oneri', '')}"
                         )
 
-                    st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Henüz bağlanmadı — bu terminale GEX verisi akmıyor, CBOE/GEX terminaliyle kablolama kararı bekliyor.")
+                    if _gex:
+                        st.caption(
+                            f"🧲 **GEX + Spread Çakışması (Magnet Effect):** Veri bağlandı "
+                            f"(merkez_cme_gex) — Rejim: {_gex.get('gex_regime', '?')}, "
+                            f"Net GEX: {_fmt_num(_gex.get('net_gex'))}, "
+                            f"Call Wall: {_fmt_num(_gex.get('call_wall'))}, "
+                            f"Put Wall: {_fmt_num(_gex.get('put_wall'))}, "
+                            f"Magnet/Pin: {_fmt_num(_gex.get('magnet_strike'))}. "
+                            f"Fiyatın duvara/magnete yakınlığı + spread yoğunluğunu birleştiren "
+                            f"\"çakışma\" kuralı henüz Reis'le netleşmedi, bu yüzden burada "
+                            f"UYDURULMADI — ham veri doğrulandıktan sonra ayrıca kararlaştırılacak."
+                        )
+                    else:
+                        st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Bu ürün için GEX verisi bulunamadı (merkez_cme_gex bu ürünü izlemiyor olabilir).")
 
             st.markdown('<h5 style="color:#30D5C8;">Kategori Detayları</h5>', unsafe_allow_html=True)
             if report_type == "TFF":
