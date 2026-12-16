@@ -2125,6 +2125,18 @@ with tab_pano:
                 )
                 _traders_total = metadata.get("traders_total")
 
+                # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
+                # yapalim"): Post-Cutoff Delta OI icin gunluk OI koprusu
+                # (sources/cme_oi_loader.py, merkez_cme_oi -> ayni
+                # merkez_data volume, GEX ile birebir ayni yontem). Fail-
+                # closed: dosya/tarih yoksa None -> metrik UNKNOWN doner,
+                # uydurulmaz.
+                from sources.cme_oi_loader import get_oi_on_date, get_latest_oi
+
+                _cutoff_oi = get_oi_on_date(selected_product, report_date)
+                _latest_oi_row = get_latest_oi(selected_product)
+                _latest_daily_oi = _latest_oi_row.get("oi") if _latest_oi_row else None
+
                 _struct = compute_structural_section(
                     selected_product,
                     report_type,
@@ -2132,6 +2144,8 @@ with tab_pano:
                     oi,
                     traders_total=_traders_total,
                     prev_categories=_prev_categories,
+                    cutoff_oi=_cutoff_oi,
+                    latest_daily_oi=_latest_daily_oi,
                 )
 
                 _net_oi = _struct["net_oi"]
@@ -2205,7 +2219,23 @@ with tab_pano:
                         f"(kontrat başı {_phys['contract_size']:,} {_phys['unit']})"
                     )
 
-                st.caption("ℹ️ Top4/Top8 Yoğunlaşma Oranları ve Post-Cutoff Δ OI: şu an veri kaynağı/köprüsü yok → Veri Yok.")
+                # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
+                # yapalim"): gunluk OI koprusu kuruldu (sources/
+                # cme_oi_loader.py) -- bu urun icin hem Sali kesinti hem de
+                # en son gunluk OI varsa goster, yoksa (urun bu kapsamda
+                # degilse/retention disindaysa) acikca "Veri Yok" de.
+                _post_cutoff = _struct["post_cutoff_oi"]
+                if _post_cutoff.get("pct") is not None:
+                    _pc_renk = "🟠" if _post_cutoff.get("band") == "KOR_NOKTA_UYARISI" else "ℹ️"
+                    st.caption(
+                        f"{_pc_renk} Post-Cutoff Δ OI: Sali kesintisinden bu yana OI "
+                        f"{_post_cutoff['pct']:+.1f}% değişti "
+                        f"({'Kör Nokta/Güncellik Uyarısı' if _post_cutoff.get('band') == 'KOR_NOKTA_UYARISI' else 'normal'})."
+                    )
+                else:
+                    st.caption("ℹ️ Post-Cutoff Δ OI: bu ürün için günlük OI verisi yok → Veri Yok.")
+
+                st.caption("ℹ️ Top4/Top8 Yoğunlaşma Oranları: şu an veri kaynağı yok (CFTC'nin ayrı bir tablosu) → Veri Yok.")
 
                 _sonuc = _struct["sonuc"]
                 _SONUC_RENK = {

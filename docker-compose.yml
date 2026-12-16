@@ -20,6 +20,11 @@ services:
       # volume'une yazdigi cme_gex.json, COT kopru­susunun aynen
       # yaninda, salt-okunur subpath ile.
       - CTA_ERHAN_GEX_EXPORT_PATH=/mnt/merkez_gex/cme_gex.json
+      # Gunluk OI (Post-Cutoff Delta OI icin) -- (2026-12-16, Reis talebi --
+      # "eksik kalanlari da yapalim"): merkez_cme_oi servisinin AYNI
+      # merkez_data volume'une yazdigi cme_oi_history.json, GEX'teki BIREBIR
+      # AYNI yontemle salt-okunur subpath ile.
+      - CTA_ERHAN_CME_OI_HISTORY_PATH=/mnt/merkez_cme_oi/cme_oi_history.json
     ports:
       - "8504:8504"
     volumes:
@@ -55,6 +60,15 @@ services:
         volume:
           nocopy: true
           subpath: cme_gex.json
+      # Gunluk OI koprusu -- ayni merkez_data volume'u, cme_oi_history.json
+      # dosyasina ozel subpath (GEX ile birebir ayni yontem).
+      - type: volume
+        source: merkez_data
+        target: /mnt/merkez_cme_oi/cme_oi_history.json
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: cme_oi_history.json
     restart: unless-stopped
 
   cta_erhan_sync:
