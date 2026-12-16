@@ -29,12 +29,26 @@ from typing import Any, Dict, Optional
 # bir native yol varsayilmaz.
 GEX_EXPORT_PATH = Path(os.environ.get("CTA_ERHAN_GEX_EXPORT_PATH", ""))
 
+# DUZELTME (2026-12-16, Reis'in canli testinde bulundu -- "DXY sayfasi
+# hep Bagli Degil kaliyor"): cta-erhan-terminal'in kendi urun kodu
+# "DXY" (bkz. app.py product_categories), ama merkez_cme_gex'in
+# PRODUCTS sozlugu (ve CFTC/IBKR'nin gercek kontrat kimligi) "DX".
+# Bu bir veri/format hatasi DEGIL -- sadece iki terminalin FARKLI isim
+# kullanmasi. Yeni bir veri kaynagi/esik UYDURULMUYOR, sadece BIREBIR
+# AYNI urunun iki adi arasinda bir eslemedir. Baska boyle bir uyusmazlik
+# bulunursa buraya EKLENEBILIR, ama simdilik sadece dogrulanan bu tek
+# cift var.
+_SYMBOL_ALIASES = {
+    "DXY": "DX",
+}
+
 
 def get_gex_data(symbol: str) -> Optional[Dict[str, Any]]:
     """Verilen urun (ornek: 'ES', 'NG') icin en guncel GEX snapshot'ini
     doner. Dosya/urun yoksa veya bozuksa None (fail-closed) -- hicbir
     uydurma/varsayilan deger doner."""
     symbol = (symbol or "").upper().strip()
+    symbol = _SYMBOL_ALIASES.get(symbol, symbol)
     if not symbol or not GEX_EXPORT_PATH or not GEX_EXPORT_PATH.is_file():
         return None
     try:
