@@ -264,6 +264,7 @@ def compute_spread_signal(
             current_price = None
 
     gex_call_wall = gex_put_wall = gex_magnet_strike = None
+    gex_spot_fallback = None
     if product:
         try:
             from sources.gex_loader import get_gex_data
@@ -272,8 +273,22 @@ def compute_spread_signal(
                 gex_call_wall = _gex2.get("call_wall")
                 gex_put_wall = _gex2.get("put_wall")
                 gex_magnet_strike = _gex2.get("magnet_strike")
+                gex_spot_fallback = _gex2.get("spot")
         except Exception:
             pass
+
+    # DUZELTME (2026-12-16, Reis onayli -- ES'de price_loader'in
+    # historical_bars.json'da veri bulamadigi, "current_price=None"
+    # dondugu, dolayisiyla cakismanin hep VERI_YOK kaldigi canli testte
+    # bulundu): price_loader birincil kaynak olmaya devam ediyor, SADECE
+    # o "last" doneremezse (None), merkez_cme_gex'in ZATEN okudugumuz
+    # ayni veri sozlugundeki "spot" alanina (duvarlari hesaplarken
+    # kullandigi ayni canli fiyat) dusuluyor -- YENI bir veri kaynagi
+    # ICAT EDILMEDI, ikisi de zaten kodda var olan alanlar, sadece ikinci
+    # bir fail-closed yedek olarak eklendi. Ikisi de yoksa hala None
+    # kalir, hicbir sey UYDURULMAZ.
+    if current_price is None:
+        current_price = gex_spot_fallback
 
     out["gex_spread_confluence"] = compute_gex_spread_confluence(
         spread_now=spread_now,
