@@ -247,6 +247,43 @@ def compute_spread_signal(
         categories, prev_categories, report_type, price_change_pct=price_change_pct,
     )
 
+    # GENISLETME (2026-12-16, Reis talebi -- GEX koprusu baglandiktan sonra):
+    # madde 8 (GEX + Spread "Magnet Effect" Cakismasi) artik gercek veriyle
+    # calisiyor. current_price yukarida zaten price_loader'dan cekildi
+    # (price_change_pct icin); burada ayrica "last" fiyati aliniyor.
+    # GEX verisi de ayni "product" uzerinden sources/gex_loader.py'den
+    # cekiliyor -- app.py'deki panoyla AYNI kaynak, ikinci bir veri yolu
+    # UYDURULMUYOR.
+    current_price = None
+    if product:
+        try:
+            from sources.price_loader import get_price_data
+            _pd2 = get_price_data(product)
+            current_price = _pd2.get("last")
+        except Exception:
+            current_price = None
+
+    gex_call_wall = gex_put_wall = gex_magnet_strike = None
+    if product:
+        try:
+            from sources.gex_loader import get_gex_data
+            _gex2 = get_gex_data(product)
+            if _gex2:
+                gex_call_wall = _gex2.get("call_wall")
+                gex_put_wall = _gex2.get("put_wall")
+                gex_magnet_strike = _gex2.get("magnet_strike")
+        except Exception:
+            pass
+
+    out["gex_spread_confluence"] = compute_gex_spread_confluence(
+        spread_now=spread_now,
+        spread_extremity_level=(out["spread_extremity"] or {}).get("spread_extremity_level"),
+        current_price=current_price,
+        gex_call_wall=gex_call_wall,
+        gex_put_wall=gex_put_wall,
+        gex_magnet_strike=gex_magnet_strike,
+    )
+
     return out
 
 
@@ -605,30 +642,125 @@ def compute_zero_dte_strategy(
 
 # ════════════════════════════════════════════════════════════════════
 # 8) GEX + SPREAD "MAGNET EFFECT" CAKISMASI (metin Bolum 7.2):
-#    CTA Erhan şu an HİÇBİR GEX verisi almıyor (CBOE/GEX ayrı bir terminal,
-#    bu terminale kablolanmadı). Bu fonksiyon HAZIR duruyor -- parametreler
-#    gercek GEX verisiyle doldurulursa calisir -- ama veri gelmedigi
-#    surece HER ZAMAN VERI_YOK doner. Bu bir KOD EKSIGI DEGIL, bir VERI
-#    KAYNAGI KABLOLAMA kararidir (hangi terminalden, hangi dosyadan
-#    okunacagi Reis'le netlesmeden kodlanmadi).
+#    GEX verisi artik baglandi (merkez_cme_gex -> sources/gex_loader.py,
+#    2026-12-16). Asagidaki iki esik Reis'in ONAYLADIGI degerlerdir
+#    (AskUserQuestion ile 2026-12-16'da soruldu, UYDURULMADI):
+#      - YAKINLIK ESIGI: fiyatin GEX duvarina (Call/Put Wall) veya
+#        Magnet/Pin Strike'a uzakligi, fiyatin %1'inden azsa "yakin".
+#      - SPREAD EKSTREMITE ESIGI: zaten ekranda gosterilen "Spread
+#        Yigilmasi (Pile-Up)" yuzdelik dilimi (sources/cot_extremity.py,
+#        get_cot_spread_extremity -- AYNI veri, YENI bir metrik
+#        UYDURULMADI) >=80 ise "yuksek", <=20 ise "dusuk".
+#    Mantik: fiyat bir GEX seviyesine COK yakinken spread de kendi
+#    penceresinde UC durumdaysa ("yuksek"), dealer hedge baskisinin o
+#    seviyeyi "mıknatıs" gibi cekebilecegi varsayimi (metin Bolum 7.2'nin
+#    tarif ettigi "magnet effect"). Spread dusukse/sonukse ayni yakinlik
+#    daha zayif bir sinyal sayilir. Her iki esik de acikca kodda yazili
+#    ve degistirilmek istenirse Reis'le tekrar netlestirilmeli.
 # ════════════════════════════════════════════════════════════════════
+GEX_PROXIMITY_PCT_THRESHOLD = 0.01   # Reis onayli (2026-12-16): %1
+GEX_SPREAD_EXTREMITY_HIGH = 80.0     # Reis onayli (2026-12-16): >=80 yuksek
+GEX_SPREAD_EXTREMITY_LOW = 20.0      # Reis onayli (2026-12-16): <=20 dusuk
+
+
 def compute_gex_spread_confluence(
     *,
     spread_now: Optional[float] = None,
+    spread_extremity_level: Optional[float] = None,
     current_price: Optional[float] = None,
     gex_call_wall: Optional[float] = None,
     gex_put_wall: Optional[float] = None,
     gex_magnet_strike: Optional[float] = None,
+    proximity_pct_threshold: float = GEX_PROXIMITY_PCT_THRESHOLD,
+    extremity_high_threshold: float = GEX_SPREAD_EXTREMITY_HIGH,
+    extremity_low_threshold: float = GEX_SPREAD_EXTREMITY_LOW,
 ) -> Dict[str, Any]:
-    if current_price is None or gex_magnet_strike is None or spread_now is None:
+    if current_price is None or not current_price:
+        return {"confluence": "VERI_YOK", "yorum": "Fiyat verisi yok (price_loader) — çakışma hesaplanamıyor."}
+
+    levels = []
+    if gex_magnet_strike is not None:
+        levels.append(("Magnet/Pin Strike", gex_magnet_strike))
+    if gex_call_wall is not None:
+        levels.append(("Call Wall", gex_call_wall))
+    if gex_put_wall is not None:
+        levels.append(("Put Wall", gex_put_wall))
+
+    nearest_label: Optional[str] = None
+    nearest_level: Optional[float] = None
+    nearest_dist_pct: Optional[float] = None
+    for label, level in levels:
+        if level is None:
+            continue
+        dist_pct = abs(current_price - level) / abs(current_price)
+        if nearest_dist_pct is None or dist_pct < nearest_dist_pct:
+            nearest_dist_pct, nearest_label, nearest_level = dist_pct, label, level
+
+    if nearest_dist_pct is None:
+        return {"confluence": "VERI_YOK", "yorum": "GEX duvar/magnet verisi yok (merkez_cme_gex bu ürünü izlemiyor olabilir)."}
+
+    if nearest_dist_pct > proximity_pct_threshold:
         return {
-            "confluence": "VERI_YOK",
-            "yorum": "GEX verisi bu terminale henüz bağlanmadı (CBOE/GEX terminalinden kablolama gerekiyor).",
+            "confluence": "MIKNATIS_UZAK",
+            "yakin_seviye": nearest_label,
+            "yakin_seviye_deger": nearest_level,
+            "yakinlik_yuzde": round(nearest_dist_pct * 100, 2),
+            "yorum": (
+                f"Fiyat en yakın GEX seviyesine ({nearest_label}: {nearest_level:,.2f}) "
+                f"%{nearest_dist_pct * 100:.2f} uzaklıkta — %{proximity_pct_threshold * 100:.0f} "
+                f"eşiğinin dışında, mıknatıs etkisi için yakınlık şartı sağlanmıyor."
+            ),
         }
-    # Veri geldiginde gercek cakisma mantigi (fiyatin GEX duvarina/magnet
-    # seviyesine yakinligi + spread'in yuksek/dusuk olmasi) Reis'le
-    # netlestirilip buraya eklenecek -- simdi UYDURULMUYOR.
+
+    if spread_extremity_level is None:
+        return {
+            "confluence": "YAKIN_SPREAD_VERI_YOK",
+            "yakin_seviye": nearest_label,
+            "yakin_seviye_deger": nearest_level,
+            "yakinlik_yuzde": round(nearest_dist_pct * 100, 2),
+            "yorum": (
+                f"Fiyat {nearest_label} seviyesine (%{nearest_dist_pct * 100:.2f}) yakın, "
+                f"ama spread ekstremite verisi yetersiz (Spread Yığılması henüz hesaplanamıyor) "
+                f"— çakışma teyit edilemiyor."
+            ),
+        }
+
+    if spread_extremity_level >= extremity_high_threshold:
+        return {
+            "confluence": "MIKNATIS_YAKIN_YUKSEK_SPREAD",
+            "yakin_seviye": nearest_label,
+            "yakin_seviye_deger": nearest_level,
+            "yakinlik_yuzde": round(nearest_dist_pct * 100, 2),
+            "spread_extremity_level": spread_extremity_level,
+            "yorum": (
+                f"Fiyat {nearest_label} seviyesine çok yakın (%{nearest_dist_pct * 100:.2f}) VE "
+                f"spread kendi son haftalarına göre uç derecede yüksek (%{spread_extremity_level:.0f}) "
+                f"— dealer hedge baskısı bu seviyeyi 'mıknatıs' gibi çekebilir (magnet effect)."
+            ),
+        }
+
+    if spread_extremity_level <= extremity_low_threshold:
+        return {
+            "confluence": "MIKNATIS_YAKIN_DUSUK_SPREAD",
+            "yakin_seviye": nearest_label,
+            "yakin_seviye_deger": nearest_level,
+            "yakinlik_yuzde": round(nearest_dist_pct * 100, 2),
+            "spread_extremity_level": spread_extremity_level,
+            "yorum": (
+                f"Fiyat {nearest_label} seviyesine çok yakın (%{nearest_dist_pct * 100:.2f}) ama "
+                f"spread kendi penceresinde düşük/sönük (%{spread_extremity_level:.0f}) — dealer "
+                f"hedge baskısı zayıf olabilir, 'mıknatıs etkisi' güçlü değil."
+            ),
+        }
+
     return {
-        "confluence": "VERI_YOK",
-        "yorum": "GEX verisi bu terminale henüz bağlanmadı (CBOE/GEX terminalinden kablolama gerekiyor).",
+        "confluence": "YAKIN_NOTR_SPREAD",
+        "yakin_seviye": nearest_label,
+        "yakin_seviye_deger": nearest_level,
+        "yakinlik_yuzde": round(nearest_dist_pct * 100, 2),
+        "spread_extremity_level": spread_extremity_level,
+        "yorum": (
+            f"Fiyat {nearest_label} seviyesine yakın (%{nearest_dist_pct * 100:.2f}) ama spread "
+            f"ekstremitesi (%{spread_extremity_level:.0f}) nötr bantta — net bir çakışma sinyali yok."
+        ),
     }

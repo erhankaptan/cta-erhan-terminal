@@ -1689,15 +1689,15 @@ with tab_pano:
                 }.get(_dte.get("strategy"), "Veri Yok")
 
                 # DUZELTME (2026-12-16, Reis talebi -- GEX koprusu): GEX
-                # verisi artik merkez_cme_gex servisinden gercekten geliyor
-                # (bkz. sources/gex_loader.py). Burada SADECE ham sayilar
-                # gosteriliyor -- "cakisma" (confluence) ESIGI/MANTIGI hala
-                # Reis'in onayini bekliyor (cot_spread_interpreter.py'deki
-                # compute_gex_spread_confluence() stub'i kasitli olarak
-                # degistirilmedi), o yuzden burada yeni bir esik/karar
-                # UYDURULMUYOR -- sadece gercek GEX rakamlari bagli oldugunu
-                # kanitlamak icin gosteriliyor.
+                # verisi merkez_cme_gex servisinden geliyor (bkz.
+                # sources/gex_loader.py). "Çakışma" (confluence) esikleri
+                # Reis'e AskUserQuestion ile soruldu ve onaylandi (%1
+                # yakinlik, >=80/<=20 spread ekstremitesi) -- bkz.
+                # sources/cot_spread_interpreter.py'deki
+                # compute_gex_spread_confluence() ve GEX_PROXIMITY_PCT_
+                # THRESHOLD / GEX_SPREAD_EXTREMITY_HIGH/LOW sabitleri.
                 _gex = get_gex_data(selected_product)
+                _conf = spread_interp.get("gex_spread_confluence") or {}
 
                 row4 = st.columns(2)
                 row4[0].metric("⚡ 0DTE Altın Kural", _dte_label)
@@ -1710,6 +1710,22 @@ with tab_pano:
                     )
                 else:
                     row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
+
+                _CONF_LABEL_TR = {
+                    "VERI_YOK": "Veri Yok",
+                    "MIKNATIS_UZAK": "Uzak — Çakışma Yok",
+                    "YAKIN_SPREAD_VERI_YOK": "Yakın (Spread Verisi Yetersiz)",
+                    "MIKNATIS_YAKIN_YUKSEK_SPREAD": "🧲 Mıknatıs Etkisi (Yüksek Spread)",
+                    "MIKNATIS_YAKIN_DUSUK_SPREAD": "Yakın ama Zayıf (Düşük Spread)",
+                    "YAKIN_NOTR_SPREAD": "Yakın (Nötr Spread)",
+                }
+                if _conf.get("confluence") and _conf["confluence"] != "VERI_YOK":
+                    row4b = st.columns(1)
+                    row4b[0].metric(
+                        "🧲 GEX + Spread Çakışması",
+                        _CONF_LABEL_TR.get(_conf["confluence"], _conf["confluence"]),
+                        (f"{_conf.get('yakin_seviye')} — %{_conf.get('yakinlik_yuzde')}" if _conf.get("yakin_seviye") else None),
+                    )
 
                 if _gex:
                     # DUZELTME (2026-12-16, Reis'in canli testinde bulundu --
@@ -1785,11 +1801,19 @@ with tab_pano:
                             f"Net GEX: {_fmt_num(_gex.get('net_gex'))}, "
                             f"Call Wall: {_fmt_strike_caption(_gex.get('call_wall'))}, "
                             f"Put Wall: {_fmt_strike_caption(_gex.get('put_wall'))}, "
-                            f"Magnet/Pin: {_fmt_strike_caption(_gex.get('magnet_strike'))}. "
-                            f"Fiyatın duvara/magnete yakınlığı + spread yoğunluğunu birleştiren "
-                            f"\"çakışma\" kuralı henüz Reis'le netleşmedi, bu yüzden burada "
-                            f"UYDURULMADI — ham veri doğrulandıktan sonra ayrıca kararlaştırılacak."
+                            f"Magnet/Pin: {_fmt_strike_caption(_gex.get('magnet_strike'))}."
                         )
+                        if _conf.get("confluence") and _conf["confluence"] != "VERI_YOK":
+                            # GENISLETME (2026-12-16, Reis onayli esikler --
+                            # AskUserQuestion ile soruldu: %1 yakinlik,
+                            # >=80/<=20 spread ekstremitesi). Yorum metni
+                            # sources/cot_spread_interpreter.py'deki
+                            # compute_gex_spread_confluence()'dan geliyor,
+                            # burada YENIDEN UYDURULMUYOR.
+                            if _conf["confluence"] == "MIKNATIS_YAKIN_YUKSEK_SPREAD":
+                                st.warning(f"🧲 **Mıknatıs Etkisi:** {_conf.get('yorum', '')}")
+                            else:
+                                st.caption(f"🧲 **Çakışma Analizi:** {_conf.get('yorum', '')}")
                     else:
                         st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Bu ürün için GEX verisi bulunamadı (merkez_cme_gex bu ürünü izlemiyor olabilir).")
 
