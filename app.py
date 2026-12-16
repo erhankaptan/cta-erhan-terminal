@@ -1712,10 +1712,20 @@ with tab_pano:
                     row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
 
                 if _gex:
+                    # DUZELTME (2026-12-16, Reis'in canli testinde bulundu --
+                    # NG/RB gibi kucuk fiyatli urunlerde _fmt_num'un .0f
+                    # yuvarlamasi 4.05/3.6/4.15 gibi gercek strike'lari hepsini
+                    # "4"e dusuruyordu). Strike/wall degerleri pozisyon
+                    # SAYISI degil FIYAT oldugu icin ayri, 2 ondalikli bir
+                    # bicimleyici kullaniliyor -- yeni bir esik/format
+                    # UYDURULMUYOR, sadece dogru hassasiyet geri getiriliyor.
+                    def _fmt_strike(v):
+                        return f"{v:,.2f}" if isinstance(v, (int, float)) else "Veri Yok"
+
                     row5 = st.columns(3)
-                    row5[0].metric("📞 Call Wall", _fmt_num(_gex.get("call_wall")))
-                    row5[1].metric("📱 Put Wall", _fmt_num(_gex.get("put_wall")))
-                    row5[2].metric("🧲 Magnet/Pin Strike", _fmt_num(_gex.get("magnet_strike")))
+                    row5[0].metric("📞 Call Wall", _fmt_strike(_gex.get("call_wall")))
+                    row5[1].metric("📱 Put Wall", _fmt_strike(_gex.get("put_wall")))
+                    row5[2].metric("🧲 Magnet/Pin Strike", _fmt_strike(_gex.get("magnet_strike")))
 
                 with st.expander("📋 Detay (metin açıklamaları)", expanded=False):
                     if _gf:
@@ -1761,13 +1771,21 @@ with tab_pano:
                         )
 
                     if _gex:
+                        # DUZELTME (2026-12-16, Reis'in canli testinde bulundu --
+                        # ayni .0f yuvarlama sorunu bu aciklama satirinda da
+                        # vardi). Strike/wall degerleri burada da 2 ondalikli
+                        # gosteriliyor -- yeni bir format UYDURULMUYOR, row5
+                        # ile ayni disiplin tekrar kullaniliyor.
+                        def _fmt_strike_caption(v):
+                            return f"{v:,.2f}" if isinstance(v, (int, float)) else "Veri Yok"
+
                         st.caption(
                             f"🧲 **GEX + Spread Çakışması (Magnet Effect):** Veri bağlandı "
                             f"(merkez_cme_gex) — Rejim: {_gex.get('gex_regime', '?')}, "
                             f"Net GEX: {_fmt_num(_gex.get('net_gex'))}, "
-                            f"Call Wall: {_fmt_num(_gex.get('call_wall'))}, "
-                            f"Put Wall: {_fmt_num(_gex.get('put_wall'))}, "
-                            f"Magnet/Pin: {_fmt_num(_gex.get('magnet_strike'))}. "
+                            f"Call Wall: {_fmt_strike_caption(_gex.get('call_wall'))}, "
+                            f"Put Wall: {_fmt_strike_caption(_gex.get('put_wall'))}, "
+                            f"Magnet/Pin: {_fmt_strike_caption(_gex.get('magnet_strike'))}. "
                             f"Fiyatın duvara/magnete yakınlığı + spread yoğunluğunu birleştiren "
                             f"\"çakışma\" kuralı henüz Reis'le netleşmedi, bu yüzden burada "
                             f"UYDURULMADI — ham veri doğrulandıktan sonra ayrıca kararlaştırılacak."
