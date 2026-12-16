@@ -9,6 +9,21 @@ import html as _html
 from pathlib import Path
 from datetime import datetime, timezone
 import streamlit.components.v1 as components
+from merkez_heartbeat import merkez_health_banner_html
+
+# EKLENEN (2026-11-27, Reis'in "CTA ERHAN yenilenirken sayfa beyaz
+# cakiyor/flas gibi oluyor, digerleri (CBOE/Enerji) gibi olsun" talebi):
+# ENERJI ve CBOE terminallerinde AYNI sikayet icin kullanilan AYNI cozum --
+# streamlit_autorefresh, Streamlit'in kendi ic script-rerun/DOM-diff
+# mekanizmasini tetikler (tarayicinin GERCEK bir sayfa navigasyonu/reload'u
+# DEGIL) -- bu yuzden beyaz flas olmaz, sadece degisen degerler guncellenir.
+# Paket yoksa (henuz kurulmadiysa) eski (ama calisan) tam-sayfa reload'a
+# geri dusuluyor -- YENI bir esik/sure ICAT EDILMEDI, ayni 60sn kullanildi.
+try:
+    from streamlit_autorefresh import st_autorefresh
+    HAS_AUTOREFRESH = True
+except Exception:
+    HAS_AUTOREFRESH = False
 
 st.set_page_config(
     page_title="CTA ERHAN Terminali",
@@ -17,11 +32,85 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ---------- HARICI CSS YÜKLE ----------
+# BIRLESTIRME (2026-12-12, Reis talebi -- "PANO dahil hala ~2cm yukari
+# cekebilecegin yer var"): asagidaki 4 ayri st.markdown(<style>...) cagrisi
+# (harici styles.css + h3 rengi + st.metric kutulari + kirmizi ilerleme
+# cubugu gizleme) HERBIRI gorunur icerik TASIMASA bile, Streamlit her
+# birini kendi .element-container'inda ayri bir "bos" blok olarak
+# render ediyor ve aralarinda varsayilan dikey bosluk (~16px) birakiyor --
+# 4 ayri cagri x 16px = PANO'nun gereksiz yere ~64px daha asagidan
+# baslamasina yol aciyordu. ICERIK/CSS KURALLARI HIC DEGISMEDI, sadece
+# hepsi TEK bir st.markdown cagrisinda birlestirildi (tek bos blok =
+# tek 16px bosluk).
 _css_path = Path(__file__).parent / "styles.css"
-if _css_path.exists():
-    with open(_css_path, "r", encoding="utf-8") as _f:
-        st.markdown(f"<style>{_f.read()}</style>", unsafe_allow_html=True)
+_harici_css = _css_path.read_text(encoding="utf-8") if _css_path.exists() else ""
+
+st.markdown(
+    f"""
+    <style>
+    {_harici_css}
+
+    /* DUZELTME (2026-12-08, 12. tur, Reis talebi): ana panodaki bolum
+       basliklari (CTA RADARI, TICKMILL YORUMLARI, KARAR MOTORU, COT
+       RAPORU, WAYNE PROTOKOLU, X ANALIZLERI) -- hepsi "### ..." (h3)
+       olarak yaziliyor -- turkuaz yapildi. */
+    [data-testid="stMain"] h3 {{
+        color: #00E5FF !important;
+    }}
+    [data-testid="stMain"] h3 .cta-code-white {{
+        color: #FFFFFF !important;
+    }}
+
+    /* DUZELTME (2026-12-08, 18. tur, Reis talebi): KARAR MOTORU / COT
+       RAPORU icindeki st.metric kutulari (COT/Radar/Tickmill/Trend,
+       Yon/Momentum/Konsensus, Net-OI Senaryosu/Kullanilan Oncelik/COT
+       Skoruna Katki) -- basliklar (label) sari ve buyuk, icindeki deger
+       (value) kucuk ve beyaz kalacak sekilde; kutularin kendisi de buna
+       gore kucultuldu. */
+    [data-testid="stMain"] [data-testid="stMetric"] {{
+        background-color: rgba(255,255,255,0.03);
+        border: 1px solid rgba(0,229,255,0.25);
+        border-radius: 6px;
+        padding: 6px 10px !important;
+    }}
+    [data-testid="stMain"] [data-testid="stMetricLabel"],
+    [data-testid="stMain"] [data-testid="stMetricLabel"] * {{
+        color: #FFC107 !important;
+        font-size: 16px !important;
+        font-weight: 800 !important;
+    }}
+    /* DUZELTME (2026-12-12, Reis'in "Dealer/Interm. (Trader S...) ve
+       Asset Manager (Spread/...) basliklari '...' ile kesiliyor" bulgusu):
+       Streamlit'in st.metric() basligi varsayilan olarak tek satir +
+       text-overflow:ellipsis ile kesiyor -- metin/etiket HIC DEGISMEDI,
+       sadece tasmasina (iki satira sarmasina) izin verildi ki tam metin
+       okunabilsin. Kisa basliklar (orn. "Leveraged Funds (Spread)")
+       zaten tek satira sigdigi icin bu degisiklik onlari ETKILEMEZ. */
+    [data-testid="stMain"] [data-testid="stMetricLabel"] p {{
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.25 !important;
+    }}
+    [data-testid="stMain"] [data-testid="stMetricValue"],
+    [data-testid="stMain"] [data-testid="stMetricValue"] * {{
+        color: #FFFFFF !important;
+        font-size: 17px !important;
+        font-weight: 700 !important;
+    }}
+
+    /* NOT (2026-12-08, 17. tur, Reis talebi): KARAR MOTORU + COT RAPORU
+       artik CSS margin-top hack'i ile degil, gercek yapisal degisiklikle
+       (asagida ayri bir sutun olmaktan cikarip sayfanin en ustune, tam
+       genislikte tasinarak) en yukariya alindi. Burada sadece otomatik
+       yenileme (kirmizi) ilerleme cubugu gizleniyor. */
+    [data-testid="stDecoration"] {{
+        display: none !important;
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ============================================================
 # YOLLAR
@@ -100,12 +189,14 @@ def load_cot_for_product(product):
 # ============================================================
 # ÜRÜN KATEGORİLERİ
 # ============================================================
+# DUZELTME (2026-12-07, Reis'in sidebar talebi): sira artik Endeksler /
+# Metaller / Enerji / Dovizler / Faizler / Tahillar (Reis'in verdigi sira).
 product_categories = {
     "Endeksler":  ["ES", "NQ", "YM", "RTY", "NK", "MSCI_EM", "MSCI_EAFE"],
-    "Faizler":    ["ZT", "ZF", "ZN", "ZB", "UB", "UWB", "SR1", "SR3", "ZQ"],
-    "Dövizler":   ["DXY", "6E", "6J", "6B", "6A", "6C", "6N", "6S"],
-    "Enerji":     ["CL", "NG", "HO", "RB", "BZ"],
     "Metaller":   ["GC", "SI", "HG", "PL", "PA"],
+    "Enerji":     ["CL", "NG", "HO", "RB", "BZ"],
+    "Dövizler":   ["DXY", "6E", "6J", "6B", "6A", "6C", "6N", "6S"],
+    "Faizler":    ["ZT", "ZF", "ZN", "ZB", "UB", "UWB", "SR1", "SR3", "ZQ"],
     "Tahıllar":   ["ZC", "ZS", "ZL", "ZM", "ZW", "KE"],
 }
 
@@ -154,18 +245,290 @@ EGZOTIK = {
 # ============================================================
 # SIDEBAR
 # ============================================================
+# DUZELTME (2026-12-07, Reis'in talebi: "urun secimini kaldiracagiz
+# yerine yakip listesi koyacagiz, kategori alt basliklariyla tek liste,
+# scroll birakirsin, fiyat + gunluk degisim renkli eklensin, sistem
+# siniri/salt okunur yazisi kaldirilsin"): eski 2 adet selectbox (Kategori
+# + Urun) kaldirildi -- yerine kategori alt-basliklariyla tek, kaydirilan
+# (Streamlit sidebar icerik tasarsa zaten otomatik scroll olur, custom
+# scroll kutusu ICAT EDILMEDI) bir liste: her satir urun adi + MERKEZ'in
+# historical_bars.json'undan (bkz. sources/price_loader.py) okunan son
+# fiyat + gunluk degisim yuzdesi (yesil/kirmizi). Secili urun session_
+# state'te tutulur, satirina tiklamak onu secer (buton = secim mekanizmasi).
+from sources.price_loader import get_price_data
+
+if "selected_product" not in st.session_state:
+    st.session_state["selected_product"] = next(iter(product_categories.values()))[0]
+
 with st.sidebar:
-    st.markdown('<h1 style="color:#00E5FF;">◉ CTA ERHAN</h1>', unsafe_allow_html=True)
+    # DUZELTME (2026-12-07, Reis'in 2. tur geri bildirimi): secili urun butonu
+    # artik Streamlit'in varsayilan kirmizi "primary" rengi DEGIL -- turkuaz
+    # cercevelendirilmis yumusak bir vurgu. Fiyatin kendisi de (sadece % degil)
+    # yon rengine (yesil/kirmizi) gore boyaniyor. Yazi boyutlari buyutuldu.
+    # Urun listesi artik sabit yukseklikli, kendi icinde kaydirilan bir
+    # st.container(height=...) icinde -- sayfa/sidebar basligi (CTA ERHAN,
+    # secili urun basligi) SABIT kalir, sadece urun listesi kaydirilir.
+    # DUZELTME (2026-12-07, 4. tur): secili urun butonunda Streamlit'in
+    # "primary" kind'inin kirmizi temasi CSS ile bir turlu tam bastirilamadi
+    # (tema degiskenleri/box-shadow farkli surumlerde farkli calisiyor) --
+    # bu yuzden ARTIK "primary" kind hic kullanilmiyor, TUM butonlar
+    # "secondary" ve metni her zaman turkuaz. Secili urun, onune "●"
+    # eklenerek ve kalin/parlak turkuaz yapilarak ayirt ediliyor (kirmizi
+    # tamamen devre disi). Urun kodu + fiyat + yuzde yazi boyutlari
+    # buyutuldu, kategori ara basliklari da buyutuldu.
+    # DUZELTME (2026-12-07, 5. tur): onceki CSS secicileri (button[kind=...],
+    # button p) bu Streamlit surumunde TUTMADI -- ekran goruntusunde butonlar
+    # beyaz/acik arka planli, metin neredeyse gorunmez cikti. Bu sefer cok
+    # daha agresif/kapsayici bir yaklasim: sidebar icindeki HER seyin arka
+    # plani once toptan saydam yapiliyor, SONRA sadece butonlara acik bir
+    # cerceve ve (hangi etikette olursa olsun, * ile) turkuaz metin rengi
+    # zorla veriliyor. Boylece DOM yapisinin tam olarak nasil oldugu onemsiz
+    # hale geliyor.
+    # DUZELTME (2026-12-08, 7. tur): GERCEK SEBEP bulundu -- TUM onceki CSS
+    # denemelerim "div[data-testid=stSidebar] ..." diye basliyordu (etiket
+    # adi "div" ile sinirlandirilmis). Streamlit'in sidebar'i aslinda bir
+    # <section data-testid="stSidebar"> (DIV DEGIL) -- bu yuzden "div[...]"
+    # hicbir zaman eslesmedi, tum kurallarim sessizce devre disi kaldi!
+    # (app.py'nin kendi styles.css'i bunu dogru yapmis, "[data-testid=...]"
+    # seklinde etiket belirtmeden kullanmis, o yuzden O calisiyordu.)
+    # Simdi etiket kisitlamasi TAMAMEN kaldirildi.
+    st.markdown(
+        """
+        <style>
+        [data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+            background-color: rgba(255,255,255,0.04) !important;
+            border: 1px solid rgba(0,229,255,0.35) !important;
+        }
+        [data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] * {
+            color: #00E5FF !important;
+            font-size: 17px !important;
+            font-weight: 700 !important;
+            opacity: 1 !important;
+        }
+        /* DUZELTME (2026-12-08, 8. tur): buton uzerine gelince cikan tooltip
+           (help=...) sidebar'in DISINDA, ayri bir "portal" katmaninda
+           render ediliyor -- yukaridaki [data-testid="stSidebar"] ile
+           kapsanan kurallar ona hic ulasmiyordu, metin beyaz zeminde beyaz
+           kaliyordu. Portal'i genel olarak hedefleyip koyu zemin + okunur
+           metin zorlaniyor. */
+        [data-testid="portal"] {
+            background-color: #1a1a1a !important;
+        }
+        [data-testid="portal"] * {
+            background-color: #1a1a1a !important;
+            color: #E0E0E0 !important;
+        }
+        /* DUZELTME (2026-12-08, 11. tur): "portal" testid'i tutmadi --
+           BaseWeb tooltip'leri genelde role="tooltip" veya
+           data-baseweb="tooltip" ile isaretlenir, bunlari da genis bir
+           agla hedefliyoruz (portal'in disinda, document.body'ye
+           dogrudan baglanmis olabilirler). */
+        [role="tooltip"], [role="tooltip"] *,
+        [data-baseweb="tooltip"], [data-baseweb="tooltip"] *,
+        [data-baseweb="popover"], [data-baseweb="popover"] *,
+        div[id^="tooltip-"], div[id^="tooltip-"] * {
+            background-color: #1a1a1a !important;
+            color: #E0E0E0 !important;
+            border-color: #1E4FA8 !important;
+        }
+        /* DUZELTME (2026-12-08, 10. tur): Streamlit'in HTML sanitize edicisi
+           inline style="color:... !important" yazilan span'lardan TUM color
+           bildirimini siliyor (DevTools'ta dogrulandi: font-weight/font-size
+           kaldi ama color hic yoktu). Bu yuzden fiyat/yuzde renkleri CSS
+           class'i ile veriliyor -- <style> blogu sanitize edilmiyor.
+        */
+        [data-testid="stSidebar"] .cta-up   { color: #00E676 !important; }
+        [data-testid="stSidebar"] .cta-down { color: #FF3B3B !important; }
+        [data-testid="stSidebar"] .cta-flat { color: #CCCCCC !important; }
+        [data-testid="stSidebar"] .cta-na   { color: #666666 !important; }
+        [data-testid="stSidebar"] .cta-cat  { color: #00E5FF !important; }
+
+        /* EKLENDI (2026-12-12, Reis talebi -- "izleme listesi KÖKBÖRÜ
+           formatında olsun, çerçeveler var biraz karışık, scroll kısalsın"):
+           KÖKBÖRÜ'nun watchlist CSS'i (kokboru_dashboard.py: .wl-cat/.wl-row/
+           .wl-sym/.wl-price) BİREBİR Streamlit'e taşınamaz (orası düz HTML,
+           burası st.button widget'ı) -- ama AYNI renkler/boyutlar/çerçevesiz
+           görünüm burada da uygulanıyor: kategori başlıkları KÖKBÖRÜ'deki
+           gibi turuncu+ince alt çizgi, ürün satırları çerçevesiz/şeffaf,
+           dikey boşluk daraltıldı (daha kısa scroll). Sadece bu container'a
+           (key="cta_watchlist") özel, sidebar'ın başka hiçbir yerini
+           ETKİLEMİYOR.
+        */
+        .st-key-cta_watchlist .cta-cat {
+            color: #ff9800 !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            text-transform: uppercase !important;
+            margin: 10px 0 4px 0 !important;
+            border-bottom: 1px solid #1a2235;
+            padding-bottom: 3px;
+        }
+        .st-key-cta_watchlist [data-testid="stHorizontalBlock"] {
+            gap: 0.3rem !important;
+            align-items: center !important;
+            margin-bottom: -6px !important;
+        }
+        .st-key-cta_watchlist button[kind="secondary"] {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 2px 4px !important;
+            min-height: 0 !important;
+            height: auto !important;
+            justify-content: flex-start !important;
+        }
+        .st-key-cta_watchlist button[kind="secondary"]:hover {
+            background: rgba(48, 213, 200, 0.10) !important;
+            border: none !important;
+        }
+        .st-key-cta_watchlist button[kind="secondary"] p {
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            color: #30D5C8 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # DUZELTME (2026-12-07, 3. tur: "takip listesini ust tarafa cek"): baslik
+    # alani kucultuldu -- ana panelde zaten "AKTIF URUN: ES" gorundugu icin
+    # buyuk tekrar baslik+caption+ikinci divider kaldirildi, liste daha
+    # yukaridan basliyor.
+    st.markdown('<h1 style="color:#00E5FF;margin-bottom:0;">◉ CTA ERHAN TERMİNALİ</h1>', unsafe_allow_html=True)
     st.caption("Vadeli İşlemler / CTA / Piyasa İstihbaratı")
+
+    # TASINDI (2026-12-12, Reis talebi -- "en ustteki buyuk h1 basligini
+    # kaldir, UTC/saat bandini sol tarafta CTA ERHAN TERMİNALİ basliginin
+    # altina tasi, orada yer var, boylece ana icerik (PANO/X ANALIZLERI)
+    # en yukaridan baslasin"): bu bant onceden ana icerik alaninin EN
+    # USTUNDE (eski h1 basligin hemen altinda, bkz. asagida kaldirilan
+    # "TEK BANT" bloğu) tek components.html cagrisinda basiliyordu --
+    # icerik/mantik/esik (MERKEZ saglik uyarisi + UTC/Fransa/geri-sayim
+    # saati + AKTIF URUN, 60sn'lik gosterge esigi) HIC DEGISMEDI, sadece
+    # konumu (sidebar, dar genislige uygun DIKEY istiflenmis duzen) ve
+    # aktif urun kaynagi degisti: modul-seviyesi `selected_product`
+    # degiskeni bu noktada (sidebar, satir ~456'dan ONCE) HENUZ
+    # tanimlanmadigi icin, AYNI veriyi tasiyan
+    # st.session_state["selected_product"] dogrudan okunuyor.
+    _sidebar_merkez_health_banner = merkez_health_banner_html()
+    _sidebar_sel_urun = st.session_state.get("selected_product", "")
+    _sidebar_aktif_urun_label = f"{_sidebar_sel_urun} — {product_names.get(_sidebar_sel_urun, '')}"
+
+    components.html(
+        f"""
+        {_sidebar_merkez_health_banner}
+        <div style="font-family:'Courier New',monospace; font-size:12.5px; font-weight:700; color:#00E5FF;
+             background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.35);
+             border-radius:6px; padding:8px 10px; margin:4px 0; line-height:1.7;">
+            <div>UTC: <span id="cta_erhan_utc_clock">--:--:--</span></div>
+            <div>Fransa: <span id="cta_erhan_fr_clock">--:--:--</span></div>
+            <div>Yenilemeye: <span id="cta_erhan_refresh_countdown">30:00</span></div>
+            <div style="color:#30D5C8;">AKTİF ÜRÜN: {_sidebar_aktif_urun_label}</div>
+        </div>
+        <div style="font-size:10.5px;color:#777;margin:0 0 4px;line-height:1.4;">Karar Motoru skorları ayrıca her 60sn'de kendiliğinden tazelenir</div>
+        <script>
+        (function() {{
+            // DUZELTME (2026-12-12): sayfa geneli yenileme 30 dakikada bir
+            // (MERKEZ'in gercek veri senkron kadansi) -- bkz. app.py'deki
+            // _PAGE_AUTOREFRESH_MS. Bu sayac sadece BILGILENDIRME amacli,
+            // GERCEK yenileme st_autorefresh'ten (varsa) geliyor.
+            var remaining = 30 * 60;
+            var frFormatter = new Intl.DateTimeFormat('tr-TR', {{
+                timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }});
+            function fmt(sec) {{
+                var m = String(Math.floor(sec / 60)).padStart(2, '0');
+                var s = String(sec % 60).padStart(2, '0');
+                return m + ':' + s;
+            }}
+            function tick() {{
+                var now = new Date();
+                var hh = String(now.getUTCHours()).padStart(2, '0');
+                var mm = String(now.getUTCMinutes()).padStart(2, '0');
+                var ss = String(now.getUTCSeconds()).padStart(2, '0');
+                document.getElementById('cta_erhan_utc_clock').textContent = hh + ':' + mm + ':' + ss;
+                document.getElementById('cta_erhan_fr_clock').textContent = frFormatter.format(now);
+                remaining -= 1;
+                if (remaining < 0) {{
+                    remaining = 0;
+                }}
+                document.getElementById('cta_erhan_refresh_countdown').textContent = fmt(remaining);
+            }}
+            tick();
+            setInterval(tick, 1000);
+        }})();
+        </script>
+        """,
+        height=200 if _sidebar_merkez_health_banner else 150,
+    )
+
     st.divider()
-    st.subheader("ÜRÜN SEÇİMİ")
-    selected_category = st.selectbox("Kategori", list(product_categories.keys()), index=0)
-    selected_product = st.selectbox("Ürün", product_categories[selected_category], index=0)
-    st.markdown(f'<h2 style="color:#00E5FF;">{selected_product}</h2>', unsafe_allow_html=True)
-    st.caption(product_names.get(selected_product, ""))
-    st.divider()
-    st.subheader("SİSTEM SINIRI")
-    st.success("SALT OKUNUR İSTİHBARAT")
+
+    _sel = st.session_state["selected_product"]
+
+    # DUZELTME (2026-12-12, Reis talebi -- "KÖKBÖRÜ formatında, çerçevesiz,
+    # scroll daha kısa olsun"): container'a key="cta_watchlist" verildi --
+    # Streamlit 1.33+'te bu, yukarida tanimlanan ".st-key-cta_watchlist" CSS
+    # secicisinin TAM OLARAK bu listeye (ve BASKA HICBIR YERE) uygulanmasini
+    # saglayan kararli bir class ekliyor.
+    with st.container(height=620, key="cta_watchlist"):
+        for _cat_name, _codes in product_categories.items():
+            st.markdown(
+                f'<div class="cta-cat">{_cat_name.upper()}</div>',
+                unsafe_allow_html=True,
+            )
+            for _code in _codes:
+                _pd = get_price_data(_code)
+                _last = _pd.get("last")
+                _chg_pct = _pd.get("change_pct")
+
+                # DUZELTME (2026-12-08, 10. tur): inline style="color:... !important"
+                # Streamlit'in sanitize edicisi tarafindan TAMAMEN siliniyordu
+                # (DevTools'ta dogrulandi). Renk artik yukarida tanimlanan
+                # .cta-up/.cta-down/.cta-flat/.cta-na CSS class'lari ile
+                # veriliyor, font-size/font-weight inline kaliyor (onlar
+                # siliniyordu). EKLENDI (2026-12-12): boyutlar KÖKBÖRÜ'nun
+                # .wl-price (16px) / .wl-pct (13px) ile AYNI yapildi (eskiden
+                # 17px'ti) -- daha sikisik/kisa bir satir icin.
+                if _last is None:
+                    _price_html = '<span class="cta-na" style="font-size:13px;">Veri Yok</span>'
+                else:
+                    _price_str = f"{_last:,.2f}" if abs(_last) >= 10 else f"{_last:,.4f}"
+                    if _chg_pct is None:
+                        _dir_class = "cta-flat"
+                        _chg_html = '<span class="cta-na">—</span>'
+                    else:
+                        _dir_class = "cta-up" if _chg_pct > 0 else ("cta-down" if _chg_pct < 0 else "cta-flat")
+                        _chg_sign = "+" if _chg_pct > 0 else ""
+                        _chg_html = f'<span class="{_dir_class}" style="font-weight:700;font-size:13px;">{_chg_sign}{_chg_pct:.2f}%</span>'
+                    _price_html = (
+                        f'<span class="{_dir_class}" style="font-weight:700;font-size:16px;">{_price_str}</span>'
+                        f'<br>{_chg_html}'
+                    )
+
+                _is_sel = _code == _sel
+                _label = f"● {_code}" if _is_sel else _code
+
+                _col1, _col2 = st.columns([1.3, 1])
+                with _col1:
+                    if st.button(
+                        _label,
+                        key=f"prod_btn_{_code}",
+                        use_container_width=True,
+                        type="secondary",
+                        help=product_names.get(_code, ""),
+                    ):
+                        st.session_state["selected_product"] = _code
+                        st.rerun()
+                with _col2:
+                    st.markdown(
+                        f'<div style="text-align:right;line-height:1.3;padding-top:2px;">{_price_html}</div>',
+                        unsafe_allow_html=True,
+                    )
+
+selected_product = st.session_state["selected_product"]
 
 # ============================================================
 # VERİLER
@@ -395,14 +758,136 @@ def categorize_offlist(code):
 # ============================================================
 # BAŞLIK
 # ============================================================
-st.markdown('<h1 style="color:#00E5FF;">◉ CTA ERHAN TERMİNALİ</h1>', unsafe_allow_html=True)
-st.markdown(
-    f'<div class="aktif-urun-kutu">'
-    f'<span class="aktif-urun-baslik">AKTİF ÜRÜN: </span>'
-    f'<span class="aktif-urun-deger">{selected_product} — {product_names.get(selected_product, "")}</span>'
-    f'</div>',
-    unsafe_allow_html=True,
-)
+# DEGISTIRILDI (2026-12-12, Reis'in "ana 3 bolum (CTA RADARI/TICKMILL
+# YORUMLARI/KARAR MOTORU) sayfanin ortasindan basliyor, cok yer
+# kapliyor" talebi): Terminal basligi EN USTE alindi. Eskiden ayri ayri
+# (kendi marjinleriyle) art arda basilan 4 element -- (1) MERKEZ saglik
+# uyarisi, (2) UTC/Fransa/geri-sayim saat bandi, (3) bu h1 basligi,
+# (4) AKTIF URUN kutusu -- simdi: basligin KENDISI en basta, hemen
+# altinda ise geri kalan UCU (uyari + saat + aktif urun) TEK bir
+# components.html bandinda birlestirilmis halde (asagida). Icerik,
+# esik, veri KAYNAGI/mantigi DEGISMEDI -- sadece sira ve gorsel
+# yogunluk (dikey yer kaplama) degisti.
+# KALDIRILDI (2026-12-12, Reis talebi -- "en ustteki CTA ERHAN TERMİNALİ
+# yazisini kaldir, sayfa en yukaridan baslasin"): bu h1 baslik VE altindaki
+# MERKEZ sağlik uyarisi + UTC/Fransa/geri-sayim saati + AKTIF URUN bandi
+# (asagida "TEK BANT" olarak anilan, components.html cagrisi) artik
+# BURADA DEGIL -- ayni icerik/mantik/esik degismeden sol sidebar'a,
+# "CTA ERHAN TERMİNALİ" basliginin hemen altina tasindi (bkz. yukarida
+# `with st.sidebar:` bloğu). Boylece PANO/X ANALIZLERI sekmesi dogrudan
+# sayfanin en ustunden basliyor.
+
+# EKLENEN (2026-11-25, Reis'in talebi -- "arayuz benim icin en onemli
+# kisim" uyarisi uzerine): bu Streamlit sayfasinin HIC otomatik yenileme
+# mekanizmasi YOKTU -- sekme acik kalirsa veri (ve yukaridaki MERKEZ
+# banner'i) SESSIZCE eskiyebiliyordu. KURSAD/ALPAGUT/HAZNEDAR'daki
+# <meta http-equiv="refresh"> ile AYNI amac. Esik diger terminallerle
+# AYNI araliktan (60sn) -- YENI bir deger icat edilmedi.
+#
+# DUZELTME (2026-11-27, Reis'in raporu -- "sayfayi yenileyene kadar
+# temsili/bayat bir rakam gosteriyor, banner oyle kalip duruyor"): KOK
+# SEBEP bulundu -- yukaridaki script st.markdown(unsafe_allow_html=True)
+# ILE enjekte ediliyordu. Streamlit bu HTML'i tarayicida (React'in
+# dangerouslySetInnerHTML'i ile, yani innerHTML-benzeri bir yontemle) DOM'a
+# yaziyor -- ve bu, HTML5 spesifikasyonunun KENDI kurali geregi, bu sekilde
+# eklenen <script> etiketlerini ASLA CALISTIRMAZ (guvenlik amacli degil,
+# tarayicinin innerHTML parse davranisinin dogrudan sonucu -- script
+# elementinin "calistir" bayragi hic set edilmiyor). Yani bu sayfada
+# otomatik yenileme OZELLIGI GUNDEN BERI HIC CALISMAMISTI -- banner (ve
+# tum sayfa) sadece KULLANICI MANUEL olarak sekmeyi yenileyince/elle bir
+# etkilesimde bulununca guncelleniyordu, bu da "5684 saniye bayat" gibi
+# saatlerce donmus rakamlarin ekranda kalmasini acikliyor.
+#
+# KALICI COZUM: ayni dosyada baska yerlerde (satir ~566/678/934) zaten
+# kullanilan components.html() -- bu, HTML'i bir <iframe srcdoc="..."> icine
+# yaziyor; iframe'in kendi belgesi TAM bir HTML parse/write ile olusuyor
+# (innerHTML DEGIL), bu yuzden icindeki <script> normal sekilde calisir.
+# YENI bir mekanizma/esik ICAT EDILMEDI -- sadece dogru (zaten projede
+# mevcut) render yontemine gecildi.
+#
+# EKLENEN (2026-11-27, Reis'in talebi -- "yenilenmeyi fark edemedim,
+# gorunur bir UTC saat ve bir de geri sayim ekle"): yukaridaki duzeltmenin
+# GERCEKTEN calistigini GOZLE DOGRULANABILIR hale getirmek icin, gizli
+# (height=0) setTimeout yerine GORUNUR, her saniye tikleyen gostergeler
+# eklendi. Esik degismedi (hala 60sn) -- YENI bir sure ICAT EDILMEDI,
+# sadece ayni 60sn'lik sureyi artik GOZLE TAKIP EDILEBILIR hale getirdik.
+# Sayac 0'a ininceinde ayni window.parent.location.reload() cagrilir --
+# sayfa gercekten yenilenince bu widget'in kendisi de sifirlanip yeniden
+# baslar, bu da "yenilenme gercekten oldu mu" sorusuna gozle gorulur bir
+# kanit saglar.
+#
+# BUYUTME + FRANSA SAATI (2026-11-27, Reis'in ikinci talebi -- "saati
+# buyut, UTC+1 Fransa saatini de ekle"): font 13px->20px'e buyutuldu.
+# Fransa saati icin SABIT "+1" eklemek YANLIS olurdu -- Fransa yaz
+# saatinde (CEST) UTC+2, kis saatinde (CET) UTC+1 kullanir, DST gecisleri
+# yilda iki kez degisir. Bunun yerine tarayicinin KENDI, dogru DST
+# kurallarini bilen Intl.DateTimeFormat(timeZone: 'Europe/Paris') API'si
+# kullanildi -- hicbir offset ICAT EDILMEDI/sabitlenmedi, DST'yi otomatik
+# ve dogru hesaplayan tarayici standardina birakildi.
+#
+# DUZELTME (2026-11-27, Reis'in "yenilenirken sayfa beyaz cakiyor, flas
+# gibi, rahatsiz edici, digerleri gibi olsun" talebi -- KOK SEBEP): asagidaki
+# JS, 60sn sonra dogrudan window.parent.location.reload() CAGIRIYORDU --
+# bu, tarayicinin GERCEK/TAM sayfa navigasyonu demek (beyaz flas budur).
+# Gercek yenileme artik yukarida eklenen st_autorefresh (Streamlit'in kendi
+# script-rerun'u) tarafindan, AYNI 60sn'de tetikleniyor -- o rerun olunca bu
+# components.html widget'i da (sayfanin geri kalaniyla BIRLIKTE, flassiz)
+# yeniden olusturulup sayaci kendiliginden 60'a sifirliyor. Bu yuzden JS
+# tarafinda ARTIK reload() cagrilmiyor -- sadece 0'da sabitleniyor (bir
+# sonraki GERCEK rerun zaten sifirlayacak). st_autorefresh paketi YOKSA (eski
+# ortam), eskisi gibi reload() CAGRILMAYA DEVAM EDER -- flas doner ama
+# yenileme OZELLIGI hicbir ortamda bozulmaz.
+# EKLENEN (2026-12-08, Reis'in "yenilemede KARAR MOTORU kismi bir kac
+# saniyeligine silikleşiyor, COT dahil degil, bu olmasin" talebi):
+# calculate_signal() her cagrildiginda created_at'i O ANKI saate yaziyor --
+# altindaki COT/Radar/Tickmill/Trend skorlari DEGISMESE BILE, bu tek saat
+# damgasi her 60sn'lik otomatik yenilemede degistigi icin Streamlit bu
+# blogu "degisti" sanip yeniden ciziyor (COT RAPORU boyle bir canli saat
+# icermedigi icin etkilenmiyor). Asil veri zaten 30dk'da bir (sync) ve
+# haftada bir (COT) yenilendigi icin, buradaki 5 dakikalik onbellek YENI
+# bir esik/karar DEGIL -- mevcut CTA_ERHAN_SYNC_INTERVAL_MIN=30 kadansindan
+# acikca daha kisa, veri asla bu kadar gecikmeyle gosterilmeyecek, sadece
+# ayni veri icin her 60sn'de bir gereksiz "silikles-yeniden ciz" onleniyor.
+@st.cache_data(ttl=300, show_spinner=False)
+def _cached_calculate_signal(product: str):
+    from core.signal_engine import calculate_signal as _calc
+    return _calc(product)
+
+
+# DUZELTME (2026-12-12, Reis talebi -- "yenilenirken KARAR MOTORU bir kac
+# saniye silikleşiyor, daha once de denedik ama calismiyordu, bu sefer
+# panel degil sadece rakamlar yenilensin"): kok neden, bu TAM SAYFA
+# st_autorefresh'in her 60sn'de bir TUM script'i yeniden calistirmasiydi --
+# Streamlit HER tam-script rerun'da butun sayfayi (fragment icinde olsa
+# bile) kisa sureligine "calisiyor" gorunumunde soldurur; KARAR MOTORU'nun
+# kendi ayri st.fragment(run_every=...)'u OLSA BILE, disaridaki bu tam
+# sayfa rerun'u onu da birlikte soldurmaya devam ederdi. Cozum: bu sayfa
+# genelindeki otomatik yenilemeyi, MERKEZ'in GERCEK veri senkron kadansina
+# (asagidaki "CTA_ERHAN_SYNC_INTERVAL_MIN=30" notunda zaten adi gecen,
+# var olan 30 dakikalik kadans -- YENI bir sure UYDURULMADI) indirdik;
+# KARAR MOTORU'nun KENDI skorlari ise artik asagida ayri bir
+# st.fragment(run_every=60) icinde, bu tam-sayfa rerun'undan BAGIMSIZ
+# olarak 60sn'de bir kendi kendine (sayfanin geri kalanini sondurmadan)
+# yenileniyor.
+_PAGE_AUTOREFRESH_MS = 30 * 60_000  # 30 dakika (CTA_ERHAN_SYNC_INTERVAL_MIN=30 ile ayni kadans)
+
+if HAS_AUTOREFRESH:
+    st_autorefresh(interval=_PAGE_AUTOREFRESH_MS, key="cta_erhan_full_page_autorefresh")
+else:
+    # Paket yoksa: eski (flasli ama calisan) tam-sayfa reload'a, GORUNMEZ
+    # (height=0) ayri bir widget'ta geri dusuyoruz -- asagidaki GORUNUR saat
+    # widget'i artik reload() CAGIRMIYOR (iki ayri yenileme mekanizmasinin
+    # CAKISMASINI onlemek icin), sadece sayaci gosteriyor.
+    components.html(
+        f"<script>setTimeout(function(){{ window.parent.location.reload(); }}, {_PAGE_AUTOREFRESH_MS});</script>",
+        height=0,
+    )
+
+# NOT (2026-12-12): eski "TEK BANT" (MERKEZ sağlik uyarisi + UTC/Fransa/
+# geri-sayim saati + AKTIF URUN) burada DEGIL artik -- sol sidebar'a
+# tasindi (bkz. `with st.sidebar:` blogundaki components.html cagrisi).
+# `selected_product`/`product_names` bu noktada zaten tanimli oldugu icin
+# ileride ayni veriye ana icerikte ihtiyac duyulursa buradan okunabilir.
 
 
 def make_bar_html(yon, skor):
@@ -442,6 +927,11 @@ tab_pano, tab_x = st.tabs(["📊 PANO", f"📱 X ANALİZLERİ ({x_analyzed} / {x
 # SEKME 1 — PANO
 # ============================================================
 with tab_pano:
+    # DUZELTME (2026-12-08, Reis talebi -- "eski haline getir, uc esit
+    # parca"): kolon genislikleriyle ugrasmak yerine Kategori Detaylari
+    # tablosu TRANSPOZE edildi (kategoriler ust sutun, metrikler satir) --
+    # bu yuzden genislik ihtiyaci kalmadi, orijinal esit-uctebir duzene
+    # donuluyor.
     col_left, col_mid, col_right = st.columns(3)
 
     # ---------- SOL: CTA RADARI ----------
@@ -663,129 +1153,116 @@ with tab_pano:
 
     # ---------- SAĞ: KARAR MOTORU + COT RAPORU ----------
     with col_right:
-        st.markdown(f"### 🎯 KARAR MOTORU: {selected_product}")
+        # DUZELTME (2026-12-08, 14. tur, Reis talebi): basligin geri kalani
+        # turkuaz kalsin, ama secili urun kodu (ES vb.) beyaz olsun --
+        # ayirt edilmesi kolaylassin diye.
+        st.markdown(
+            f'<h3>🎯 KARAR MOTORU: <span class="cta-code-white">{selected_product}</span></h3>',
+            unsafe_allow_html=True,
+        )
 
-        try:
-            from core.signal_engine import calculate_signal, MAJOR_PRODUCTS
-            _sig = calculate_signal(selected_product)
-
-            # LOG
+        # DUZELTME (2026-12-12, Reis talebi -- "yenilenirken panel degil
+        # sadece rakamlar yenilensin, daha once denedik olmadi"): bu blok
+        # artik ayri bir st.fragment -- Streamlit'in kendi fragment
+        # mekanizmasi, SADECE bu fonksiyon yeniden calistiginda (60sn'de
+        # bir, run_every=60) sayfanin GERI KALANINI soldurmuyor/yeniden
+        # cizmiyor (eskiden TUM sayfa st_autorefresh ile 60sn'de bir
+        # yeniden calisiyordu, bu da Streamlit'in standart "calisiyor"
+        # soluklugunu TUM sayfaya -- en cok da buradaki renkli kutulara --
+        # uyguluyordu). Asagidaki _sig/_extremity, COT RAPORU'nun en
+        # altindaki ayri bir blokta (bkz. "_cta_karar_ctx") TEKRAR
+        # kullanilacagi icin session_state'e yaziliyor -- fragment'in KENDI
+        # yerel degiskenleri disaridan GORULEMEZ, bu yuzden YENI bir tasima
+        # yontemi (session_state) GEREKTI, hesaplamanin kendisi DEGISMEDI.
+        @st.fragment(run_every=60)
+        def _render_karar_motoru(_product: str):
             try:
-                from core.signals_db import global_signals_db as _gdb
-                from datetime import datetime as _dt, timezone as _tz
-                _today = _dt.now(_tz.utc).strftime("%Y-%m-%d")
-                _ex = _gdb.get_active_signal(selected_product)
-                _log_it = True
-                if _ex:
-                    if ((_ex.get("created_at") or "")[:10] == _today and
-                        _ex.get("signal") == _sig.get("signal")):
-                        _log_it = False
-                if _log_it:
-                    _sig["signal_id"] = _gdb.log_signal(_sig)
-            except Exception:
-                pass
+                from core.signal_engine import MAJOR_PRODUCTS
+                _sig = _cached_calculate_signal(_product)
 
-            _conf = _sig.get("confidence", 0)
-            _signal = _sig.get("signal", "BEKLE")
-            _skor = _sig.get("final_score", 0)
-            _cot_s = _sig.get("cot_score", 0)
-            _radar_s = _sig.get("radar_score", 0)
-            _tm_s = _sig.get("tickmill_score", 0)
-            _trend_s = _sig.get("trend_score", 0)
-            _trend_fresh = _sig.get("trend_freshness", "UNAVAILABLE")
-            _trend_persist = _sig.get("trend_persistence", 0)
-            _trend_div = _sig.get("trend_divergence", "NONE")
-            _is_conflict = _sig.get("is_conflict", False)
-            _conflict_src = _sig.get("conflict_sources", [])
-            _signal_type = _sig.get("signal_type", "mixed")
-            _validity = _sig.get("validity_reason", "mixed")
-            _created = _sig.get("created_at", "")
-
-            if "GÜÇLÜ AL" in _signal or _signal == "AL":
-                _color = "#00E676"
-            elif "GÜÇLÜ SAT" in _signal or _signal == "SAT":
-                _color = "#FF3B3B"
-            else:
-                _color = "#999"
-
-            st.markdown(f"""
-            <div style="background:#0a0a0a;border:2px solid {_color};border-radius:6px;padding:12px;margin-bottom:8px;">
-                <div style="font-size:24px;font-weight:900;color:{_color};margin-bottom:8px;">
-                    {_signal}  <span style="font-size:16px;color:#FFF;">|</span>  <span style="font-size:16px;color:#00E5FF;">Güven %{_conf:.1f}</span>
-                </div>
-                <div style="font-size:11px;color:#AAA;">
-                    {_created[:19].replace('T', ' ')} UTC | {_signal_type} sinyal | Validity: {_validity}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-
-            col_s1, col_s2, col_s3, col_s4 = st.columns(4)
-            with col_s1:
-                st.metric("COT", f"{_cot_s:+.3f}")
-                # DUZELTME (2026-11-12, Reis onayli): ekstremite AYRI bir
-                # baglam gostergesi -- KARAR MOTORU skoruna karismaz, sadece
-                # "bu pozisyon kendi son haftalarina gore ne kadar gergin"
-                # sorusunu cevaplar. Yeterli gecmis (4 hafta) birikene kadar
-                # durust bir gecis notu gosterilir, sahte sayi uretilmez.
+                # LOG
                 try:
-                    from core.signal_engine import get_cot_extremity_info
-                    _extremity = get_cot_extremity_info(selected_product)
+                    from core.signals_db import global_signals_db as _gdb
+                    from datetime import datetime as _dt, timezone as _tz
+                    _today = _dt.now(_tz.utc).strftime("%Y-%m-%d")
+                    _ex = _gdb.get_active_signal(_product)
+                    _log_it = True
+                    if _ex:
+                        if ((_ex.get("created_at") or "")[:10] == _today and
+                            _ex.get("signal") == _sig.get("signal")):
+                            _log_it = False
+                    if _log_it:
+                        _sig["signal_id"] = _gdb.log_signal(_sig)
                 except Exception:
-                    _extremity = {"extremity_level": None, "weeks_available": 0, "status": "YETERSIZ"}
-                if _extremity.get("status") == "OK":
-                    st.caption(f"Ekstremite: %{_extremity['extremity_level']:.0f} "
-                               f"(son {_extremity['weeks_available']} hafta)")
+                    pass
+
+                _conf = _sig.get("confidence", 0)
+                _signal = _sig.get("signal", "BEKLE")
+                _cot_s = _sig.get("cot_score", 0)
+                _radar_s = _sig.get("radar_score", 0)
+                _tm_s = _sig.get("tickmill_score", 0)
+                _trend_s = _sig.get("trend_score", 0)
+                _trend_fresh = _sig.get("trend_freshness", "UNAVAILABLE")
+                _trend_persist = _sig.get("trend_persistence", 0)
+                _signal_type = _sig.get("signal_type", "mixed")
+                _validity = _sig.get("validity_reason", "mixed")
+                _created = _sig.get("created_at", "")
+
+                if "GÜÇLÜ AL" in _signal or _signal == "AL":
+                    _color = "#00E676"
+                elif "GÜÇLÜ SAT" in _signal or _signal == "SAT":
+                    _color = "#FF3B3B"
                 else:
-                    st.caption(f"⏳ Ekstremite oluşuyor ({_extremity.get('weeks_available', 0)}/4 hafta)")
-            with col_s2:
-                st.metric("Radar", f"{_radar_s:+.3f}")
-            with col_s3:
-                st.metric("Tickmill", f"{_tm_s:+.3f}")
-            with col_s4:
-                if _trend_fresh == "OK":
-                    st.metric("Trend (EWMAC)", f"{_trend_s:+.3f}", help=f"Süreklilik: {_trend_persist} periyot")
-                else:
-                    st.metric("Trend (EWMAC)", "veri yok")
+                    _color = "#999"
 
-            if _is_conflict:
-                st.warning(f"⚠️ ÇELİŞKİLİ SİNYAL — {' + '.join(_conflict_src)} ters yönde")
+                st.markdown(f"""
+                <div style="background:#0a0a0a;border:2px solid {_color};border-radius:6px;padding:12px;margin-bottom:8px;">
+                    <div style="font-size:24px;font-weight:900;color:{_color};margin-bottom:8px;">
+                        {_signal}  <span style="font-size:16px;color:#FFF;">|</span>  <span style="font-size:16px;color:#00E5FF;">Güven %{_conf:.1f}</span>
+                    </div>
+                    <div style="font-size:11px;color:#AAA;">
+                        {_created[:19].replace('T', ' ')} UTC | {_signal_type} sinyal | Validity: {_validity}
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
 
-            if _trend_div == "HARD":
-                st.error("⛔ FİYAT TRENDİYLE TAM ÇELİŞKİ — pozisyonlama/sentiment ters yönde ama fiyat "
-                         f"{_trend_persist} periyottur güçlü şekilde tersine gidiyor. Sinyal BEKLE'ye zorlandı.")
-            elif _trend_div == "SOFT":
-                st.warning(f"⚠️ Fiyat trendi sinyalin tersine ({_trend_persist} periyottur) — "
-                           "\"GÜÇLÜ\" etiketi bu yüzden bastırıldı, normal AL/SAT'a düşürüldü.")
-            elif _trend_div == "WEAK":
-                st.caption("ℹ️ Fiyat trendi sinyalin tersine ama henüz kısa/zayıf — izlemeye değer.")
+                col_s1, col_s2, col_s3, col_s4 = st.columns(4)
+                with col_s1:
+                    st.metric("COT", f"{_cot_s:+.3f}")
+                    try:
+                        from core.signal_engine import get_cot_extremity_info
+                        _extremity = get_cot_extremity_info(_product)
+                    except Exception:
+                        _extremity = {"extremity_level": None, "weeks_available": 0, "status": "YETERSIZ"}
+                with col_s2:
+                    st.metric("Radar", f"{_radar_s:+.3f}")
+                with col_s3:
+                    st.metric("Tickmill", f"{_tm_s:+.3f}")
+                with col_s4:
+                    if _trend_fresh == "OK":
+                        st.metric("Trend (EWMAC)", f"{_trend_s:+.3f}", help=f"Süreklilik: {_trend_persist} periyot")
+                    else:
+                        st.metric("Trend (EWMAC)", "veri yok")
 
-            # YENI (2026-10-28): misterpuertas (CTA Flow) + juanjesusmontoy (SPX Gamma)
-            _cta_flow_s = _sig.get("cta_flow_score")
-            _gamma_regime = _sig.get("gamma_regime")
-            _gamma_levels = _sig.get("gamma_levels")
-            if _cta_flow_s is not None:
-                st.caption(f"📊 misterpuertas CTA Flow (1W baz senaryo): {_cta_flow_s:+.3f} (skora harmanlandı)")
-            if _gamma_regime:
-                _gcolor = "🔴" if _gamma_regime == "negative" else "🟢"
-                _gtxt = "NEGATİF (kırılgan/oynak)" if _gamma_regime == "negative" else "POZİTİF (stabilize edici)"
-                st.caption(f"{_gcolor} JJ Montoya — SPX Gamma Rejimi: {_gtxt} | Güven çarpanı: "
-                           f"×{_sig.get('gamma_confidence_mult', 1.0):.2f}")
-                if _gamma_levels:
-                    st.caption(f"   Put Wall {_gamma_levels.get('put_wall')} | "
-                               f"Gamma Flip {_gamma_levels.get('gamma_flip')} | "
-                               f"Call Wall {_gamma_levels.get('call_wall')}")
+                # DUZELTME (2026-12-08, 18. tur) + (2026-12-12 tasima): bu
+                # uyari/bilgi metinleri COT RAPORU'nun en altinda AYRI bir
+                # blokta (fragment DISINDA, cunku COT RAPORU'nun kendisi
+                # 60sn'de bir degil SADECE kullanici urun degistirdiginde
+                # yeniden cizilmeli) gosteriliyor -- bu yuzden _sig/_extremity
+                # burada session_state'e yaziliyor, hesap/ICERIK DEGISMEDI.
+                st.session_state["_cta_karar_ctx"] = {"product": _product, "sig": _sig, "extremity": _extremity}
+            except Exception as _e:
+                st.session_state["_cta_karar_ctx"] = {}
+                st.caption(f"⚠️ Karar motoru hatası: {_e}")
 
-            st.caption(f"Skor: {_skor:+.4f} | Sinyal Tipi: {_signal_type}")
-
-            if selected_product not in MAJOR_PRODUCTS:
-                st.caption(f"ℹ️ Bu ürün Faz 2A kapsamı dışında. Sadece {', '.join(MAJOR_PRODUCTS)} için tam analiz var.")
-
-        except Exception as _e:
-            st.caption(f"⚠️ Karar motoru hatası: {_e}")
+        _render_karar_motoru(selected_product)
 
         st.divider()
 
-        st.markdown(f"### 📊 COT RAPORU: {selected_product}")
+        st.markdown(
+            f'<h3>📊 COT RAPORU: <span class="cta-code-white">{selected_product}</span></h3>',
+            unsafe_allow_html=True,
+        )
 
         try:
             from sources.merkez_cot_loader import load_merkez_snapshot
@@ -820,6 +1297,106 @@ with tab_pano:
                 st.metric("Momentum", momentum)
             with col_c:
                 st.metric("Konsensüs", consensus)
+
+            # EKLENDI (2026-12-12, Reis'in onayladigi FX/Tahvil Farki/Rollover
+            # eklentisi -- orijinal istegin "CTA ERHAN: ters-kotasyon-duzeltmeli
+            # (6J/6C/6S) COT+tahvil-farki uyumu" maddesi): MERKEZ'in
+            # fx_bond_spread_calculator.py'sinin hesapladigi HAM spread verisi
+            # (sources/fx_bond_spread_loader.py uzerinden, YENI mount YOK, var
+            # olan /mnt/merkez_health koprusu tekrar kullanildi) burada CTA
+            # ERHAN'in ZATEN hesaplamis oldugu COT yonu (yon degiskeni) ile
+            # karsilastirilip TEK bir "uyumlu/celiskili" ozeti olarak gosterilir.
+            # Ekonomik yorum metni BURADA uretilir (HAZNEDAR'daki ayni
+            # mantigin, Reis'in ayri ayri onayladigi ayni 3 kuralla, CTA
+            # ERHAN'a ozel COT-uyumu eklenmis hali) -- MERKEZ'de yorum YOK,
+            # sadece ham sayi. Fail-closed: pair eslesmesi yoksa (orn. 6N) veya
+            # veri eksikse panel sessizce "Veri Yok" gosterir, hata firlatmaz.
+            # DUZELTME (2026-12-12, 2. kez): bu blok bir onceki turda (KARAR
+            # MOTORU fragment + izleme listesi degisikligi sirasinda) yanlislikla
+            # SILINMISTI -- eski (FX panelsiz) bir yerel kopya uzerine insa
+            # edilip commit edilmis, boylece bu panel kaybolmustu. Burada
+            # AYNEN (icerik DEGISTIRILMEDEN) geri eklendi.
+            try:
+                from sources.fx_bond_spread_loader import get_pair_spread, read_fx_bond_spreads, FUTURES_CODE_TO_PAIR
+
+                _fx_pair_code = FUTURES_CODE_TO_PAIR.get(selected_product.upper().strip())
+                if _fx_pair_code:
+                    _fx_bs = get_pair_spread(selected_product)
+                    st.markdown("##### 🧭 FX / Tahvil Farkı Uyumu")
+                    if not _fx_bs:
+                        st.caption("❔ Veri Yok — MERKEZ'den bu parite için tahvil farkı verisi henüz gelmedi.")
+                    else:
+                        _conv = _fx_bs.get("direction_convention")
+                        _bs = _fx_bs.get("bond_spread") or {}
+                        _level = _bs.get("level_diff")
+                        _delta = _bs.get("delta_diff")
+                        _us_delta = _bs.get("us_delta_value")
+                        _tenor = _bs.get("tenor_used", "?")
+                        _tenor_note = _bs.get("tenor_note")
+
+                        # Tahvil tarafinin USD yonu: DXY'de (tek bacak) ABD
+                        # 2Y'nin kendi momentumu (delta), digerlerinde
+                        # seviye farkinin (level_diff) isareti -- ikisi de
+                        # MERKEZ'in zaten hesapladigi sayilar, burada yeni
+                        # bir esik/hesap UYDURULMUYOR.
+                        _usd_lehine_bond = None
+                        if _fx_pair_code == "DXY":
+                            if _us_delta is not None and _us_delta != 0:
+                                _usd_lehine_bond = _us_delta > 0
+                        elif _level is not None and _level != 0:
+                            _usd_lehine_bond = _level > 0
+
+                        # COT yonunun USD yonune cevrimi: DXY kontrati
+                        # dogrudan USD uzerine (YUKSELIS=USD lehine); diger
+                        # butun kodlar (6E/6B/6J/6A/6C/6S) YABANCI paranin
+                        # futures'i oldugu icin ters cevriliyor (YUKSELIS=
+                        # yabanci para lehine=USD aleyhine) -- bu, CME'nin
+                        # kendi kontrat tanimindan gelen bir GERCEK, yeni bir
+                        # kural degil.
+                        _usd_lehine_cot = None
+                        if yon == "YUKSELIS":
+                            _usd_lehine_cot = (_fx_pair_code == "DXY")
+                        elif yon == "DUSUS":
+                            _usd_lehine_cot = (_fx_pair_code != "DXY")
+
+                        if _usd_lehine_bond is None or _usd_lehine_cot is None:
+                            st.caption("⚪ Uyum: Yetersiz Veri (COT nötr veya tahvil farkı eksik)")
+                        elif _usd_lehine_bond == _usd_lehine_cot:
+                            st.success("🟢 Uyum: UYUMLU — COT yönü ve tahvil farkı aynı USD yönünü işaret ediyor.")
+                        else:
+                            st.warning("🟡 Uyum: ÇELİŞKİLİ — COT yönü ve tahvil farkı farklı USD yönü işaret ediyor; temkinli yorumlayın.")
+
+                        if _level is not None:
+                            st.caption(f"📐 Tahvil Farkı ({_tenor}): {_level:+.2f} (Δ {_delta:+.2f})" if _delta is not None else f"📐 Tahvil Farkı ({_tenor}): {_level:+.2f}")
+                        else:
+                            st.caption(f"📐 Tahvil Farkı ({_tenor}): Veri Yok — {_bs.get('foreign_status', 'MISSING')}")
+                        if _tenor_note:
+                            st.caption(f"ℹ️ {_tenor_note}")
+
+                        _roll = _fx_bs.get("rollover") or {}
+                        if _roll.get("near_rollover_window_7d"):
+                            st.warning(
+                                f"⚠️ Rollover penceresi (~{_roll.get('days_left')} gün, yaklaşık son işlem tarihi "
+                                f"{_roll.get('estimated_last_trade_date_approx')}) — vadeli fiyat/hacim yerine spot "
+                                f"grafiği esas alın, olası likidite incelmesine dikkat edin."
+                            )
+
+                        _cross = _fx_bs.get("commodity_cross")
+                        if _cross:
+                            st.caption(f"🛢️ Emtia Çapraz Kontrol: {_cross.get('label', '?')} = {_cross.get('price', 'Veri Yok')}")
+
+                        _dw = (read_fx_bond_spreads() or {}).get("dollar_wind_fact")
+                        if isinstance(_dw, dict) and _dw.get("status") == "OK":
+                            _tot = _dw.get("total_pairs_with_data") or 0
+                            _strong = _dw.get("usd_strong_signal_count") or 0
+                            _weak = _dw.get("usd_weak_signal_count") or 0
+                            if _tot >= 3 and (_strong >= _tot - 1 or _weak >= _tot - 1):
+                                st.caption(
+                                    f"🌬️ Toplam USD Maruziyeti: {max(_strong, _weak)}/{_tot} parite aynı yönde — "
+                                    "bu tek başına bir al/sat sinyali değil, aynı yönlü pozisyon birikimi riski uyarısıdır."
+                                )
+            except Exception as _e:
+                st.caption(f"⚠️ FX/Tahvil farkı paneli hatası: {_e}")
 
             # DUZELTME (2026-11-12, Reis'in "ham kod cikiyor" bulgusu):
             # ESKIDEN bu uyari, sources/cot_interpreter.py'nin ic degisken
@@ -856,7 +1433,310 @@ with tab_pano:
             elif non_rep == "YOK":
                 st.caption("ℹ️ Non-Reportable verisi yok.")
 
-            st.markdown("##### Kategori Detayları")
+            # DUZELTME (2026-12-07, Reis talebi -- COT spread/Net-OI gostergesi):
+            # sources/cot_spread_interpreter.py'nin ciktisi (Leveraged Funds/
+            # Managed Money'nin spread + Net Pozisyon vs Open Interest 4+1
+            # senaryo matrisi). Fail-closed: veri yoksa "Veri Yok" gosterilir,
+            # ASLA 0/uydurma deger degil.
+            st.markdown("##### 🧭 Spread / Net-OI Göstergesi")
+            spread_interp = metadata.get("spread_interpreter") or {}
+            SENARYO_TR = {
+                "TAZE_GIRIS": ("🟢 Taze Giriş", "Net ve Açık Pozisyon birlikte artıyor — yeni yönlü para giriyor."),
+                "KISA_KAPATMA": ("🟡 Kısa Kapatma", "Net artıyor ama Açık Pozisyon azalıyor — pozisyon kapanışı (short covering), taze para değil."),
+                "TAZE_KISA_BASKISI": ("🔴 Taze Kısa Baskısı", "Net ve Açık Pozisyon ters yönde: net azalırken OI artıyor — yeni şort baskısı."),
+                "KALDIRAC_AZALTMA": ("🟠 Kaldıraç Azaltma", "Net ve Açık Pozisyon birlikte azalıyor — pozisyon kapatma/de-leveraging."),
+                "IKI_YONLU_SIKISMA": ("⚡ İki Yönlü Sıkışma", "Net neredeyse sabit ama Açık Pozisyon hızla artıyor — henüz yönsüz, kırılım öncesi sıkışma (en kolay kaçırılan senaryo)."),
+                "NOTR": ("⚪ Nötr", "Belirgin bir senaryo tespit edilemedi."),
+                "VERI_YOK": ("❔ Veri Yok", "Önceki hafta veya Açık Pozisyon verisi eksik — senaryo hesaplanamıyor."),
+            }
+            METRIK_TR = {
+                "DEGISIM": "Spread Değişimi (1. öncelik)",
+                "TRADER_SAYISI": "Trader Sayısı Değişimi (2. öncelik)",
+                "OI_YUZDESI": "Open Interest Yüzdesi (3. öncelik)",
+                "VERI_YOK": "Veri Yok",
+            }
+            if not spread_interp or spread_interp.get("spread_score") is None:
+                st.caption("❔ Veri Yok — bu hafta için spread/Net-OI hesaplanamadı (eksik alan veya ilk hafta).")
+            else:
+                scen_label, scen_desc = SENARYO_TR.get(spread_interp.get("net_oi_scenario", "VERI_YOK"), ("❔ Bilinmiyor", ""))
+                col_s1, col_s2, col_s3 = st.columns(3)
+                with col_s1:
+                    st.metric("Net/OI Senaryosu", scen_label)
+                with col_s2:
+                    st.metric("Kullanılan Öncelik", METRIK_TR.get(spread_interp.get("used_metric", "VERI_YOK"), "?"))
+                with col_s3:
+                    st.metric("COT Skoruna Katkı", f"{spread_interp.get('spread_score'):+.3f}")
+                st.caption(f"ℹ️ {scen_desc}")
+                spread_val = spread_interp.get("spread_now")
+                conviction = spread_interp.get("conviction")
+                st.caption(
+                    f"🎯 {spread_interp.get('primary_category', '?')} — "
+                    f"Spread: {spread_val:,.0f}" if isinstance(spread_val, (int, float)) else
+                    f"🎯 {spread_interp.get('primary_category', '?')} — Spread: Veri Yok"
+                )
+                if conviction is not None:
+                    st.caption(f"💪 Kararsız-para yoğunluğu (conviction): {conviction:.2f} / 0.50")
+
+            # DUZELTME (2026-12-08, 19. tur, Reis talebi): Spread'in (Leveraged
+            # Funds/Managed Money sinifi) kendi SAYISAL degeri ve haftalik
+            # degisimi (yukselis/dusus oku ile) son 4 haftaya kadar goster.
+            # Her evidence.db kaydinin KENDI spread_interpreter'i zaten
+            # sources/merkez_cot_loader.py tarafindan o haftaya ozel
+            # (kendi onceki haftasiyla) hesaplanip saklaniyor -- burada yeni
+            # bir hesap UYDURULMUYOR, sadece gecmis kayitlardan okunuyor.
+            st.markdown('<h5 style="color:#30D5C8;">📈 Spread Haftalık Trend (Leveraged Funds / Managed Money)</h5>', unsafe_allow_html=True)
+            # EKLENDI (2026-12-08, Reis talebi -- Futures Only/Combined
+            # secimi): MERKEZ artik urun kategorisine gore (Endeks->
+            # Combined, Emtia/Enerji/Metal/Tahvil->Futures Only) dogru
+            # CFTC rapor varyantini cekiyor; hangisinin kullanildigi en
+            # guncel kayittan (varsa) okunup kucuk bir not olarak gosterilir
+            # -- yeni bir secim/hesap burada YAPILMAZ, sadece MERKEZ'in
+            # zaten yaptigi secim yansitilir.
+            if cot_records:
+                _latest_meta = cot_records[0].get("metadata", {}) if isinstance(cot_records[0].get("metadata"), dict) else {}
+                _rvariant = _latest_meta.get("report_variant")
+                if _rvariant == "COMBINED":
+                    st.caption("🧭 Kaynak: CFTC Combined (Futures & Options) raporu")
+                elif _rvariant == "FUTURES_ONLY":
+                    st.caption("🧭 Kaynak: CFTC Futures Only raporu")
+            _trend_rows = []
+            for _rec in cot_records[:5]:
+                _rmeta = _rec.get("metadata", {}) if isinstance(_rec.get("metadata"), dict) else {}
+                _rdate = _rmeta.get("report_date", "?")
+                _rspread = _rmeta.get("spread_interpreter") or {}
+                _trend_rows.append((_rdate, _rspread.get("spread_now"), _rspread.get("spread_change")))
+
+            if not _trend_rows or all(_r[1] is None for _r in _trend_rows):
+                st.caption("❔ Veri Yok — geçmiş hafta spread kaydı bulunamadı.")
+            else:
+                _chips = []
+                for _rdate, _sv, _sc in _trend_rows[:4]:
+                    if _sv is None:
+                        _chips.append(f'<span style="color:#666;">{_rdate}: Veri Yok</span>')
+                        continue
+                    if _sc is None or _sc == 0:
+                        _arrow, _acolor = "→", "#CCCCCC"
+                    elif _sc > 0:
+                        _arrow, _acolor = "▲", "#00E676"
+                    else:
+                        _arrow, _acolor = "▼", "#FF3B3B"
+                    _chips.append(
+                        f'<span style="color:#DDD;font-size:14px;">{_rdate}: <b style="color:#FFF;font-size:22px;">{_sv:,.0f}</b> '
+                        f'<span style="color:{_acolor};font-weight:900;font-size:20px;">{_arrow}</span></span>'
+                    )
+                st.markdown(
+                    '<div style="display:flex;flex-wrap:wrap;gap:16px;background:#0a0a0a;'
+                    'border:1px solid #1E4FA8;border-radius:4px;padding:10px 14px;margin:6px 0;'
+                    'align-items:center;">'
+                    + " &nbsp;|&nbsp; ".join(_chips) + "</div>",
+                    unsafe_allow_html=True,
+                )
+
+                # DUZELTME (2026-12-08, 20. tur, Reis talebi): ayni haftalik
+                # satirin bir de YUZDELIK degisim hali -- onceki haftaya gore
+                # (_sv - _sc) = onceki haftanin ham degeri oldugu icin yeni bir
+                # veri kaynagina/esige ihtiyac yok, sadece zaten var olan
+                # spread_now/spread_change'den turetilen bir oran.
+                _pct_chips = []
+                for _rdate, _sv, _sc in _trend_rows[:4]:
+                    if _sv is None or _sc is None:
+                        _pct_chips.append(f'<span style="color:#666;">{_rdate}: Veri Yok</span>')
+                        continue
+                    _prev_sv = _sv - _sc
+                    if not _prev_sv:
+                        _pct_chips.append(f'<span style="color:#666;">{_rdate}: Veri Yok</span>')
+                        continue
+                    _pct = (_sc / _prev_sv) * 100
+                    if _pct > 0:
+                        _arrow, _acolor = "▲", "#00E676"
+                    elif _pct < 0:
+                        _arrow, _acolor = "▼", "#FF3B3B"
+                    else:
+                        _arrow, _acolor = "→", "#CCCCCC"
+                    _pct_chips.append(
+                        f'<span style="color:#DDD;font-size:14px;">{_rdate}: '
+                        f'<span style="color:{_acolor};font-weight:800;font-size:20px;">{_pct:+.2f}% {_arrow}</span></span>'
+                    )
+                st.markdown(
+                    '<div style="display:flex;flex-wrap:wrap;gap:16px;background:#0a0a0a;'
+                    'border:1px solid #1E4FA8;border-radius:4px;padding:10px 14px;margin:0 0 6px 0;'
+                    'align-items:center;">'
+                    + " &nbsp;|&nbsp; ".join(_pct_chips) + "</div>",
+                    unsafe_allow_html=True,
+                )
+                # DEGISTIRILDI (2026-12-08, Reis talebi -- "yazilari detay
+                # sayfasina gizle, rakamlari buyult"): bu iki aciklama metni
+                # SILINMEDI, sadece Pano'da yaptigimiz gibi bir "Detay"
+                # expander'ina tasindi; rakam kutucuklari yukarida buyutuldu.
+                with st.expander("📋 Detay (Spread Haftalık Trend açıklaması)", expanded=False):
+                    st.caption(
+                        "ℹ️ Buradaki sayı (ör. 54.705), Leveraged Funds/Managed Money sınıfının o haftaki "
+                        "CFTC COT raporunda bildirdiği SPREAD kontrat sayısıdır — aynı tacirin aynı anda "
+                        "tuttuğu offsetting (dengeleyici) long+short pozisyon adedi. Yön ya da dolar "
+                        "değeri değil, sadece kaç kontratın \"spread\" pozisyonunda tutulduğunu gösterir. "
+                        "Alttaki yüzde, bu sayının bir önceki haftaya göre değişim oranıdır."
+                    )
+                    st.caption(
+                        "ℹ️ Spread'in kendisi yönsüz bir ölçüdür (aynı tacirin aynı anda tuttuğu "
+                        "offsetting long+short — \"kararsız para\"). Artışı/azalışı TEK BAŞINA fiyatın "
+                        "yönünü göstermez — mevcut Net/OI yönüne ne kadar GÜVENİLMESİ gerektiğini "
+                        "(conviction çarpanı) belirler: spread sert değişiyorsa net/OI'nin işaret ettiği "
+                        "yön daha \"taze\"/güçlü sayılır (yukarıdaki COT Skoruna Katkı ve conviction "
+                        "değerlerine yansır). Net neredeyse sabitken Open Interest hızla artıyorsa "
+                        "(İKİ YÖNLÜ SIKIŞMA senaryosu) bu, henüz yönsüz ama potansiyel bir kırılımın "
+                        "habercisi olarak işaretlenir."
+                    )
+
+            # EKLENDI (2026-12-08, Reis'in ucuncu COT-Spread metni --
+            # "eksikleri eksiksiz uygula, metine sadik kal" talebi):
+            # cot_spread_interpreter.py'nin yeni 8 analizi (grup odagi,
+            # duygu analizi, spread-to-net trendi, roll-over baglami,
+            # whale kontrolu, unwinding siniflandirmasi, spread ekstremitesi,
+            # 0DTE stratejisi). EKRANDA TAM OLARAK NEREYE/HANGI PANELE
+            # konulacagi Reis'le AYRICA kararlastirilacak -- simdilik hepsi
+            # TEK, acikca etiketlenmis bir blokta, mevcut Spread/Net-OI
+            # gostergesinin hemen altinda, kolayca tasinabilir sekilde.
+            st.markdown('<h5 style="color:#30D5C8;">🔬 Gelişmiş Spread Analizi — Pano</h5>', unsafe_allow_html=True)
+            if not spread_interp or spread_interp.get("spread_score") is None:
+                st.caption("❔ Veri Yok — bu bölüm için yeterli spread verisi yok.")
+            else:
+                # EKLENDI (2026-12-08, Reis'in "rakama dokecek bir pano"
+                # talebi): asagidaki metrik kutucuklari, ZATEN hesaplanmis
+                # olan ayni sozluklerden (group_focus/sentiment_check/
+                # spread_to_net/rollover_context/whale_check/
+                # unwinding_classification/spread_extremity/
+                # zero_dte_strategy) okunuyor -- hicbir yeni esik/sayi
+                # UYDURULMADI, sadece zaten var olan rakamlar/etiketler
+                # kompakt kutucuklara tasindi. Tam metin aciklamalar
+                # asagidaki "Detay" expander'ina tasindi, SILINMEDI.
+                _gf = spread_interp.get("group_focus") or {}
+                _d = _gf.get("DEALER_INTERMEDIARY") or {}
+                _am = _gf.get("ASSET_MANAGER") or {}
+                _lf = _gf.get("LEVERAGED_FUNDS") or {}
+
+                def _fmt_num(v, suffix=""):
+                    return f"{v:,.0f}{suffix}" if v is not None else "Veri Yok"
+
+                def _fmt_delta(v, suffix=""):
+                    return f"{v:+,.0f}{suffix}" if v is not None else None
+
+                def _fmt_pct(v):
+                    return f"%{v * 100:.1f}" if v is not None else "Veri Yok"
+
+                row1 = st.columns(3)
+                row1[0].metric(
+                    "🏦 Dealer/Interm. (Trader Sayısı)",
+                    _fmt_num(_d.get("traders_spread_now")),
+                    _fmt_delta(_d.get("traders_spread_change")),
+                )
+                row1[1].metric(
+                    "💼 Asset Manager (Spread/OI %)",
+                    _fmt_pct(_am.get("pct_of_oi_now")),
+                    _am.get("trend") if _am.get("trend") not in (None, "VERI_YOK") else None,
+                )
+                row1[2].metric(
+                    "🎯 Leveraged Funds (Spread)",
+                    _fmt_num(_lf.get("spread_now")),
+                    _fmt_delta(_lf.get("spread_change")),
+                )
+
+                _sent = spread_interp.get("sentiment_check") or {}
+                _s2n = spread_interp.get("spread_to_net") or {}
+                _roll = spread_interp.get("rollover_context") or {}
+                _sent_label = {
+                    "YONLU_TAAHHUT": "Yönlü Taahhüt", "KARARSIZ": "Kararsız", "DENGELI": "Dengeli",
+                }.get(_sent.get("sentiment"), "Veri Yok")
+                _roll_val = {True: "Vade Sonu (Evet)", False: "Vade Dışı"}.get(_roll.get("in_rollover_window"), "Veri Yok")
+
+                row2 = st.columns(3)
+                row2[0].metric(
+                    "🧭 Duygu Analizi",
+                    _sent_label,
+                    (f"Spread {_fmt_pct(_sent.get('spread_norm'))} / Net {_fmt_pct(_sent.get('net_norm'))}"
+                     if _sent.get("sentiment") not in (None, "VERI_YOK") else None),
+                )
+                row2[1].metric(
+                    "📐 Spread/Net Oranı",
+                    f"{_s2n['ratio']}" if _s2n.get("ratio") is not None else "Veri Yok",
+                    _s2n.get("trend") if _s2n.get("trend") not in (None, "VERI_YOK") else None,
+                )
+                row2[2].metric("📅 Vade/Roll-Over", _roll_val)
+
+                _whale = spread_interp.get("whale_check") or {}
+                _unwind = spread_interp.get("unwinding_classification") or {}
+                _ext = spread_interp.get("spread_extremity") or {}
+                _unwind_label = {
+                    "AGRESIF_AYI_PIYASASI": "Agresif Ayı", "KISA_KAPATMA_PANIK": "Kısa Kapatma/Panik",
+                    "BELIRSIZ_AZALMA": "Belirsiz Azalma", "UNWIND_YOK": "Unwind Yok",
+                }.get(_unwind.get("classification"), "Veri Yok")
+
+                row3 = st.columns(3)
+                row3[0].metric(
+                    "🐋 Whale Uyarısı",
+                    "VAR ⚠️" if _whale.get("whale_warning") else ("Yok" if _whale.get("status") != "VERI_YOK" else "Veri Yok"),
+                )
+                row3[1].metric("🌊 Spread Unwinding", _unwind_label)
+                row3[2].metric(
+                    "🗜️ Spread Yığılması (Pile-Up)",
+                    f"%{_ext['spread_extremity_level']:.0f}" if _ext.get("status") == "OK" else f"{_ext.get('weeks_available', 0)}/4 hafta",
+                )
+
+                _dte = spread_interp.get("zero_dte_strategy") or {}
+                _dte_label = {
+                    "FIYATLA_UYUMSUZ": "Short (Fiyatla Uyumsuz)", "HIZLA_AZALAN": "Breakout/Momentum",
+                    "YUKSEK_ARTAN": "Reversal",
+                }.get(_dte.get("strategy"), "Veri Yok")
+
+                row4 = st.columns(2)
+                row4[0].metric("⚡ 0DTE Altın Kural", _dte_label)
+                row4[1].metric("🧲 GEX + Spread Çakışması", "Bağlı Değil")
+
+                with st.expander("📋 Detay (metin açıklamaları)", expanded=False):
+                    if _gf:
+                        st.markdown("**Oyuncu Grubuna Göre Odak Yorumu**")
+                        _gf_order = [
+                            ("DEALER_INTERMEDIARY", "🏦 Dealer/Interm. (odak: Trader Sayısı)"),
+                            ("ASSET_MANAGER", "💼 Asset Manager (odak: OI Yüzdesi)"),
+                            ("LEVERAGED_FUNDS", "🎯 Leveraged Funds (odak: Pozisyon & Değişim)"),
+                        ]
+                        for _gk, _glabel in _gf_order:
+                            _g = _gf.get(_gk) or {}
+                            _gy = _g.get("yorum")
+                            if _gy and _gy != "Veri Yok":
+                                st.caption(f"**{_glabel}:** {_gy}")
+
+                    if _sent.get("sentiment") and _sent["sentiment"] != "VERI_YOK":
+                        _sent_icon = {"YONLU_TAAHHUT": "➡️", "KARARSIZ": "🌀", "DENGELI": "⚖️"}.get(_sent["sentiment"], "ℹ️")
+                        st.caption(f"{_sent_icon} **Duygu Analizi:** {_sent.get('yorum', '')}")
+
+                    if _s2n.get("trend") and _s2n["trend"] != "VERI_YOK":
+                        st.caption(f"📐 **Spread/Net Oranı ({_s2n.get('ratio')}):** {_s2n.get('yorum', '')}")
+
+                    if _roll.get("in_rollover_window") is not None:
+                        st.caption(f"📅 **Vade/Roll-Over:** {_roll.get('yorum', '')}")
+
+                    if _whale.get("whale_warning"):
+                        st.warning(f"🐋 **Whale Stratejisi Uyarısı:** {_whale.get('yorum', '')}")
+
+                    if _unwind.get("classification") not in (None, "VERI_YOK", "UNWIND_YOK"):
+                        st.caption(f"🌊 **Spread Unwinding:** {_unwind.get('yorum', '')}")
+
+                    if _ext.get("status") == "OK":
+                        st.caption(
+                            f"🗜️ **Spread Yığılması (Pile-Up):** %{_ext['spread_extremity_level']:.0f} "
+                            f"(son {_ext['weeks_available']} hafta içindeki yüzdelik dilim — kendi tarihine göre ne kadar ekstrem)."
+                        )
+                    else:
+                        st.caption(f"🗜️ **Spread Yığılması (Pile-Up):** ⏳ Oluşuyor ({_ext.get('weeks_available', 0)}/4 hafta).")
+
+                    if _dte.get("strategy") and _dte["strategy"] not in ("VERI_YOK", "NOTR"):
+                        st.caption(
+                            f"⚡ **0DTE Altın Kural ({_dte.get('piyasa_karakteri', '')}):** {_dte.get('oneri', '')}"
+                        )
+
+                    st.caption("🧲 **GEX + Spread Çakışması (Magnet Effect):** Henüz bağlanmadı — bu terminale GEX verisi akmıyor, CBOE/GEX terminaliyle kablolama kararı bekliyor.")
+
+            st.markdown('<h5 style="color:#30D5C8;">Kategori Detayları</h5>', unsafe_allow_html=True)
             if report_type == "TFF":
                 cat_order = ["DEALER_INTERMEDIARY", "ASSET_MANAGER", "LEVERAGED_FUNDS", "OTHER_REPORTABLES", "NON_REPORTABLE"]
             else:
@@ -874,7 +1754,42 @@ with tab_pano:
                 "NON_REPORTABLE": "⚠️ Non-Reportable",
             }
 
-            rows_html = []
+            # DUZELTME (2026-12-08, Reis talebi -- kategori tablosunu
+            # genisletme): Long/Short/Net yapisi korunuyor, ekleniyor:
+            # Delta Long/Short/Net (onceki haftaya gore), Spread (zaten
+            # export'ta var, sadece gosterilmiyordu), Spread/|Net| ve
+            # Net/OI oranlari, Trader sayilari. Payda sifir/veri yoksa
+            # (fail-closed) "—" basilir, ASLA 0/uydurma deger degil.
+            _net_chg = interp.get("change_by_category", {}) or {}
+            _long_chg = interp.get("long_change_by_category", {}) or {}
+            _short_chg = interp.get("short_change_by_category", {}) or {}
+
+            # DUZELTME (2026-12-08, Reis talebi -- "delta isaret yerine
+            # yazi ile artan/azalan gibi bir sey"): sadece renkli +/-
+            # rakam yerine "Artıyor"/"Azalıyor" kelimesi + rakam birlikte
+            # gosteriliyor (Net icin de aynisi).
+            def _fmt_delta(v):
+                if v is None:
+                    return '<span style="color:#666;">—</span>'
+                if v > 0:
+                    return f'<span style="color:#00E676;">Artıyor {v:+,}</span>'
+                if v < 0:
+                    return f'<span style="color:#FF3B3B;">Azalıyor {v:+,}</span>'
+                return '<span style="color:#999;">Değişmedi</span>'
+
+            def _fmt_ratio(v, suffix=""):
+                if v is None:
+                    return '<span style="color:#666;">—</span>'
+                return f'<span style="color:#DDDDDD;">{v:+.2f}{suffix}</span>'
+
+            # DUZELTME (2026-12-08, Reis talebi -- tablo TRANSPOZE):
+            # ESKIDEN kategoriler satir, metrikler sutundu (11 sutun ->
+            # yatay scroll gerekiyordu). SIMDI kategoriler UST SUTUN
+            # basligi (yan yana, sari renk), metrikler SOLDAN satir
+            # basligi (Long/Short/Net/.., parlak beyaz + buyuk font) --
+            # sadece 6 sutun (metrik adi + 5 kategori) oldugu icin scroll
+            # gerekmiyor. Ayni veri/mantik, sadece yon degisti.
+            cat_data = {}
             for cat in cat_order:
                 c = categories.get(cat) or {}
                 long_v = c.get("long", 0) or 0
@@ -882,43 +1797,196 @@ with tab_pano:
                 net_v = c.get("net")
                 if net_v is None:
                     net_v = long_v - short_v
-                net_color = "#00E676" if net_v > 0 else ("#FF3B3B" if net_v < 0 else "#999")
-                rows_html.append(
+
+                spread_v = c.get("spread")
+                spread_txt = f'{spread_v:,.0f}' if isinstance(spread_v, (int, float)) else None
+
+                spread_over_net = None
+                if isinstance(spread_v, (int, float)) and net_v:
+                    spread_over_net = spread_v / abs(net_v)
+                net_over_oi = None
+                if isinstance(oi, (int, float)) and oi:
+                    net_over_oi = net_v / oi
+
+                tl, ts, tsp = c.get("traders_long"), c.get("traders_short"), c.get("traders_spread")
+                trader_parts = [
+                    str(int(tl)) if isinstance(tl, (int, float)) else "—",
+                    str(int(ts)) if isinstance(ts, (int, float)) else "—",
+                    str(int(tsp)) if isinstance(tsp, (int, float)) else "—",
+                ]
+                trader_txt = "/".join(trader_parts)
+
+                cat_data[cat] = {
+                    "long": long_v, "short": short_v, "net": net_v,
+                    "d_long": _long_chg.get(cat), "d_short": _short_chg.get(cat), "d_net": _net_chg.get(cat),
+                    "spread": spread_txt, "spread_over_net": spread_over_net, "net_over_oi": net_over_oi,
+                    "trader": trader_txt,
+                }
+
+            def _cell_long(cat):
+                return f'<span style="color:#00E676;">{cat_data[cat]["long"]:,}</span>'
+
+            def _cell_short(cat):
+                return f'<span style="color:#FF3B3B;">{cat_data[cat]["short"]:,}</span>'
+
+            def _cell_net(cat):
+                nv = cat_data[cat]["net"]
+                color = "#00E676" if nv > 0 else ("#FF3B3B" if nv < 0 else "#999")
+                return f'<span style="color:{color};font-weight:700;">{nv:+,}</span>'
+
+            def _cell_spread(cat):
+                v = cat_data[cat]["spread"]
+                return f'<span style="color:#DDDDDD;">{v}</span>' if v is not None else '<span style="color:#666;">—</span>'
+
+            def _cell_trader(cat):
+                return f'<span style="color:#999;">{cat_data[cat]["trader"]}</span>'
+
+            metric_rows = [
+                ("Long", _cell_long),
+                ("Short", _cell_short),
+                ("Net", _cell_net),
+                ("Δ Long", lambda cat: _fmt_delta(cat_data[cat]["d_long"])),
+                ("Δ Short", lambda cat: _fmt_delta(cat_data[cat]["d_short"])),
+                ("Δ Net", lambda cat: _fmt_delta(cat_data[cat]["d_net"])),
+                ("Spread", _cell_spread),
+                ("Spread/|Net|", lambda cat: _fmt_ratio(cat_data[cat]["spread_over_net"])),
+                ("Net/OI", lambda cat: _fmt_ratio(cat_data[cat]["net_over_oi"])),
+                ("Trader L/S/Sp", _cell_trader),
+            ]
+
+            header_cells = "".join(
+                f'<th style="padding:7px 8px;text-align:center;color:#FFC107;font-size:14px;font-weight:700;">{cat_labels.get(cat, cat)}</th>'
+                for cat in cat_order
+            )
+
+            body_rows_html = []
+            for label, fn in metric_rows:
+                value_cells = "".join(
+                    f'<td style="padding:7px 8px;text-align:center;font-size:14px;">{fn(cat)}</td>'
+                    for cat in cat_order
+                )
+                body_rows_html.append(
                     f'<tr>'
-                    f'<td style="padding:4px 4px;color:#DDD;font-size:11px;">{cat_labels.get(cat, cat)}</td>'
-                    f'<td style="padding:4px 4px;text-align:right;color:#00E676;font-size:11px;">{long_v:,}</td>'
-                    f'<td style="padding:4px 4px;text-align:right;color:#FF3B3B;font-size:11px;">{short_v:,}</td>'
-                    f'<td style="padding:4px 4px;text-align:right;color:{net_color};font-weight:700;font-size:11px;">{net_v:+,}</td>'
+                    f'<td style="padding:7px 8px;color:#FFFFFF;font-weight:700;font-size:15px;">{label}</td>'
+                    f'{value_cells}'
                     f'</tr>'
                 )
 
             table_html = f'''
-            <div style="background:#0a0a0a;border:1px solid #1E4FA8;border-radius:4px;padding:6px;margin:8px 0;overflow-x:auto;">
-              <table style="width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;">
+            <div style="background:#0a0a0a;border:1px solid #1E4FA8;border-radius:4px;padding:8px;margin:8px 0;overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;">
                 <colgroup>
-                  <col style="width:38%;">
-                  <col style="width:20%;">
-                  <col style="width:20%;">
-                  <col style="width:22%;">
+                  <col style="width:17%;">
+                  <col style="width:16.6%;">
+                  <col style="width:16.6%;">
+                  <col style="width:16.6%;">
+                  <col style="width:16.6%;">
+                  <col style="width:16.6%;">
                 </colgroup>
                 <thead>
-                  <tr style="background:#111;color:#00E5FF;">
-                    <th style="padding:4px 4px;text-align:left;font-size:11px;">Kategori</th>
-                    <th style="padding:4px 4px;text-align:right;font-size:11px;">Long</th>
-                    <th style="padding:4px 4px;text-align:right;font-size:11px;">Short</th>
-                    <th style="padding:4px 4px;text-align:right;font-size:11px;">Net</th>
+                  <tr style="background:#111;">
+                    <th style="padding:7px 8px;text-align:left;color:#00E5FF;font-size:14px;">Metrik</th>
+                    {header_cells}
                   </tr>
                 </thead>
                 <tbody>
-                  {''.join(rows_html)}
+                  {''.join(body_rows_html)}
                 </tbody>
               </table>
             </div>
             '''
-            components.html(table_html, height=260, scrolling=False)
+            components.html(table_html, height=420, scrolling=False)
+
+            # EKLENDI (2026-12-08, Reis talebi -- "kurumsal ayrisma
+            # ozeti"): Asset Manager vs Leveraged Funds (TFF) veya
+            # Managed Money vs Producer/Merchant+Swap Dealer (DIS) net
+            # yonlerinin uyumlu mu zit mi oldugu, tek satirlik ozet.
+            from sources.cot_interpreter import interpret_institutional_divergence
+            _div = interpret_institutional_divergence(categories, report_type=report_type)
+            _DIR_TR = {"L": "Long", "S": "Short", "F": "Nötr"}
+            if _div["status"] == "UYUMLU":
+                st.caption(
+                    f"🤝 Kurumsal Uyum: {_div['group_a_name']} ({_DIR_TR[_div['dir_a']]}) "
+                    f"ve {_div['group_b_name']} ({_DIR_TR[_div['dir_b']]}) aynı yönde."
+                )
+            elif _div["status"] == "ZITLASMA":
+                st.caption(
+                    f"⚡ Kurumsal Zıtlaşma: {_div['group_a_name']} ({_DIR_TR[_div['dir_a']]}) "
+                    f"ile {_div['group_b_name']} ({_DIR_TR[_div['dir_b']]}) ters yönde."
+                )
+            else:
+                st.caption(
+                    f"⚪ Kurumsal Ayrışma: {_div['group_a_name']} veya {_div['group_b_name']} nötr/veri yetersiz."
+                )
 
             st.metric("Açık Pozisyon (OI)", f"{oi:,}" if isinstance(oi, (int, float)) else str(oi))
             st.caption("⚠️ COT doğrudan CTA pozisyonu değildir. Non-Reportable ters indikatör olarak değerlendirilir.")
+
+        # DUZELTME (2026-12-08, 18. tur, Reis talebi): bu uyari/bilgi
+        # metinleri KARAR MOTORU'nun metrik kutularinin hemen altindan
+        # alinip COT RAPORU'nun en altina tasindi -- COT/spread ile ilgili
+        # oldugu icin orada daha anlamli.
+        # DUZELTME (2026-12-12): KARAR MOTORU artik ayri bir st.fragment
+        # icinde oldugu icin (yukarida), '_is_conflict' gibi degiskenler
+        # artik buradan GORULEMEZ -- fragment onlari session_state'e
+        # ("_cta_karar_ctx") yaziyor, burada OKUNUYOR. Urun degismisse veya
+        # fragment hic basarili calismamissa (ctx'teki product uyusmuyorsa)
+        # sessizce atlaniyor -- eski 'locals()' kontrolunun AYNI amaci.
+        _kctx = st.session_state.get("_cta_karar_ctx") or {}
+        if _kctx.get("product") == selected_product:
+            _sig = _kctx["sig"]
+            _extremity = _kctx["extremity"]
+            _cot_spread_info = _sig.get("cot_spread_info") or {}
+            _is_conflict = _sig.get("is_conflict", False)
+            _conflict_src = _sig.get("conflict_sources", [])
+            _trend_div = _sig.get("trend_divergence", "NONE")
+            _trend_persist = _sig.get("trend_persistence", 0)
+            _skor = _sig.get("final_score", 0)
+            _signal_type = _sig.get("signal_type", "mixed")
+            from core.signal_engine import MAJOR_PRODUCTS
+            if _extremity.get("status") == "OK":
+                st.caption(f"Ekstremite: %{_extremity['extremity_level']:.0f} "
+                           f"(son {_extremity['weeks_available']} hafta)")
+            else:
+                st.caption(f"⏳ Ekstremite oluşuyor ({_extremity.get('weeks_available', 0)}/4 hafta)")
+            if _cot_spread_info.get("score_source") == "SPREAD_NET_OI":
+                st.caption("🧭 Kaynak: Spread/Net-OI göstergesi")
+            elif _cot_spread_info.get("score_source") == "LEGACY_NET_OI":
+                st.caption("ℹ️ Kaynak: Klasik Net/OI (spread verisi eksik)")
+
+            if _is_conflict:
+                st.warning(f"⚠️ ÇELİŞKİLİ SİNYAL — {' + '.join(_conflict_src)} ters yönde")
+
+            if _trend_div == "HARD":
+                st.error("⛔ FİYAT TRENDİYLE TAM ÇELİŞKİ — pozisyonlama/sentiment ters yönde ama fiyat "
+                         f"{_trend_persist} periyottur güçlü şekilde tersine gidiyor. Sinyal BEKLE'ye zorlandı.")
+            elif _trend_div == "SOFT":
+                st.warning(f"⚠️ Fiyat trendi sinyalin tersine ({_trend_persist} periyottur) — "
+                           "\"GÜÇLÜ\" etiketi bu yüzden bastırıldı, normal AL/SAT'a düşürüldü.")
+            elif _trend_div == "WEAK":
+                st.caption("ℹ️ Fiyat trendi sinyalin tersine ama henüz kısa/zayıf — izlemeye değer.")
+
+            # YENI (2026-10-28): misterpuertas (CTA Flow) + juanjesusmontoy (SPX Gamma)
+            _cta_flow_s = _sig.get("cta_flow_score")
+            _gamma_regime = _sig.get("gamma_regime")
+            _gamma_levels = _sig.get("gamma_levels")
+            if _cta_flow_s is not None:
+                st.caption(f"📊 misterpuertas CTA Flow (1W baz senaryo): {_cta_flow_s:+.3f} (skora harmanlandı)")
+            if _gamma_regime:
+                _gcolor = "🔴" if _gamma_regime == "negative" else "🟢"
+                _gtxt = "NEGATİF (kırılgan/oynak)" if _gamma_regime == "negative" else "POZİTİF (stabilize edici)"
+                st.caption(f"{_gcolor} JJ Montoya — SPX Gamma Rejimi: {_gtxt} | Güven çarpanı: "
+                           f"×{_sig.get('gamma_confidence_mult', 1.0):.2f}")
+                if _gamma_levels:
+                    st.caption(f"   Put Wall {_gamma_levels.get('put_wall')} | "
+                               f"Gamma Flip {_gamma_levels.get('gamma_flip')} | "
+                               f"Call Wall {_gamma_levels.get('call_wall')}")
+
+            st.caption(f"Skor: {_skor:+.4f} | Sinyal Tipi: {_signal_type}")
+
+            if selected_product not in MAJOR_PRODUCTS:
+                st.caption(f"ℹ️ Bu ürün Faz 2A kapsamı dışında. Sadece {', '.join(MAJOR_PRODUCTS)} için tam analiz var.")
+
 
         st.divider()
         with st.expander("📋 İZLEME LİSTESİNDE OLMAYAN ÜRÜNLER", expanded=False):
@@ -958,6 +2026,7 @@ with tab_pano:
                             f'</div>',
                             unsafe_allow_html=True,
                         )
+
 
 
 # ============================================================
