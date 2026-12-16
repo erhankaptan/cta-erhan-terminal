@@ -1,0 +1,165 @@
+[
+  {
+    "id": "dollar-rallies-on-ppi-beat-williams-comments",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Dollar Rallies On PPI Beat & Williams Comments",
+    "title_tr": "ÜFE Sürprizi ve Williams'ın Açıklamalarıyla Dolar Yükseliyor",
+    "content_en": "Dollar Stays StrongThe US Dollar continues to push higher midweek, bolstered by stronger-than-forecast US data yesterday. Core CPI was seen rising to 0.4% last month, up from 0% the prior month and well above the 0.2% the market was looking for, while headline CPI ...",
+    "content_tr": "Dolar Güçlü Kalıyor. ABD Doları, dün gelen beklentilerin üzerindeki ABD verilerinin desteğiyle hafta ortasında yükselişini sürdürüyor. Çekirdek TÜFE'nin geçen ay piyasa beklentisi olan %0.2'nin oldukça üzerinde, önceki aydaki %0'dan %0.4'e yükseldiği görüldü.",
+    "url": "https://www.tickmill.com/blog/dollar-rallies-on-ppi-beat-williams-comments",
+    "published_at": "Wed, 16 Dec 2026 08:32:00 +0000",
+    "fetched_at": "2026-12-16T14:23:19.400379+00:00",
+    "translation_hash": "",
+    "yorum": "Beklentileri aşan enflasyon verileri ve Fed yetkililerinin açıklamaları doları güçlendirirken, risk iştahını baskılıyor. Bu durum döviz piyasalarında ve değerli metallerde hareketliliğe neden olmaktadır.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "Amerikan Doları Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Güçlü gelen enflasyon verileri ve yetkili açıklamaları doları yukarı taşıyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın",
+        "yon": "AŞAĞI",
+        "gerekce": "Doların güçlenmesi altın fiyatları üzerinde baskı yaratıyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-16T14:23:21.315523+00:00"
+  },
+  {
+    "id": "institutional-insights-bofa-volatility-lessons-from-2026-to-carry-into-2027",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: BofA Volatility Lessons From 2026 to Carry Into 2027",
+    "title_tr": "Kurumsal İçgörüler: BofA'nın 2026'dan 2027'ye Taşıyacağı Volatilite Dersleri",
+    "content_en": "BOFA GLOBAL RESEARCH BRIEFING: GLOBAL EQUITY VOLATILITY INSIGHTS — \"LESSONS FROM 2026 TO REMEMBER FOR 2027\"BofA Global Equity Derivatives Research distills 14 structural lessons from 2026 into a 2027 derivatives and cross-asset playbook. Since the launch ...",
+    "content_tr": "BofA Küresel Hisse Senedi Türevleri Araştırması, 2026 yılındaki 14 yapısal dersi 2027 yılı için bir türev ve varlıklar arası oyun planına dönüştürüyor.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-bofa-volatility-lessons-from-2026-to-carry-into-2027",
+    "published_at": "Wed, 16 Dec 2026 10:51:00 +0000",
+    "fetched_at": "2026-12-16T14:23:19.400406+00:00",
+    "translation_hash": "",
+    "yorum": "BofA'nın 2027 dönemi için hazırladığı volatilite raporu, küresel piyasalarda türev ürünler ve çapraz varlık stratejilerinde temkinli bir yaklaşımı işaret ediyor. Risk iştahının dalgalı seyretmesi bekleniyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Vadeli",
+        "yon": "NÖTR",
+        "gerekce": "Piyasalarda volatilite beklentileri endeks üzerinde dengeleyici bir seyir izliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 Vadeli",
+        "yon": "NÖTR",
+        "gerekce": "Teknoloji hisselerindeki türev hareketleri belirsizliği koruyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "GC",
+        "isim": "Altın Vadeli",
+        "yon": "YUKARI",
+        "gerekce": "Artan volatilite ve belirsizlikler güvenli liman talebini destekliyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-16T14:23:25.927658+00:00"
+  },
+  {
+    "id": "institutional-insights-goldman-sachs-year-end-gamma-expiration-update-161226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: Goldman Sachs Year End Gamma Expiration Update 16/12/26",
+    "title_tr": "Kurumsal Görüşler: Goldman Sachs Yıl Sonu Gama Vadesi Güncellemesi 16.12.2026",
+    "content_en": "GOLDMAN SACHS DERIVATIVES & MARKET STRUCTURE BRIEFING: YEAR-END GAMMA UNWIND & THE DECEMBER 31 EXPIRATION CONVEXITY SETUPDate Context: Wednesday, December 16, 2026 (Entering Quad-Witching & Final Two Weeks of 2026)Goldman Sachs’ derivatives desk highlig...",
+    "content_tr": "GOLDMAN SACHS TÜREV ÜRÜNLERİ VE PİYASA YAPISI BİLGİLENDİRMESİ: YIL SONU GAMA ÇÖZÜLMESİ VE 31 ARALIK VADE KONVEKSİTE KURULUMU. Tarih: 16 Aralık 2026 Çarşamba (Dörtlü Cadde Dönemine ve 2026'nın Son İki Haftasına Girerken). Goldman Sachs türev masası, yıl sonu gamma dinamiklerini ve piyasa üzerindeki etkilerini değerlendirdi.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-year-end-gamma-expiration-update-161226",
+    "published_at": "Wed, 16 Dec 2026 11:02:00 +0000",
+    "fetched_at": "2026-12-16T14:23:19.400427+00:00",
+    "translation_hash": "",
+    "yorum": "Yıl sonu opsiyon vadelerinin yaklaşması piyasalarda volatilitenin artabileceğine işaret ediyor. Kurumun analizleri, özellikle endeksler üzerinde opsiyon gamma çözülmelerinin etkili olacağını gösteriyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Yıl sonu opsiyon vadeleri ve gamma çözülmeleri piyasada yatay ve temkinli bir seyre yol açıyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "NQ",
+        "isim": "E-mini Nasdaq 100",
+        "yon": "NÖTR",
+        "gerekce": "Teknoloji ağırlıklı endeks, yıl sonu konveksite ve gamma hareketlerinden nötr etkileniyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-16T14:23:30.710574+00:00"
+  },
+  {
+    "id": "daily-market-outlook-december-16-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 16, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 16 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 16, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Soft UK CPI Cools BoE Hawks As Negative Gamma Bites Bulls Global equity markets attempted a precarious bounce on Wednesday morning after Tues...",
+    "content_tr": "Günlük Piyasa Görünümü, 16 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Grubu. Munnelly’nin Makro Notu: Yumuşak gelen İngiltere TÜFE verileri, negatif gamma etkisinin boğaları zorlamasıyla İngiltere Merkez Bankası (BoE) şahinlerini yatıştırdı. Küresel hisse senedi piyasaları, Salı günkü satış dalgasının ardından Çarşamba sabahı hassas bir tepki alışı denemesinde bulundu.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-16-2026",
+    "published_at": "Wed, 16 Dec 2026 09:45:00 +0000",
+    "fetched_at": "2026-12-16T14:23:19.400457+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere'den gelen yumuşak enflasyon verileri merkez bankalarının baskısını hafifletirken, küresel piyasalarda temkinli bir toparlanma çabası görülüyor. Bu durum varlık sınıflarında karışık ancak genel olarak dengeli bir seyre yol açmaktadır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini",
+        "yon": "AŞAĞI",
+        "gerekce": "Yumuşak gelen TÜFE verileri BoE şahinlerinin elini zayıflattı.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-16T14:23:35.176365+00:00"
+  },
+  {
+    "id": "copper-sitting-on-key-support-level",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Copper Sitting On Key Support Level",
+    "title_tr": "Bakır Önemli Destek Seviyesinde Tutunuyor",
+    "content_en": "Copper Holding SupportCopper prices have stabilised for now with the futures market finding support at the 5.2705 level after a heavy sell off over the end of last week and early this week. The strength in USD against a backdrop of increasingly hawkish Fed expectat...",
+    "content_tr": "Bakır fiyatları şimdilik istikrar kazandı; vadeli işlem piyasası, geçtiğimiz haftanın sonu ve bu haftanın başındaki sert satış dalgasının ardından 5.2705 seviyesinde destek buldu. Giderek şahinleşen Fed beklentileri fonunda USD'nin güçlenmesi...",
+    "url": "https://www.tickmill.com/blog/copper-sitting-on-key-support-level",
+    "published_at": "Wed, 16 Dec 2026 08:41:00 +0000",
+    "fetched_at": "2026-12-16T14:23:19.400518+00:00",
+    "translation_hash": "",
+    "yorum": "Bakır fiyatları kritik 5.2705 destek seviyesinde tutunmaya çalışıyor. Ancak güçlü ABD doları ve şahin Fed beklentileri piyasada baskı yaratmaya devam ediyor.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "HG",
+        "isim": "Bakır",
+        "yon": "NÖTR",
+        "gerekce": "5.2705 destek seviyesinde tutunuyor ancak dolar baskısı sür 이건üyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-16T14:23:39.351756+00:00"
+  }
+]
