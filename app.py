@@ -2219,10 +2219,18 @@ with tab_pano:
                     "NOTR": "#9E9E9E",
                 }
                 _renk = _SONUC_RENK.get(_sonuc["code"], "#9E9E9E")
+                # DUZELTME (2026-12-16, Reis talebi -- "somut sonuc bolumu
+                # silik olmus"): metin rengi ESKIDEN tanimsizdi, Streamlit'in
+                # varsayilan sonuc (muted/secondary) rengini miras aliyordu
+                # ve koyu arka planda OKUNMUYORDU. Yeni bir renk sistemi
+                # UYDURULMADI -- sadece zaten var olan _renk (kutunun kendi
+                # rengi) ETIKET icin, metin icin standart yuksek-kontrast
+                # beyaz/acik gri (#F0F0F0) acikca tanimlandi.
                 st.markdown(
                     f'<div style="border-left:4px solid {_renk}; padding:10px 14px; '
-                    f'background:rgba(255,255,255,0.03); border-radius:4px; margin-top:8px;">'
-                    f'<b>🎯 Somut Sonuç &amp; Uyarı:</b><br>{_html.escape(_sonuc["text"])}'
+                    f'background:rgba(255,255,255,0.07); border-radius:4px; margin-top:8px;">'
+                    f'<span style="color:{_renk}; font-weight:700;">🎯 Somut Sonuç &amp; Uyarı:</span>'
+                    f'<br><span style="color:#F0F0F0;">{_html.escape(_sonuc["text"])}</span>'
                     f'</div>',
                     unsafe_allow_html=True,
                 )
