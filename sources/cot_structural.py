@@ -279,14 +279,30 @@ def metric_post_cutoff_oi(
 # ---------------------------------------------------------------------------
 # Destek katmanlari
 # ---------------------------------------------------------------------------
-def metric_top_concentration(categories: Dict[str, Any]) -> Dict[str, Any]:
-    """CFTC 'Supplemental Concentration Ratios' -- bu oturumda dogrulandi:
-    HICBIR mevcut kaynakta yok. Her zaman UNKNOWN; UYDURULMAZ."""
-    return {
-        "top4_gross": None, "top4_net": None,
-        "top8_gross": None, "top8_net": None,
-        "band": "UNKNOWN",
-    }
+def metric_top_concentration(concentration: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """CFTC 'Supplemental Concentration Ratios' -- (2026-12-16, Reis talebi
+    -- "eksik kalanlari da yapalim") artik HESAPLANABILIR: MERKEZ'in
+    cftc_adapter.py'si canli CFTC Socrata API'den DOGRULANMIS conc_* alanlarini
+    (top4/top8, gross/net, long/short) okuyup "concentration" alani olarak
+    export ediyor, sources/merkez_cot_loader.py bunu metadata'ya tasiyor.
+    MERKEZ henuz guncellenmemisse (eski export) veya alan eksikse None/
+    UNKNOWN -- UYDURULMAZ. Bir esik/yorum KATILMADI (spesifikasyonda bu
+    katman icin sayisal bir esik verilmedi) -- sadece ham yuzdeler donuyor."""
+    c = concentration if isinstance(concentration, dict) else None
+    if not c:
+        return {
+            "top4_gross_long": None, "top4_gross_short": None,
+            "top8_gross_long": None, "top8_gross_short": None,
+            "top4_net_long": None, "top4_net_short": None,
+            "top8_net_long": None, "top8_net_short": None,
+            "band": "UNKNOWN",
+        }
+    out = {k: _f(c.get(k)) for k in (
+        "top4_gross_long", "top4_gross_short", "top8_gross_long", "top8_gross_short",
+        "top4_net_long", "top4_net_short", "top8_net_long", "top8_net_short",
+    )}
+    out["band"] = "UNKNOWN" if all(v is None for v in out.values()) else "OK"
+    return out
 
 
 def metric_oi_price_matrix(delta_oi: Any, delta_price: Any) -> Dict[str, Any]:
@@ -435,6 +451,7 @@ def compute_structural_section(
     latest_daily_oi: Any = None,
     delta_price: Any = None,
     rollover_in_progress: Optional[bool] = None,
+    concentration: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Tek bir urun icin TUM yapisal metrikleri + Somut Sonuc'u hesaplar.
     HICBIR exception firlatmaz -- her alt metrik kendi icinde fail-closed."""
@@ -446,7 +463,7 @@ def compute_structural_section(
     overlap = metric_overlap_index(categories, traders_total)
     cot_index = metric_cot_index(product)
     post_cutoff_oi = metric_post_cutoff_oi(cutoff_oi, latest_daily_oi, rollover_in_progress)
-    top_conc = metric_top_concentration(categories)
+    top_conc = metric_top_concentration(concentration)
     oi_price_matrix = metric_oi_price_matrix(
         (_f(latest_daily_oi) - _f(cutoff_oi))
         if (latest_daily_oi is not None and cutoff_oi is not None

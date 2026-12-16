@@ -97,6 +97,14 @@ def load_merkez_snapshot(path=None) -> int:
             # short/spread taniniyordu). Yeni bir alan UYDURULMADI -- sadece
             # zaten var olan kaynaktan okunup metadata'ya EKLENIYOR.
             traders_total = _safe_get(obs, "traders_total", default=entry.get("traders_total"))
+            # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
+            # yapalim", Top4/Top8 Yogunlasma Oranlari): MERKEZ'in
+            # cftc_adapter.py'sine (canli CFTC Socrata API'den dogrulanmis
+            # conc_* alanlariyla) yeni eklenen "concentration" alani --
+            # ayni traders_total yontemiyle, zaten var olan kaynaktan
+            # okunup metadata'ya TASINIYOR. MERKEZ henuz guncellenmemisse
+            # (eski export formati) sessizce None doner, UYDURULMAZ.
+            concentration = _safe_get(obs, "concentration", default=entry.get("concentration"))
 
             interp = interpret(categories, report_type=report_type, prev_categories=prev_categories)
             # EKLENDI (2026-12-08, Reis'in "boyle mi olmasi lazimdi" bulgusu
@@ -145,6 +153,7 @@ def load_merkez_snapshot(path=None) -> int:
                 "market": market_name,
                 "open_interest": oi,
                 "traders_total": traders_total,
+                "concentration": concentration,
                 "categories": categories,
                 "interpreter": interp,
                 "spread_interpreter": spread_interp,

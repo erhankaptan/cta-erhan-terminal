@@ -2144,6 +2144,10 @@ with tab_pano:
                 # front_oi) yapiliyor, hicbir tarih/esik UYDURULMADI.
                 _rollover = is_rollover_in_progress(selected_product)
                 _ts = get_term_structure(selected_product)
+                # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
+                # yapalim", Top4/Top8): MERKEZ artik bu alani export ediyor
+                # (cftc_adapter.py patch'i), metadata'dan dogrudan okunuyor.
+                _concentration = metadata.get("concentration")
 
                 _struct = compute_structural_section(
                     selected_product,
@@ -2155,6 +2159,7 @@ with tab_pano:
                     cutoff_oi=_cutoff_oi,
                     latest_daily_oi=_latest_daily_oi,
                     rollover_in_progress=_rollover,
+                    concentration=_concentration,
                 )
 
                 _net_oi = _struct["net_oi"]
@@ -2257,7 +2262,27 @@ with tab_pano:
                 else:
                     st.caption("ℹ️ Post-Cutoff Δ OI: bu ürün için günlük OI verisi yok → Veri Yok.")
 
-                st.caption("ℹ️ Top4/Top8 Yoğunlaşma Oranları: şu an veri kaynağı yok (CFTC'nin ayrı bir tablosu) → Veri Yok.")
+                # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
+                # yapalim"): Top4/Top8 artik hesaplanabiliyor (MERKEZ'in
+                # cftc_adapter.py'sine eklenen conc_* alanlari). Esik/yorum
+                # eklenmedi (spesifikasyonda bu katman icin sayisal bir esik
+                # verilmedi) -- ham yuzdeler gosteriliyor.
+                _topc = _struct["top_concentration"]
+                if _topc.get("band") == "OK":
+                    def _pc(v):
+                        return f"{v:.1f}%" if v is not None else "Veri Yok"
+                    st.caption(
+                        f"🔝 Top4/Top8 Yoğunlaşma (Gross): "
+                        f"L {_pc(_topc['top4_gross_long'])} / {_pc(_topc['top8_gross_long'])} · "
+                        f"S {_pc(_topc['top4_gross_short'])} / {_pc(_topc['top8_gross_short'])}"
+                    )
+                    st.caption(
+                        f"🔝 Top4/Top8 Yoğunlaşma (Net): "
+                        f"L {_pc(_topc['top4_net_long'])} / {_pc(_topc['top8_net_long'])} · "
+                        f"S {_pc(_topc['top4_net_short'])} / {_pc(_topc['top8_net_short'])}"
+                    )
+                else:
+                    st.caption("ℹ️ Top4/Top8 Yoğunlaşma Oranları: bu ürün için veri yok → Veri Yok.")
 
                 _sonuc = _struct["sonuc"]
                 _SONUC_RENK = {
