@@ -29,7 +29,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional, Sequence
 
-from sources.cot_resolver import get_cot_evidence_rows
+from sources.cot_resolver import get_cot_evidence_rows, get_cot_spread_rows
 
 DEFAULT_MAX_WEEKS = 52
 DEFAULT_MIN_REQUIRED_HISTORY = 4
@@ -94,6 +94,58 @@ def get_cot_extremity(
     except Exception:
         return {
             "extremity_level": None,
+            "weeks_available": 0,
+            "status": "YETERSIZ",
+            "current_report_date": None,
+        }
+
+
+# EKLENDI (2026-12-08, Reis talebi -- metindeki "Spread Yığılması/Pile-Up"
+# kurali: "spread kendi tarihsel ortalamasinin cok uzerindeyse -- karar
+# yorgunlugu birikiyor demektir"). YUKARIDAKI get_cot_extremity() ile
+# BIREBIR AYNI matematik (causal rolling-window min-max yuzdelik dilim) --
+# YENI bir esik/format UYDURULMADI, sadece NET yerine SPREAD'in kendi
+# serisine uygulandi. %0-100 "ne kadar ekstrem" sorusuna cevap verir;
+# bunun YUKSEK (ör. >%90) mi "yigilma" sayilacagina dair Reis'in net bir
+# rakami yoktu -- o yuzden burada sabit bir "ESIK" KARARI VERILMEZ, ham
+# yuzdelik dilim + status donulur, "yigilma var/yok" etiketini çağıran
+# taraf (compute_spread_signal) kendi iclinde yorumlar.
+def get_cot_spread_extremity(
+    product: str,
+    report_type: str = "TFF",
+    max_weeks: int = DEFAULT_MAX_WEEKS,
+    min_required_history: int = DEFAULT_MIN_REQUIRED_HISTORY,
+) -> Dict[str, Any]:
+    """Birincil sinifin (Leveraged Funds/Managed Money) SPREAD degeri icin
+    ayni ekstremite hesabi. HICBIR DURUMDA exception firlatmaz."""
+    out: Dict[str, Any] = {
+        "spread_extremity_level": None,
+        "weeks_available": 0,
+        "status": "YETERSIZ",
+        "current_report_date": None,
+    }
+    try:
+        rows = get_cot_spread_rows(product, report_type=report_type)
+        if not rows:
+            return out
+
+        current = rows[-1]
+        historical = rows[:-1][-max_weeks:] if len(rows) > 1 else []
+        out["weeks_available"] = len(historical)
+        out["current_report_date"] = current["report_date"]
+
+        level = compute_extremity_level(
+            [r["spread"] for r in historical],
+            current["spread"],
+            min_required_history=min_required_history,
+        )
+        if level is not None:
+            out["spread_extremity_level"] = round(level, 1)
+            out["status"] = "OK"
+        return out
+    except Exception:
+        return {
+            "spread_extremity_level": None,
             "weeks_available": 0,
             "status": "YETERSIZ",
             "current_report_date": None,

@@ -24,11 +24,32 @@ YORUMLANMIYORDU. Reis'in paylastigi iki COT-teori dokumanina gore:
 Fail-closed: herhangi bir girdi (spread, trader sayisi, OI, onceki
 hafta) eksikse ilgili alan None/"VERI_YOK" kalir, ASLA 0 ile doldurulup
 sanki veri varmis gibi gosterilmez.
+
+GENISLETME (2026-12-08, Reis'in paylastigi UCUNCU COT-Spread metni
+sonrasi, "eksikleri eksiksiz uygula" talebi): asagidaki 8 yeni fonksiyon
+METNIN KENDI ONERDIGI mantigi birebir kodluyor -- hicbir yerde metinde
+olmayan bir esik/format UYDURULMADI. Metnin somut bir sayi vermedigi
+yerlerde (ornegin "spread cok yuksekse" ifadesindeki "cok yuksek"in net
+bir rakami yok) sabit bir esik ICAT EDILMEDI, bunun yerine YON/TREND
+bazli (artiyor/azaliyor, bir onceki haftaya gore) karsilastirmali bir
+mantik kullanildi -- bu, projenin kendi var olan kaliplariyla (ornegin
+cot_extremity.py'nin yuzdelik-dilim yontemi, _oi_normalized ile [-1,1]
+kirpma) tutarli, yeni bir kural ailesi degil.
+
+8. madde (GEX + Spread "Magnet Effect" cakismasi) HARIC: bu CTA Erhan'a
+hic GEX verisi akmadigi icin (ayri bir terminal, CBOE/GEX), fonksiyon
+HAZIR ama veri gelene kadar daima VERI_YOK doner -- bu BIR KOD EKSIGI
+DEGIL, bir VERI KAYNAGI KABLOLAMA kararidir, Reis'e ayrica bildirildi.
 """
 from __future__ import annotations
 from typing import Any, Dict, Optional
 
 from sources.cot_interpreter import PRIMARY_BY_TYPE, _net
+
+# Vade sonu (roll-over) aylari -- CME/CFTC kontrat dongulerinin standart
+# teslim/roll aylari (Mart/Haziran/Eylul/Aralik, "H/M/U/Z" kodlari) --
+# bu metnin kendi belirttigi 4 ay, baska bir ay UYDURULMADI.
+ROLLOVER_MONTHS = {3, 6, 9, 12}
 
 
 def _num(v) -> Optional[float]:
@@ -38,6 +59,16 @@ def _num(v) -> Optional[float]:
         return float(v)
     except (TypeError, ValueError):
         return None
+
+
+def _trend_label(delta: Optional[float]) -> str:
+    if delta is None:
+        return "VERI_YOK"
+    if delta > 0:
+        return "ARTIYOR"
+    if delta < 0:
+        return "AZALIYOR"
+    return "SABIT"
 
 
 def _oi_normalized(value: Optional[float], oi: Optional[float]) -> Optional[float]:
@@ -85,9 +116,17 @@ def compute_spread_signal(
     prev_categories: Optional[Dict[str, Dict[str, Any]]] = None,
     oi_now: Optional[float] = None,
     oi_prev: Optional[float] = None,
+    product: Optional[str] = None,
+    report_date: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Birincil sinif (Leveraged Funds / Managed Money) icin spread + Net/OI
-    yorumu uretir. Donen 'spread_score' KARAR MOTORU'na beslenecek sayidir."""
+    yorumu uretir. Donen 'spread_score' KARAR MOTORU'na beslenecek sayidir.
+
+    GENISLETME (2026-12-08): `product`/`report_date` verilirse (merkez_
+    cot_loader.py'nin cagrisinda oldugu gibi), asagidaki 8 yeni analiz de
+    HESAPLANIP AYNI sozlukte dondurulur -- verilmezse (eski cagiran kod,
+    geriye donuk uyumluluk icin) o alanlar sadece eksik kalir, hicbir
+    exception firlatilmaz."""
     primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
     cat_now = (categories or {}).get(primary_cat) or {}
     cat_prev = (prev_categories or {}).get(primary_cat) if prev_categories else None
@@ -161,22 +200,435 @@ def compute_spread_signal(
     if base_dir_score is not None:
         spread_score = max(-1.0, min(1.0, base_dir_score * (1.0 + conviction)))
 
-    return {
+    out: Dict[str, Any] = {
         "primary_category": primary_cat,
         "spread_now": spread_now,
         "spread_change": spread_change,
-        # EKLENEN (2026-12-13, haftalık COT raporu -- Reis'in talimatı: ham
-        # Δ rakamı yerine YÜZDESEL değişim gösterilsin). spread_prev zaten
-        # yukarıda HESAPLANMIŞ bir ara değer -- yeni bir hesap değil, sadece
-        # dışarıya (rapor katmanına) da açılıyor, böylece % = change/prev
-        # oranı invente edilmeden buradan türetilebiliyor.
-        "spread_prev": spread_prev,
         "traders_spread_now": traders_spread_now,
-        "traders_spread_prev": traders_spread_prev,
         "traders_spread_change": traders_spread_change,
         "pct_of_oi": pct_of_oi,
         "used_metric": used_metric,
         "conviction": round(conviction, 4) if conviction else conviction,
         "net_oi_scenario": scenario,
         "spread_score": round(spread_score, 4) if spread_score is not None else None,
+    }
+
+    # ================================================================
+    # GENISLETME (2026-12-08) -- metnin 9 maddesinden 8'i (GEX haric,
+    # ayri bir fonksiyon olarak asagida, veri kablolanana kadar hep
+    # VERI_YOK doner).
+    # ================================================================
+    out["group_focus"] = compute_group_focus_signals(
+        categories, prev_categories, oi_now, report_type,
+    )
+    out["sentiment_check"] = compute_sentiment_check(categories, oi_now, report_type)
+    out["spread_to_net"] = compute_spread_to_net_trend(categories, prev_categories, report_type)
+    out["rollover_context"] = compute_rollover_context(report_date)
+    out["whale_check"] = compute_whale_check(categories, prev_categories, report_type)
+    out["unwinding_classification"] = compute_spread_unwinding_classification(
+        categories, prev_categories, oi_now, oi_prev, report_type,
+    )
+
+    if product:
+        from sources.cot_extremity import get_cot_spread_extremity
+        out["spread_extremity"] = get_cot_spread_extremity(product, report_type=report_type)
+    else:
+        out["spread_extremity"] = {"spread_extremity_level": None, "status": "YETERSIZ", "weeks_available": 0}
+
+    price_change_pct = None
+    if product:
+        try:
+            from sources.price_loader import get_price_data
+            _pd = get_price_data(product)
+            price_change_pct = _pd.get("change_pct")
+        except Exception:
+            price_change_pct = None
+    out["zero_dte_strategy"] = compute_zero_dte_strategy(
+        categories, prev_categories, report_type, price_change_pct=price_change_pct,
+    )
+
+    return out
+
+
+# ════════════════════════════════════════════════════════════════════
+# 1) OYUNCU GRUBUNA GORE ODAK METRIGI (metin Bolum 4 -- "Hangi Oyuncu
+#    Grubu Hangi Metriginden Daha Fazla Etkilenir" tablosu):
+#      Dealer/Intermediary -> Number of Traders (sistemik korku olcusu)
+#      Asset Manager       -> Pct of Open Interest (muhafazakar kilitlenme)
+#      Leveraged Funds     -> Positions & Change (kar odakli, momentum kaynagi)
+#    Metin SADECE TFF (Dealer/Asset Manager/Leveraged Funds) uclusu icin
+#    bu eslemeyi veriyor -- DIS (Managed Money/Producer/Swap Dealer) icin
+#    metinde esdeger bir tablo YOK, bu yuzden DIS'e UYDURULMUS bir esleme
+#    EKLENMEDI, bos sozluk donulur.
+# ════════════════════════════════════════════════════════════════════
+def compute_group_focus_signals(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    prev_categories: Optional[Dict[str, Dict[str, Any]]],
+    oi_now: Optional[float],
+    report_type: str,
+) -> Dict[str, Any]:
+    if report_type.upper() != "TFF":
+        return {}
+
+    out: Dict[str, Any] = {}
+
+    # --- Dealer/Intermediary -> Number of Traders
+    d_now = (categories or {}).get("DEALER_INTERMEDIARY") or {}
+    d_prev = (prev_categories or {}).get("DEALER_INTERMEDIARY") if prev_categories else None
+    td_now = _num(d_now.get("traders_spread"))
+    td_prev = _num(d_prev.get("traders_spread")) if d_prev else None
+    td_change = (td_now - td_prev) if (td_now is not None and td_prev is not None) else None
+    td_trend = _trend_label(td_change)
+    if td_trend == "AZALIYOR":
+        d_note = ("Dealer/Intermediary grubunda spread tutan trader sayısı azalıyor — "
+                   "bankalar/piyasa yapıcıları hedge pozisyonlarından çekiliyor olabilir "
+                   "(metindeki 'sistemik korku' sinyali).")
+    elif td_trend == "ARTIYOR":
+        d_note = ("Dealer/Intermediary grubunda spread tutan trader sayısı artıyor — "
+                   "daha fazla banka/piyasa yapıcı aynı anda hedge pozisyonu açıyor.")
+    else:
+        d_note = "Veri Yok" if td_trend == "VERI_YOK" else "Trader sayısında belirgin değişim yok."
+    out["DEALER_INTERMEDIARY"] = {
+        "focus_metric": "TRADER_SAYISI",
+        "traders_spread_now": td_now,
+        "traders_spread_change": td_change,
+        "trend": td_trend,
+        "yorum": d_note,
+    }
+
+    # --- Asset Manager -> Pct of Open Interest
+    am_now = (categories or {}).get("ASSET_MANAGER") or {}
+    am_prev = (prev_categories or {}).get("ASSET_MANAGER") if prev_categories else None
+    am_spread_now = _num(am_now.get("spread"))
+    am_spread_prev = _num(am_prev.get("spread")) if am_prev else None
+    am_pct_oi_now = _oi_normalized(am_spread_now, oi_now) if am_spread_now is not None else None
+    am_pct_oi_prev = _oi_normalized(am_spread_prev, oi_now) if (am_spread_prev is not None and oi_now) else None
+    am_pct_trend = (
+        _trend_label(am_pct_oi_now - am_pct_oi_prev)
+        if (am_pct_oi_now is not None and am_pct_oi_prev is not None)
+        else "VERI_YOK"
+    )
+    if am_pct_trend == "ARTIYOR":
+        am_note = ("Asset Manager'ın spread'inin Açık Pozisyon'a oranı yükseliyor — "
+                   "normalde yönlü/uzun vadeli duran bu grup bile her zamankinden "
+                   "daha fazla hedge'leniyor olabilir (muhafazakar fonların kendini "
+                   "kilitleme derecesi artıyor).")
+    elif am_pct_trend == "AZALIYOR":
+        am_note = "Asset Manager'ın spread/OI oranı düşüyor — hedge baskısı hafifliyor."
+    else:
+        am_note = "Veri Yok" if am_pct_trend == "VERI_YOK" else "Belirgin değişim yok."
+    out["ASSET_MANAGER"] = {
+        "focus_metric": "OI_YUZDESI",
+        "pct_of_oi_now": round(am_pct_oi_now, 4) if am_pct_oi_now is not None else None,
+        "trend": am_pct_trend,
+        "yorum": am_note,
+    }
+
+    # --- Leveraged Funds -> Positions & Change (zaten primary sinif)
+    lf_now = (categories or {}).get("LEVERAGED_FUNDS") or {}
+    lf_prev = (prev_categories or {}).get("LEVERAGED_FUNDS") if prev_categories else None
+    lf_spread_now = _num(lf_now.get("spread"))
+    lf_spread_prev = _num(lf_prev.get("spread")) if lf_prev else None
+    lf_change = (lf_spread_now - lf_spread_prev) if (lf_spread_now is not None and lf_spread_prev is not None) else None
+    lf_trend = _trend_label(lf_change)
+    if lf_trend == "AZALIYOR":
+        lf_note = ("Leveraged Funds spread'i azalıyor — kâr odaklı bu grup hedge'den "
+                   "çözülüp yön seçiyor olabilir; metne göre 0DTE için en olası "
+                   "momentum kaynağı burası.")
+    elif lf_trend == "ARTIYOR":
+        lf_note = "Leveraged Funds spread'i artıyor — kârlı arbitraj/hedge pozisyonları büyüyor, henüz yön seçilmemiş."
+    else:
+        lf_note = "Veri Yok" if lf_trend == "VERI_YOK" else "Belirgin değişim yok."
+    out["LEVERAGED_FUNDS"] = {
+        "focus_metric": "POZISYON_VE_DEGISIM",
+        "spread_now": lf_spread_now,
+        "spread_change": lf_change,
+        "trend": lf_trend,
+        "yorum": lf_note,
+    }
+
+    return out
+
+
+# ════════════════════════════════════════════════════════════════════
+# 2) DUYGU ANALIZI (metin Bolum 5.3 -- "Sentiment Check"):
+#      Dusuk Spread / Yuksek Net  -> piyasa tam yonlu taahhut etmis
+#      Yuksek Spread / Dusuk Net  -> piyasa kararsiz, straddle/strangle
+#    Metin "dusuk"/"yuksek" icin sabit bir rakam vermiyor -- burada
+#    MEVCUT _oi_normalized ile ayni olcege (OI'ya gore normalize)
+#    getirilip HANGISI DAHA BUYUK oldugu (goreli/relative) karsilastirmasi
+#    yapilir; sabit bir esik UYDURULMAZ.
+# ════════════════════════════════════════════════════════════════════
+def compute_sentiment_check(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    oi_now: Optional[float],
+    report_type: str,
+) -> Dict[str, Any]:
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+    cat = (categories or {}).get(primary_cat) or {}
+    spread_now = _num(cat.get("spread"))
+    net_now = _net(cat) if cat else None
+    if spread_now is None or net_now is None or not oi_now:
+        return {"sentiment": "VERI_YOK", "spread_norm": None, "net_norm": None, "yorum": "Veri Yok"}
+
+    spread_norm = _oi_normalized(abs(spread_now), oi_now)
+    net_norm = _oi_normalized(abs(net_now), oi_now)
+    if spread_norm is None or net_norm is None:
+        return {"sentiment": "VERI_YOK", "spread_norm": spread_norm, "net_norm": net_norm, "yorum": "Veri Yok"}
+
+    if net_norm > spread_norm:
+        sentiment, yorum = "YONLU_TAAHHUT", (
+            "Net pozisyon, spread'e göre OI içinde daha büyük bir pay kaplıyor — "
+            "piyasa bir yöne tam taahhüt etmiş görünüyor, trend yönüne karşı pozisyon "
+            "almak daha riskli (metnin deyişiyle: yöne karşı gitmek riskli)."
+        )
+    elif spread_norm > net_norm:
+        sentiment, yorum = "KARARSIZ", (
+            "Spread, net pozisyona göre OI içinde daha büyük bir pay kaplıyor — "
+            "piyasa kararsız; yönlü bahis yerine straddle/strangle gibi yönsüz "
+            "stratejiler daha güvenli olabilir."
+        )
+    else:
+        sentiment, yorum = "DENGELI", "Spread ve net pozisyon birbirine yakın — belirgin bir eğilim yok."
+
+    return {
+        "sentiment": sentiment,
+        "spread_norm": round(spread_norm, 4),
+        "net_norm": round(net_norm, 4),
+        "yorum": yorum,
+    }
+
+
+# ════════════════════════════════════════════════════════════════════
+# 3) SPREAD-TO-NET ORANI YORUMU (metin "Sır Dosyası" madde 1):
+#      Oran yukseliyor -> zirve kararsizlik (0DTE volatilite riski)
+#      Oran duesuyor   -> piyasa bir yone akmaya basliyor (trend takibi
+#                          icin en guvenli pencere)
+# ════════════════════════════════════════════════════════════════════
+def compute_spread_to_net_trend(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    prev_categories: Optional[Dict[str, Dict[str, Any]]],
+    report_type: str,
+) -> Dict[str, Any]:
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+    cat_now = (categories or {}).get(primary_cat) or {}
+    cat_prev = (prev_categories or {}).get(primary_cat) if prev_categories else None
+
+    spread_now = _num(cat_now.get("spread"))
+    net_now = _net(cat_now) if cat_now else None
+    ratio_now = (spread_now / abs(net_now)) if (spread_now is not None and net_now) else None
+
+    ratio_prev = None
+    if cat_prev:
+        spread_prev = _num(cat_prev.get("spread"))
+        net_prev = _net(cat_prev)
+        if spread_prev is not None and net_prev:
+            ratio_prev = spread_prev / abs(net_prev)
+
+    if ratio_now is None:
+        return {"ratio": None, "trend": "VERI_YOK", "yorum": "Veri Yok (Net pozisyon sıfır veya Spread eksik)."}
+    if ratio_prev is None:
+        return {"ratio": round(ratio_now, 3), "trend": "VERI_YOK", "yorum": "Önceki hafta oranı yok, trend belirlenemiyor."}
+
+    if ratio_now > ratio_prev:
+        return {"ratio": round(ratio_now, 3), "trend": "ARTIYOR",
+                "yorum": "Spread/Net oranı yükseliyor — kararsızlık zirveye yaklaşıyor olabilir (0DTE volatilite riski artar)."}
+    if ratio_now < ratio_prev:
+        return {"ratio": round(ratio_now, 3), "trend": "AZALIYOR",
+                "yorum": "Spread/Net oranı düşüyor — piyasa bir yöne akmaya başlıyor olabilir (trend takibi için en güvenli pencere)."}
+    return {"ratio": round(ratio_now, 3), "trend": "SABIT", "yorum": "Değişim yok."}
+
+
+# ════════════════════════════════════════════════════════════════════
+# 4) VADE SONU / ROLL-OVER MEVSIMSELLIGI (metin "Sır Dosyası" madde 3):
+#    Mart/Haziran/Eylul/Aralik'ta spread artisi teknik roll-over olabilir;
+#    bu aylar DISINDA bir artis gercek korku/beklenti sinyali olma
+#    ihtimali daha yuksektir.
+# ════════════════════════════════════════════════════════════════════
+def compute_rollover_context(report_date: Optional[str]) -> Dict[str, Any]:
+    if not report_date:
+        return {"in_rollover_window": None, "yorum": "Veri Yok"}
+    try:
+        month = int(str(report_date)[5:7])
+    except (ValueError, IndexError):
+        return {"in_rollover_window": None, "yorum": "Veri Yok"}
+
+    if month in ROLLOVER_MONTHS:
+        return {
+            "in_rollover_window": True,
+            "yorum": ("Vade sonu dönemi (Mart/Haziran/Eylül/Aralık) — bu hafta görülen "
+                      "bir spread artışı roll-over kaynaklı teknik bir zorunluluk olabilir, "
+                      "otomatik olarak 'gerçek korku/beklenti' sayılmamalı."),
+        }
+    return {
+        "in_rollover_window": False,
+        "yorum": ("Vade sonu dışı dönem — spread artışı varsa teknik roll-over değil, "
+                  "gerçek korku/beklenti kaynaklı olma olasılığı daha yüksek."),
+    }
+
+
+# ════════════════════════════════════════════════════════════════════
+# 5) "WHALE STRATEGY" UYARISI (metin "Altın Kurallar" madde 3 --
+#    "Number of Traders Güven Testi"): Spread pozisyonu buyurken trader
+#    sayisi DUSUYORSA, hareketin arkasinda 1-2 baskin kurum olabilir.
+# ════════════════════════════════════════════════════════════════════
+def compute_whale_check(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    prev_categories: Optional[Dict[str, Dict[str, Any]]],
+    report_type: str,
+) -> Dict[str, Any]:
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+    cat_now = (categories or {}).get(primary_cat) or {}
+    cat_prev = (prev_categories or {}).get(primary_cat) if prev_categories else None
+
+    spread_now = _num(cat_now.get("spread"))
+    spread_prev = _num(cat_prev.get("spread")) if cat_prev else None
+    traders_now = _num(cat_now.get("traders_spread"))
+    traders_prev = _num(cat_prev.get("traders_spread")) if cat_prev else None
+
+    if None in (spread_now, spread_prev, traders_now, traders_prev):
+        return {"whale_warning": False, "status": "VERI_YOK", "yorum": "Veri Yok"}
+
+    spread_rising = spread_now > spread_prev
+    traders_falling = traders_now < traders_prev
+
+    if spread_rising and traders_falling:
+        return {
+            "whale_warning": True,
+            "status": "TEKEL_STRATEJISI",
+            "yorum": (f"Spread artıyor ({spread_prev:,.0f} → {spread_now:,.0f}) ama trader "
+                     f"sayısı düşüyor ({int(traders_prev)} → {int(traders_now)}) — hareketin "
+                     "arkasında çok sayıda değil, 1-2 baskın kurum olabilir; likidite "
+                     "inceliyor, fiyat hareketi daha 'kaygan'/sert olabilir."),
+        }
+    return {"whale_warning": False, "status": "NORMAL", "yorum": "Trader sayısı ile spread aynı yönde ya da veri yetersiz derecede farklı değil."}
+
+
+# ════════════════════════════════════════════════════════════════════
+# 6) "SPREAD UNWINDING TUZAGI" TAM FORMULASYONU (metin "Altın Kurallar"
+#    madde 2): mevcut _net_oi_scenario() SADECE Net/OI'ye bakar, spread'in
+#    KENDI yonunu sart kosmaz. Metnin tam mantigi: ONCE spread azaliyor
+#    mu diye bak, SONRA Net ve OI'nin hangi yone gittigine gore ayrikla.
+#    MEVCUT net_oi_scenario SILINMEDI/DEGISTIRILMEDI -- bu, onun YANINDA
+#    duran, metnin tam sart zincirini izleyen AYRI bir alan.
+# ════════════════════════════════════════════════════════════════════
+def compute_spread_unwinding_classification(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    prev_categories: Optional[Dict[str, Dict[str, Any]]],
+    oi_now: Optional[float],
+    oi_prev: Optional[float],
+    report_type: str,
+) -> Dict[str, Any]:
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+    cat_now = (categories or {}).get(primary_cat) or {}
+    cat_prev = (prev_categories or {}).get(primary_cat) if prev_categories else None
+
+    spread_now = _num(cat_now.get("spread"))
+    spread_prev = _num(cat_prev.get("spread")) if cat_prev else None
+    net_now = _net(cat_now) if cat_now else None
+    net_prev = _net(cat_prev) if cat_prev else None
+
+    if None in (spread_now, spread_prev, net_now, net_prev) or oi_now is None or oi_prev is None:
+        return {"classification": "VERI_YOK", "yorum": "Veri Yok"}
+
+    if spread_now >= spread_prev:
+        return {"classification": "UNWIND_YOK", "yorum": "Spread azalmıyor — unwind senaryosu bu hafta geçerli değil."}
+
+    # Spread azaliyor -- metnin iki alt-senaryosu:
+    net_more_negative = net_now < net_prev
+    oi_falling = oi_now < oi_prev
+
+    if net_more_negative:
+        return {
+            "classification": "AGRESIF_AYI_PIYASASI",
+            "yorum": ("Spread azalırken Net pozisyon daha da negatife gidiyor — dealerlar/"
+                     "fonlar hedge'den çıkıp doğrudan satışa geçiyor olabilir (agresif ayı "
+                     "piyasası senaryosu)."),
+        }
+    if oi_falling:
+        return {
+            "classification": "KISA_KAPATMA_PANIK",
+            "yorum": ("Spread azalırken Açık Pozisyon da azalıyor — kısa kapatma/panik alım "
+                     "olabilir; ralliye yakıt bu olabilir, yönün tersine pozisyon riskli."),
+        }
+    return {"classification": "BELIRSIZ_AZALMA", "yorum": "Spread azalıyor ama Net/OI yönü net bir senaryoya işaret etmiyor."}
+
+
+# ════════════════════════════════════════════════════════════════════
+# 7) 0DTE "ALTIN KURAL" STRATEJI TABLOSU (metin Bolum 6 -- "0 DTE İçin
+#    Altın Kural"): Yuksek&Artan->Reversal, Hizla Azalan->Breakout/
+#    Momentum, Fiyatla Uyumsuz->Short. Fiyat verisi price_loader.py'den
+#    (GUNLUK degisim) gelir -- COT HAFTALIK oldugu icin olcek tam
+#    ortusmuyor, bu FARK asagidaki yorumda ACIKCA belirtilir, gizlenmez.
+# ════════════════════════════════════════════════════════════════════
+def compute_zero_dte_strategy(
+    categories: Optional[Dict[str, Dict[str, Any]]],
+    prev_categories: Optional[Dict[str, Dict[str, Any]]],
+    report_type: str,
+    *,
+    price_change_pct: Optional[float] = None,
+) -> Dict[str, Any]:
+    primary_cat = PRIMARY_BY_TYPE.get(report_type.upper(), "LEVERAGED_FUNDS")
+    cat_now = (categories or {}).get(primary_cat) or {}
+    cat_prev = (prev_categories or {}).get(primary_cat) if prev_categories else None
+
+    spread_now = _num(cat_now.get("spread"))
+    spread_prev = _num(cat_prev.get("spread")) if cat_prev else None
+    if spread_now is None or spread_prev is None:
+        return {"strategy": "VERI_YOK", "yorum": "Veri Yok"}
+
+    spread_change = spread_now - spread_prev
+
+    if spread_change > 0 and price_change_pct is not None and price_change_pct > 0:
+        return {
+            "strategy": "FIYATLA_UYUMSUZ",
+            "piyasa_karakteri": "Sahte Hareket (Tuzak) Riski",
+            "oneri": ("Fiyat yükeliyor AMA spread de artıyor — 'gönülsüz' bir ralli, "
+                     "profesyoneller hâlâ hedgeli görünüyor; bu uyumsuzluk metne göre Short "
+                     "arayan bir strateji düşündürür (not: fiyat GÜNLÜK, spread HAFTALIK "
+                     "veridir — ölçek farkı var, teyitsiz tek başına karar vermeyin)."),
+        }
+    if spread_change < 0:
+        return {
+            "strategy": "HIZLA_AZALAN",
+            "piyasa_karakteri": "Karar Verilmiş, Trend Başlıyor",
+            "oneri": "Kırılım (Breakout) ve momentum yönünde kalmak metne göre makul bir yaklaşım.",
+        }
+    if spread_change > 0:
+        return {
+            "strategy": "YUKSEK_ARTAN",
+            "piyasa_karakteri": "Kararsız, Yatay ama Gergin",
+            "oneri": "Destek/Dirençten dönüş (Reversal) aramak metne göre makul bir yaklaşım.",
+        }
+    return {"strategy": "NOTR", "yorum": "Belirgin bir 0DTE sinyali yok."}
+
+
+# ════════════════════════════════════════════════════════════════════
+# 8) GEX + SPREAD "MAGNET EFFECT" CAKISMASI (metin Bolum 7.2):
+#    CTA Erhan şu an HİÇBİR GEX verisi almıyor (CBOE/GEX ayrı bir terminal,
+#    bu terminale kablolanmadı). Bu fonksiyon HAZIR duruyor -- parametreler
+#    gercek GEX verisiyle doldurulursa calisir -- ama veri gelmedigi
+#    surece HER ZAMAN VERI_YOK doner. Bu bir KOD EKSIGI DEGIL, bir VERI
+#    KAYNAGI KABLOLAMA kararidir (hangi terminalden, hangi dosyadan
+#    okunacagi Reis'le netlesmeden kodlanmadi).
+# ════════════════════════════════════════════════════════════════════
+def compute_gex_spread_confluence(
+    *,
+    spread_now: Optional[float] = None,
+    current_price: Optional[float] = None,
+    gex_call_wall: Optional[float] = None,
+    gex_put_wall: Optional[float] = None,
+    gex_magnet_strike: Optional[float] = None,
+) -> Dict[str, Any]:
+    if current_price is None or gex_magnet_strike is None or spread_now is None:
+        return {
+            "confluence": "VERI_YOK",
+            "yorum": "GEX verisi bu terminale henüz bağlanmadı (CBOE/GEX terminalinden kablolama gerekiyor).",
+        }
+    # Veri geldiginde gercek cakisma mantigi (fiyatin GEX duvarina/magnet
+    # seviyesine yakinligi + spread'in yuksek/dusuk olmasi) Reis'le
+    # netlestirilip buraya eklenecek -- simdi UYDURULMUYOR.
+    return {
+        "confluence": "VERI_YOK",
+        "yorum": "GEX verisi bu terminale henüz bağlanmadı (CBOE/GEX terminalinden kablolama gerekiyor).",
     }

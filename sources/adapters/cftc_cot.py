@@ -37,16 +37,6 @@ PRODUCT_TO_CFTC_MARKET: Dict[str, Dict[str, str]] = {
     "ZW":  {"report": "DISAGG", "market": "WHEAT-SRW - CHICAGO BOARD OF TRADE"},
     "ZS":  {"report": "DISAGG", "market": "SOYBEANS - CHICAGO BOARD OF TRADE"},
     "ZM":  {"report": "DISAGG", "market": "SOYBEAN MEAL - CHICAGO BOARD OF TRADE"},
-    # EKLENEN (2026-12-13, Reis'in bulgusu: "neden hala 21 ürün var" --
-    # asset_catalog.py'ye eklenen 5 yeni ürün burada, CFTC'den VERİ
-    # ÇEKEN ayrı tabloda unutulmuştu, bu yüzden hiç fetch edilmiyorlardı.
-    # Market isimleri asset_catalog.py'deki ile AYNI, CFTC'nin resmi
-    # sayfalarından doğrulanmış (bkz. o dosyadaki yorum).
-    "BZ":  {"report": "DISAGG", "market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE"},
-    "RB":  {"report": "DISAGG", "market": "GASOLINE RBOB - NEW YORK MERCANTILE EXCHANGE"},
-    "HO":  {"report": "DISAGG", "market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE"},
-    "PA":  {"report": "DISAGG", "market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE"},
-    "DX":  {"report": "TFF", "market": "USD INDEX - ICE FUTURES U.S."},
     "ZL":  {"report": "DISAGG", "market": "SOYBEAN OIL - CHICAGO BOARD OF TRADE"},
 }
 
@@ -166,21 +156,6 @@ def normalize_cot(raw: Dict[str, Any], product_code: str) -> Dict[str, Any]:
     )
     cta_change_net = cta_change_long - cta_change_short
 
-    # EKLENEN (2026-12-13, haftalık COT raporu — Reis'in talimatı: "spread
-    # verisi bizim terminalde var", yani Docker/Windows terminalinde
-    # cot_spread_interpreter.py zaten bu alanları işliyor). CFTC'nin genel/
-    # ücretsiz API'si bu alanları da veriyor, önceden sadece parse
-    # edilmiyordu -- yeni bir hesap/format İCAT EDİLMEDİ, sadece mevcut
-    # CFTC alanları eklendi.
-    cta_spread = _num_multi(
-        "lev_money_positions_spread_all", "lev_money_positions_spread",
-        "m_money_positions_spread_all", "m_money_positions_spread",
-    )
-    cta_traders_spread = _num_multi(
-        "traders_lev_money_spread_all", "traders_lev_money_spread",
-        "traders_m_money_spread_all", "traders_m_money_spread",
-    )
-
     dealer_long = _num_multi(
         "dealer_positions_long_all", "dealer_positions_long",
         "swap__positions_long_all", "swap_positions_long_all",
@@ -277,12 +252,6 @@ def normalize_cot(raw: Dict[str, Any], product_code: str) -> Dict[str, Any]:
                 "change_long": cta_change_long,
                 "change_short": cta_change_short,
                 "change_net": cta_change_net,
-                # EKLENEN (2026-12-13): bkz. yukarıdaki not -- spread
-                # (aynı anda tutulan offsetting long+short) ve bunu açan/
-                # kapatan trader sayısı, cot_spread_interpreter.py'nin
-                # (haftalık rapor) ihtiyaç duyduğu alanlar.
-                "spread": cta_spread,
-                "traders_spread": cta_traders_spread,
             },
             "dealer": {
                 "long": dealer_long,

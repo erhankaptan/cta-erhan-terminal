@@ -58,11 +58,30 @@ def interpret(
         cot_yon = "NOTR"
 
     change_by_category: Dict[str, int] = {}
+    # EKLENDI (2026-12-08, Reis talebi -- kategori tablosunda brut
+    # Long/Short degisimi): ESKIDEN sadece Net degisimi hesaplaniyordu.
+    # AYNI prev_categories karsilastirma yontemiyle (yeni bir kural/esik
+    # UYDURULMADI), Long ve Short icin de simetrik olarak ekleniyor.
+    # Veri eksikse (long/short None) o kategori icin deger yazilmaz
+    # (fail-closed, 0 ile doldurulmaz).
+    long_change_by_category: Dict[str, int] = {}
+    short_change_by_category: Dict[str, int] = {}
     if prev_categories:
         for cat_name in categories.keys():
             new_net = _net(categories.get(cat_name))
             old_net = _net(prev_categories.get(cat_name))
             change_by_category[cat_name] = new_net - old_net
+
+            new_cat = categories.get(cat_name) or {}
+            old_cat = prev_categories.get(cat_name) or {}
+            new_long = new_cat.get("long")
+            old_long = old_cat.get("long")
+            if new_long is not None and old_long is not None:
+                long_change_by_category[cat_name] = new_long - old_long
+            new_short = new_cat.get("short")
+            old_short = old_cat.get("short")
+            if new_short is not None and old_short is not None:
+                short_change_by_category[cat_name] = new_short - old_short
 
     primary_change = change_by_category.get(primary_cat, 0)
 
@@ -135,6 +154,8 @@ def interpret(
         "primary_category": primary_cat,
         "net_by_category": net_by_category,
         "change_by_category": change_by_category,
+        "long_change_by_category": long_change_by_category,
+        "short_change_by_category": short_change_by_category,
     }
 
 
@@ -142,3 +163,51 @@ def all_category_names(report_type: str) -> list:
     if report_type.upper() == "TFF":
         return list(TFF_CATEGORIES)
     return list(DIS_CATEGORIES)
+
+
+# EKLENDI (2026-12-08, Reis talebi -- "kurumsal ayrisma ozeti"):
+# Reis'in ornek verdigi iki esleme (TFF: Asset Manager vs Leveraged
+# Funds; DIS: Managed Money vs Producer/Merchant+Swap Dealer -- ikisi
+# birlikte "ticari/hedger" tarafi sayilir) birebir kullanilir, yeni bir
+# esik/format UYDURULMAZ -- sadece net yonlerin (L/S/F) karsilastirilmasi.
+def interpret_institutional_divergence(
+    categories: Dict[str, Dict[str, Any]],
+    *,
+    report_type: str = "TFF",
+) -> Dict[str, Any]:
+    def _dir(n: int) -> str:
+        if n > 0:
+            return "L"
+        if n < 0:
+            return "S"
+        return "F"
+
+    if report_type.upper() == "TFF":
+        group_a_name = "Asset Manager"
+        group_b_name = "Leveraged Funds"
+        net_a = _net(categories.get("ASSET_MANAGER"))
+        net_b = _net(categories.get("LEVERAGED_FUNDS"))
+    else:
+        group_a_name = "Managed Money"
+        group_b_name = "Producer/Merchant + Swap Dealer"
+        net_a = _net(categories.get("MANAGED_MONEY"))
+        net_b = _net(categories.get("PRODUCER_MERCHANT")) + _net(categories.get("SWAP_DEALER"))
+
+    dir_a, dir_b = _dir(net_a), _dir(net_b)
+
+    if dir_a == "F" or dir_b == "F":
+        status = "NOTR"
+    elif dir_a == dir_b:
+        status = "UYUMLU"
+    else:
+        status = "ZITLASMA"
+
+    return {
+        "group_a_name": group_a_name,
+        "group_b_name": group_b_name,
+        "net_a": net_a,
+        "net_b": net_b,
+        "dir_a": dir_a,
+        "dir_b": dir_b,
+        "status": status,
+    }

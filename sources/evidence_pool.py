@@ -78,7 +78,7 @@ class EvidencePool:
 
         with self._connection() as conn:
             conn.execute("""
-                INSERT OR IGNORE INTO evidence (
+                INSERT OR REPLACE INTO evidence (
                     evidence_id, product, source_id, source_type, publisher,
                     author, published_at, ingested_at, title, content,
                     canonical_url, metadata_json

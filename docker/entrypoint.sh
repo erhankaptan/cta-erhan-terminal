@@ -106,8 +106,38 @@ case "$MODE" in
         run_at_time "${CTA_ERHAN_COT_WEEKLY_TIME:-23:30}" "${CTA_ERHAN_COT_WEEKLY_DAY:-friday}" "python scripts/run_weekly_cot.py"
         ;;
 
+    github_trigger)
+        # ============================================================
+        # KOK NEDEN (2026-11-18, Reis'in "raporlar arasinda 4-11 saat var,
+        # saatlik degil" bulgusu): GitHub Actions'daki fetch.yml zaten
+        # `cron: '0 * * * *'` ile SAAT BASI calisacak sekilde ayarli VE
+        # TUM calistirmalar basariyla bitiyor (gh run list ile dogrulandi)
+        # -- yani pipeline'in kendisi/kodu bozuk degil. Sorun, GitHub'in
+        # `schedule` olaylarini "best effort" dagitmasi ve ozellikle TAM
+        # SAAT BASINDA (herkesin ayni anda tetiklendigi an, platform
+        # capinda en yogun dakika) sik sik GECIKTIRMESI/ATLAMASI --
+        # GitHub'in kendi dokumantasyonunda acikca belirtilen, bilinen
+        # bir davranis.
+        #
+        # COZUM: saatlik tetiklemeyi GitHub'in ic zamanlayicisina
+        # birakmak yerine, bu bilgisayardan (7/24 acik, diger tum OTUKEN
+        # terminalleriyle AYNI Docker altyapisi) GitHub'in
+        # `workflow_dispatch` REST API'sini DOGRUDAN cagiriyoruz. Bu bir
+        # "manuel tetikleme" sayildigindan schedule kuyruguna hic girmez
+        # -- cagri basarili olunca GitHub calistirmaya hemen baslar.
+        #
+        # fetch.yml'deki `schedule:` satirina DOKUNULMADI -- zararsiz bir
+        # yedek olarak kalabilir.
+        # ============================================================
+        echo "[CTA_ERHAN][ENTRYPOINT] GitHub Actions tetikleyici dongusu baslatiliyor (${CTA_ERHAN_GITHUB_TRIGGER_INTERVAL_MIN:-60}dk kadans)."
+        while true; do
+            python scripts/trigger_github_pipeline.py || echo "[CTA_ERHAN][GITHUB_TRIGGER] HATA (devam ediliyor): tetikleme basarisiz oldu"
+            sleep "$(( ${CTA_ERHAN_GITHUB_TRIGGER_INTERVAL_MIN:-60} * 60 ))"
+        done
+        ;;
+
     *)
-        echo "[CTA_ERHAN][ENTRYPOINT] Bilinmeyen mod: $MODE (ui|sync|cot_weekly bekleniyor)"
+        echo "[CTA_ERHAN][ENTRYPOINT] Bilinmeyen mod: $MODE (ui|sync|cot_weekly|github_trigger bekleniyor)"
         exit 1
         ;;
 esac
