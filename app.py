@@ -222,6 +222,23 @@ product_names = {
     "KE": "Buğday (HRW)",
 }
 
+# EKLENDI (2026-12-16, Reis talebi -- "izleme listesinde hem COT hem GEX
+# verisi olan ürünleri sarı yıldızla göreyim"): MERKEZ'in cme_gex.json
+# çıktısında CANLI DOĞRULANMIŞ (bugün, piyasa açıkken) 19 ürün -- Reis'in
+# kendi haftalık COT rapor listesiyle birebir örtüşen kısım. UYDURULMADI --
+# bu session'da canlı JSON dump'ıyla tek tek doğrulanan liste birebir
+# aktarıldı. "DX" (merkez'in kendi anahtarı) burada "DXY" (cta-erhan'ın
+# kendi kodu) olarak yazılır -- ikisi aynı ürün (bkz. gex_loader.py
+# _SYMBOL_ALIASES). Zaman içinde IBKR tarafında başka ürünler de
+# çözülürse bu liste GÜNCELLENMELİ, ama o güncelleme de yine CANLI
+# doğrulamaya dayanmalı, tahmine değil.
+FULL_DATA_CODES = {
+    "YM", "ES", "MES", "NQ", "MNQ", "RTY",
+    "CL", "MCL", "BZ", "RB", "HO", "NG",
+    "DXY", "6S",
+    "ZC", "ZS", "ZW", "ZL", "ZM",
+}
+
 TRACKED_CODES = set()
 for _cat_list in product_categories.values():
     TRACKED_CODES.update(_cat_list)
@@ -510,7 +527,8 @@ with st.sidebar:
                     )
 
                 _is_sel = _code == _sel
-                _label = f"● {_code}" if _is_sel else _code
+                _star = " ⭐" if _code in FULL_DATA_CODES else ""
+                _label = f"● {_code}{_star}" if _is_sel else f"{_code}{_star}"
 
                 _col1, _col2 = st.columns([1.3, 1])
                 with _col1:
@@ -1668,7 +1686,7 @@ with tab_pano:
                 _ext = spread_interp.get("spread_extremity") or {}
                 _unwind_label = {
                     "AGRESIF_AYI_PIYASASI": "Agresif Ayı", "KISA_KAPATMA_PANIK": "Kısa Kapatma/Panik",
-                    "BELIRSIZ_AZALMA": "Belirsiz Azalma", "UNWIND_YOK": "Unwind Yok",
+                    "BELIRSIZ_AZALMA": "Belirsiz Azalma", "UNWIND_YOK": "Çözülme Yok",
                 }.get(_unwind.get("classification"), "Veri Yok")
 
                 row3 = st.columns(3)
@@ -1676,7 +1694,7 @@ with tab_pano:
                     "🐋 Whale Uyarısı",
                     "VAR ⚠️" if _whale.get("whale_warning") else ("Yok" if _whale.get("status") != "VERI_YOK" else "Veri Yok"),
                 )
-                row3[1].metric("🌊 Spread Unwinding", _unwind_label)
+                row3[1].metric("🌊 Spread Çözülmesi", _unwind_label)
                 row3[2].metric(
                     "🗜️ Spread Yığılması (Pile-Up)",
                     f"%{_ext['spread_extremity_level']:.0f}" if _ext.get("status") == "OK" else f"{_ext.get('weeks_available', 0)}/4 hafta",
@@ -1771,7 +1789,7 @@ with tab_pano:
                         st.warning(f"🐋 **Whale Stratejisi Uyarısı:** {_whale.get('yorum', '')}")
 
                     if _unwind.get("classification") not in (None, "VERI_YOK", "UNWIND_YOK"):
-                        st.caption(f"🌊 **Spread Unwinding:** {_unwind.get('yorum', '')}")
+                        st.caption(f"🌊 **Spread Çözülmesi:** {_unwind.get('yorum', '')}")
 
                     if _ext.get("status") == "OK":
                         st.caption(
