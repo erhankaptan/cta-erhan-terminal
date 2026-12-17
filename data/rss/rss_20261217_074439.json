@@ -1,0 +1,29 @@
+[
+  {
+    "id": "sp500-daily-action-areas-price-targets-171226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 17/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 17/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 17/12/26 ***QUOTING ES1!(H CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 17/12/26. Nakit US500 eşdeğer seviyeleri için ES1! (H kontrat seviyeleri) alıntılandığından, puan farkını çıkarın. Aylık, haftalık ve günlük seviyeler; aylık boğa ayı bölgesi 7075/7100, aylık opsiyon vade sonu direnci 7593, destek 6929.",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-171226",
+    "published_at": "Thu, 17 Dec 2026 08:00:00 +0000",
+    "fetched_at": "2026-12-17T07:44:39.410526+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için belirlenen kritik boğa-ayı bölgesi ve direnç seviyeleri, piyasanın yön arayışında olduğunu göstermektedir. Bu kritik seviyelerin aşılması veya kırılması, kısa vadeli fiyat hareketlerinde belirleyici olacaktır.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "S&P 500 Vadeli",
+        "yon": "NÖTR",
+        "gerekce": "Belirtilen aylık ve haftalık destek-direnç bölgeleri arasında yatay seyir beklentisi.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-17T07:44:41.098734+00:00"
+  }
+]
