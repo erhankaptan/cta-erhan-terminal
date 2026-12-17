@@ -1,0 +1,63 @@
+[
+  {
+    "id": "spx-vix-into-opex",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "SPX & VIX Into OPEX",
+    "title_tr": "SPX ve VIX Opsiyon Vadesine Doğru",
+    "content_en": "...",
+    "content_tr": "Piyasalarda opsiyon vadesi (OPEX) yaklaşırken volatilite göstergeleri ve ana endeksler üzerindeki baskı artıyor. Yatırımcılar risk yönetimi ve pozisyon ayarlamalarına odaklanmış durumda.",
+    "url": "https://www.tickmill.com/blog/spx-vix-into-opex",
+    "published_at": "Thu, 17 Dec 2026 08:18:00 +0000",
+    "fetched_at": "2026-12-17T08:44:49.083145+00:00",
+    "translation_hash": "",
+    "yorum": "Opsiyon vadesi yaklaşırken piyasalarda dalgalanmaların artması bekleniyor. Yatırımcıların bu süreçte riskleri minimize etmek için temkinli hareket etmesi gerekebilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "OPEX öncesi yatay ve kararsız seyir izliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatilite Endeksi",
+        "yon": "YUKARI",
+        "gerekce": "Opsiyon vadesi yaklaşırken belirsizlik volatilitesini artırıyor.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-17T08:44:50.902217+00:00"
+  },
+  {
+    "id": "ftse-extends-losing-streak-to-five-days-near-three-week-lows",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Extends Losing Streak to Five Days Near Three-Week Lows",
+    "title_tr": "FTSE Üç Haftanın En Düşük Seviyeleri Yakınında Düşüş Serisini Beş Güne Uzattı",
+    "content_en": "FTSE Extends Losing Streak to Five Days Near Three-Week Lows London's benchmark FTSE 100 recorded its fifth consecutive daily decline on Wednesday, December 16, 2026, hovering in the 10,480–10,520 range—down roughly 0.8% to 1.2% from Tuesday’s close at 10,605—...",
+    "content_tr": "Londra'nın gösterge endeksi FTSE 100, 16 Aralık 2026 Çarşamba günü üst üste beşinci günlük düşüşünü kaydetti ve 10.480–10.520 aralığında seyretti. Salı günkü 10.605 kapanışına göre yaklaşık %0,8 ila %1,2 oranında gerileyen endeks, zayıf küresel piyasa duyarlılığı ve satış baskısının etkisiyle üç haftanın en düşük seviyelerine yakın işlem gördü.",
+    "url": "https://www.tickmill.com/blog/ftse-extends-losing-streak-to-five-days-near-three-week-lows",
+    "published_at": "Wed, 16 Dec 2026 13:03:00 +0000",
+    "fetched_at": "2026-12-17T08:44:49.083198+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere borsalarındaki bu beş günlük sürekli düşüş, yatırımcılar arasında risk iştahının azaldığını ve satış baskısının derinleştiğini göstermektedir. Avrupalı ve küresel endeksler üzerindeki bu olumsuz baskı, güvenli liman arayışlarını ve döviz piyasalarındaki dalgalanmaları tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "AŞAĞI",
+        "gerekce": "Beş günlük aralıksız düşüş ve üç haftanın en düşük seviyelerine yakın seyir.",
+        "skor": 0.85
+      }
+    ],
+    "translated_at": "2026-12-17T08:44:55.252103+00:00"
+  }
+]
