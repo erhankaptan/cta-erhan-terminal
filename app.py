@@ -2285,6 +2285,28 @@ with tab_pano:
                 else:
                     st.caption("ℹ️ Post-Cutoff Δ OI: bu ürün için günlük OI verisi yok → Veri Yok.")
 
+                # EKLENDI (2026-12-17, bu oturumda fark edildi -- delta_price
+                # hesaplaniyor ve metric_oi_price_matrix() calisiyordu ama
+                # UI'da bunu GOSTEREN bir satir hic yazilmamisti; sadece
+                # generate_sonuc() icinde 4. oncelik ("Taze Yonlu Akis") olarak
+                # DOLAYLI kullaniliyordu, TAZE_ALIM/TAZE_SATIM disindaki
+                # KISA_KAPAMA/UZUN_TASFIYE durumlari hic gorunmuyordu. Yeni bir
+                # yorum/esik UYDURULMADI -- sadece metric_oi_price_matrix()'in
+                # zaten dondurdugu 4 kutu etiketi (Reis'in gorev tanimindaki
+                # isimler) dogrudan gosteriliyor.
+                _oi_px = _struct["oi_price_matrix"]
+                _OI_PX_ETIKET = {
+                    "TAZE_ALIM": "Taze Alım (OI↑ + Fiyat↑)",
+                    "KISA_KAPAMA": "Kısa Kapama (OI↓ + Fiyat↑)",
+                    "TAZE_SATIM": "Taze Satım (OI↑ + Fiyat↓)",
+                    "UZUN_TASFIYE": "Uzun Tasfiye (OI↓ + Fiyat↓)",
+                }
+                _oi_px_case = _oi_px.get("case")
+                if _oi_px_case in _OI_PX_ETIKET:
+                    st.caption(f"📐 OI-Fiyat (Salı-Salı) Matrisi: {_OI_PX_ETIKET[_oi_px_case]}.")
+                else:
+                    st.caption("ℹ️ OI-Fiyat (Salı-Salı) Matrisi: bu ürün için kesinti fiyatı/güncel fiyat eksik → Veri Yok.")
+
                 # EKLENDI (2026-12-16, Reis talebi -- "eksik kalanlari da
                 # yapalim"): Top4/Top8 artik hesaplanabiliyor (MERKEZ'in
                 # cftc_adapter.py'sine eklenen conc_* alanlari). Esik/yorum
