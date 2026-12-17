@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ftse-rebounds-as-surprise-bank-of-england-rate-hold-halts-five-day-losing-streak",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "FTSE Rebounds as Surprise Bank of England Rate Hold Halts Five-Day Losing Streak",
+    "title_tr": "İngiltere Merkez Bankası'nın Sürpriz Faiz Sabitlemesi Beş Günlük Düşüş Serisini Sonlandırmasıyla FTSE Toparlanıyor",
+    "content_en": "FTSE Rebounds as Surprise Bank of England Rate Hold Halts Five-Day Losing StreakLondon's benchmark FTSE 100 snapped a five-session losing streak on Thursday, December 17, 2026, advancing roughly 0.4% to 0.5% into the 10,540–10,550 range from Wednesday’s close ...",
+    "content_tr": "Londra'nın kıyas endeksi FTSE 100, 17 Aralık 2026 Perşembe günü beş seanslık düşüş serisini kırarak Çarşamba günkü kapanışa göre yaklaşık %0,4 ila %0,5 oranında bir yükselişle 10.540–10.550 aralığına ulaştı.",
+    "url": "https://www.tickmill.com/blog/ftse-rebounds-as-surprise-bank-of-england-rate-hold-halts-five-day-losing-streak",
+    "published_at": "Thu, 17 Dec 2026 16:26:00 +0000",
+    "fetched_at": "2026-12-17T16:51:47.340119+00:00",
+    "translation_hash": "",
+    "yorum": "İngiltere Merkez Bankası'nın faiz oranlarını sabit tutma kararı piyasalarda rahatlama yarattı ve endeksteki beş günlük düşüş serisini durdurdu. Bu karar risk iştahını kısa vadeli destekledi.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "UK100",
+        "isim": "FTSE 100",
+        "yon": "YUKARI",
+        "gerekce": "Beklenmeyen faiz kararı sonrasında toparlanma yaşadı.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-17T16:51:48.775556+00:00"
+  },
+  {
+    "id": "institutional-insights-micron-earnings-technicals-options",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Institutional Insights: Micron Earnings, Technicals & Options",
+    "title_tr": "Kurumsal İçgörüler: Micron Bilançosu, Teknikler ve Opsiyonlar",
+    "content_en": "MICRON (MU) EARNINGS PREVIEW: RATE-OF-CHANGE INFLECTION, ~7% IMPLIED MOVE & LTA VS. SPOT ASP DEBATE INTO THURSDAY'S POST-CLOSE PRINTSource Context: Goldman Sachs TMT Specialist Desk & Cross-Desk Positioning Synthesis (Callahan)Micron Technology (MU) re...",
+    "content_tr": "Micron Technology (MU) bilançosu öncesinde Goldman Sachs TMT Masası ve Çapraz Masa Pozisyonlandırma Sentezine göre; oran değişim bükülme noktası, yaklaşık %7'lik zımni hareket ve uzun vadeli anlaşma ile spot ortalama satış fiyatı tartışması öne çıkıyor. Perşembe günü seans kapanışı sonrası gelecek rapor öncesinde piyasa beklentileri ve opsiyon piyasasındaki hareketlilik yatırımcıların odağında yer alıyor.",
+    "url": "https://www.tickmill.com/blog/institutional-insights-micron-earnings-technicals-options",
+    "published_at": "Thu, 17 Dec 2026 16:14:00 +0000",
+    "fetched_at": "2026-12-17T16:51:47.340136+00:00",
+    "translation_hash": "",
+    "yorum": "Micron bilançosu teknoloji sektörü ve çip üreticileri için kritik bir eşik oluşturuyor. Beklentilerin üzerinde veya altında gelecek veriler, genel endeksler üzerinde dalgalanmalara yol açabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100 Endeks Vadelileri",
+        "yon": "NÖTR",
+        "gerekce": "Micron bilançosu öncesi teknoloji sektöründe temkinli bir bekleyiş hakim.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-17T16:51:53.196862+00:00"
+  }
+]
