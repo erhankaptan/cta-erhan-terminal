@@ -47,9 +47,16 @@ VERI KAPSAMI (bu oturumda dogrulandi, bkz. gorev ozeti):
       cta-erhan yeniden build edilene) KADAR gercek veri gelmez -- o ana
       kadar fail-closed olarak UNKNOWN/Veri Yok donmeye DEVAM EDER, bu
       BEKLENEN bir durumdur, hata DEGILDIR.
-  SU AN UNKNOWN (veri kaynagi/kopru yok, UYDURULMAZ):
-    Top4/Top8 Yogunlasma Oranlari (CFTC Supplemental Concentration Ratios --
-      ne MERKEZ'in export'unda ne cta-erhan'da mevcut).
+  COZULDU (2026-12-16, oncesi -- bu oturumdan ONCE, 66d9070/126d3b6 commit'leri):
+    Top4/Top8 Yogunlasma Oranlari (CFTC Supplemental Concentration Ratios) --
+      MERKEZ'in cftc_adapter.py'si CFTC Socrata API'sinden conc_* alanlarini
+      cekip "concentration" olarak export ediyor, merkez_cot_loader.py bunu
+      metadata'ya tasiyor, app.py UI'da gosteriyor (esik/yorum YOK, sadece ham
+      yuzdeler -- spesifikasyonda bu katman icin sayisal esik verilmedi).
+      NOT: bu asagidaki "SU AN UNKNOWN" listesinde yanlislikla kalmisti,
+      2026-12-17'de (bu oturumda) duzeltildi -- fonksiyonel bir degisiklik
+      DEGIL, sadece dokumantasyon tutarliligi.
+  SU AN UNKNOWN: (bos -- modulun kapsamindaki tum kalemler COZULDU)
 
 NOT (Overlap Index / traders_total): MERKEZ'in canli export'unda
   (cme_cot_raw_export.json) rapor-seviyesi "traders_total" alani VAR, ama
