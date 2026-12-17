@@ -1,0 +1,36 @@
+[
+  {
+    "id": "daily-market-outlook-december-17-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 17, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 17 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 17, 2026Patrick Munnelly, Partner: Market Strategy, Tickmill GroupMunnelly’s Macro Missive - Chip Squeeze Rebuilds AI Bid Ahead Of BoE Knife-Edge And ECB HikeGlobal equity markets caught a genuine fundamental lifeline on Wednesday as ...",
+    "content_tr": "Günlük Piyasa Görünümü, 17 Aralık 2026. Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group. Munnelly'nin Makro Notu - Çip Sıkışması, BoE'nin kritik kararı ve ECB'nin faiz artırımı öncesinde YZ teklifini yeniden canlandırıyor. Küresel hisse senedi piyasaları, Çarşamba günü temel anlamda güçlü bir destek buldu.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-17-2026",
+    "published_at": "Thu, 17 Dec 2026 09:25:00 +0000",
+    "fetched_at": "2026-12-17T14:05:13.654291+00:00",
+    "translation_hash": "",
+    "yorum": "Küresel piyasalarda çip sektöründeki gelişmeler risk iştahını desteklerken, merkez bankalarının kritik kararları öncesi temkinli bir iyimserlik hakim. Endekslerde ve riskli varlıklarda dalgalı ancak yukarı yönlü bir seyir izlenebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Yapay zeka ve çip sektöründeki gelişmeler hisse senedi endekslerini destekliyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NQ",
+        "isim": "Nasdaq 100",
+        "yon": "YUKARI",
+        "gerekce": "Teknoloji ve çip sıkışması teması endekse alım getiriyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-17T14:05:15.819325+00:00"
+  }
+]
