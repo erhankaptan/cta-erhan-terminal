@@ -31,6 +31,16 @@ services:
       # yazdigi historical_daily_closes.json, GEX/OI'deki BIREBIR AYNI
       # yontemle salt-okunur subpath ile.
       - CTA_ERHAN_HISTORICAL_DAILY_PATH=/mnt/merkez_historical_daily/historical_daily_closes.json
+      # EKLENDI (2026-12-17, Reis'in ekran goruntusu sayesinde fark edildi):
+      # sources/price_loader.py'nin "guncel fiyat" icin okudugu
+      # historical_bars.json ("merkez_hizli"/historical_bar_runner.py'nin
+      # urettigi, ONCEDEN VAR OLAN dosya) bu yerel docker-compose'da HIC
+      # mount edilmemisti -- price_loader.py'nin KENDI varsayilan yolu
+      # (/mnt/merkez_health/historical_bars.json) zaten bunu bekliyordu,
+      # sadece mount eksikti. Yeni bir yol/format UYDURULMADI -- sadece
+      # price_loader.py'nin zaten bekledigi varsayilan yola, GEX/OI ile
+      # AYNI yontemle (salt-okunur subpath) baglaniyoruz.
+      - CTA_ERHAN_HISTORICAL_BARS_PATH=/mnt/merkez_health/historical_bars.json
     ports:
       - "8504:8504"
     volumes:
@@ -86,6 +96,16 @@ services:
         volume:
           nocopy: true
           subpath: historical_daily/historical_daily_closes.json
+      # Guncel fiyat koprusu (price_loader.py) -- ayni merkez_data volume'u,
+      # historical_bar_runner.py'nin kendi urettigi historical_bars.json'a
+      # (data/ kokunde, alt klasor YOK) ozel subpath, GEX/OI ile ayni yontem.
+      - type: volume
+        source: merkez_data
+        target: /mnt/merkez_health/historical_bars.json
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: historical_bars.json
     restart: unless-stopped
 
   cta_erhan_sync:
