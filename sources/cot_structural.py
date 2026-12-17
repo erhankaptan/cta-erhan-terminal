@@ -30,8 +30,9 @@ FAIL-CLOSED DISIPLINI (oturumun standart kurali, burada da aynen gecerli):
 
 VERI KAPSAMI (bu oturumda dogrulandi, bkz. gorev ozeti):
   HESAPLANABILIR: Net/OI%, Spread/|Net|x, Long/Short Avg (+haftalik delta),
-    Overlap Index (traders_total gerektirir -- bkz. asagidaki not), COT Index
-    (pencere-uyumlu), Nonreportable filtre, fiziksel birim donusumu.
+    Overlap Index (traders_total -- merkez_cot_loader.py'ye tasindi, bkz.
+    asagidaki not), COT Index (pencere-uyumlu), Nonreportable filtre,
+    fiziksel birim donusumu.
   COZULDU (2026-12-16/17):
     Post-Cutoff Delta OI -- gunluk OI icin merkez_cme_oi/cme_oi_history.json
       koprusu kuruldu (sources/cme_oi_loader.py), app.py'de canli cagriliyor.
@@ -58,13 +59,13 @@ VERI KAPSAMI (bu oturumda dogrulandi, bkz. gorev ozeti):
       DEGIL, sadece dokumantasyon tutarliligi.
   SU AN UNKNOWN: (bos -- modulun kapsamindaki tum kalemler COZULDU)
 
-NOT (Overlap Index / traders_total): MERKEZ'in canli export'unda
-  (cme_cot_raw_export.json) rapor-seviyesi "traders_total" alani VAR, ama
-  sources/merkez_cot_loader.py bu alani evidence.db metadata'sina HENUZ
-  TASIMIYOR (bu oturumda koddan dogrulandi). Bu modulun Overlap Index'i
-  calisabilmesi icin merkez_cot_loader.py'ye KUCUK, EKLEMELI (hicbir mevcut
-  alani degistirmeyen) bir "traders_total" satiri eklenmesi GEREKIYOR --
-  bu ayri bir adimda, Reis'e acikca belirtilerek yapilacak.
+NOT (Overlap Index / traders_total): COZULDU, bu oturumdan ONCE
+  (8d63239/efc6875 commit'leri) -- sources/merkez_cot_loader.py MERKEZ'in
+  canli export'undaki (cme_cot_raw_export.json) rapor-seviyesi
+  "traders_total" alanini evidence.db metadata'sina tasiyor, app.py Overlap
+  Index'e besliyor. Bu docstring'de yanlislikla "HENUZ TASINMIYOR"
+  yaziyordu, 2026-12-17'de duzeltildi -- fonksiyonel degisiklik DEGIL,
+  dokumantasyon tutarliligi.
 """
 from __future__ import annotations
 
