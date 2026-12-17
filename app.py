@@ -2149,6 +2149,28 @@ with tab_pano:
                 # (cftc_adapter.py patch'i), metadata'dan dogrudan okunuyor.
                 _concentration = metadata.get("concentration")
 
+                # EKLENDI (2026-12-17, Reis talebi -- "OI-vs-Fiyat (Sali-
+                # Sali) Matrisi" icin KOK SEBEP cozumu, "en saglalikisi
+                # nasilsa oyle yap" onayi): merkez_historical_daily
+                # koprusu (sources/historical_daily_loader.py, GEX/OI ile
+                # AYNI yontem). "Guncel fiyat" icin sayfanin KENDI zaten
+                # kullandigi get_price_data() (bkz. yukaridaki watchlist
+                # bolumu) -- YENI bir "guncel fiyat" tanimi UYDURULMADI.
+                # "Sali kesinti fiyati" icin SADECE tam tarih esleyen
+                # kayit kullanilir (yuvarlama yok, cme_oi_loader.py'deki
+                # AYNI disiplin). Ikisinden biri eksikse delta_price None
+                # kalir -> metric_oi_price_matrix zaten UNKNOWN doner,
+                # uydurulmaz.
+                from sources.historical_daily_loader import get_close_on_date
+
+                _current_price = (get_price_data(selected_product) or {}).get("last")
+                _cutoff_price = get_close_on_date(selected_product, report_date)
+                _delta_price = (
+                    _current_price - _cutoff_price
+                    if (_current_price is not None and _cutoff_price is not None)
+                    else None
+                )
+
                 _struct = compute_structural_section(
                     selected_product,
                     report_type,
@@ -2158,6 +2180,7 @@ with tab_pano:
                     prev_categories=_prev_categories,
                     cutoff_oi=_cutoff_oi,
                     latest_daily_oi=_latest_daily_oi,
+                    delta_price=_delta_price,
                     rollover_in_progress=_rollover,
                     concentration=_concentration,
                 )

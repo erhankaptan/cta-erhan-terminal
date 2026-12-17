@@ -25,6 +25,12 @@ services:
       # merkez_data volume'une yazdigi cme_oi_history.json, GEX'teki BIREBIR
       # AYNI yontemle salt-okunur subpath ile.
       - CTA_ERHAN_CME_OI_HISTORY_PATH=/mnt/merkez_cme_oi/cme_oi_history.json
+      # Gunluk kapanis fiyati gecmisi (OI-vs-Fiyat Sali-Sali Matrisi icin) --
+      # (2026-12-17, Reis talebi -- "en saglalikisi nasilsa oyle yap"):
+      # merkez_historical_daily servisinin AYNI merkez_data volume'une
+      # yazdigi historical_daily_closes.json, GEX/OI'deki BIREBIR AYNI
+      # yontemle salt-okunur subpath ile.
+      - CTA_ERHAN_HISTORICAL_DAILY_PATH=/mnt/merkez_historical_daily/historical_daily_closes.json
     ports:
       - "8504:8504"
     volumes:
@@ -69,6 +75,17 @@ services:
         volume:
           nocopy: true
           subpath: cme_oi_history.json
+      # Gunluk kapanis fiyati koprusu -- ayni merkez_data volume'u,
+      # MERKEZ'in kendi alt klasorundeki (historical_daily/) dosyaya ozel
+      # subpath (Docker Compose subpath'i ic-ice yol destekler, GEX/OI
+      # ile AYNI yontem).
+      - type: volume
+        source: merkez_data
+        target: /mnt/merkez_historical_daily/historical_daily_closes.json
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: historical_daily/historical_daily_closes.json
     restart: unless-stopped
 
   cta_erhan_sync:

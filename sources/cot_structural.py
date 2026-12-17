@@ -32,14 +32,24 @@ VERI KAPSAMI (bu oturumda dogrulandi, bkz. gorev ozeti):
   HESAPLANABILIR: Net/OI%, Spread/|Net|x, Long/Short Avg (+haftalik delta),
     Overlap Index (traders_total gerektirir -- bkz. asagidaki not), COT Index
     (pencere-uyumlu), Nonreportable filtre, fiziksel birim donusumu.
+  COZULDU (2026-12-16/17):
+    Post-Cutoff Delta OI -- gunluk OI icin merkez_cme_oi/cme_oi_history.json
+      koprusu kuruldu (sources/cme_oi_loader.py), app.py'de canli cagriliyor.
+    OI-Fiyat (Sali-Sali) Matrisi -- gunluk kapanis fiyati icin merkez_
+      historical_daily/historical_daily_closes.json koprusu kuruldu
+      (sources/historical_daily_loader.py, GEX/OI ile BIREBIR AYNI yontem;
+      MERKEZ tarafinda YENI bir servis -- mevcut historical_bar_adapter.py'nin
+      AYNISI, SADECE 6 aylik/gunluk konfigurasyonla). app.py artik gercek
+      delta_price hesaplayip besliyor. BILINEN SINIRLAMA (uydurulmadi):
+      tek-kontrat fiyati, roll-adjusted/continuous seri DEGIL -- roll
+      donemlerinde kucuk bir sapma olabilir. AYRICA: bu kopru 2026-12-17'de
+      KURULDU ama MERKEZ'in yeni servisi ilk kez calisip veri uretene (ve
+      cta-erhan yeniden build edilene) KADAR gercek veri gelmez -- o ana
+      kadar fail-closed olarak UNKNOWN/Veri Yok donmeye DEVAM EDER, bu
+      BEKLENEN bir durumdur, hata DEGILDIR.
   SU AN UNKNOWN (veri kaynagi/kopru yok, UYDURULMAZ):
     Top4/Top8 Yogunlasma Oranlari (CFTC Supplemental Concentration Ratios --
-      ne MERKEZ'in export'unda ne cta-erhan'da mevcut),
-    Post-Cutoff Delta OI (gunluk OI icin merkez_cme_oi/cme_oi_history.json
-      cta-erhan-terminal'e henuz KOPRULENMEDI -- fonksiyon hazir, girdi
-      saglandiginda calisir),
-    OI-Fiyat (Sali-Sali) Matrisi (yukaridakiyle ayni kopru eksikligi + guvenilir
-      gecmis-Sali fiyat eslesmesi yok).
+      ne MERKEZ'in export'unda ne cta-erhan'da mevcut).
 
 NOT (Overlap Index / traders_total): MERKEZ'in canli export'unda
   (cme_cot_raw_export.json) rapor-seviyesi "traders_total" alani VAR, ama
