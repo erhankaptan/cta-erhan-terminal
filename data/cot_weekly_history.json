@@ -165,6 +165,38 @@
   ],
   "RTY": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "RUSSELL E-MINI - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 546907,
+      "cta_proxy": {
+        "long": 130371,
+        "short": 138509,
+        "net": -8138,
+        "change_long": 18844,
+        "change_short": 418,
+        "change_net": 18426
+      },
+      "dealer": {
+        "long": 115902,
+        "short": 117170,
+        "net": -1268
+      },
+      "institutional": {
+        "long": 131039,
+        "short": 122186,
+        "net": 8853
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:24.827358+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "RUSSELL E-MINI - CHICAGO MERCANTILE EXCHANGE",
@@ -278,6 +310,38 @@
     }
   ],
   "YM": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "DJIA x $5 - CHICAGO BOARD OF TRADE",
+      "open_interest": 99666,
+      "cta_proxy": {
+        "long": 16111,
+        "short": 10286,
+        "net": 5825,
+        "change_long": 1389,
+        "change_short": 419,
+        "change_net": 970
+      },
+      "dealer": {
+        "long": 38969,
+        "short": 48138,
+        "net": -9169
+      },
+      "institutional": {
+        "long": 16817,
+        "short": 15134,
+        "net": 1683
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:26.296924+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -475,6 +539,38 @@
   ],
   "NG": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "HENRY HUB LAST DAY FIN - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 331478,
+      "cta_proxy": {
+        "long": 26471,
+        "short": 8878,
+        "net": 17593,
+        "change_long": -2395,
+        "change_short": -5880,
+        "change_net": 3485
+      },
+      "dealer": {
+        "long": 24875,
+        "short": 106828,
+        "net": -81953
+      },
+      "institutional": {
+        "long": 118612,
+        "short": 49579,
+        "net": 69033
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:31.005010+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "HENRY HUB LAST DAY FIN - NEW YORK MERCANTILE EXCHANGE",
@@ -671,6 +767,38 @@
   ],
   "SI": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "SILVER - COMMODITY EXCHANGE INC.",
+      "open_interest": 112728,
+      "cta_proxy": {
+        "long": 14990,
+        "short": 18249,
+        "net": -3259,
+        "change_long": 912,
+        "change_short": -257,
+        "change_net": 1169
+      },
+      "dealer": {
+        "long": 22591,
+        "short": 36043,
+        "net": -13452
+      },
+      "institutional": {
+        "long": 3955,
+        "short": 14453,
+        "net": -10498
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "UYUMLU",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:34.992161+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "SILVER - COMMODITY EXCHANGE INC.",
@@ -784,6 +912,38 @@
     }
   ],
   "HG": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "COPPER- #1 - COMMODITY EXCHANGE INC.",
+      "open_interest": 297642,
+      "cta_proxy": {
+        "long": 48498,
+        "short": 26609,
+        "net": 21889,
+        "change_long": 731,
+        "change_short": 2025,
+        "change_net": -1294
+      },
+      "dealer": {
+        "long": 53505,
+        "short": 48315,
+        "net": 5190
+      },
+      "institutional": {
+        "long": 68837,
+        "short": 86455,
+        "net": -17618
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:36.554378+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -899,6 +1059,38 @@
   ],
   "PL": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "PLATINUM - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 103415,
+      "cta_proxy": {
+        "long": 18340,
+        "short": 28103,
+        "net": -9763,
+        "change_long": -111,
+        "change_short": 338,
+        "change_net": -449
+      },
+      "dealer": {
+        "long": 18773,
+        "short": 22069,
+        "net": -3296
+      },
+      "institutional": {
+        "long": 9961,
+        "short": 10757,
+        "net": -796
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "UYUMLU",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:38.059987+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "PLATINUM - NEW YORK MERCANTILE EXCHANGE",
@@ -1012,6 +1204,38 @@
     }
   ],
   "6E": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 846693,
+      "cta_proxy": {
+        "long": 109554,
+        "short": 188778,
+        "net": -79224,
+        "change_long": -6341,
+        "change_short": -3555,
+        "change_net": -2786
+      },
+      "dealer": {
+        "long": 54656,
+        "short": 245112,
+        "net": -190456
+      },
+      "institutional": {
+        "long": 484796,
+        "short": 242977,
+        "net": 241819
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:39.328952+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -1127,6 +1351,38 @@
   ],
   "6J": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 373225,
+      "cta_proxy": {
+        "long": 84988,
+        "short": 112737,
+        "net": -27749,
+        "change_long": -402,
+        "change_short": 6463,
+        "change_net": -6865
+      },
+      "dealer": {
+        "long": 103365,
+        "short": 83045,
+        "net": 20320
+      },
+      "institutional": {
+        "long": 74713,
+        "short": 107585,
+        "net": -32872
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:40.438862+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
@@ -1240,6 +1496,38 @@
     }
   ],
   "6B": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 247536,
+      "cta_proxy": {
+        "long": 62091,
+        "short": 56903,
+        "net": 5188,
+        "change_long": 5698,
+        "change_short": -6039,
+        "change_net": 11737
+      },
+      "dealer": {
+        "long": 93162,
+        "short": 37215,
+        "net": 55947
+      },
+      "institutional": {
+        "long": 62975,
+        "short": 99188,
+        "net": -36213
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:41.479024+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -1355,6 +1643,38 @@
   ],
   "6A": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 292938,
+      "cta_proxy": {
+        "long": 66821,
+        "short": 46384,
+        "net": 20437,
+        "change_long": 8338,
+        "change_short": 3491,
+        "change_net": 4847
+      },
+      "dealer": {
+        "long": 129806,
+        "short": 81115,
+        "net": 48691
+      },
+      "institutional": {
+        "long": 60261,
+        "short": 130657,
+        "net": -70396
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:42.731330+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "AUSTRALIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
@@ -1468,6 +1788,38 @@
     }
   ],
   "6C": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "CANADIAN DOLLAR - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 299884,
+      "cta_proxy": {
+        "long": 48310,
+        "short": 105478,
+        "net": -57168,
+        "change_long": 12838,
+        "change_short": -3440,
+        "change_net": 16278
+      },
+      "dealer": {
+        "long": 144132,
+        "short": 7640,
+        "net": 136492
+      },
+      "institutional": {
+        "long": 41652,
+        "short": 125434,
+        "net": -83782
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:43.886834+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -1583,6 +1935,38 @@
   ],
   "6S": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 99081,
+      "cta_proxy": {
+        "long": 10198,
+        "short": 22948,
+        "net": -12750,
+        "change_long": 2126,
+        "change_short": 1651,
+        "change_net": 475
+      },
+      "dealer": {
+        "long": 61793,
+        "short": 11694,
+        "net": 50099
+      },
+      "institutional": {
+        "long": 5589,
+        "short": 33897,
+        "net": -28308
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:44.882343+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "SWISS FRANC - CHICAGO MERCANTILE EXCHANGE",
@@ -1696,6 +2080,38 @@
     }
   ],
   "ZC": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "CORN - CHICAGO BOARD OF TRADE",
+      "open_interest": 1850368,
+      "cta_proxy": {
+        "long": 199841,
+        "short": 386031,
+        "net": -186190,
+        "change_long": -3796,
+        "change_short": 32795,
+        "change_net": -36591
+      },
+      "dealer": {
+        "long": 300522,
+        "short": 11535,
+        "net": 288987
+      },
+      "institutional": {
+        "long": 481482,
+        "short": 720145,
+        "net": -238663
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:45.739178+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -1811,6 +2227,38 @@
   ],
   "ZS": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "SOYBEANS - CHICAGO BOARD OF TRADE",
+      "open_interest": 1001737,
+      "cta_proxy": {
+        "long": 166299,
+        "short": 41917,
+        "net": 124382,
+        "change_long": -5000,
+        "change_short": 8638,
+        "change_net": -13638
+      },
+      "dealer": {
+        "long": 139085,
+        "short": 43218,
+        "net": 95867
+      },
+      "institutional": {
+        "long": 346761,
+        "short": 565674,
+        "net": -218913
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:47.124663+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "SOYBEANS - CHICAGO BOARD OF TRADE",
@@ -1924,6 +2372,38 @@
     }
   ],
   "ZW": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "WHEAT-SRW - CHICAGO BOARD OF TRADE",
+      "open_interest": 549926,
+      "cta_proxy": {
+        "long": 109175,
+        "short": 190640,
+        "net": -81465,
+        "change_long": -2612,
+        "change_short": 3335,
+        "change_net": -5947
+      },
+      "dealer": {
+        "long": 75813,
+        "short": 23795,
+        "net": 52018
+      },
+      "institutional": {
+        "long": 94658,
+        "short": 87437,
+        "net": 7221
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:48.713700+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -2039,6 +2519,38 @@
   ],
   "ZL": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "SOYBEAN OIL - CHICAGO BOARD OF TRADE",
+      "open_interest": 608241,
+      "cta_proxy": {
+        "long": 86810,
+        "short": 89943,
+        "net": -3133,
+        "change_long": -4148,
+        "change_short": 836,
+        "change_net": -4984
+      },
+      "dealer": {
+        "long": 96771,
+        "short": 5675,
+        "net": 91096
+      },
+      "institutional": {
+        "long": 167003,
+        "short": 273114,
+        "net": -106111
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:50.180440+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "SOYBEAN OIL - CHICAGO BOARD OF TRADE",
@@ -2152,6 +2664,38 @@
     }
   ],
   "ZM": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "SOYBEAN MEAL - CHICAGO BOARD OF TRADE",
+      "open_interest": 553394,
+      "cta_proxy": {
+        "long": 145016,
+        "short": 21102,
+        "net": 123914,
+        "change_long": -10642,
+        "change_short": 5320,
+        "change_net": -15962
+      },
+      "dealer": {
+        "long": 113380,
+        "short": 14167,
+        "net": 99213
+      },
+      "institutional": {
+        "long": 85615,
+        "short": 341147,
+        "net": -255532
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:51.660511+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -2877,6 +3421,38 @@
   ],
   "MCL": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 1832155,
+      "cta_proxy": {
+        "long": 142987,
+        "short": 143632,
+        "net": -645,
+        "change_long": 2675,
+        "change_short": -4355,
+        "change_net": 7030
+      },
+      "dealer": {
+        "long": 144297,
+        "short": 575040,
+        "net": -430743
+      },
+      "institutional": {
+        "long": 651349,
+        "short": 258481,
+        "net": 392868
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:29.341322+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
@@ -2974,6 +3550,38 @@
     }
   ],
   "MES": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "S&P 500 Consolidated - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 2693103,
+      "cta_proxy": {
+        "long": 284082,
+        "short": 441643,
+        "net": -157561,
+        "change_long": 2018,
+        "change_short": 17336,
+        "change_net": -15318
+      },
+      "dealer": {
+        "long": 173369,
+        "short": 1075232,
+        "net": -901863
+      },
+      "institutional": {
+        "long": 1126117,
+        "short": 232839,
+        "net": 893278
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:20.583424+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
@@ -3073,6 +3681,38 @@
   ],
   "MGC": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "GOLD - COMMODITY EXCHANGE INC.",
+      "open_interest": 365321,
+      "cta_proxy": {
+        "long": 131231,
+        "short": 24321,
+        "net": 106910,
+        "change_long": -771,
+        "change_short": -52,
+        "change_net": -719
+      },
+      "dealer": {
+        "long": 21714,
+        "short": 211937,
+        "net": -190223
+      },
+      "institutional": {
+        "long": 13314,
+        "short": 13466,
+        "net": -152
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-18T20:58:33.791658+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
       "market": "GOLD - COMMODITY EXCHANGE INC.",
@@ -3170,6 +3810,38 @@
     }
   ],
   "MNQ": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "NASDAQ-100 Consolidated - CHICAGO MERCANTILE EXCHANGE",
+      "open_interest": 347808,
+      "cta_proxy": {
+        "long": 55003,
+        "short": 47001,
+        "net": 8002,
+        "change_long": 6663,
+        "change_short": -4308,
+        "change_net": 10971
+      },
+      "dealer": {
+        "long": 50432,
+        "short": 141517,
+        "net": -91085
+      },
+      "institutional": {
+        "long": 109288,
+        "short": 35909,
+        "net": 73379
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-18T20:58:23.575339+00:00"
+      }
+    },
     {
       "report_date": "2026-12-14",
       "report_week": "2026 Report Week 50",
