@@ -1,0 +1,144 @@
+[
+  {
+    "id": "usousd-h4-heading-toward-fib-resistance-18th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USOUSD H4 | Heading toward Fib resistance",
+    "title_tr": "USOUSD H4 | Fibonacci Direncine Doğru İlerliyor",
+    "content_en": "Title: USOUSD H4 | Heading toward Fib resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 83.13, an overlap resistance that aligns with the 23.6% and the 50% Fibonacci retracement. A reversal from this level could lead the price to...",
+    "content_tr": "Başlık: USOUSD H4 | Fibonacci Direncine Doğru İlerliyor. Tür: Ayı piyasası dönüşü. Tercih: Fiyat, %23.6 ve %50 Fibonacci geri çekilme seviyeleriyle uyumlu olan 83.13 seviyesindeki pivot direncine doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı düşüşe geçirebilir.",
+    "url": "https://www.tickmill.com/blog/usousd-h4-heading-toward-fib-resistance-18th-december-2026",
+    "published_at": "Fri, 18 Dec 2026 12:53:00 +0000",
+    "fetched_at": "2026-12-18T08:00:31.409953+00:00",
+    "translation_hash": "",
+    "yorum": "Petrol piyasasında kritik Fibonacci direnç seviyelerine yaklaşılırken, olası bir aşağı yönlü dönüş sinyali takip ediliyor. Bu durum enerji emtialarında kısa vadeli satış baskısı yaratabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USOUSD",
+        "isim": "Ham Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "Fibonacci direnç bölgesinden ayı dönüşü bekleniyor",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-18T08:00:33.001506+00:00"
+  },
+  {
+    "id": "eurjpy-h4-bearish-pressure-building-18th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURJPY H4 | Bearish pressure building",
+    "title_tr": "EURJPY H4 | Ayı baskısı artıyor",
+    "content_en": "Title: EURJPY H4 | Bearish pressure buildingType: Bearish reversal Preference: The price has rejected the pivot at 173.37, a pullback resistance. A drop from this level could lead the price toward the 1st support at 171.54, a pullback support. Alternative Scenario:...",
+    "content_tr": "Başlık: EURJPY H4 | Düşüş yönlü dönüş\nTercih: Fiyat, 173.37 seviyesindeki pivot direncinden (geri çekilme direnci) reddedildi. Bu seviyeden yaşanabilecek bir düşüş, fiyatı 1st desteği olan 171.54 seviyesine (geri çekilme desteği) doğru geriletebilir. Alternatif Senaryo: 173.37 direncinin yukarı yönlü kırılması durumunda ise 174.50 seviyesine doğru yeni bir yükseliş dalgası görülebilir. Ancak mevcut teknik görünüm kısa vadede aşağı yönlü baskının korunduğuna işaret etmektedir.",
+    "url": "https://www.tickmill.com/blog/eurjpy-h4-bearish-pressure-building-18th-december-2026",
+    "published_at": "Fri, 18 Dec 2026 12:55:00 +0000",
+    "fetched_at": "2026-12-18T08:00:31.409976+00:00",
+    "translation_hash": "",
+    "yorum": "EURJPY paritesinde kritik direnç bölgesinden gelen reddedilme, kısa vadede aşağı yönlü hareketin devam edebileceğini gösteriyor. Satış baskısının sürmesi durumunda destek seviyeleri ilk hedef olacaktır.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "EURUSD",
+        "isim": "Euro/Dolar",
+        "yon": "NÖTR",
+        "gerekce": "Paritedeki çapraz kur baskısı genel EUR dinamiklerini nötr etkiliyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "USDJPY",
+        "isim": "Dolar/Japon Yeni",
+        "yon": "AŞAĞI",
+        "gerekce": "Yen tarafındaki güçlenme ve direnç reddi paritede aşağı yönlü baskı yaratıyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-18T08:00:37.637906+00:00"
+  },
+  {
+    "id": "gbpusd-h4-potential-bullish-recovery-ahead-18th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPUSD H4 | Potential Bullish Recovery Ahead",
+    "title_tr": "GBPUSD H4 | Olası Yükseliş Yönlü Toparlanma Kapıda",
+    "content_en": "Title: GBPUSD H4 | Potential Bullish Recovery Ahead Type: Bullish bounce Preference: The price has bounced off the pivot at 1.2718, an overlap support that aligns with the 61.8% Fibonacci projection. A rise from this level could lead the price toward the 1st resist...",
+    "content_tr": "Başlık: GBPUSD H4 | Olası Yükseliş Yönlü Toparlanma Kapıda. Tür: Yükseliş sektörü sıçraması. Tercih: Fiyat, %61.8 Fibonacci projeksiyonu ile uyumlu bir örtüşme desteği olan 1.2718'deki pivot seviyesinden yukarı sıçradı. Bu seviyeden yaşanabilecek bir yükseliş, fiyatı ilk direnç seviyesine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/gbpusd-h4-potential-bullish-recovery-ahead-18th-december-2026",
+    "published_at": "Fri, 18 Dec 2026 12:50:00 +0000",
+    "fetched_at": "2026-12-18T08:00:31.409990+00:00",
+    "translation_hash": "",
+    "yorum": "GBPUSD paritesi önemli destek seviyesinden tepki alarak yukarı yönlü sinyaller üretiyor. Kısa vadede paritenin toparlanma çabasını sürdürmesi beklenmektedir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "YUKARI",
+        "gerekce": "1.2718 destek seviyesinden ve %61.8 Fibonacci projeksiyonundan yukarı yönlü güçlü sıçrama gerçekleşti.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-18T08:00:41.854500+00:00"
+  },
+  {
+    "id": "sp500-daily-action-areas-price-targets-181226",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "S&P500 Daily Action Areas & Price Targets 18/12/26",
+    "title_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 18/12/26",
+    "content_en": "S&P500 Daily Action Areas & Price Targets 18/12/26 ***QUOTING ES1!(H CONTRACT LEVLES) FOR CASH US500 EQUIVALENT LEVELS, SUBTRACT POINT DIFFERENCE***MONTHLY-WEEKLY& DAILY LEVELSMONTHLY BULL BEAR ZONE 7075/7100MONTHLY OPEX RES 7593 SUP 6929DEC OPEX CALL W...",
+    "content_tr": "S&P 500 Günlük İşlem Bölgeleri ve Fiyat Hedefleri 18/12/26. Nakit US500 eşdeğer seviyeleri için ES1! (H kontrat seviyeleri) referans alınmıştır, puan farkını çıkarın. Aylık-Haftalık ve Günlük Seviyeler. Aylık Boğa Ayı Bölgesi 7075/7100. Aylık OPEX Direnç 7593, Destek 6929. Aralık OPEX çağrı opsiyonları...",
+    "url": "https://www.tickmill.com/blog/sp500-daily-action-areas-price-targets-181226",
+    "published_at": "Fri, 18 Dec 2026 07:59:00 +0000",
+    "fetched_at": "2026-12-18T08:00:31.410012+00:00",
+    "translation_hash": "",
+    "yorum": "S&P 500 endeksi için belirlenen kritik boğa-ayı bölgeleri ve opsiyon seviyeleri piyasada yön arayışının devam ettiğini gösteriyor. Kısa vadede bu teknik seviyelerin kırılması volatiliteyi artırabilir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "Kritik aylık boğa-ayı bölgesi ve direnç seviyeleri arasında yatay seyir riski taşıyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-18T08:00:46.190254+00:00"
+  },
+  {
+    "id": "eurusd-h4-potential-drop-from-resistance-18th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURUSD H4 | Potential drop from resistance",
+    "title_tr": "EURUSD H4 | Dirençten Olası Düşüş",
+    "content_en": "Title: EURUSD H4 | Potential drop from resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 1.0760, a pullback resistance that aligns with the 38.2% Fibonacci retracement. A reversal from this level could lead the price toward the ...",
+    "content_tr": "Başlık: EURUSD H4 | Dirençten Olası Düşüş\nTür: Ayı yönlü dönüş\nTercih: Fiyat, %38.2 Fibonacci geri çekilme seviyesiyle uyumlu olan 1.0760 seviyesindeki pivot direnç noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek olası bir dönüş, fiyatı aşağı yönlü hareket ettirebilir.",
+    "url": "https://www.tickmill.com/blog/eurusd-h4-potential-drop-from-resistance-18th-december-2026",
+    "published_at": "Fri, 18 Dec 2026 12:43:00 +0000",
+    "fetched_at": "2026-12-18T08:00:31.410025+00:00",
+    "translation_hash": "",
+    "yorum": "EURUSD paritesinin kritik direnç seviyelerine yaklaşması, kısa vadeli satış baskısını artırabilir. Bu durum paritede aşağı yönlü düzeltme hareketlerini tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "EURUSD",
+        "isim": "Euro / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "1.0760 direnç seviyesinden olası ayı yönlü dönüş ve geri çekilme beklentisi.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-18T08:00:50.199611+00:00"
+  }
+]
