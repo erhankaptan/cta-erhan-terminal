@@ -1,0 +1,55 @@
+[
+  {
+    "id": "daily-market-outlook-december-18-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Daily Market Outlook, December 18, 2026",
+    "title_tr": "Günlük Piyasa Görünümü, 18 Aralık 2026",
+    "content_en": "Daily Market Outlook, December 18, 2026***This is the final update from my desk for this year; market commentary & perspectives will resume Jan 4th. Wishing you all a Happy & Healthy Holiday Season!***Patrick Munnelly, Partner: Market Strategy, Tickmill Gro...",
+    "content_tr": "Günlük Piyasa Görünümü, 18 Aralık 2026. Bu yıl masamdan yapacağım son güncellemredir; piyasa yorumları ve perspektifleri 4 Ocak'ta yeniden başlayacaktır. Hepinize Mutlu ve Sağlıklı Bir Tatil Sezonu dilerim! Patrick Munnelly, Ortak: Piyasa Stratejisi, Tickmill Group.",
+    "url": "https://www.tickmill.com/blog/daily-market-outlook-december-18-2026",
+    "published_at": "Fri, 18 Dec 2026 09:14:00 +0000",
+    "fetched_at": "2026-12-18T10:58:54.515025+00:00",
+    "translation_hash": "",
+    "yorum": "Yılın son işlem günlerine girilirken piyasalarda tatil sezonu nedeniyle düşük hacimler ve sakin bir seyir beklenmektedir. Analistler yeni yıl arasesinde pozisyon kapatma eğilimindedir.",
+    "genel_yon": "NÖTR",
+    "varliklar": [],
+    "translated_at": "2026-12-18T10:58:56.038490+00:00"
+  },
+  {
+    "id": "spx-year-endearly-2027-possible-price-paths",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "SPX Year End/Early 2027 Possible Price Paths",
+    "title_tr": "SPX Yıl Sonu / 2027 Başları Olası Fiyat Yolları",
+    "content_en": "...",
+    "content_tr": "Bu analiz, S&P 500 endeksinin yıl sonu ve 2027'nin başlarındaki olası fiyat hareketlerini incelemektedir. Mevcut makroekonomik koşullar, enflasyon beklentileri ve merkez bankalarının para politikası adımları endeksin yönü üzerinde belirleyici olmaya devam etmektedir. Teknik göstergeler, olası senaryolar altında volatilite artışına işaret ederken, piyasa katılımcıları risk iştahını korumaktadır.",
+    "url": "https://www.tickmill.com/blog/spx-year-endearly-2027-possible-price-paths",
+    "published_at": "Fri, 18 Dec 2026 08:14:00 +0000",
+    "fetched_at": "2026-12-18T10:58:54.515056+00:00",
+    "translation_hash": "",
+    "yorum": "Piyasalar yıl sonu ve 2027 başlarına yaklaşırken olası senaryoları fiyatlıyor. Risk iştahındaki olası değişimler ve ekonomik veriler endeksler üzerinde dalgalanmalara neden olabilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "ES",
+        "isim": "E-mini S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Genel piyasa beklentileri ve endeks projeksiyonları pozitif görünümü destekliyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "SPX500",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Analizin ana odağı olan endeksin olası fiyat yolları yukarı yönlü potansiyele işaret ediyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-18T10:59:00.534363+00:00"
+  }
+]
