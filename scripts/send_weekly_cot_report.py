@@ -432,19 +432,23 @@ def _confidence_stars(code: str):
     -- ayrı bir hesap değil, aynı calculate_signal() çağrısının zaten
     döndürdüğü alanlar."""
     if not KARAR_MOTORU_AVAILABLE:
-        return 0, None, None, None
+        return 0, None, None, None, []
     try:
         sig = _karar_motoru_hesapla(code)
         conf = sig.get("confidence")
         final_score = sig.get("final_score")
         signal = sig.get("signal")
+        # MADDE23_REPORT_PARTIAL_BADGE_V1: calculate_signal()'in zaten
+        # dondurdugu status_tags (STALE_COT / PARTIAL:<alan>) -- YENI bir
+        # hesap degil, sadece tasiniyor.
+        status_tags = sig.get("status_tags") or []
         if conf is None:
-            return 0, None, final_score, signal
+            return 0, None, final_score, signal, status_tags
         # Reis'in onayladığı %20/40/60/80 bantları -- YENİ bir eşik DEĞİL,
         # aynı star_rating() güven%/100 girdisiyle çağrılıyor.
-        return star_rating(conf / 100.0), conf, final_score, signal
+        return star_rating(conf / 100.0), conf, final_score, signal, status_tags
     except Exception:
-        return 0, None, None, None
+        return 0, None, None, None, []
 
 
 # ============================================================
@@ -475,7 +479,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
     )
 
     trend = _trend_label(history)
-    stars, confidence, final_score, km_signal = _confidence_stars(code)
+    stars, confidence, final_score, km_signal, km_status_tags = _confidence_stars(code)
     consensus = latest.get("consensus")
     price_info = prices.get(root)
 
@@ -497,6 +501,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "confidence": confidence,
         "final_score": final_score,
         "km_signal": km_signal,
+        "km_status_tags": km_status_tags,
         "cot_stars": _cot_star_count(consensus),
         "price": price_info,
         "spread_now": spread_sig.get("spread_now"),
@@ -581,6 +586,15 @@ def _format_product_lines(p: dict) -> list:
         if p["confidence"] is not None else "Güven: Veri Yok"
     )
     lines.append(f"    <b>Karar Motoru:</b> {km_arrow} {km_star_str}  ({conf_str})")
+    # MADDE23_REPORT_PARTIAL_BADGE_V1: STALE_COT / PARTIAL:<alan> rozeti --
+    # terminaldeki ayni rozetin rapor karsiligi, YENI bir hesap degil.
+    _km_tags = p.get("km_status_tags") or []
+    if _km_tags:
+        _tag_parts = [
+            (f"[PARTIAL: {t.split(':', 1)[1]}]" if t.startswith("PARTIAL:") else f"[{t}]")
+            for t in _km_tags
+        ]
+        lines.append(f"    {' '.join(_tag_parts)}")
 
     cot_arrow = _direction_arrow(p["cot_yon"])
     cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"

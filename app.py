@@ -1226,6 +1226,20 @@ with tab_pano:
                 _signal_type = _sig.get("signal_type", "mixed")
                 _validity = _sig.get("validity_reason", "mixed")
                 _created = _sig.get("created_at", "")
+                # MADDE23_PARTIAL_BADGE_V1: calculate_signal()'in dondurdugu
+                # status_tags listesi (STALE_COT / PARTIAL:<alan>) burada
+                # gorsellestiriliyor. YENI bir hesap YOK, sadece gosterim.
+                _status_tags = _sig.get("status_tags", [])
+                _tag_badges = []
+                for _t in _status_tags:
+                    if _t.startswith("PARTIAL:"):
+                        _tag_badges.append(f"[PARTIAL: {_t.split(':', 1)[1]}]")
+                    else:
+                        _tag_badges.append(f"[{_t}]")
+                _badge_line = (
+                    f'<div style="font-size:11px;color:#FFB300;margin-top:4px;">{" ".join(_tag_badges)}</div>'
+                    if _tag_badges else ""
+                )
 
                 if "GÜÇLÜ AL" in _signal or _signal == "AL":
                     _color = "#00E676"
@@ -1242,6 +1256,7 @@ with tab_pano:
                     <div style="font-size:11px;color:#AAA;">
                         {_created[:19].replace('T', ' ')} UTC | {_signal_type} sinyal | Validity: {_validity}
                     </div>
+                    {_badge_line}
                 </div>
                 """, unsafe_allow_html=True)
 

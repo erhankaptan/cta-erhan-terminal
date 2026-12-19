@@ -799,6 +799,30 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     signal = classify_signal(final_score, confidence, trend_divergence=trend_divergence)
     signal_type, primary_source, validity_reason = classify_signal_type(weights)
 
+    # MADDE23_HARD_GATE_V1 (Fail-Closed, 2. parca): COT verisi gercekten
+    # sinyalin birincil kaynagiysa (signal_type == "cot_based") VE yasi
+    # mevcut COT_MAX_DAYS esigini (168 saat) asiyorsa, confidence puanindan
+    # BAGIMSIZ olarak BEKLE'ye zorla. Reis'in acik onayiyla MEVCUT
+    # COT_MAX_DAYS sabiti tekrar kullanildi, YENI bir esik UYDURULMADI.
+    # Kapsam kasitli olarak signal_type=="cot_based" ile sinirlandi: COT
+    # verisi hic olmayan (ornegin radar_based) bir urunde cot_age_hours
+    # varsayilan olarak 999 donuyor -- bu COT'a hic dayanmayan sinyalleri
+    # de BEKLE'ye kilitlemez, sadece COT'u birincil kaynak olarak kullanan
+    # ama bayatlamis sinyalleri kilitler.
+    status_tags = []
+    cot_stale_hard = signal_type == "cot_based" and cot_age_hours > COT_MAX_DAYS * 24
+    if cot_stale_hard:
+        signal = "BEKLE"
+        status_tags.append("STALE_COT")
+
+    # MADDE23_PARTIAL_EWMA_V1 (Fail-Closed, 3. parca): sinyal "cot_based"
+    # olarak sunuluyor ama EWMAC trend verisi eksik/guvenilmezse
+    # (trend_data["freshness"] != "OK"), bunu PARTIAL olarak isaretle --
+    # sessizce "temiz" bir cot_based sinyalmis gibi gosterme. STALE_COT
+    # zaten BEKLE'ye kilitlediyse ayrica PARTIAL eklemeye gerek yok.
+    if not cot_stale_hard and signal_type == "cot_based" and trend_data["freshness"] != "OK":
+        status_tags.append("PARTIAL:EWMA")
+
     now = datetime.now(timezone.utc)
     if signal_type == "cot_based":
         expires = now + timedelta(days=COT_MAX_DAYS)
@@ -843,6 +867,7 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         "independent_evidence_count": 4 - (1 if is_conflict else 0) - (1 if trend_data["freshness"] != "OK" else 0),
         "source_ages": {"COT": cot_age_hours, "Radar": radar_age_hours,
                         "Tickmill": tickmill_age_hours, "Trend": trend_data["age_hours"]},
+        "status_tags": status_tags,
     }
 
 
