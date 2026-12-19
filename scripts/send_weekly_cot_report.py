@@ -219,7 +219,10 @@ KONSENSUS_ETIKET = {
 SENARYO_ETIKET = {
     "TAZE_GIRIS": "Taze Giriş (yeni yönlü para)",
     "KISA_KAPATMA": "Kısa Kapatma (short covering)",
-    "TAZE_KISA_BASKISI": "Taze Kısa Baskısı",
+    # SENARYO_ETIKET_HIZALAMA_V1: terminaldeki (app.py SENARYO_TR) ayni senaryonun
+    # aciklamasiyla ("yeni sort baskisi") hizalandi -- diger 4 senaryo
+    # zaten parantez-ici aciklamaya sahipti, bu tek basina kalmisti.
+    "TAZE_KISA_BASKISI": "Taze Kısa Baskısı (yeni şort baskısı)",
     "KALDIRAC_AZALTMA": "Kaldıraç Azaltma (de-leveraging)",
     "IKI_YONLU_SIKISMA": "İki Yönlü Sıkışma (kırılım öncesi)",
     "NOTR": "Nötr",
