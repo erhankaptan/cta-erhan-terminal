@@ -125,6 +125,29 @@ class EvidencePool:
     def get_all(self, product: str) -> List[Dict[str, Any]]:
         return self.get_evidence_for_product(product)
 
+    def get_by_evidence_id(self, evidence_id: str) -> Optional[Dict[str, Any]]:
+        """GET_BY_EVIDENCE_ID_V1 (2026-12-19, Reis onayli, P0 Madde 2 ara-onlem):
+        Tek bir kaydi evidence_id'siyle dogrudan okur -- cagiran taraf (bkz.
+        merkez_cot_loader.py) bunu "bu kayit zaten var, icerigi degisti mi"
+        kontrolu icin kullanir, boylece degismeyen veriler icin gereksiz
+        INSERT OR REPLACE yapilmaz. Kayit yoksa None doner, exception
+        firlatmaz."""
+        with self._connection() as conn:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute(
+                "SELECT * FROM evidence WHERE evidence_id = ?",
+                (evidence_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        d = dict(row)
+        if d.get("metadata_json"):
+            try:
+                d["metadata"] = json.loads(d["metadata_json"])
+            except Exception:
+                d["metadata"] = {}
+        return d
+
     def count(self, product: str | None = None) -> int:
         with self._connection() as connection:
             if product is None:

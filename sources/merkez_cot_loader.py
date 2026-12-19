@@ -170,8 +170,9 @@ def load_merkez_snapshot(path=None) -> int:
                 },
             }
             _write_to_evidences_table(code, as_of, report_type, market_name, categories, interp, content, oi)
+            evidence_id = _stable_evidence_id(code, as_of)
             record = {
-                "evidence_id": _stable_evidence_id(code, as_of),
+                "evidence_id": evidence_id,
                 "product": code.upper().strip(),
                 "source_id": "SRC_COT_MERKEZ",
                 "source_type": "COT",
@@ -186,11 +187,40 @@ def load_merkez_snapshot(path=None) -> int:
             }
 
             total += 1
-            before = global_evidence_pool.count(code)
-            global_evidence_pool.add_evidence(record)
-            after = global_evidence_pool.count(code)
-            if after > before:
-                added += 1
+            # SKIP_UNCHANGED_COT_WRITE_V1 (2026-12-19, Reis onayli, P0 Madde 2 -- "COT skoru 5
+            # dakikada degisiyor" -- gecici ara-onlem): ESKIDEN bu kayit,
+            # icerigi gercekten degismis olsun olmasin HER load_merkez_
+            # snapshot() cagrisinda (app.py her COT RAPORU render'inda bunu
+            # kosulsuz cagiriyor) INSERT OR REPLACE ile DB'ye yeniden
+            # yaziliyordu. calculate_signal()'in COT skoru bu kaydin
+            # metadata'sindan BIREBIR turetildigi icin (core/signal_engine.py
+            # ::_get_cot_data), kaynak export dosyasi ayni haftaya ait KUCUK
+            # bir duzeltmeyle yeniden yazildiginda skor da sessizce kayiyordu
+            # -- Reis'in gozlemledigi 5 dakikalik drift'in mekanizmasi buydu.
+            # YENI bir esik/formul ICAT EDILMEDI -- sadece "ayni evidence_id
+            # icin skor hesabina giren alanlar (content + provenance DISINDAKI
+            # metadata) gercekten degisti mi" kontrolu eklendi; degismediyse
+            # DB'ye tekrar yazilmiyor. Asil/kalici cozum (snapshot_id ile
+            # sabitleme) planin 21-22. maddelerinde -- bu sadece P0
+            # asamasindaki ara-onlem.
+            existing = global_evidence_pool.get_by_evidence_id(evidence_id)
+            icerik_degisti = True
+            if existing is not None:
+                eski_meta = dict(existing.get("metadata") or {})
+                eski_meta.pop("provenance", None)
+                yeni_meta = dict(metadata)
+                yeni_meta.pop("provenance", None)
+                if (existing.get("content") == content
+                        and json.dumps(eski_meta, sort_keys=True, ensure_ascii=False)
+                            == json.dumps(yeni_meta, sort_keys=True, ensure_ascii=False)):
+                    icerik_degisti = False
+
+            if icerik_degisti:
+                before = global_evidence_pool.count(code)
+                global_evidence_pool.add_evidence(record)
+                after = global_evidence_pool.count(code)
+                if after > before:
+                    added += 1
 
     print(f"[MERKEZ_COT] Islendi: {total} urun-hafta kombinasyonu | Yeni: {added}")
     return added
