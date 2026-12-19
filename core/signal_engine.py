@@ -125,7 +125,7 @@ def _load_synthesis_snapshot() -> dict:
 # SKOR TOPLAMA
 # ============================================================
 
-def _get_cot_data(product: str) -> Dict[str, Any]:
+def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Dict[str, Any]:
     """
     COT'un TUM yorumunu doner: skor + momentum + konsensus + non_reportable.
     DUZELTME (2026-10-28, Reis'in "ZS GUCLU AL diyor ama fiyat gunlerdir
@@ -156,6 +156,18 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
 
         if not candidates:
             return out
+
+        # MADDE21_22_PINNED_PUBLISHED_AT_V1 (Reis onayli, salt-okunur
+        # secenek 1): bir caller (rapor) belirli bir published_at'e
+        # SABITLENMEK isterse, SADECE o tarihe sahip adaylar arasindan
+        # sec. Eslesen yoksa -- baska bir haftaya SESSIZCE dusmek yerine
+        # -- fail-closed: VERI_YOK (out, published_at bos) donuyoruz.
+        # pinned_published_at verilmezse (varsayilan None) davranis HIC
+        # degismiyor -- her zamanki "en yeni published_at'li kaydi sec".
+        if pinned_published_at is not None:
+            candidates = [c for c in candidates if c.get("published_at") == pinned_published_at]
+            if not candidates:
+                return out
 
         # En yeni published_at'li kaydi sec
         candidates.sort(key=lambda x: x.get("published_at") or "", reverse=True)
@@ -735,10 +747,13 @@ def classify_signal_type(weights: dict) -> tuple:
 
 def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
                      atr_at_signal=None, cot_age_hours=None, radar_age_hours=0.0,
-                     tickmill_age_hours=0.0, non_rep_confirms=False):
+                     tickmill_age_hours=0.0, non_rep_confirms=False,
+                     pinned_published_at=None):
     product = product.upper().strip()
 
-    _cot_data_raw = _get_cot_data(product)
+    # MADDE21_22_PINNED_PUBLISHED_AT_V1: varsayilan None ile tamamen
+    # degismiyor -- bkz. _get_cot_data()'daki aciklama.
+    _cot_data_raw = _get_cot_data(product, pinned_published_at=pinned_published_at)
     cot_score = _cot_data_raw["score"]
     cot_momentum = _cot_data_raw["momentum"]
     cot_spread_info = {
