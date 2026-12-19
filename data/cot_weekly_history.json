@@ -2811,6 +2811,40 @@
   ],
   "BZ": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 226831,
+      "cta_proxy": {
+        "long": 3294,
+        "short": 2155,
+        "net": 1139,
+        "change_long": 21,
+        "change_short": 403,
+        "change_net": -382,
+        "spread": 4957,
+        "traders_spread": 4
+      },
+      "dealer": {
+        "long": 68908,
+        "short": 44,
+        "net": 68864
+      },
+      "institutional": {
+        "long": 15086,
+        "short": 50392,
+        "net": -35306
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-19T16:41:29.975905+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-08",
       "report_type": "DIS",
       "market": "BRENT LAST DAY - NEW YORK MERCANTILE EXCHANGE",
@@ -2892,6 +2926,40 @@
     }
   ],
   "RB": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "GASOLINE RBOB - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 347333,
+      "cta_proxy": {
+        "long": 91276,
+        "short": 13657,
+        "net": 77619,
+        "change_long": 287,
+        "change_short": 905,
+        "change_net": -618,
+        "spread": 50846,
+        "traders_spread": 46
+      },
+      "dealer": {
+        "long": 41875,
+        "short": 42047,
+        "net": -172
+      },
+      "institutional": {
+        "long": 83679,
+        "short": 163053,
+        "net": -79374
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-19T16:41:30.794654+00:00"
+      }
+    },
     {
       "report_date": "2026-12-08",
       "report_type": "DIS",
@@ -2975,6 +3043,40 @@
   ],
   "HO": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 288257,
+      "cta_proxy": {
+        "long": 30643,
+        "short": 28740,
+        "net": 1903,
+        "change_long": 219,
+        "change_short": 1555,
+        "change_net": -1336,
+        "spread": 33429,
+        "traders_spread": 32
+      },
+      "dealer": {
+        "long": 63853,
+        "short": 5473,
+        "net": 58380
+      },
+      "institutional": {
+        "long": 73678,
+        "short": 141335,
+        "net": -67657
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-19T16:41:31.674643+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-08",
       "report_type": "DIS",
       "market": "NY HARBOR ULSD - NEW YORK MERCANTILE EXCHANGE",
@@ -3057,6 +3159,40 @@
   ],
   "PA": [
     {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE",
+      "open_interest": 29710,
+      "cta_proxy": {
+        "long": 5313,
+        "short": 22549,
+        "net": -17236,
+        "change_long": 410,
+        "change_short": 839,
+        "change_net": -429,
+        "spread": 867,
+        "traders_spread": 17
+      },
+      "dealer": {
+        "long": 10223,
+        "short": 731,
+        "net": 9492
+      },
+      "institutional": {
+        "long": 3780,
+        "short": 1183,
+        "net": 2597
+      },
+      "cot_yon": "DUSUS",
+      "momentum": "GUCLENIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "DISAGG",
+        "retrieved_at": "2026-12-19T16:41:37.462549+00:00"
+      }
+    },
+    {
       "report_date": "2026-12-08",
       "report_type": "DIS",
       "market": "PALLADIUM - NEW YORK MERCANTILE EXCHANGE",
@@ -3138,6 +3274,40 @@
     }
   ],
   "DX": [
+    {
+      "report_date": "2026-12-16",
+      "report_week": "2026 Report Week 51",
+      "market": "USD INDEX - ICE FUTURES U.S.",
+      "open_interest": 53870,
+      "cta_proxy": {
+        "long": 17166,
+        "short": 15780,
+        "net": 1386,
+        "change_long": -290,
+        "change_short": 789,
+        "change_net": -1079,
+        "spread": 982,
+        "traders_spread": 5
+      },
+      "dealer": {
+        "long": 5480,
+        "short": 31071,
+        "net": -25591
+      },
+      "institutional": {
+        "long": 23848,
+        "short": 1842,
+        "net": 22006
+      },
+      "cot_yon": "YUKSELIS",
+      "momentum": "ZAYIFLIYOR",
+      "consensus": "KARISIK",
+      "provenance": {
+        "publisher": "CFTC",
+        "report_type": "TFF",
+        "retrieved_at": "2026-12-19T16:41:43.677768+00:00"
+      }
+    },
     {
       "report_date": "2026-12-08",
       "report_week": "2026 Report Week 49",
