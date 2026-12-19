@@ -138,7 +138,8 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
     bunlari kullanabilsin.
     """
     out = {"score": 0.0, "momentum": "SABIT", "consensus": "BILINMIYOR",
-           "non_reportable": "YOK", "spread_interpreter": {}, "score_source": "VERI_YOK"}
+           "non_reportable": "YOK", "spread_interpreter": {}, "score_source": "VERI_YOK",
+           "published_at": None}  # COT_AGE_HOURS_FROM_EVIDENCE_V1: asagida chosen bulununca doldurulur
     try:
         from sources.evidence_pool import global_evidence_pool
         evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
@@ -160,6 +161,7 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
         candidates.sort(key=lambda x: x.get("published_at") or "", reverse=True)
         chosen = candidates[0]
         meta = chosen.get("metadata") or {}
+        out["published_at"] = chosen.get("published_at")  # COT_AGE_HOURS_FROM_EVIDENCE_V1
 
         interp = meta.get("interpreter", {}) or {}
         out["momentum"] = interp.get("momentum", "SABIT")
@@ -248,6 +250,27 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
 def get_cot_score(product: str) -> float:
     """COT skoru -1..+1 (LEVERAGED_FUNDS / MANAGED_MONEY net'inden)."""
     return _get_cot_data(product)["score"]
+
+
+def _cot_age_hours_from_published_at(published_at) -> float:
+    """COT_AGE_HOURS_FROM_EVIDENCE_V1: COT evidence kaydinin published_at'inden (YYYY-MM-DD veya
+    ISO 8601) simdiye (UTC) kadar gecen saati hesaplar. Deger yoksa/parse
+    edilemezse FAIL-CLOSED: 999.0 doner (compute_weighted_score()'un KENDI
+    imza varsayilaniyla AYNI, yeni bir sayi UYDURULMADI -- 'veri yoksa cok
+    bayat say' demek, asla 'veri yoksa taze say' DEGIL)."""
+    if not published_at:
+        return 999.0
+    s = str(published_at).strip()
+    for fmt_try in (s, s + "T00:00:00+00:00"):
+        try:
+            dt = datetime.fromisoformat(fmt_try.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            delta = datetime.now(timezone.utc) - dt
+            return max(0.0, delta.total_seconds() / 3600.0)
+        except (ValueError, TypeError):
+            continue
+    return 999.0
 
 
 def get_cot_spread_info(product: str) -> Dict[str, Any]:
@@ -707,13 +730,22 @@ def classify_signal_type(weights: dict) -> tuple:
 # ============================================================
 
 def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
-                     atr_at_signal=None, cot_age_hours=0.0, radar_age_hours=0.0,
+                     atr_at_signal=None, cot_age_hours=None, radar_age_hours=0.0,
                      tickmill_age_hours=0.0, non_rep_confirms=False):
     product = product.upper().strip()
 
-    cot_score = get_cot_score(product)
-    cot_momentum = get_cot_momentum(product)
-    cot_spread_info = get_cot_spread_info(product)
+    _cot_data_raw = _get_cot_data(product)
+    cot_score = _cot_data_raw["score"]
+    cot_momentum = _cot_data_raw["momentum"]
+    cot_spread_info = {
+        "score_source": _cot_data_raw.get("score_source", "VERI_YOK"),
+        **(_cot_data_raw.get("spread_interpreter") or {}),
+    }
+    if cot_age_hours is None:
+        # COT_AGE_HOURS_FROM_EVIDENCE_V1: ne rapor ne terminal bu parametreyi hic geciyordu --
+        # artik evidence'in KENDI published_at'inden hesaplaniyor, YENI bir
+        # kaynak/sure UYDURULMADI.
+        cot_age_hours = _cot_age_hours_from_published_at(_cot_data_raw.get("published_at"))
     radar_score = get_radar_score(product)
     tickmill_score = get_tickmill_score(product)
     trend_data = get_trend_data(product)
