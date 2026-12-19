@@ -43,6 +43,9 @@ Thumbs.db
 test_*.py
 # BASELINE_PARITY_TESTI: Rapor<->Terminal yon parity testi, bilerek COMMIT ediliyor
 !test_karar_motoru_parity.py
+# ADIM4_BIRIM_TESTLERI_V1: Spread Delta ve Konsensus birim testleri, bilerek COMMIT ediliyor
+!test_spread_delta.py
+!test_konsensus.py
 
 # Python cache
 __pycache__/

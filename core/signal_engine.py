@@ -869,6 +869,15 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         "product": product,
         "signal": signal,
         "raw_score": round(raw_score, 4),
+        # P2_5_NAMING_CLARITY_V1 (Reis onayli): "raw_score" ismi "ham"
+        # (agirliksiz) cagristiriyor ama bu deger ZATEN compute_weighted_
+        # score()'un agirlikli bilesen toplamidir (CTA-flow karismasindan
+        # ONCEKI hali) -- gercek "ham" degerler asagidaki cot_score/
+        # radar_score/tickmill_score/trend_score alanlaridir. Bu satir
+        # YENI bir hesap degil, raw_score'un ayni degerine daha acik bir
+        # takma ad -- mevcut "raw_score" okuyucularini KIRMAMAK icin
+        # o alan silinmedi/degistirilmedi.
+        "weighted_components_score": round(raw_score, 4),
         "final_score": round(final_score, 4),
         "confidence": confidence,
         "cot_score": round(cot_score, 4),

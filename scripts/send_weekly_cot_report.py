@@ -599,6 +599,14 @@ def _format_product_lines(p: dict) -> list:
     cot_arrow = _direction_arrow(p["cot_yon"])
     cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"
     lines.append(f"    <b>COT Raporu Yönü:</b> {cot_arrow} {cot_star_str}")
+    # P2_3_CUTOFF_TIME_LABEL_V1 (Reis onayli): rapor URETIM zamani (bu
+    # fonksiyon disinda, now_label/generated_at) ile bu urunun COT
+    # verisinin GERCEKTE hangi CFTC haftasina ait oldugu (report_date,
+    # veri "kesilimi") ayri kavramlar -- rapor eskiden ikincisini hic
+    # GOSTERMIYORDU. YENI bir hesap degil, zaten _build_product_entry()
+    # tarafindan toplanan "report_date" alani gorunur kilindi.
+    if p.get("report_date"):
+        lines.append(f"    Veri Kesilimi (CFTC): {p['report_date']}")
 
     # 4) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
     for i, parca in enumerate(_yorum_parcalari(p)):
@@ -646,7 +654,14 @@ def _format_product_lines(p: dict) -> list:
     # 7) Son fiyat -- her urunde ayri tarih/saat tekrar etmiyor, rapor
     # basligindaki genel tarih zaten yeterli (Reis'in talebi, 2026-12-13).
     if p["price"]:
-        lines.append(f"    <b>Son Fiyat: {p['price']['price']:.2f}</b>")
+        _fiyat = p['price']['price']
+        # P2_1_DECIMAL_PRECISION_V1 (Reis onayli): app.py'deki (satir ~516)
+        # ZATEN VAR OLAN ayni esik/mantik (>=10 -> .2f, degilse -> .4f)
+        # BIREBIR buraya tasindi -- YENI bir esik UYDURULMADI. Amac: 6J
+        # (Japon Yeni) gibi 10'un cok altindaki fiyatlarin .2f ile
+        # "0.01"a yuvarlanip tum hassasiyetini kaybetmesini onlemek.
+        _fiyat_str = f"{_fiyat:.2f}" if abs(_fiyat) >= 10 else f"{_fiyat:.4f}"
+        lines.append(f"    <b>Son Fiyat: {_fiyat_str}</b>")
     else:
         lines.append("    <b>Son Fiyat: Veri Yok</b>")
 
