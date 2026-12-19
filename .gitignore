@@ -41,6 +41,8 @@ Thumbs.db
 
 # Test dosyaları
 test_*.py
+# BASELINE_PARITY_TESTI: Rapor<->Terminal yon parity testi, bilerek COMMIT ediliyor
+!test_karar_motoru_parity.py
 
 # Python cache
 __pycache__/
