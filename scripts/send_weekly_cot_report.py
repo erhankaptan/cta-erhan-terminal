@@ -616,10 +616,14 @@ def _format_product_lines(p: dict) -> list:
     oi_pct = _yuzde_degisim_str(p["oi_change"], p.get("oi_prev"))
     if p["oi_change"] is not None:
         if oi_pct is not None:
-            lines.append(f"    <b>OI Δ: {oi_pct}</b>")
+    # OI_DELTA_HAFTALIK_ETIKET_V1: terminaldeki 'Post-Cutoff Δ OI' (Sali->en
+    # son gunluk, sources/cot_structural.py) ile karismasin diye bu
+    # haftalik (Sali->Sali) karsilastirmanin etiketi netlestirildi --
+    # hesap DEGISMEDI.
+            lines.append(f"    <b>OI Δ (Haftalık): {oi_pct}</b>")
         else:
             tri = _sign_triangle(p["oi_change"])
-            lines.append(f"    <b>OI Δ: {tri} {p['oi_change']:+.0f}</b>")
+            lines.append(f"    <b>OI Δ (Haftalık): {tri} {p['oi_change']:+.0f}</b>")
     elif p.get("oi") is not None:
         lines.append(f"    <b>OI: {p['oi']:.0f}</b>")
     else:

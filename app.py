@@ -2418,6 +2418,13 @@ with tab_pano:
                     st.caption(f"   Put Wall {_gamma_levels.get('put_wall')} | "
                                f"Gamma Flip {_gamma_levels.get('gamma_flip')} | "
                                f"Call Wall {_gamma_levels.get('call_wall')}")
+                # JJ_MONTOYA_KAYNAK_NOTU_V1: yukaridaki "📞 Call Wall / 📱 Put Wall" paneli
+                # (merkez_cme_gex -- kurumsal, hesaplanmis GEX verisi) ile
+                # karismasin diye -- JJ Montoya paneli juanjesusmontoy'un
+                # HAFTALIK TWEET'INDEN scrape edilen KISISEL bir yorumdur,
+                # kurumsal/hesaplanmis bir veri degildir. Hesap/mantik
+                # DEGISMEDI, sadece kaynak netligi icin kisa not eklendi.
+                st.caption("   ⚠️ (bireysel görüş / scrape, kurumsal GEX değil)")
 
             st.caption(f"Skor: {_skor:+.4f} | Sinyal Tipi: {_signal_type}")
 
