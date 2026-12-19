@@ -31,11 +31,18 @@ except ImportError as _e:
 # ============================================================
 # ÜRÜN LİSTESİ (tüm kaynaklar için ortak)
 # ============================================================
+# GÜNCELLEME (2026-12-13, Reis'in onayı): Enerji/Metal genişlemesi
+# (Brent, RBOB, Isıtma Yağı, Paladyum) ve Dolar Endeksi (DX) buraya da
+# eklendi -- yani bu 5 ürün artık günlük CTA ERHAN raporunda da
+# (asset_catalog.py ile AYNI anda) görünür. Mevcut 25 ürüne hiçbir
+# şekilde dokunulmadı, sadece ekleme yapıldı.
+# MADDE9_RESTORE_5URUN_V1 (2026-12-19): 7f86520 commit'inde ("PC sync")
+# kazayla silinmisti -- Reis'in talimatiyla geri yuklendi.
 TUM_URUNLER = [
     "ES", "MES", "NQ", "MNQ", "RTY", "YM",
-    "CL", "MCL", "NG",
-    "GC", "MGC", "SI", "HG", "PL",
-    "6E", "6J", "6B", "6A", "6C", "6S",
+    "CL", "MCL", "NG", "BZ", "RB", "HO",
+    "GC", "MGC", "SI", "HG", "PL", "PA",
+    "6E", "6J", "6B", "6A", "6C", "6S", "DX",
     "ZC", "ZS", "ZW", "ZL", "ZM",
 ]
 

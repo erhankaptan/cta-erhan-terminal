@@ -694,13 +694,35 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
                          f"{'⭐' * p['stars'] if p['stars'] else '☆'}")
         )
 
-    if not change_lines:
+    # MADDE9_MISSING_PRODUCT_WARNING_V1 (2026-12-19, Reis onayli): eskiden
+    # bu fonksiyon SADECE current.items() uzerinde donuyordu -- bir urun
+    # onceki haftada vardi ama bu hafta current'ta hic yoksa (ornegin
+    # master_source/asset_catalog.py'den kazayla silinmisse, 7f86520
+    # commit'indeki gibi), bu loop onu HICBIR ZAMAN gormuyordu, yani urun
+    # sessizce kayboluyordu. Artik prev_products'ta olup current'ta
+    # OLMAYAN kokler ayrica tespit edilip GORUNUR bir uyari satiri olarak
+    # raporlaniyor -- fail-closed: sessiz kayip yasak, yeni bir esik/format
+    # UYDURULMADI, sadece zaten var olan prev/current karsilastirmasi
+    # genisletildi.
+    missing_roots = [root for root in prev_products if root not in current]
+    missing_lines = []
+    if missing_roots:
+        missing_labels = []
+        for root in sorted(missing_roots):
+            old = prev_products.get(root) or {}
+            missing_labels.append(old.get("code") or root)
+        missing_lines.append("⚠️ <b>KAYBOLAN ÜRÜNLER</b> (önceki raporda vardı, bu raporda yok):")
+        missing_lines.append(f"  {', '.join(missing_labels)}")
+        missing_lines.append("")
+
+    if not change_lines and not missing_lines:
         return []
 
     change_lines.sort(key=lambda x: x[0], reverse=True)
     top = [line for _, line in change_lines[:10]]
 
     box = [f"📊 <b>SON HAFTALIK RAPORA GÖRE DEĞİŞENLER</b> ({prev_label} → {now_label})"]
+    box.extend(missing_lines)
     box.extend(top)
     if len(change_lines) > 10:
         box.append(f"  … ve {len(change_lines) - 10} değişiklik daha")
