@@ -379,9 +379,18 @@ def _trend_display(trend: str):
     return f"{icon} {TREND_ETIKET[trend]}"
 
 
-def _karar_motoru_arrow(final_score) -> str:
+def _karar_motoru_arrow(final_score, signal=None) -> str:
     """Karar Motoru'nun KENDİ yönü -- calculate_signal()'ın zaten
-    hesapladığı final_score'un işaretinden (yeni bir hesap değil)."""
+    hesapladığı final_score'un işaretinden (yeni bir hesap değil).
+    # BEKLE_SIGNAL_FIX_V1 (2026-12-19, Reis'in CTA ERHAN capraz denetimi): calculate_signal()
+    confidence < CONFIDENCE_MIN veya skor zayifsa "signal" alanini zaten
+    BEKLE'ye cekiyordu, ama bu fonksiyon o alani hic okumuyordu -- sadece
+    final_score'un isaretine bakip terminal BEKLE derken bile yonlu ok
+    basiyordu. Artik signal=="BEKLE" ise (veya final_score yoksa) duz
+    cizgi basiyoruz, yeni bir esik ICAT ETMEDIK -- zaten var olan
+    classify_signal() sonucunu okuyoruz."""
+    if signal == "BEKLE":
+        return "▬"
     if not isinstance(final_score, (int, float)):
         return "▬"
     if final_score > 0:
@@ -412,24 +421,27 @@ def _cot_star_count(consensus) -> int:
 # ============================================================
 
 def _confidence_stars(code: str):
-    """Dönüş: (yıldız 0-5, güven% veya None, final_score veya None).
-    Motor kullanılamıyorsa/patlarsa fail-closed: hepsi None/0 (uydurma
-    yok). final_score, Karar Motoru'nun KENDİ yön okunu (_karar_motoru_
-    arrow) çizmek için -- ayrı bir hesap değil, aynı calculate_signal()
-    çağrısının zaten döndürdüğü alan."""
+    """Dönüş: (yıldız 0-5, güven% veya None, final_score veya None,
+    signal veya None -- AL/SAT/BEKLE, calculate_signal()'ın classify_
+    signal() ile zaten verdiği karar). Motor kullanılamıyorsa/patlarsa
+    fail-closed: hepsi None/0 (uydurma yok). final_score ve signal,
+    Karar Motoru'nun KENDİ yön okunu (_karar_motoru_arrow) çizmek için
+    -- ayrı bir hesap değil, aynı calculate_signal() çağrısının zaten
+    döndürdüğü alanlar."""
     if not KARAR_MOTORU_AVAILABLE:
-        return 0, None, None
+        return 0, None, None, None
     try:
         sig = _karar_motoru_hesapla(code)
         conf = sig.get("confidence")
         final_score = sig.get("final_score")
+        signal = sig.get("signal")
         if conf is None:
-            return 0, None, final_score
+            return 0, None, final_score, signal
         # Reis'in onayladığı %20/40/60/80 bantları -- YENİ bir eşik DEĞİL,
         # aynı star_rating() güven%/100 girdisiyle çağrılıyor.
-        return star_rating(conf / 100.0), conf, final_score
+        return star_rating(conf / 100.0), conf, final_score, signal
     except Exception:
-        return 0, None, None
+        return 0, None, None, None
 
 
 # ============================================================
@@ -460,7 +472,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
     )
 
     trend = _trend_label(history)
-    stars, confidence, final_score = _confidence_stars(code)
+    stars, confidence, final_score, km_signal = _confidence_stars(code)
     consensus = latest.get("consensus")
     price_info = prices.get(root)
 
@@ -481,6 +493,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "stars": stars,
         "confidence": confidence,
         "final_score": final_score,
+        "km_signal": km_signal,
         "cot_stars": _cot_star_count(consensus),
         "price": price_info,
         "spread_now": spread_sig.get("spread_now"),
@@ -554,7 +567,7 @@ def _format_product_lines(p: dict) -> list:
     # 3) İKİ AYRI SİSTEM (Reis'in 2. tur talimatı, g. maddesi):
     #    - Karar Motoru: confidence'a dayalı yön + 0-5 yıldız
     #    - COT Raporu Yönü: saf COT yönü + 3 yıldızlı konsensüs sayısı
-    km_arrow = _karar_motoru_arrow(p.get("final_score"))
+    km_arrow = _karar_motoru_arrow(p.get("final_score"), p.get("km_signal"))
     km_star_str = "⭐" * p["stars"] if p["stars"] else "☆"
     # NOT: <b> yerine DOĞRUDAN _buyuk() kullanılıyor -- iç içe <b> ile
     # çakışmasın diye (<b> email'de 16px/900'e dönüyor, _buyuk() kendi
