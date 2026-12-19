@@ -137,9 +137,18 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
     Simdi hepsini tek seferde okuyup donduruyoruz ki compute_confidence()
     bunlari kullanabilsin.
     """
+    # P0_3_REASON_CODE_V1 (Reis onayli, salt-okunur teshis alani): COT
+    # verisinin NEDEN eksik/VERI_YOK oldugunu ayirt etmek icin eklenen YENI
+    # bir alan -- mevcut score/published_at/consensus/momentum/... alanlarinin
+    # HICBIRI DEGISTIRILMEDI, sadece bu teshis alani eklendi. Degerler:
+    # "KAYIT_YOK" (source_type=COT kaydi hic yok), "KATEGORI_YOK" (kayit var
+    # ama metadata.categories dolu degil -- ornegin cftc_cot.py adaptorunun
+    # duz/uyumsuz semasi), "PINNED_UYUMSUZ" (pinned_published_at verildi ama
+    # eslesen kayit yok), "OK" (gecerli bir aday bulundu, skor hesaplandi).
     out = {"score": 0.0, "momentum": "SABIT", "consensus": "BILINMIYOR",
            "non_reportable": "YOK", "spread_interpreter": {}, "score_source": "VERI_YOK",
-           "published_at": None}  # COT_AGE_HOURS_FROM_EVIDENCE_V1: asagida chosen bulununca doldurulur
+           "published_at": None,  # COT_AGE_HOURS_FROM_EVIDENCE_V1: asagida chosen bulununca doldurulur
+           "reason_code": "KAYIT_YOK"}  # P0_3_REASON_CODE_V1: varsayilan, asagida guncellenir
     try:
         from sources.evidence_pool import global_evidence_pool
         evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
@@ -155,6 +164,7 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
                 candidates.append(e)
 
         if not candidates:
+            out["reason_code"] = "KATEGORI_YOK"  # P0_3_REASON_CODE_V1
             return out
 
         # MADDE21_22_PINNED_PUBLISHED_AT_V1 (Reis onayli, salt-okunur
@@ -167,6 +177,7 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         if pinned_published_at is not None:
             candidates = [c for c in candidates if c.get("published_at") == pinned_published_at]
             if not candidates:
+                out["reason_code"] = "PINNED_UYUMSUZ"  # P0_3_REASON_CODE_V1
                 return out
 
         # En yeni published_at'li kaydi sec
@@ -174,6 +185,7 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         chosen = candidates[0]
         meta = chosen.get("metadata") or {}
         out["published_at"] = chosen.get("published_at")  # COT_AGE_HOURS_FROM_EVIDENCE_V1
+        out["reason_code"] = "OK"  # P0_3_REASON_CODE_V1
         # MADDE23_HARD_LOCK_VARIANT_V1: merkez_cot_loader.py'nin isaretledigi
         # TFF/Combined (report_variant) celiski bayragi -- YENI bir hesap
         # degil, sadece evidence metadata'sindan tasiniyor.
