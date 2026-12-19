@@ -146,10 +146,24 @@ def load_merkez_snapshot(path=None) -> int:
 
             primary_data = categories.get("LEVERAGED_FUNDS") or categories.get("MANAGED_MONEY") or {}
 
+            # MADDE23_HARD_LOCK_VARIANT_V1 (Fail-Closed, 2. parca, Reis onayli):
+            # _stable_evidence_id() KASITLI OLARAK degistirilmedi (report_variant'i
+            # hash'e katmak gecmis evidence_id'leri kirardi) -- bunun yerine, bu
+            # evidence_id icin DAHA ONCE kayitli olan report_variant ile SIMDI
+            # gelen report_variant farkliysa (ornek: ayni urun+hafta icin bir
+            # onceki yuklemede FUTURES_ONLY, simdi COMBINED gelmis), bu "sessiz
+            # ezilme" riskini metadata'ya "variant_conflict" olarak isaretliyoruz.
+            # calculate_signal() bunu okuyup HARD_LOCK/BEKLE'ye donduruyor. YENI
+            # bir ID semasi/esik UYDURULMADI -- sadece var olan karsilastirma.
+            _onceki_kayit = global_evidence_pool.get_by_evidence_id(_stable_evidence_id(code, as_of))
+            _onceki_variant = ((_onceki_kayit or {}).get("metadata") or {}).get("report_variant")
+            variant_conflict = bool(_onceki_variant) and _onceki_variant != report_variant
+
             metadata = {
                 "report_date": as_of,
                 "report_type": report_type,
                 "report_variant": report_variant,
+                "variant_conflict": variant_conflict,
                 "market": market_name,
                 "open_interest": oi,
                 "traders_total": traders_total,

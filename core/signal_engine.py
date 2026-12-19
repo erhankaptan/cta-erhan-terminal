@@ -162,6 +162,10 @@ def _get_cot_data(product: str) -> Dict[str, Any]:
         chosen = candidates[0]
         meta = chosen.get("metadata") or {}
         out["published_at"] = chosen.get("published_at")  # COT_AGE_HOURS_FROM_EVIDENCE_V1
+        # MADDE23_HARD_LOCK_VARIANT_V1: merkez_cot_loader.py'nin isaretledigi
+        # TFF/Combined (report_variant) celiski bayragi -- YENI bir hesap
+        # degil, sadece evidence metadata'sindan tasiniyor.
+        out["variant_conflict"] = bool(meta.get("variant_conflict", False))
 
         interp = meta.get("interpreter", {}) or {}
         out["momentum"] = interp.get("momentum", "SABIT")
@@ -815,12 +819,26 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         signal = "BEKLE"
         status_tags.append("STALE_COT")
 
+    # MADDE23_HARD_LOCK_VARIANT_V1 (Fail-Closed, 2. parca, Reis onayli
+    # 2026-12-19): COT verisi sinyalin birincil kaynagiysa (cot_based) VE
+    # ayni urun+hafta icin bir ONCEKI yuklemeden FARKLI bir report_variant
+    # (FUTURES_ONLY<->COMBINED) geldiyse (merkez_cot_loader.py'nin
+    # isaretledigi variant_conflict), confidence puanindan BAGIMSIZ BEKLE'ye
+    # kilitle. evidence_id semasi DEGISTIRILMEDI, YENI esik UYDURULMADI --
+    # sadece var olan report_variant alani karsilastirildi.
+    cot_variant_conflict = (signal_type == "cot_based"
+                            and _cot_data_raw.get("variant_conflict", False))
+    if cot_variant_conflict:
+        signal = "BEKLE"
+        status_tags.append("HARD_LOCK:TFF_COMBINED")
+
     # MADDE23_PARTIAL_EWMA_V1 (Fail-Closed, 3. parca): sinyal "cot_based"
     # olarak sunuluyor ama EWMAC trend verisi eksik/guvenilmezse
     # (trend_data["freshness"] != "OK"), bunu PARTIAL olarak isaretle --
     # sessizce "temiz" bir cot_based sinyalmis gibi gosterme. STALE_COT
     # zaten BEKLE'ye kilitlediyse ayrica PARTIAL eklemeye gerek yok.
-    if not cot_stale_hard and signal_type == "cot_based" and trend_data["freshness"] != "OK":
+    if (not cot_stale_hard and not cot_variant_conflict
+            and signal_type == "cot_based" and trend_data["freshness"] != "OK"):
         status_tags.append("PARTIAL:EWMA")
 
     now = datetime.now(timezone.utc)
