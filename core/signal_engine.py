@@ -125,6 +125,23 @@ def _load_synthesis_snapshot() -> dict:
 # SKOR TOPLAMA
 # ============================================================
 
+# P0_MIKRO_PROXY_PARENT_V1 (Reis onayli): CTA Terminali'nin COT export'u
+# mikro kontratlari (MES/MNQ/MCL/MGC) ayri sembol olarak hic icermiyor
+# (kod kanitiyla dogrulandi, 2026-12-19: cme_cot_raw_export.json'un
+# "symbols" anahtarlarinda bu 4 kod hic yok) -- CFTC de COT raporlarinda
+# bunlari ayri raporlamiyor zaten (mikro, ayni ana kontratla ayni
+# piyasa/pozisyonlanmayi paylasir). Sentetik/uydurma bir mikro COT
+# UYDURMAK yerine -- SADECE kendi COT kaydi gercekten hic yoksa
+# (KAYIT_YOK) -- ana kontratin GERCEK COT verisi PROXY olarak donduruluyor.
+# Ana kontratin TUM fail-closed kilitleri (STALE_COT, HARD_LOCK_VARIANT,
+# vb.) proxy uzerinden AYNEN miras aliniyor (ayni published_at/metadata/
+# score donduruluyor, calculate_signal() bunlari ana kontratla BIREBIR
+# ayni sekilde isler) -- pozisyon buyuklugu/marjin farkina gore HICBIR
+# olcekleme YAPILMIYOR. parent_symbol/proxy_source alanlari sadece hangi
+# urunun hangi urunun verisini odunc aldigini gostermek icin eklendi.
+PROXY_PARENT_MAP = {"MES": "ES", "MNQ": "NQ", "MCL": "CL", "MGC": "GC"}
+
+
 def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Dict[str, Any]:
     """
     COT'un TUM yorumunu doner: skor + momentum + konsensus + non_reportable.
@@ -154,6 +171,15 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
                if e.get("source_type") == "COT"]
         if not evs:
+            # P0_MIKRO_PROXY_PARENT_V1: kendi COT kaydi hic yoksa VE bu bir
+            # mikro kontratsa, ana kontratin GERCEK verisini (ayni fail-closed
+            # kilitleriyle) proxy olarak kullan -- sentetik veri UYDURULMUYOR.
+            parent = PROXY_PARENT_MAP.get(product.upper().strip())
+            if parent:
+                proxy_out = dict(_get_cot_data(parent, pinned_published_at=pinned_published_at))
+                proxy_out["parent_symbol"] = parent
+                proxy_out["proxy_source"] = "PROXY_PARENT"
+                return proxy_out
             return out
 
         # Kategorili kayitlari bul (MERKEZ), en yeni tarihli olani sec
@@ -894,6 +920,10 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         "confidence": confidence,
         "cot_score": round(cot_score, 4),
         "cot_momentum": cot_momentum,
+        # P0_MIKRO_PROXY_PARENT_V1: mikro kontrat ana kontrattan COT proxy
+        # aldiysa izlenebilirlik icin -- proxy degilse ikisi de None.
+        "cot_parent_symbol": _cot_data_raw.get("parent_symbol"),
+        "cot_proxy_source": _cot_data_raw.get("proxy_source"),
         "cot_spread_info": cot_spread_info,
         "radar_score": round(radar_score, 4),
         "tickmill_score": round(tickmill_score, 4),

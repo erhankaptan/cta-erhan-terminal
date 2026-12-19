@@ -48,6 +48,8 @@ test_*.py
 !test_konsensus.py
 # P0_3_REASON_CODE_V1: COT reason_code birim testi, bilerek COMMIT ediliyor
 !test_cot_reason_code.py
+# DX_ALIAS_MIKRO_PROXY_TEST_V1: DX alias + mikro proxy birim testi, bilerek COMMIT ediliyor
+!test_dx_mikro_proxy.py
 
 # Python cache
 __pycache__/

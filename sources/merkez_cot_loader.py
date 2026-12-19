@@ -36,6 +36,17 @@ def _safe_get(d, *keys, default=None):
     return default
 
 
+# CTA_ERHAN_DX_ALIAS_V1 (Reis onayli): CTA Terminali'nin export'u USD
+# Endeksi'ni "DXY" anahtari altinda yaziyor (CTA Terminali'nin kendi
+# sembol sozlesmesi), ama CTA ERHAN'in CFTC adaptoru (sources/adapters/
+# cftc_cot.py::PRODUCT_TO_CFTC_MARKET) "DX" kodunu kullaniyor. CTA
+# Terminali'nin export dosyasina DOKUNULMADAN -- sadece burada, okuma
+# aninda anahtar CTA ERHAN'in kendi koduna cevriliyor. YENI bir veri
+# UYDURULMUYOR, zaten var olan DXY/USD Endeksi verisi artik dogru urun
+# koduyla (DX) evidence'a yaziliyor.
+EXPORT_CODE_ALIAS = {"DXY": "DX"}
+
+
 def load_merkez_snapshot(path=None) -> int:
     src = Path(path) if path else MERKEZ_EXPORT
     if not src.is_file():
@@ -53,7 +64,8 @@ def load_merkez_snapshot(path=None) -> int:
     added = 0
     total = 0
 
-    for code, entry in symbols.items():
+    for raw_code, entry in symbols.items():
+        code = EXPORT_CODE_ALIAS.get(raw_code, raw_code)  # CTA_ERHAN_DX_ALIAS_V1
         observations = entry.get("weekly_observations", [])
         if not observations:
             continue
