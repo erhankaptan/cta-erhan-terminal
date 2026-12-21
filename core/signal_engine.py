@@ -280,6 +280,12 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         # (composite-score yasagi, CTA Terminal'deki LOCKED kuralla ayni
         # disiplin).
         oi = _safe_float(meta.get("open_interest"))
+        # FAZ_A_3_KOR_NOKTA_LOCK_V1 (Reis onayli, Faz A madde 3): COT
+        # kesim gunu OI'sini (cutoff_oi) disari surfaces ediyoruz --
+        # calculate_signal() bunu sources/cot_structural.py'nin ZATEN
+        # VAR OLAN Post-Cutoff Delta OI metrigiyle (POST_CUTOFF_OI_ALERT_PCT=5.0)
+        # karsilastiracak. Skor hesabi DEGISMEDI.
+        out["open_interest"] = oi
         legacy_score: float
         if oi and oi > 0:
             legacy_score = max(-1.0, min(1.0, net / oi))
@@ -884,6 +890,33 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     if cot_variant_conflict:
         signal = "BEKLE"
         status_tags.append("HARD_LOCK:TFF_COMBINED")
+
+    # FAZ_A_3_KOR_NOKTA_LOCK_V1 (Reis onayli, Faz A madde 3 -- Post-Cutoff
+    # Delta OI kor nokta kilidi): sources/cot_structural.py::metric_post_cutoff_oi()
+    # ZATEN VAR OLAN POST_CUTOFF_OI_ALERT_PCT (%5) esigini kullanir -- burada
+    # YENI bir yuzde/esik UYDURULMADI. Gunluk OI koprusu (sources/cme_oi_loader.py)
+    # bu urun icin veri vermiyorsa (UNKNOWN) veya rollover devam ediyorsa
+    # (band="ROLLOVER") hicbir sey degismez -- fail-closed sessiz gecis.
+    # Mikro-proxy urunlerde (MGC/MES/MNQ/MCL) gunluk OI koprusu parent
+    # sembolden okunur (cme_oi_loader'in kendi alias listesi mikrolari
+    # tanimiyor, ayni mantik P2_PROXY_BADGE_V1'deki parent_symbol ile).
+    cot_kor_nokta = False
+    if signal_type == "cot_based" and not cot_stale_hard and not cot_variant_conflict:
+        try:
+            from sources.cme_oi_loader import get_latest_oi, is_rollover_in_progress
+            from sources.cot_structural import metric_post_cutoff_oi
+            _oi_symbol = _cot_data_raw.get("parent_symbol") or product
+            _cutoff_oi = _cot_data_raw.get("open_interest")
+            _daily = get_latest_oi(_oi_symbol)
+            if _cutoff_oi is not None and _daily and _daily.get("oi") is not None:
+                _rollover = is_rollover_in_progress(_oi_symbol)
+                _pc = metric_post_cutoff_oi(_cutoff_oi, _daily.get("oi"), _rollover)
+                cot_kor_nokta = _pc.get("band") == "KOR_NOKTA_UYARISI"
+        except Exception:
+            cot_kor_nokta = False
+    if cot_kor_nokta:
+        signal = "BEKLE"
+        status_tags.append("KOR_NOKTA")
 
     # MADDE23_PARTIAL_EWMA_V1 (Fail-Closed, 3. parca): sinyal "cot_based"
     # olarak sunuluyor ama EWMAC trend verisi eksik/guvenilmezse
