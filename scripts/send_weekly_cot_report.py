@@ -530,6 +530,11 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "traders_spread_change": spread_sig.get("traders_spread_change"),
         "used_metric": spread_sig.get("used_metric"),
         "net_oi_scenario": spread_sig.get("net_oi_scenario"),
+        # FAZ_B_3_TAZE_GIRIS_GATE_V1 (Reis talebi, Faz B madde 3): spread_sig'in kendisi
+        # zaten hesapladi (sources/cot_spread_interpreter.py), burada sadece
+        # tasiniyor -- yeni bir hesap UYDURULMUYOR.
+        "taze_giris_gated": spread_sig.get("taze_giris_gated", False),
+        "taze_giris_gate_reason": spread_sig.get("taze_giris_gate_reason"),
         "micros": [],  # build_weekly_message doldurur
     }
 
@@ -565,7 +570,17 @@ def _yorum_parcalari(p: dict) -> list:
 
     senaryo_etiket = SENARYO_ETIKET.get(p["net_oi_scenario"])
     if senaryo_etiket:
-        parcalar.append(senaryo_etiket)
+        # FAZ_B_3_TAZE_GIRIS_GATE_V1 (Reis talebi, Faz B madde 3): kapi tetiklenmisse
+        # "Taze Giris"/"Taze Kisa Baskisi" temiz etiketi YERINE uyari + sebep
+        # basiliyor -- yeni bir metin/esik UYDURULMUYOR, sebep zaten
+        # sources/cot_spread_interpreter.py'de hesaplandi.
+        if p.get("taze_giris_gated") and p["net_oi_scenario"] in ("TAZE_GIRIS", "TAZE_KISA_BASKISI"):
+            parcalar.append(
+                f"⚠️ {senaryo_etiket} — KİLİTLİ ({p.get('taze_giris_gate_reason')}, "
+                "taze iddiası baskılandı)"
+            )
+        else:
+            parcalar.append(senaryo_etiket)
 
     if not parcalar:
         parcalar.append("Yorum için yeterli veri yok.")

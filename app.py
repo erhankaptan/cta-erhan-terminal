@@ -1502,6 +1502,18 @@ with tab_pano:
                 st.caption("❔ Veri Yok — bu hafta için spread/Net-OI hesaplanamadı (eksik alan veya ilk hafta).")
             else:
                 scen_label, scen_desc = SENARYO_TR.get(spread_interp.get("net_oi_scenario", "VERI_YOK"), ("❔ Bilinmiyor", ""))
+                # FAZ_B_3_TAZE_GIRIS_GATE_V1 (Reis talebi, Faz B madde 3): MM spread'i
+                # cozulurken veya spread/net orani siserken "Taze Giris" temiz
+                # haliyle basilmiyor -- kapi tetiklenmisse ayni veriyle uyari +
+                # sebep gosteriliyor, yeni bir metin/esik UYDURULMUYOR (sebep
+                # zaten sources/cot_spread_interpreter.py'de hesaplandi).
+                if spread_interp.get("taze_giris_gated"):
+                    scen_label = "⚠️ " + scen_label.split(" ", 1)[-1] + " (Kilitli)"
+                    scen_desc = (
+                        f"{scen_desc} ANCAK bu hafta çelişkili sinyal var "
+                        f"({spread_interp.get('taze_giris_gate_reason')}) — 'taze' iddiası "
+                        "BASKILANDI, conviction artırılmadı."
+                    )
                 col_s1, col_s2, col_s3 = st.columns(3)
                 with col_s1:
                     st.metric("Net/OI Senaryosu", scen_label)

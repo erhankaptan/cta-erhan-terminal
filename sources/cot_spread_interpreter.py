@@ -181,14 +181,40 @@ def compute_spread_signal(
 
     scenario = _net_oi_scenario(net_now, net_prev, oi_now, oi_prev)
 
+    # FAZ_B_3_TAZE_GIRIS_GATE_V1 (Reis talebi, Faz B madde 3 -- "Taze Giris kapisi":
+    # zorunlu esikler/kosullar saglanmadan (MM spread'i COZULURKEN veya
+    # spread/net orani SISERKEN) Taze Giris basilmayacak). YENI bir esik
+    # UYDURULMADI -- zaten var olan iki fonksiyonun (asagida) kategorik
+    # sonuclari kapi kosulu olarak kullaniliyor; bu iki fonksiyon normalde
+    # asagida (out["unwinding_classification"]/out["spread_to_net"] icin)
+    # ZATEN cagriliyordu -- burada SADECE erkene alindi, tekrar
+    # hesaplanmiyor (asagida out'a atanirken bu degiskenler kullanilacak).
+    unwinding_classification = compute_spread_unwinding_classification(
+        categories, prev_categories, oi_now, oi_prev, report_type,
+    )
+    spread_to_net = compute_spread_to_net_trend(categories, prev_categories, report_type)
+
+    taze_giris_gated = False
+    taze_giris_gate_reason = None
+    if scenario in ("TAZE_GIRIS", "TAZE_KISA_BASKISI"):
+        _unwind_cls = unwinding_classification.get("classification")
+        if _unwind_cls not in (None, "VERI_YOK", "UNWIND_YOK"):
+            taze_giris_gated = True
+            taze_giris_gate_reason = f"MM_SPREAD_COZULUYOR:{_unwind_cls}"
+        elif spread_to_net.get("trend") == "ARTIYOR":
+            taze_giris_gated = True
+            taze_giris_gate_reason = "SPREAD_NET_ORANI_SISIYOR"
+
     # Net/OI senaryosuna gore conviction'i ayarla:
     #  - IKI_YONLU_SIKISMA: Reis'in dokumanlarinda "henuz yonsuz, kirilim
     #    oncesi" olarak tanimli -- conviction'i BASKILA (yanlis guven verme).
-    #  - TAZE_GIRIS / TAZE_KISA_BASKISI: taze yonlu para -- conviction'i artir.
+    #  - TAZE_GIRIS / TAZE_KISA_BASKISI: taze yonlu para -- conviction'i artir
+    #    (SADECE yukaridaki kapi kosulu tetiklenmemisse; tetiklenmisse
+    #    artirilmiyor -- bkz. FAZ_B_3_TAZE_GIRIS_GATE_V1).
     #  - KISA_KAPATMA / KALDIRAC_AZALTMA: yon ayni ama "taze" degil -- hafif azalt.
     if scenario == "IKI_YONLU_SIKISMA":
         conviction *= 0.3
-    elif scenario in ("TAZE_GIRIS", "TAZE_KISA_BASKISI"):
+    elif scenario in ("TAZE_GIRIS", "TAZE_KISA_BASKISI") and not taze_giris_gated:
         conviction = min(0.5, conviction * 1.3)
     elif scenario in ("KISA_KAPATMA", "KALDIRAC_AZALTMA"):
         conviction *= 0.7
@@ -211,6 +237,8 @@ def compute_spread_signal(
         "conviction": round(conviction, 4) if conviction else conviction,
         "net_oi_scenario": scenario,
         "spread_score": round(spread_score, 4) if spread_score is not None else None,
+        "taze_giris_gated": taze_giris_gated,
+        "taze_giris_gate_reason": taze_giris_gate_reason,
     }
 
     # ================================================================
@@ -222,12 +250,10 @@ def compute_spread_signal(
         categories, prev_categories, oi_now, report_type,
     )
     out["sentiment_check"] = compute_sentiment_check(categories, oi_now, report_type)
-    out["spread_to_net"] = compute_spread_to_net_trend(categories, prev_categories, report_type)
+    out["spread_to_net"] = spread_to_net
     out["rollover_context"] = compute_rollover_context(report_date)
     out["whale_check"] = compute_whale_check(categories, prev_categories, report_type)
-    out["unwinding_classification"] = compute_spread_unwinding_classification(
-        categories, prev_categories, oi_now, oi_prev, report_type,
-    )
+    out["unwinding_classification"] = unwinding_classification
 
     if product:
         from sources.cot_extremity import get_cot_spread_extremity
