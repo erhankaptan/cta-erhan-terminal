@@ -769,6 +769,39 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
 # ANA MESAJ İNŞASI
 # ============================================================
 
+# FAZ_A_4_STALE_DATA_BANNER_V1 (Reis onayli, Faz A madde 4): rapor basligina
+# CFTC kesim penceresini (mevcut urunlerin report_date araligi) gorunur kilar;
+# herhangi bir urun zaten var olan STALE_COT (core/signal_engine.py,
+# COT_FRESH_HOURS=48) bayragini tasiyorsa bunu da listeler. YENI bir esik/
+# format UYDURULMADI -- sadece zaten hesaplanan report_date ve
+# km_status_tags alanlari surfaces ediliyor. Test edilebilirlik icin ayri
+# bir fonksiyon (build_weekly_message()'in kendisi disaridan cagrilamaz).
+def _build_stale_data_banner_lines(current: dict) -> list:
+    out = []
+    report_dates = sorted({p["report_date"] for p in current.values() if p.get("report_date")})
+    if report_dates:
+        if len(report_dates) == 1:
+            out.append(f"📅 CFTC Kesim Tarihi: <b>{report_dates[0]}</b>")
+        else:
+            out.append(
+                f"📅 CFTC Kesim Tarihi: <b>{report_dates[0]} → {report_dates[-1]}</b>"
+                " (ürünler arası kesim tarihi farkı var — bazı ürünler farklı haftaya ait olabilir)"
+            )
+    else:
+        out.append("📅 CFTC Kesim Tarihi: Veri Yok")
+    stale_urunler = sorted(
+        code for code, p in current.items()
+        if "STALE_COT" in (p.get("km_status_tags") or [])
+    )
+    if stale_urunler:
+        out.append(
+            f"⚠️ <b>STALE_DATA</b>: {', '.join(stale_urunler)} için COT verisi"
+            " 48 saatten eski (COT_FRESH_HOURS eşiği) — yön/güven bu ürünlerde"
+            " zayıflatılmış ağırlıklarla hesaplandı."
+        )
+    return out
+
+
 def build_weekly_message() -> str:
     now_utc = datetime.now(timezone.utc)
     now_label = now_utc.strftime("%Y-%m-%dT%H:%M")
@@ -811,6 +844,8 @@ def build_weekly_message() -> str:
         f"🕐 <b>{_buyuk(now_tr)}</b>",
         "",
     ])
+
+    lines.extend(_build_stale_data_banner_lines(current))
 
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in current.values() if p["asset_class"] == asset_class]

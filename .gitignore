@@ -56,6 +56,8 @@ test_*.py
 !test_adim1_shadow_envelope.py
 # FAZ_A1_MERKEZ_SPREAD_TEST_V1
 !test_faz_a1_merkez_spread.py
+# FAZ_A4_STALE_DATA_BANNER_TEST_V1
+!test_faz_a4_stale_data_banner.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor
 !test_p0_2_evidence_history.py
 
