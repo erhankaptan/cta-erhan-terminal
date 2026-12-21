@@ -888,10 +888,20 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     # etiketlerini ayrica eklemeye devam eder -- bu ikisi CAKISABILIR,
     # birbirini EZMEZ (ikisi de ayni status_tags listesine eklenir).
     if signal == "BEKLE":
-        if confidence < CONFIDENCE_MIN:
-            status_tags.append("DUSUK_GUVEN")
-        elif trend_divergence == "HARD":
+        # CONFLICT_VETO_VS_DUSUK_GUVEN_AYRIMI_V1 (Reis onayli): trend_divergence
+        # HARD oldugunda detect_trend_divergence() confidence'i carpan=0.0 ile
+        # SIFIRLIYOR (bkz. yukaridaki trend_penalty), bu da "confidence <
+        # CONFIDENCE_MIN" kosulunu HER ZAMAN once tetikleyip asil sebebi (fiyat/
+        # trend celiskisi -- CONFLICT_VETO) "DUSUK_GUVEN" (eksik/bayat veri gibi
+        # genel bir etiketin -- MISSING_DATA/STALE_FEED) ARKASINA GIZLIYORDU.
+        # Sira degisti -- AYNI uc kosul, AYNI esikler, YENI bir esik/davranis
+        # UYDURULMADI; sadece TREND_CELISKI_HARD artik ONCELIKLI kontrol ediliyor
+        # ki ekranda/logda iki farkli kok sebep ayni etikete dusup birbirine
+        # karismasin. BEKLE karari (classify_signal) DEGISMEDI.
+        if trend_divergence == "HARD":
             status_tags.append("TREND_CELISKI_HARD")
+        elif confidence < CONFIDENCE_MIN:
+            status_tags.append("DUSUK_GUVEN")
         elif abs(final_score) < THRESHOLD_NORMAL:
             status_tags.append("ZAYIF_SKOR")
 

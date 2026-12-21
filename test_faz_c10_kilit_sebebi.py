@@ -48,6 +48,25 @@ with patch("sources.evidence_pool.global_evidence_pool", FakePool()), \
     check("dusuk guven -> status_tags DUSUK_GUVEN veya ZAYIF_SKOR icerir (en az biri)",
           ("DUSUK_GUVEN" in sig["status_tags"]) or ("ZAYIF_SKOR" in sig["status_tags"]))
 
+# --- 2) CONFLICT_VETO_VS_DUSUK_GUVEN_AYRIMI_V1: HARD trend celiskisi ---
+# confidence'i trend_penalty=0.0 ile sifirlasa bile (confidence < CONFIDENCE_MIN
+# de AYRICA dogru olsa bile), status_tags asil sebebi (TREND_CELISKI_HARD)
+# tasimali, bunu genel "DUSUK_GUVEN" etiketinin arkasina gizlememeli.
+with patch("sources.evidence_pool.global_evidence_pool", FakePool()), \
+     patch("core.signal_engine.get_radar_score", return_value=0.6), \
+     patch("core.signal_engine.get_tickmill_score", return_value=0.6), \
+     patch("core.signal_engine.get_trend_data", return_value={
+         "score": -0.7, "direction": -1, "strength": 0.8, "persistence": 5,
+         "freshness": "OK", "age_hours": 1}):
+    sig = calculate_signal("ES")
+    check("HARD trend celiskisi -> signal BEKLE", sig["signal"] == "BEKLE")
+    check("HARD trend celiskisi -> confidence sifirlandi (trend_penalty=0.0)",
+          sig["confidence"] == 0.0)
+    check("HARD trend celiskisi -> status_tags TREND_CELISKI_HARD icerir",
+          "TREND_CELISKI_HARD" in sig["status_tags"])
+    check("HARD trend celiskisi -> status_tags DUSUK_GUVEN ICERMEMELI (CONFLICT_VETO_VS_DUSUK_GUVEN_AYRIMI_V1)",
+          "DUSUK_GUVEN" not in sig["status_tags"])
+
 print("-" * 60)
 print(f"SONUC: {passed} PASS, {failed} FAIL")
 sys.exit(1 if failed else 0)
