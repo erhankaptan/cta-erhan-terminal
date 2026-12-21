@@ -1985,7 +1985,24 @@ with tab_pano:
                 _noi = cat_data[cat]["net_over_oi"]
                 _son = cat_data[cat]["spread_over_net"]
                 if _noi is not None and abs(_noi) < _INCE_NET_EsIK:
-                    return '<span style="color:#FFC107;font-size:11px;">İnce Net</span>'
+                    # FAZ_C_11_INCE_NET_HIZALAMA_V1 (Reis talebi, Faz C madde 11): ESKIDEN
+                    # bu sadece duz bir <span> donuyordu -- normal bar
+                    # satirinin ("_bar_spread_net"in alt kismi) sabit
+                    # height:5px'li <div>'inden FARKLI bir kutu yuksekligine
+                    # sahipti, bu da ozellikle Producer/Merchant gibi ayni
+                    # satirda baska kategorilerin HALA normal bar gosterdigi
+                    # durumlarda satirin gorsel olarak KAYMASINA sebep
+                    # oluyordu. YENI bir deger/esik UYDURULMADI -- SADECE
+                    # kutu AYNI height:5px/margin ile sarilip flex ile
+                    # ortalandi (metin tasip gorunur kalmaya devam eder,
+                    # overflow:visible), boylece hucrenin KENDI dikey
+                    # alani diger bar hucreleriyle AYNI kaliyor.
+                    return (
+                        '<div style="position:relative;height:5px;margin:1px 2px;'
+                        'display:flex;align-items:center;justify-content:center;overflow:visible;">'
+                        '<span style="color:#FFC107;font-size:11px;white-space:nowrap;">İnce Net</span>'
+                        '</div>'
+                    )
                 if _son is None:
                     return '<div style="height:5px;"></div>'
                 _fill = max(0.0, min(1.0, abs(_son) / _SPREAD_NET_BAR_MAX)) * 100
