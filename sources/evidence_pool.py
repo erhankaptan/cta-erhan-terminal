@@ -67,6 +67,44 @@ class EvidencePool:
                 CREATE INDEX IF NOT EXISTS idx_evidence_product
                 ON evidence(product)
             """)
+            # P0_2_EVIDENCE_HISTORY_V1 (Reis onayli, P0-2 tam cozumun GUVENLI
+            # ILK ADIMI): "evidence" tablosu evidence_id PRIMARY KEY oldugu
+            # icin add_evidence()'in INSERT OR REPLACE'i, ayni kayit
+            # DUZELTILDIGINDE (ornegin bir haftalik COT verisi yeniden ingest
+            # edildiginde) ESKI halini SESSIZCE YOK EDIYORDU -- karar o anki
+            # (artik kaybolmus) eski veriye dayanmis olsa bile sonradan
+            # GERIYE DONUK dogrulanamiyordu. Bu APPEND-ONLY (hic UPDATE/DELETE
+            # edilmeyen, hic PRIMARY KEY CAKISMASI olmayan) tablo, add_evidence()
+            # cagrilan HER seferinde (degisse de degismese de) gelen kaydin TAM
+            # halini, bir de ne zaman yazildigini ayrica saklar. "evidence"
+            # tablosunun OKUMA davranisi (get_evidence_for_product,
+            # get_by_evidence_id, vb.) HICBIR SEKILDE DEGISTIRILMEDI -- bu
+            # sadece paralel bir denetim izi (audit log). Tam snapshot_id
+            # bazli okuma mimarisi (P0-2'nin geri kalani) SONRAKI bir adimda,
+            # bu gecmis biriktikce ve ihtiyac netlestikce kurulacak.
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS evidence_history (
+                    history_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    snapshot_id TEXT,
+                    evidence_id TEXT,
+                    product TEXT,
+                    source_id TEXT,
+                    source_type TEXT,
+                    publisher TEXT,
+                    author TEXT,
+                    published_at TEXT,
+                    ingested_at TEXT,
+                    title TEXT,
+                    content TEXT,
+                    canonical_url TEXT,
+                    metadata_json TEXT,
+                    recorded_at TEXT
+                )
+            """)
+            conn.execute("""
+                CREATE INDEX IF NOT EXISTS idx_evidence_history_evidence_id
+                ON evidence_history(evidence_id)
+            """)
             conn.commit()
 
     def add_evidence(self, record: Dict[str, Any]) -> None:
@@ -77,6 +115,36 @@ class EvidencePool:
             record["ingested_at"] = datetime.now(timezone.utc).isoformat()
 
         with self._connection() as conn:
+            metadata_json = json.dumps(record.get("metadata", {}), ensure_ascii=False)
+            # P0_2_EVIDENCE_HISTORY_V1: "evidence" tablosuna INSERT OR REPLACE
+            # YAPILMADAN ONCE, gelen kaydin TAM halini append-only gecmis
+            # tablosuna yaz -- boylece bu cagri bir ONCEKI kaydi silip
+            # degistirse bile, hicbir versiyon KAYBOLMAZ. snapshot_id =
+            # evidence_id + bu yazmanin ingested_at'i (her yazim BENZERSIZ).
+            recorded_at = datetime.now(timezone.utc).isoformat()
+            conn.execute("""
+                INSERT INTO evidence_history (
+                    snapshot_id, evidence_id, product, source_id, source_type,
+                    publisher, author, published_at, ingested_at, title,
+                    content, canonical_url, metadata_json, recorded_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                f"{evidence_id}@{record.get('ingested_at')}",
+                evidence_id,
+                product,
+                record.get("source_id"),
+                record.get("source_type"),
+                record.get("publisher"),
+                record.get("author"),
+                record.get("published_at"),
+                record.get("ingested_at"),
+                record.get("title"),
+                record.get("content", ""),
+                record.get("canonical_url"),
+                metadata_json,
+                recorded_at,
+            ))
             conn.execute("""
                 INSERT OR REPLACE INTO evidence (
                     evidence_id, product, source_id, source_type, publisher,
@@ -96,7 +164,7 @@ class EvidencePool:
                 record.get("title"),
                 record.get("content", ""),
                 record.get("canonical_url"),
-                json.dumps(record.get("metadata", {}), ensure_ascii=False),
+                metadata_json,
             ))
             conn.commit()
 
