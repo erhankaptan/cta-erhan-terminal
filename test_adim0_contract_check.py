@@ -83,7 +83,26 @@ with patch("sources.evidence_pool.global_evidence_pool", FakePool({"GC": [good_e
     check("MGC contract_check.reason_code == OK (GC'den odunc)", cc["reason_code"] == "OK")
 
 # --- 3) HARD_LOCK_VARIANT miras (CL conflict -> MCL proxy): contract_check.variant_conflict True ---
-with patch("sources.evidence_pool.global_evidence_pool", FakePool({"CL": [conflict_record]})):
+# NOT: signal_type=="cot_based" olmasi icin (a) COT taze olmali (<=48s,
+# COT_FRESH_HOURS) VE (b) trend_freshness != "OK" olmali (bkz.
+# classify_signal_type/WEIGHTS_NO_TREND_COT_FRESH) -- bu yuzden radar/
+# tickmill/trend BURADA ACIKCA sabitlendi (deterministik test, canli
+# radar/trend verisine bagimli KALINMADI). published_at DINAMIK (simdiden
+# 1 saat once) -- sabit bir tarih zamanla 48s esigini asip testi
+# KENDILIGINDEN bozardi (ayni hata ONCEKI calistirmada buradan CIKTI).
+from datetime import datetime, timezone, timedelta
+fresh_conflict_record = dict(conflict_record)
+fresh_conflict_record["metadata"] = dict(conflict_record["metadata"])
+fresh_conflict_record["published_at"] = (
+    datetime.now(timezone.utc) - timedelta(hours=1)
+).strftime("%Y-%m-%d")
+
+with patch("sources.evidence_pool.global_evidence_pool", FakePool({"CL": [fresh_conflict_record]})), \
+     patch("core.signal_engine.get_radar_score", return_value=0.0), \
+     patch("core.signal_engine.get_tickmill_score", return_value=0.0), \
+     patch("core.signal_engine.get_trend_data", return_value={
+         "score": 0.0, "direction": "NOTR", "persistence": 0,
+         "freshness": "UNAVAILABLE", "age_hours": 999}):
     sig = calculate_signal("MCL")
     cc = sig.get("contract_check")
     check("MCL contract_check.variant_conflict True (CL'den miras)", cc["variant_conflict"] is True)
