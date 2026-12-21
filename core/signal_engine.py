@@ -221,6 +221,10 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         out["momentum"] = interp.get("momentum", "SABIT")
         out["consensus"] = interp.get("consensus", "BILINMIYOR")
         out["non_reportable"] = interp.get("non_reportable", "YOK")
+        # FAZ_B_5_NET_ARITMETIK_CELISKI_V1 (Reis talebi, Faz B madde 5): sources/
+        # cot_interpreter.py::interpret() ZATEN hesapladi -- YENI bir hesap
+        # degil, sadece evidence metadata'sindan tasiniyor.
+        out["net_arithmetic_conflict"] = bool(interp.get("net_arithmetic_conflict", False))
 
         # DUZELTME (2026-12-07, Reis'in acik talimati: "karar motorunda cot
         # raporlari tarafindan gelen veriye en cok katkiyi spread/leveraged
@@ -917,6 +921,21 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     if cot_kor_nokta:
         signal = "BEKLE"
         status_tags.append("KOR_NOKTA")
+
+    # FAZ_B_5_NET_ARITMETIK_CELISKI_V1 (Reis onayli, Faz B madde 5 -- "Metin-veri
+    # tutarliligi": alt ozet cumleleri ham ΔL/ΔS/ΔNet isaretleriyle
+    # celismeyecek, celiskide uyar/kilitle). YENI bir esik UYDURULMADI --
+    # sources/cot_interpreter.py::interpret() ZATEN hesapladigi isaret
+    # celiskisi (net alani ile ham Long-Short degisiminin ters isaretli
+    # olmasi) burada ayni STALE_COT/HARD_LOCK/KOR_NOKTA kaliptaki gibi
+    # BEKLE'ye kilitleniyor -- mevcut hard-lock desenine ek bir kilit.
+    cot_net_arithmetic_conflict = (signal_type == "cot_based"
+                                   and not cot_stale_hard
+                                   and not cot_variant_conflict
+                                   and _cot_data_raw.get("net_arithmetic_conflict", False))
+    if cot_net_arithmetic_conflict:
+        signal = "BEKLE"
+        status_tags.append("NET_ARITMETIK_CELISKI")
 
     # MADDE23_PARTIAL_EWMA_V1 (Fail-Closed, 3. parca): sinyal "cot_based"
     # olarak sunuluyor ama EWMAC trend verisi eksik/guvenilmezse

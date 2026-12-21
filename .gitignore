@@ -64,6 +64,8 @@ test_*.py
 !test_p0_2_evidence_history.py
 # FAZ_B3_TAZE_GIRIS_GATE_TEST_V1: Taze Giris kapisi birim testi, bilerek COMMIT ediliyor
 !test_faz_b3_taze_giris_gate.py
+# FAZ_B5_NET_ARITMETIK_CELISKI_TEST_V1: Net aritmetik celiski kilidi birim testi, bilerek COMMIT ediliyor
+!test_faz_b5_net_arithmetic_conflict.py
 
 # Python cache
 __pycache__/

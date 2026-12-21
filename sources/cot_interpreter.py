@@ -85,6 +85,25 @@ def interpret(
 
     primary_change = change_by_category.get(primary_cat, 0)
 
+    # FAZ_B_5_NET_ARITMETIK_CELISKI_V1 (Reis talebi, Faz B madde 5 -- "Metin-veri
+    # tutarliligi": alt ozet cumleleri ham ΔL/ΔS/ΔNet ISARETLERIYLE
+    # celismeyecek; SI/Silver'da daha once gorulen somut senaryo: _net()
+    # ONCELIKLE kaynagin kendi raporladigi "net" alanini kullanir (satir
+    # ~30), bu alan herhangi bir nedenle Long-Short'tan SAPARSA, ΔNet
+    # (change_by_category, "net" alanindan) ile ham ΔLong-ΔShort farkli
+    # ISARET verebilir -- ekrandaki/rapordaki "yon/momentum" metni o zaman
+    # ham L/S degisimiyle CELISIR. YENI bir esik UYDURULMADI -- zaten
+    # hesaplanmis long_change_by_category/short_change_by_category ile
+    # SADECE ISARET karsilastirmasi yapiliyor (kucuk yuvarlama farklarini
+    # degil, GERCEK yon celiskisini yakalamak icin).
+    net_change_raw = None
+    net_arithmetic_conflict = False
+    if primary_cat in long_change_by_category and primary_cat in short_change_by_category:
+        net_change_raw = long_change_by_category[primary_cat] - short_change_by_category[primary_cat]
+        if primary_change != 0 and net_change_raw != 0:
+            if (primary_change > 0) != (net_change_raw > 0):
+                net_arithmetic_conflict = True
+
     if primary_net > 0 and primary_change > 0:
         momentum = "GUCLENIYOR"
     elif primary_net < 0 and primary_change < 0:
@@ -156,6 +175,8 @@ def interpret(
         "change_by_category": change_by_category,
         "long_change_by_category": long_change_by_category,
         "short_change_by_category": short_change_by_category,
+        "net_change_raw": net_change_raw,
+        "net_arithmetic_conflict": net_arithmetic_conflict,
     }
 
 
