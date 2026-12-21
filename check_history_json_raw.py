@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
 
-HISTORY_FILE = Path(__file__).parent / "data" / "cot_weekly_history.json"
+HISTORY_FILE = Path("/app/data/cot_weekly_history.json")
+if not HISTORY_FILE.exists():
+    HISTORY_FILE = Path(__file__).parent / "data" / "cot_weekly_history.json"
 data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
 
 for code in ["RTY", "ES", "NQ", "GC", "SI", "CL", "DX"]:
