@@ -952,6 +952,20 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         "source_ages": {"COT": cot_age_hours, "Radar": radar_age_hours,
                         "Tickmill": tickmill_age_hours, "Trend": trend_data["age_hours"]},
         "status_tags": status_tags,
+        # ADIM0_CONTRACT_CHECK_V1 (Reis onayli): mevcut teshis alanlarinin
+        # (reason_code, status_tags, variant_conflict, proxy bilgisi) TEK bir
+        # objede toplanmis hali -- YENI bir hesap/skor YOK, hicbir mevcut
+        # alan SILINMEDI/DEGISTIRILMEDI, sadece zaten hesaplanmis degerlere
+        # tek bir yerden erismek isteyen gelecekteki okuyucular (ekran/rapor/
+        # API) icin kolaylik. Eski okuyucular (status_tags, cot_parent_symbol,
+        # vb. duz alanlar) AYNEN calismaya devam eder.
+        "contract_check": {
+            "reason_code": _cot_data_raw.get("reason_code"),
+            "status_tags": status_tags,
+            "variant_conflict": cot_variant_conflict,
+            "proxy_source": _cot_data_raw.get("proxy_source"),
+            "parent_symbol": _cot_data_raw.get("parent_symbol"),
+        },
     }
 
 

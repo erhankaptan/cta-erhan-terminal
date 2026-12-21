@@ -50,6 +50,8 @@ test_*.py
 !test_cot_reason_code.py
 # DX_ALIAS_MIKRO_PROXY_TEST_V1: DX alias + mikro proxy birim testi, bilerek COMMIT ediliyor
 !test_dx_mikro_proxy.py
+# ADIM0_CONTRACT_CHECK_TEST_V1: contract_check birim testi, bilerek COMMIT ediliyor
+!test_adim0_contract_check.py
 
 # Python cache
 __pycache__/
