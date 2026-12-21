@@ -1236,6 +1236,15 @@ with tab_pano:
                         _tag_badges.append(f"[PARTIAL: {_t.split(':', 1)[1]}]")
                     else:
                         _tag_badges.append(f"[{_t}]")
+                # P2_PROXY_BADGE_V1 (Reis onayli, ek-sadece gosterim): calculate_signal()'in
+                # donup P0_MIKRO_PROXY_PARENT_V1 ile eklenen cot_parent_symbol/cot_proxy_source
+                # alanlarini KULLANICIYA GORUNUR kilan rozet -- mikro kontrat kendi COT
+                # kaydi olmadigi icin ana kontratin GERCEK verisini (ayni kilitlerle) odunc
+                # aldiginda ekranda acikca "[COT PROXY: ES]" seklinde gosterilir. YENI bir
+                # hesap/skor YOK, sadece zaten var olan alanin gorsellestirilmesi.
+                _proxy_parent = _sig.get("cot_parent_symbol")
+                if _sig.get("cot_proxy_source") == "PROXY_PARENT" and _proxy_parent:
+                    _tag_badges.append(f"[COT PROXY: {_proxy_parent}]")
                 _badge_line = (
                     f'<div style="font-size:11px;color:#FFB300;margin-top:4px;">{" ".join(_tag_badges)}</div>'
                     if _tag_badges else ""
