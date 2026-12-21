@@ -1,0 +1,110 @@
+[
+  {
+    "id": "gbpnzd-h4-bearish-reversal-at-pullback-resistance-21st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPNZD H4 | Bearish reversal at pullback resistance",
+    "title_tr": "GBPNZD H4 | Geri çekilme direncinde ayı dönüşü",
+    "content_en": "Title: GBPNZD H4 | Bearish reversal at pullback resistanceType: Bearish reversal Preference: The price is rising toward the pivot at 2.3902, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 2.3733, a pullback support ...",
+    "content_tr": "Başlık: GBPNZD H4 | Geri çekilme direncinde ayı dönüşü\nTür: Ayı dönüşü\nTercih: Fiyat, geri çekilme direnci olan 2.3902 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı ilk destek seviyesi olan 2.3733'teki geri çekilme desteğine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/gbpnzd-h4-bearish-reversal-at-pullback-resistance-21st-december-2026",
+    "published_at": "Mon, 21 Dec 2026 11:21:00 +0000",
+    "fetched_at": "2026-12-21T04:37:19.661553+00:00",
+    "translation_hash": "",
+    "yorum": "GBPNZD paritesi direnç bölgesinde aşağı yönlü baskı ile karşı karşıya kalabilir. Bu durum paritede kısa vadeli geri çekilme hareketlerini tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "GBPUSD",
+        "isim": "İngiliz Sterlini / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "GBPNZD çapraz kurundaki aşağı yönlü baskı genel Sterlin zayıflığına işaret edebilir.",
+        "skor": 0.6
+      }
+    ],
+    "translated_at": "2026-12-21T04:37:21.481286+00:00"
+  },
+  {
+    "id": "usdcad-h4-bullish-momentum-to-continue-21st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCAD H4 | Bullish momentum to continue",
+    "title_tr": "USDCAD H4 | Yükseliş momentumu devam edecek",
+    "content_en": "Title: USDCAD H4 | Bullish momentum to continue Type: Bullish bounce Preference: The price is falling toward the pivot at 1.4381, a pullback support that aligns with the 38.2% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resi...",
+    "content_tr": "Tür: Yükseliş tepkisi. Tercih: Fiyat, %38.2 Fibonacci düzeltmesiyle uyumlu bir geri çekilme desteği olan 1.4381'deki pivot seviyesine doğru düşüyor. Bu seviyeden yaşanacak bir tepki, fiyatı ilk direnç noktasına doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdcad-h4-bullish-momentum-to-continue-21st-december-2026",
+    "published_at": "Mon, 21 Dec 2026 11:12:00 +0000",
+    "fetched_at": "2026-12-21T04:37:19.661586+00:00",
+    "translation_hash": "",
+    "yorum": "USDCAD paritesinde teknik olarak yukarı yönlü bir toparlanma bekleniyor. 1.4381 seviyesindeki destek bölgesinden gelebilecek alımlar boğa momentumunu yeniden tetikleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDCAD",
+        "isim": "Amerikan Doları / Kanada Doları",
+        "yon": "YUKARI",
+        "gerekce": "1.4381 destek seviyesinden yükseliş tepkisi ve yukarı yönlü momentum beklentisi.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-21T04:37:25.539057+00:00"
+  },
+  {
+    "id": "usdchf-h4-bullish-momentum-to-continue-21st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDCHF H4 | Bullish momentum to continue",
+    "title_tr": "USDCHF H4 | Yükseliş momentumu devam edecek",
+    "content_en": "Title: USDCHF H4 | Bullish momentum to continue Type: Bullish bounce Preference: The price is falling toward the pivot at 0.8652, a pullback support that aligns with the 23.6% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resis...",
+    "content_tr": "Tür: Yükseliş tepkisi. Tercih: Fiyat, %23.6 Fibonacci düzeltmesi ile aynı hizada olan 0.8652'deki pivot seviyesine doğru geriliyor. Bu seviyeden yaşanabilecek bir tepki alımı, fiyatı ilk direnç seviyesine doğru taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdchf-h4-bullish-momentum-to-continue-21st-december-2026",
+    "published_at": "Mon, 21 Dec 2026 11:17:00 +0000",
+    "fetched_at": "2026-12-21T04:37:19.661605+00:00",
+    "translation_hash": "",
+    "yorum": "USDCHF paritesindeki bu teknik geri çekilme ve olası destek tepkisi, ABD dolarının güçlü duruşunu koruduğunu gösteriyor. Piyasadaki bu yukarı yönlü ivme kısa vadede sürebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDCHF",
+        "isim": "Amerikan Doları / İsviçre Frangı",
+        "yon": "YUKARI",
+        "gerekce": "0.8652 pivot desteğinden beklenen yükseliş tepkisi",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-21T04:37:29.616991+00:00"
+  },
+  {
+    "id": "xagusd-h4-could-we-see-a-reversal-from-here-21st-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "XAGUSD H4 | Could we see a reversal from here",
+    "title_tr": "XAGUSD H4 | Buradan bir dönüş görebilir miyiz?",
+    "content_en": "Title: XAGUSD H4 | Could we see a reversal from here? Type: Bearish reversal Preference: The price is rising toward the pivot at 43.29, a pullback resistance. A reversal from this level could lead the price toward the 1st support level of 38.98, a pullback support....",
+    "content_tr": "Başlık: XAGUSD H4 | Buradan bir dönüş görebilir miyiz? Tür: Ayı piyasası dönüşü Tercih: Fiyat, bir geri çekilme direnci olan 43.29 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 38.98 seviyesindeki 1. destek noktasına, yani bir geri çekilme desteğine doğru götürebilir.",
+    "url": "https://www.tickmill.com/blog/xagusd-h4-could-we-see-a-reversal-from-here-21st-december-2026",
+    "published_at": "Mon, 21 Dec 2026 11:19:00 +0000",
+    "fetched_at": "2026-12-21T04:37:19.661629+00:00",
+    "translation_hash": "",
+    "yorum": "Gümüş fiyatları kritik direnç seviyelerine yaklaşırken aşağı yönlü bir dönüş sinyali veriyor. Bu durum kısa vadeli satış baskısını artırabilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "XAGUSD",
+        "isim": "Gümüş",
+        "yon": "AŞAĞI",
+        "gerekce": "43.29 direnç seviyesinden olası düşüş ve 38.98 desteğine gerileme beklentisi.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-21T04:37:33.664005+00:00"
+  }
+]
