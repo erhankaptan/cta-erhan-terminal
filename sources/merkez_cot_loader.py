@@ -183,11 +183,23 @@ def load_merkez_snapshot(path=None) -> int:
                 "categories": categories,
                 "interpreter": interp,
                 "spread_interpreter": spread_interp,
+                # FAZ_A_1_CTA_PROXY_SPREAD_V1 (Reis onayli, Faz A madde 1 -- 17
+                # urun Spread "Veri Yok" kok nedeni): primary_data (LEVERAGED_FUNDS
+                # veya MANAGED_MONEY, rapor tipine gore zaten dogru secilmis) icinde
+                # spread/traders_spread HER ZAMAN mevcuttu (canli teshisle dogrulandi:
+                # GC/SI/CL/ZS/ZM icin MANAGED_MONEY altinda, ES/6B/6C/RTY/DXY icin
+                # LEVERAGED_FUNDS altinda) ama buraya hic KOPYALANMIYORDU --
+                # cot_spread_interpreter.py::compute_spread_signal() bu iki alani
+                # okuyamayinca used_metric="VERI_YOK" donuyordu. Yeni bir alan/esik
+                # UYDURULMADI -- sadece zaten var olan primary_data kaynagindan
+                # okunup tasiniyor (yoksa None kalir, fail-closed).
                 "cta_proxy": {
                     "long": primary_data.get("long", 0),
                     "short": primary_data.get("short", 0),
                     "net": interp["net_by_category"].get(interp["primary_category"], 0),
                     "change_net": interp["change_by_category"].get(interp["primary_category"], 0),
+                    "spread": primary_data.get("spread"),
+                    "traders_spread": primary_data.get("traders_spread"),
                 },
                 "provenance": {
                     "publisher": "CFTC",

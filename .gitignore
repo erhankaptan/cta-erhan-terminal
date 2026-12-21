@@ -54,6 +54,8 @@ test_*.py
 !test_adim0_contract_check.py
 # ADIM1_SHADOW_ENVELOPE_TEST_V1: source_of_truth_shadow birim testi, bilerek COMMIT ediliyor
 !test_adim1_shadow_envelope.py
+# FAZ_A1_MERKEZ_SPREAD_TEST_V1
+!test_faz_a1_merkez_spread.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor
 !test_p0_2_evidence_history.py
 
