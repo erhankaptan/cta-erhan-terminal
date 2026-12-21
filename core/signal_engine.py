@@ -877,6 +877,24 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     # de BEKLE'ye kilitlemez, sadece COT'u birincil kaynak olarak kullanan
     # ama bayatlamis sinyalleri kilitler.
     status_tags = []
+
+    # FAZ_C_10_KILIT_SEBEBI_V1 (Reis talebi, Faz C madde 10): "▬" (BEKLE) iken
+    # hangi kuraldan kilitlendigi tek satirda (zaten var olan km_status_tags
+    # rozet satirinda) gorunsun. YENI bir esik UYDURULMADI -- classify_
+    # signal()'in KENDI ZATEN VAR OLAN uc temel BEKLE kosulu (dusuk guven /
+    # HARD trend celiskisi / zayif skor), AYNI oncelik sirasiyla, burada
+    # sadece bir TANI etiketi olarak tekrar okunuyor. Asagidaki hard-lock
+    # bloklari (STALE_COT/HARD_LOCK/KOR_NOKTA/NET_ARITMETIK_CELISKI) kendi
+    # etiketlerini ayrica eklemeye devam eder -- bu ikisi CAKISABILIR,
+    # birbirini EZMEZ (ikisi de ayni status_tags listesine eklenir).
+    if signal == "BEKLE":
+        if confidence < CONFIDENCE_MIN:
+            status_tags.append("DUSUK_GUVEN")
+        elif trend_divergence == "HARD":
+            status_tags.append("TREND_CELISKI_HARD")
+        elif abs(final_score) < THRESHOLD_NORMAL:
+            status_tags.append("ZAYIF_SKOR")
+
     cot_stale_hard = signal_type == "cot_based" and cot_age_hours > COT_MAX_DAYS * 24
     if cot_stale_hard:
         signal = "BEKLE"

@@ -768,14 +768,17 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
     if not change_lines and not missing_lines:
         return []
 
+    # FAZ_C_6_TAM_DIFF_V1 (Reis talebi, Faz C madde 6): ESKIDEN sadece ilk
+    # 10 degisiklik basiliyordu, kalani "... ve N degisiklik daha" ile
+    # KIRPILIYORDU -- Reis'in acik talebi tam diff gormek, YENI bir
+    # siralama/format UYDURULMADI, sadece [:10] kirpmasi kaldirildi, AYNI
+    # siralama (yildiz sayisina gore azalan) TUM satirlara uygulanıyor.
     change_lines.sort(key=lambda x: x[0], reverse=True)
-    top = [line for _, line in change_lines[:10]]
+    top = [line for _, line in change_lines]
 
     box = [f"📊 <b>SON HAFTALIK RAPORA GÖRE DEĞİŞENLER</b> ({prev_label} → {now_label})"]
     box.extend(missing_lines)
     box.extend(top)
-    if len(change_lines) > 10:
-        box.append(f"  … ve {len(change_lines) - 10} değişiklik daha")
     box.append("")
     return box
 
