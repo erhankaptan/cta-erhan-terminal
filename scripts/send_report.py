@@ -652,7 +652,15 @@ except Exception as _km_import_err:
 
 
 def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight, cot_available_codes):
-    """Donus: (state, etkin_skor, motor_kullanildi_mi).
+    """Donus: (state, etkin_skor, motor_kullanildi_mi, dusme_sebebi).
+
+    FAZ_C_8_PROXY_DUSENLER_V1 (Reis onayli, Faz C madde 8): dusme_sebebi
+    SADECE motor_kullanildi_mi=False VE COT+anlamli-evidence sartlarini
+    saglayan (yani build_message()'daki _motor_toplam_uygun sayimina
+    giren) kodlar icin anlamlidir -- diger durumlarda (COT yok, evidence
+    yok) None kalir, cunku o kodlar zaten sayaca girmiyor. Uydurulmus
+    yeni bir esik/kategori YOK -- sadece var olan fallback dallarina
+    (except/None) birer isim verildi.
 
     Hic Radar kaniti yoksa (eski INSUFFICIENT kurali) -- motor ne derse
     desin degismez, INSUFFICIENT kalir. Motor kullanilamiyorsa (import
@@ -671,22 +679,22 @@ def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight, 
     diger 100+ urunun yonunu bastirmiyor, terminalin kendi koduna hic
     dokunulmadan."""
     if evidence_count == 0 or (evidence_count == 1 and abs(score) < 0.05):
-        return "INSUFFICIENT", score, False
+        return "INSUFFICIENT", score, False, None
 
     if not KARAR_MOTORU_AVAILABLE:
-        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False, "MOTOR_KULLANILAMIYOR"
 
     if code not in cot_available_codes:
-        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False, "COT_YOK"
 
     try:
         sig = _karar_motoru_hesapla(code)
     except Exception:
-        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False, "HATA"
 
     final_score = sig.get("final_score")
     if final_score is None:
-        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False
+        return compute_state(score, evidence_count, bull_weight, bear_weight), score, False, "SKOR_YOK"
 
     # DUZELTME (2026-12-09, Reis'in acik talimati): motorun kendi
     # classify_signal()'i guven (confidence) >= %55 olmadan HER ZAMAN
@@ -700,11 +708,11 @@ def _motor_tabanli_state(code, score, evidence_count, bull_weight, bear_weight, 
     # YONU/BUYUKLUGU gercek sinyal; confidence % ayri bir "ne kadar
     # guvenilir" bilgisi olarak sadece seffaflik notunda kalir.
     if sig.get("is_conflict"):
-        return "CONFLICT", final_score, True
+        return "CONFLICT", final_score, True, None
 
     if abs(final_score) < NEUTRAL_FLOOR:
-        return "NEUTRAL", final_score, True
-    return ("BULLISH" if final_score > 0 else "BEARISH"), final_score, True
+        return "NEUTRAL", final_score, True, None
+    return ("BULLISH" if final_score > 0 else "BEARISH"), final_score, True, None
 
 
 def build_message(snapshot):
@@ -721,6 +729,9 @@ def build_message(snapshot):
     current_assets = {}
     _motor_kullanilan = 0
     _motor_toplam_uygun = 0  # COT verisi olan, motor denenebilecek urun sayisi
+    # FAZ_C_8_PROXY_DUSENLER_V1 (Reis onayli, Faz C madde 8): "X/Y" sayacinin
+    # Y-X'ini olusturan kodlar + sebepleri, fail-closed tek satirlik ozet icin.
+    _motor_dusenler = []
     try:
         _cot_available_codes = set(_read_latest_cot_per_product().keys())
     except Exception:
@@ -731,13 +742,15 @@ def build_message(snapshot):
         ev_count = r.get("evidence_count", 0)
         bull_weight = r.get("bull_weight", 0.0) or 0.0
         bear_weight = r.get("bear_weight", 0.0) or 0.0
-        state, eff_score, motor_kullanildi = _motor_tabanli_state(
+        state, eff_score, motor_kullanildi, motor_dusme_sebebi = _motor_tabanli_state(
             code, score, ev_count, bull_weight, bear_weight, _cot_available_codes
         )
         if code in _cot_available_codes and not (ev_count == 0 or (ev_count == 1 and abs(score) < 0.05)):
             _motor_toplam_uygun += 1
             if motor_kullanildi:
                 _motor_kullanilan += 1
+            else:
+                _motor_dusenler.append((code, motor_dusme_sebebi or "SEBEP_KAYDI_YOK"))
 
         current_assets[code] = {
             "state": state,
@@ -810,6 +823,21 @@ def build_message(snapshot):
                 f"aktif çalıştı, geri kalanı geçici olarak Radar'a düştü. COT verisi olmayan diğer ürünler "
                 f"zaten Radar'a dayanıyor."
             )
+            # FAZ_C_8_PROXY_DUSENLER_V1 (Reis onayli, Faz C madde 8): hangi
+            # kodlarin/neden Radar'a dustugunu fail-closed tek satirda goster
+            # -- uydurma yok, sebep bilinmiyorsa acikca "sebep kaydi yok" yaz.
+            if _motor_dusenler:
+                _FAZ_C8_SEBEP_TR = {
+                    "HATA": "hata",
+                    "SKOR_YOK": "skor yok",
+                    "MOTOR_KULLANILAMIYOR": "motor kullanılamıyor",
+                    "COT_YOK": "COT yok",
+                    "SEBEP_KAYDI_YOK": "sebep kaydı yok",
+                }
+                _dusen_txt = ", ".join(
+                    f"{c} ({_FAZ_C8_SEBEP_TR.get(s, s)})" for c, s in _motor_dusenler
+                )
+                lines.append(f"   ↳ Radar'a düşenler: {_dusen_txt}")
         else:
             lines.append(
                 f"ℹ️ Karar Motoru (COT+Radar+Tickmill) {_motor_kullanilan} üründe aktif çalıştı. "
