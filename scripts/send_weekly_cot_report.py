@@ -451,6 +451,25 @@ def _confidence_stars(code: str):
         return 0, None, None, None, []
 
 
+# P3_REPORT_PROXY_BADGE_V1 (Reis onayli): ekrandaki (app.py, P2_PROXY_BADGE_V1)
+# ile AYNI bilgiyi raporda da acikca goster -- mikro kontrat kendi COT kaydi
+# olmadigi icin ana kontratin GERCEK verisini (fail-closed kilitleriyle
+# birlikte) odunc aldiginda rapor satirinda "(PROXY: ES)" gibi belirsin.
+# calculate_signal()'in zaten donduragu cot_proxy_source/cot_parent_symbol
+# alanlari OKUNUYOR -- YENI bir hesap/skor YOK. Motor kullanilamiyorsa/
+# patlarsa fail-closed: bos string (uydurma yok, etiket basitce gosterilmez).
+def _micro_proxy_badge(micro_code: str) -> str:
+    if not KARAR_MOTORU_AVAILABLE:
+        return ""
+    try:
+        sig = _karar_motoru_hesapla(micro_code)
+        if sig.get("cot_proxy_source") == "PROXY_PARENT" and sig.get("cot_parent_symbol"):
+            return f" (PROXY: {sig['cot_parent_symbol']})"
+    except Exception:
+        pass
+    return ""
+
+
 # ============================================================
 # BİR ÜRÜNÜN TÜM RAPOR VERİSİNİ TOPLA
 # ============================================================
@@ -570,7 +589,8 @@ def _format_product_lines(p: dict) -> list:
     # başlasın, "↳" oku ve fazladan girinti kaldırıldı -- ES/MES vb.
     # tam alt alta, aynı sütundan.
     for micro_code, micro_name in p.get("micros", []):
-        lines.append(f"  <b>{micro_code}</b> — <b>{micro_name}</b>")
+        _proxy_badge = _micro_proxy_badge(micro_code)
+        lines.append(f"  <b>{micro_code}</b> — <b>{micro_name}</b>{_proxy_badge}")
 
     # 3) İKİ AYRI SİSTEM (Reis'in 2. tur talimatı, g. maddesi):
     #    - Karar Motoru: confidence'a dayalı yön + 0-5 yıldız
