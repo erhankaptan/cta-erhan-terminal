@@ -1532,6 +1532,29 @@ with tab_pano:
                 if conviction is not None:
                     st.caption(f"💪 Kararsız-para yoğunluğu (conviction): {conviction:.2f} / 0.50")
 
+                # FAZ_C_12_KART_ORANLARI_V1 (Reis talebi, Faz C madde 12): Net/OI (%)
+                # ve Spread/|Net| oranlari ana karta eklendi -- ESKIDEN
+                # sadece asagidaki "Kategori Detaylari" tablosunda (her
+                # kategori icin ayri ayri) vardi, birincil kategori (bu
+                # kartin kendisi) icin ozetlenmis halde YOKTU. YENI bir
+                # hesap/format UYDURULMADI: Spread/|Net| zaten spread_
+                # to_net'in kendi hesapladigi "ratio" alani (sources/
+                # cot_spread_interpreter.py::compute_spread_to_net_trend),
+                # Net/OI (%) asagidaki Kategori Detaylari tablosuyla
+                # AYNI formul (net/oi, isaretli, kirpilmamis).
+                _prim_cat = spread_interp.get("primary_category")
+                _prim_data = (categories or {}).get(_prim_cat) or {}
+                _prim_net = _prim_data.get("net")
+                if _prim_net is None:
+                    _prim_net = (_prim_data.get("long") or 0) - (_prim_data.get("short") or 0)
+                _net_oi_pct = (_prim_net / oi) if (oi and _prim_net is not None) else None
+                _spread_net_x = (spread_interp.get("spread_to_net") or {}).get("ratio")
+                col_r1, col_r2 = st.columns(2)
+                with col_r1:
+                    st.metric("Net/OI (%)", f"{_net_oi_pct * 100:+.1f}%" if _net_oi_pct is not None else "Veri Yok")
+                with col_r2:
+                    st.metric("Spread/|Net|", f"{_spread_net_x:.2f}x" if _spread_net_x is not None else "Veri Yok")
+
             # DUZELTME (2026-12-08, 19. tur, Reis talebi): Spread'in (Leveraged
             # Funds/Managed Money sinifi) kendi SAYISAL degeri ve haftalik
             # degisimi (yukselis/dusus oku ile) son 4 haftaya kadar goster.

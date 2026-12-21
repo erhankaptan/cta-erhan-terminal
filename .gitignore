@@ -68,6 +68,8 @@ test_*.py
 !test_faz_b5_net_arithmetic_conflict.py
 # FAZ_C10_KILIT_SEBEBI_TEST_V1: BEKLE kilit sebebi rozeti birim testi, bilerek COMMIT ediliyor
 !test_faz_c10_kilit_sebebi.py
+# FAZ_C13_ONE_CIKANLAR_TEST_V1: Oneri Cikanlar ozeti birim testi, bilerek COMMIT ediliyor
+!test_faz_c13_one_cikanlar.py
 
 # Python cache
 __pycache__/

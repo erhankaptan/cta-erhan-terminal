@@ -820,6 +820,43 @@ def _build_stale_data_banner_lines(current: dict) -> list:
     return out
 
 
+# ============================================================
+# FAZ_C_13_ONE_CIKANLAR_V1 (Reis talebi, Faz C madde 13): "Oneri Cikanlar"
+# ust ozeti -- Konsensus Uyumlu + |OI Delta| >= %10 olan urunler.
+# YENI bir esik UYDURULMADI: "Uyumlu" zaten var olan "consensus" alani
+# (cot_interpreter.py), %10 Reis'in KENDI verdigi esik (madde metninde
+# acikca yazili), OI yuzdesi de ZATEN VAR OLAN _yuzde_degisim_str ile
+# AYNI formul (change/abs(prev)*100) ile hesaplaniyor -- ikinci bir
+# format UYDURULMUYOR.
+# ============================================================
+def _oi_delta_pct(p: dict):
+    change = p.get("oi_change")
+    prev = p.get("oi_prev")
+    if change is None or prev is None or prev == 0:
+        return None
+    return (change / abs(prev)) * 100.0
+
+
+def _build_one_cikanlar_lines(current: dict) -> list:
+    adaylar = []
+    for p in current.values():
+        if p.get("consensus") != "UYUMLU":
+            continue
+        pct = _oi_delta_pct(p)
+        if pct is None or abs(pct) < 10.0:
+            continue
+        adaylar.append((abs(pct), p["code"], pct))
+    if not adaylar:
+        return []
+    adaylar.sort(key=lambda x: x[0], reverse=True)
+    out = ["🌟 <b>ÖNE ÇIKANLAR</b> (Konsensüs Uyumlu + |OI Δ| ≥ %10):"]
+    for _, code, pct in adaylar:
+        tri = "▲" if pct > 0 else "▼"
+        out.append(f"  • {code}: {tri} %{pct:+.1f}")
+    out.append("")
+    return out
+
+
 def build_weekly_message() -> str:
     now_utc = datetime.now(timezone.utc)
     now_label = now_utc.strftime("%Y-%m-%dT%H:%M")
@@ -864,6 +901,7 @@ def build_weekly_message() -> str:
     ])
 
     lines.extend(_build_stale_data_banner_lines(current))
+    lines.extend(_build_one_cikanlar_lines(current))
 
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in current.values() if p["asset_class"] == asset_class]
