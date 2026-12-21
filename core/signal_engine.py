@@ -966,6 +966,23 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             "proxy_source": _cot_data_raw.get("proxy_source"),
             "parent_symbol": _cot_data_raw.get("parent_symbol"),
         },
+        # ADIM1_SHADOW_ENVELOPE_V1 (Reis onayli, "nasil olmasi gerekiyorsa
+        # oyle yapalim" talimatiyla tasarlandi): bu alan HICBIR CANLI KARARI
+        # ETKILEMEZ -- sadece karar aninda hangi COT kanitinin "dogru kaynak"
+        # sayildigini KAYIT ALTINA alan, salt-gozlem/denetim amacli bir
+        # zarf (envelope). YENI bir skor/esik/format UYDURULMADI; hepsi
+        # zaten yukarida hesaplanmis degerlerin (published_at, proxy_source,
+        # cot_age_hours, now) tekrar paketlenmis hali. P0-2'nin tam
+        # evidence-version/snapshot_id mimarisi kurulana kadar hafif bir
+        # koprudur -- o mimari kuruldugunda bu alan onun yerini alacak
+        # sekilde GENISLETILEBILIR, simdilik degistirilmiyor.
+        "source_of_truth_shadow": {
+            "cot_evidence_published_at": _cot_data_raw.get("published_at"),
+            "cot_age_hours_at_decision": cot_age_hours,
+            "cot_proxy_source": _cot_data_raw.get("proxy_source"),
+            "cot_parent_symbol": _cot_data_raw.get("parent_symbol"),
+            "decision_created_at": now.isoformat(),
+        },
     }
 
 
