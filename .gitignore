@@ -62,6 +62,8 @@ test_*.py
 !test_faz_a3_kor_nokta_lock.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor
 !test_p0_2_evidence_history.py
+# P0_2_EVIDENCE_REFS_TEST_V1: evidence_refs karar kanit izi birim testi, bilerek COMMIT ediliyor
+!test_p0_2_evidence_refs.py
 # FAZ_B3_TAZE_GIRIS_GATE_TEST_V1: Taze Giris kapisi birim testi, bilerek COMMIT ediliyor
 !test_faz_b3_taze_giris_gate.py
 # FAZ_B5_NET_ARITMETIK_CELISKI_TEST_V1: Net aritmetik celiski kilidi birim testi, bilerek COMMIT ediliyor
