@@ -78,3 +78,4 @@ test_*.py
 # Python cache
 __pycache__/
 *.pyc
+!test_p2_2_secenek_a_bantlar.py

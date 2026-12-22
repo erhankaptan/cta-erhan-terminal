@@ -733,11 +733,25 @@ def compute_confidence(cot_score, radar_score, tickmill_score, is_conflict,
     else:
         uyum = 0.0
 
+    # P2_2_SECENEK_A_V1 (2026-12-22, Reis onayli): tekli esikler (cot>0.5,
+    # radar>0.4) yerine 2-kademeli bantlara gecildi -- amac, farkli guc
+    # seviyelerindeki sinyallerin ayni 'kalite' puanina (ve dolayisiyla ayni
+    # guven %'sine) dusup birbirinden ayrisamamasi sorununu azaltmak. Ayrica
+    # tickmill_score icin YENI bir bant eklendi (eskiden kalite'ye HIC
+    # girmiyordu, sadece uyum'a giriyordu). Agirliklar (0.40/0.30/0.20/0.10)
+    # ve mutlak-deger disiplini DEGISMEDI.
+    def _bant_bonusu(deger, guclu_esik, guclu_bonus, zayif_esik, zayif_bonus):
+        mutlak = abs(deger)
+        if mutlak > guclu_esik:
+            return guclu_bonus
+        if mutlak > zayif_esik:
+            return zayif_bonus
+        return 0.0
+
     kalite = 0.5
-    if abs(cot_score) > 0.5:
-        kalite += 0.2
-    if abs(radar_score) > 0.4:
-        kalite += 0.2
+    kalite += _bant_bonusu(cot_score, 0.6, 0.20, 0.3, 0.10)
+    kalite += _bant_bonusu(radar_score, 0.6, 0.20, 0.3, 0.10)
+    kalite += _bant_bonusu(tickmill_score, 0.5, 0.10, 0.25, 0.05)
     if non_rep_confirms:
         kalite += 0.1
     # YENI: COT'un kendi hafta-ustu-hafta momentumu artik hesaba katiliyor.
