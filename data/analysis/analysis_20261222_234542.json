@@ -1,0 +1,21 @@
+[
+  {
+    "tweet_id": "2135510787120574969",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube\n\n- Las empresas de semis tienen dificultades y malas noticias.\n- Repunte inesperado de Bitcoin... ¿Por qué?\n- Previa del dato que puede cambiar el rally de Navidad.\n\nhttps://t.co/89R0zCCfdn https://t.co/mB2RnwSYDs",
+    "images": [],
+    "analyzed_at": "2026-12-22T23:45:42.309838+00:00",
+    "varliklar": [
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "YUKARI",
+        "gerekce": "Beklenmeyen repunte (toparlanma) hareketi, kurumsal akış ve likidite dinamikleriyle uyumlu long sinyali üretiyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Yarı iletken sektöründeki zorluklara rağmen Bitcoin'de görülen beklenmeyen toparlanma, kurumsal para akışının yönüne dair yeni fırsatlar sunuyor.",
+    "confidence": 0.8
+  }
+]
