@@ -831,6 +831,29 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     trend_data = get_trend_data(product)
     trend_score = trend_data["score"]
 
+    # P0_2_EVIDENCE_REFS_V1 (Reis onayli): Radar/Tickmill kanitinin GERCEK
+    # dosya yasini olcer. P2_2_SHADOW_REAL_AGES_V1 (Reis onayli) bu olcumu
+    # asagida bir GOLGE guven hesabinda da kullanir -- CANLI confidence/
+    # signal HESABINI ETKILEMEZ (compute_confidence()'a hala eski
+    # radar_age_hours/tickmill_age_hours parametreleri -- varsayilan 0.0 --
+    # geciliyor, DEGISTIRILMEDI).
+    _radar_snapshot_path = SNAPSHOTS_DIR / "latest.json"
+    _radar_evidence_age_hours = (
+        _file_age_hours(_radar_snapshot_path) if _radar_snapshot_path.exists() else None
+    )
+    _tickmill_latest_file = None
+    _tickmill_evidence_age_hours = None
+    try:
+        import glob as _glob_p02
+        _rss_files_p02 = sorted(
+            _glob_p02.glob(str(DATA_DIR / "rss" / "rss_20*.json")), reverse=True
+        )
+        if _rss_files_p02:
+            _tickmill_latest_file = Path(_rss_files_p02[0]).name
+            _tickmill_evidence_age_hours = _file_age_hours(Path(_rss_files_p02[0]))
+    except Exception:
+        pass
+
     is_conflict, conflict_sources, penalty = detect_conflict(cot_score, radar_score)
 
     raw_score, weights = compute_weighted_score(
@@ -875,6 +898,34 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
     if is_offlist:
         confidence = min(confidence, OFFLIST_CONFIDENCE_CAP)
     confidence = round(confidence, 1)
+
+    # P2_2_SHADOW_REAL_AGES_V1 (Reis onayli, P2-2 Asama 1 -- "once golge
+    # modda besle" talebi): CANLI confidence ile AYNI formul/AYNI agirliklar
+    # (0.40/0.30/0.20/0.10), AYNI son-isleme adimlari (celiski penaltisi,
+    # gamma carpani, offlist tavani) -- TEK FARK: radar_age_hours/
+    # tickmill_age_hours icin varsayilan 0.0 yerine yukarida olculen
+    # GERCEK dosya yaslari kullanilir. Bu deger HICBIR karari/esigi
+    # ETKILEMEZ -- sadece asagida source_of_truth_shadow icinde CANLI
+    # degerle KARSILASTIRMA icin tasinir. Olculemeyen yas icin (dosya
+    # yoksa) mevcut parametre degeri (varsayilan 0.0) aynen kullanilir --
+    # YENI bir varsayim UYDURULMAZ.
+    _shadow_radar_age = (
+        _radar_evidence_age_hours if _radar_evidence_age_hours is not None else radar_age_hours
+    )
+    _shadow_tickmill_age = (
+        _tickmill_evidence_age_hours if _tickmill_evidence_age_hours is not None else tickmill_age_hours
+    )
+    confidence_shadow_real_ages = compute_confidence(
+        cot_score, radar_score, tickmill_score, is_conflict, cot_age_hours,
+        _shadow_radar_age, _shadow_tickmill_age, non_rep_confirms,
+        cot_momentum=cot_momentum, trend_divergence_penalty=trend_penalty,
+    )
+    confidence_shadow_real_ages = confidence_shadow_real_ages * penalty
+    if gamma_data["freshness"] == "OK":
+        confidence_shadow_real_ages = confidence_shadow_real_ages * gamma_data["confidence_mult"]
+    if is_offlist:
+        confidence_shadow_real_ages = min(confidence_shadow_real_ages, OFFLIST_CONFIDENCE_CAP)
+    confidence_shadow_real_ages = round(confidence_shadow_real_ages, 1)
 
     signal = classify_signal(final_score, confidence, trend_divergence=trend_divergence)
     signal_type, primary_source, validity_reason = classify_signal_type(weights)
@@ -987,26 +1038,6 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             and signal_type == "cot_based" and trend_data["freshness"] != "OK"):
         status_tags.append("PARTIAL:EWMA")
 
-    # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): source_of_truth_shadow
-    # icin Radar/Tickmill kanitinin GERCEK dosya yasini olcer -- hicbir canli
-    # karari/esigi ETKILEMEZ, sadece asagidaki denetim alaninda kullanilir.
-    _radar_snapshot_path = SNAPSHOTS_DIR / "latest.json"
-    _radar_evidence_age_hours = (
-        _file_age_hours(_radar_snapshot_path) if _radar_snapshot_path.exists() else None
-    )
-    _tickmill_latest_file = None
-    _tickmill_evidence_age_hours = None
-    try:
-        import glob as _glob_p02
-        _rss_files_p02 = sorted(
-            _glob_p02.glob(str(DATA_DIR / "rss" / "rss_20*.json")), reverse=True
-        )
-        if _rss_files_p02:
-            _tickmill_latest_file = Path(_rss_files_p02[0]).name
-            _tickmill_evidence_age_hours = _file_age_hours(Path(_rss_files_p02[0]))
-    except Exception:
-        pass
-
     now = datetime.now(timezone.utc)
     if signal_type == "cot_based":
         expires = now + timedelta(days=COT_MAX_DAYS)
@@ -1112,6 +1143,12 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             ),
             "trend_freshness_at_decision": trend_data["freshness"],
             "trend_age_hours_at_decision": trend_data.get("age_hours"),
+            # P2_2_SHADOW_REAL_AGES_V1 (Reis onayli): canli "confidence" ile
+            # AYNI formul, SADECE radar/tickmill icin GERCEK yas kullanilarak
+            # hesaplanan golge deger -- hicbir karari etkilemez, sadece
+            # karsilastirma/degerlendirme icindir (P2-2).
+            "confidence_shadow_real_ages": confidence_shadow_real_ages,
+            "confidence_shadow_delta": round(confidence_shadow_real_ages - confidence, 1),
             "decision_created_at": now.isoformat(),
         },
     }

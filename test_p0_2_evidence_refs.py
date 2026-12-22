@@ -106,6 +106,40 @@ if history:
 else:
     check("get_signal_history: evidence_refs alani da JSON-parse edilmis", False)
 
+# --- 6) P2_2_SHADOW_REAL_AGES_V1: golge guven alanlari var mi,
+# ve CANLI confidence/signal/final_score YINE DEGISMEDI mi? ---
+sig4 = calculate_signal("ES")
+shadow4 = sig4.get("source_of_truth_shadow", {})
+check("source_of_truth_shadow: confidence_shadow_real_ages alani var",
+      "confidence_shadow_real_ages" in shadow4)
+check("source_of_truth_shadow: confidence_shadow_delta alani var",
+      "confidence_shadow_delta" in shadow4)
+check("KRITIK: golge alan eklenmesi CANLI confidence'i degistirmedi",
+      sig["confidence"] == sig4["confidence"])
+check("KRITIK: golge alan eklenmesi CANLI signal'i degistirmedi",
+      sig["signal"] == sig4["signal"])
+check("KRITIK: golge alan eklenmesi CANLI final_score'u degistirmedi",
+      sig["final_score"] == sig4["final_score"])
+# delta = golge - canli, tutarlilik kontrolu
+if "confidence_shadow_real_ages" in shadow4 and "confidence_shadow_delta" in shadow4:
+    beklenen_delta = round(shadow4["confidence_shadow_real_ages"] - sig4["confidence"], 1)
+    check("confidence_shadow_delta = golge - canli (tutarli)",
+          shadow4["confidence_shadow_delta"] == beklenen_delta)
+else:
+    check("confidence_shadow_delta = golge - canli (tutarli)", False)
+
+# --- 7) shadow_confidence_real_ages signals_audit'e duz kolon olarak da
+# yaziliyor mu (kolay sorgu icin)? ---
+signal_id4 = db.log_signal(sig4)
+prov4 = db.get_decision_provenance(signal_id4)
+with db._connection() as _conn:
+    _row = _conn.execute(
+        "SELECT shadow_confidence_real_ages FROM signals_audit WHERE signal_id = ?",
+        (signal_id4,),
+    ).fetchone()
+check("signals_audit.shadow_confidence_real_ages duz kolon olarak yazildi",
+      _row is not None and _row["shadow_confidence_real_ages"] == shadow4.get("confidence_shadow_real_ages"))
+
 print("-" * 60)
 print(f"SONUC: {passed} PASS, {failed} FAIL")
 sys.exit(1 if failed else 0)

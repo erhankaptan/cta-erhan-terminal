@@ -131,6 +131,13 @@ class SignalsDB:
             _cols = [r[1] for r in conn.execute("PRAGMA table_info(signals_audit)").fetchall()]
             if "evidence_refs" not in _cols:
                 conn.execute("ALTER TABLE signals_audit ADD COLUMN evidence_refs TEXT")
+            # P2_2_SHADOW_REAL_AGES_V1 (Reis onayli): golge guven degerini
+            # (gercek radar/tickmill yaslariyla hesaplanan, canli karari
+            # ETKILEMEYEN deger) kolay sorgulanabilsin diye ayri bir kolona
+            # da yaz -- evidence_refs JSON'u icinde zaten var, bu sadece
+            # kolaylik.
+            if "shadow_confidence_real_ages" not in _cols:
+                conn.execute("ALTER TABLE signals_audit ADD COLUMN shadow_confidence_real_ages REAL")
             conn.commit()
 
     # --------------------------------------------------------
@@ -152,6 +159,11 @@ class SignalsDB:
         evidence_refs_json = json.dumps(
             signal_dict.get("source_of_truth_shadow", {}), ensure_ascii=False
         )
+        # P2_2_SHADOW_REAL_AGES_V1 (Reis onayli): source_of_truth_shadow
+        # icindeki golge degeri ayrica duz bir kolona da al (kolay sorgu icin).
+        shadow_confidence_real_ages = (
+            signal_dict.get("source_of_truth_shadow", {}) or {}
+        ).get("confidence_shadow_real_ages")
 
         with self._connection() as conn:
             conn.execute("""
@@ -164,8 +176,9 @@ class SignalsDB:
                     independent_evidence_count, source_ages,
                     signal_type, primary_source, validity_reason,
                     previous_signal_id, change_reason,
-                    price_at_signal, atr_at_signal, evidence_refs
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    price_at_signal, atr_at_signal, evidence_refs,
+                    shadow_confidence_real_ages
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 signal_id,
                 signal_dict.get("product"),
@@ -191,6 +204,7 @@ class SignalsDB:
                 signal_dict.get("price_at_signal"),
                 signal_dict.get("atr_at_signal"),
                 evidence_refs_json,
+                shadow_confidence_real_ages,
             ))
             conn.commit()
         return signal_id
