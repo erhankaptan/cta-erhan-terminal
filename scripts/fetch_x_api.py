@@ -56,7 +56,11 @@ TARGET_ACCOUNTS = [
     "misterpuertas",
 ]
 
-X_BEARER_TOKEN = os.environ.get("X_BEARER_TOKEN")
+X_BEARER_TOKEN = (os.environ.get("X_BEARER_TOKEN") or "").strip() or None
+# GUVENLIK (2026-12-22, canli test sirasinda bulundu): .env Windows/CRLF
+# ile kaydedildiginde satir sonu \r token'a karisiyordu, requests bunu
+# "Invalid leading whitespace/return character" hatasiyla reddediyordu --
+# .strip() bu sinifa giren tum bosluk/CR/LF karakterlerini temizler.
 
 API_BASE = "https://api.twitter.com/2"
 REQUEST_TIMEOUT = 15
@@ -112,7 +116,11 @@ def resolve_user_ids(usernames):
             url, headers=_auth_headers(), params=params, timeout=REQUEST_TIMEOUT
         )
     except Exception as e:
-        print(f"  [FAIL] user_id cozumleme: {type(e).__name__}: {e}")
+        # GUVENLIK: {e} BASILMAZ -- bazi istek hatalarinda (ornegin gecersiz
+        # header) exception mesaji Authorization header'inin (token dahil)
+        # TAMAMINI icerebiliyor (canli testte bu sekilde bulundu). Sadece
+        # hata TIPI loglanir, token asla terminale/log'a yazilmaz.
+        print(f"  [FAIL] user_id cozumleme: {type(e).__name__} (detay gizlendi -- olasi token sizintisi onlemi)")
         return {}
 
     if resp.status_code != 200:
@@ -183,7 +191,8 @@ def fetch_new_tweets(username, user_id, since_id):
             url, headers=_auth_headers(), params=params, timeout=REQUEST_TIMEOUT
         )
     except Exception as e:
-        print(f"  [FAIL] {username}: {type(e).__name__}: {e}")
+        # GUVENLIK: ayni sebeple {e} BASILMAZ (bkz. yukaridaki not).
+        print(f"  [FAIL] {username}: {type(e).__name__} (detay gizlendi -- olasi token sizintisi onlemi)")
         return False, [], since_id
 
     if resp.status_code == 401:
