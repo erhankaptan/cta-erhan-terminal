@@ -155,7 +155,8 @@ def _load_synthesis_snapshot() -> dict:
 PROXY_PARENT_MAP = {"MES": "ES", "MNQ": "NQ", "MCL": "CL", "MGC": "GC"}
 
 
-def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Dict[str, Any]:
+def _get_cot_data(product: str, pinned_published_at: Optional[str] = None,
+                   cot_snapshot_id: Optional[str] = None) -> Dict[str, Any]:
     """
     COT'un TUM yorumunu doner: skor + momentum + konsensus + non_reportable.
     DUZELTME (2026-10-28, Reis'in "ZS GUCLU AL diyor ama fiyat gunlerdir
@@ -178,11 +179,26 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
     out = {"score": 0.0, "momentum": "SABIT", "consensus": "BILINMIYOR",
            "non_reportable": "YOK", "spread_interpreter": {}, "score_source": "VERI_YOK",
            "published_at": None,  # COT_AGE_HOURS_FROM_EVIDENCE_V1: asagida chosen bulununca doldurulur
-           "reason_code": "KAYIT_YOK"}  # P0_3_REASON_CODE_V1: varsayilan, asagida guncellenir
+           "reason_code": "KAYIT_YOK",  # P0_3_REASON_CODE_V1: varsayilan, asagida guncellenir
+           "cot_snapshot_id_used": None}  # P0_2_SNAPSHOT_ID_READ_V1: asagida doldurulur
     try:
         from sources.evidence_pool import global_evidence_pool
-        evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
-               if e.get("source_type") == "COT"]
+        # P0_2_SNAPSHOT_ID_READ_V1 (Reis onayli, dar kapsam -- SADECE COT,
+        # Radar/Tickmill versiyonlanmiyor): cot_snapshot_id verildiyse canli
+        # "evidence" tablosu yerine DOGRUDAN evidence_history'den o TAM
+        # gecmis kaydi oku -- pinned_published_at'in yapamadigi (icerik de
+        # garantili eski hali) islevi gorur. Bulunamazsa fail-closed:
+        # SESSIZCE canli veriye DUSULMEZ, SNAPSHOT_NOT_FOUND ile VERI_YOK
+        # donulur -- uydurma YOK.
+        if cot_snapshot_id is not None:
+            _snap = global_evidence_pool.get_by_snapshot_id(cot_snapshot_id)
+            if _snap is None or _snap.get("source_type") != "COT":
+                out["reason_code"] = "SNAPSHOT_NOT_FOUND"
+                return out
+            evs = [_snap]
+        else:
+            evs = [e for e in global_evidence_pool.get_evidence_for_product(product)
+                   if e.get("source_type") == "COT"]
         if not evs:
             # P0_MIKRO_PROXY_PARENT_V1: kendi COT kaydi hic yoksa VE bu bir
             # mikro kontratsa, ana kontratin GERCEK verisini (ayni fail-closed
@@ -225,6 +241,15 @@ def _get_cot_data(product: str, pinned_published_at: Optional[str] = None) -> Di
         meta = chosen.get("metadata") or {}
         out["published_at"] = chosen.get("published_at")  # COT_AGE_HOURS_FROM_EVIDENCE_V1
         out["reason_code"] = "OK"  # P0_3_REASON_CODE_V1
+        # P0_2_SNAPSHOT_ID_READ_V1: cot_snapshot_id ile mi geldik (zaten
+        # biliniyor), yoksa canli yoldan mi (bu durumda SECILEN kaydin
+        # KENDI snapshot_id'sini -- evidence_history yazarken kullanilan
+        # ayni formul, evidence_id@ingested_at -- geriye dondur ki
+        # log_signal() karar anini ILERIDE bu ID ile tam geri okuyabilsin).
+        if cot_snapshot_id is not None:
+            out["cot_snapshot_id_used"] = cot_snapshot_id
+        elif chosen.get("evidence_id") and chosen.get("ingested_at"):
+            out["cot_snapshot_id_used"] = f"{chosen['evidence_id']}@{chosen['ingested_at']}"
         # MADDE23_HARD_LOCK_VARIANT_V1: merkez_cot_loader.py'nin isaretledigi
         # TFF/Combined (report_variant) celiski bayragi -- YENI bir hesap
         # degil, sadece evidence metadata'sindan tasiniyor.
@@ -823,12 +848,16 @@ def classify_signal_type(weights: dict) -> tuple:
 def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
                      atr_at_signal=None, cot_age_hours=None, radar_age_hours=0.0,
                      tickmill_age_hours=0.0, non_rep_confirms=False,
-                     pinned_published_at=None):
+                     pinned_published_at=None, cot_snapshot_id=None):
     product = product.upper().strip()
 
     # MADDE21_22_PINNED_PUBLISHED_AT_V1: varsayilan None ile tamamen
     # degismiyor -- bkz. _get_cot_data()'daki aciklama.
-    _cot_data_raw = _get_cot_data(product, pinned_published_at=pinned_published_at)
+    # P0_2_SNAPSHOT_ID_READ_V1 (Reis onayli): cot_snapshot_id de varsayilan
+    # None -- verilmezse davranis HIC degismiyor, mevcut canli/pinned yol
+    # aynen calisir.
+    _cot_data_raw = _get_cot_data(product, pinned_published_at=pinned_published_at,
+                                  cot_snapshot_id=cot_snapshot_id)
     cot_score = _cot_data_raw["score"]
     cot_momentum = _cot_data_raw["momentum"]
     cot_spread_info = {
@@ -1139,6 +1168,17 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             "cot_age_hours_at_decision": cot_age_hours,
             "cot_proxy_source": _cot_data_raw.get("proxy_source"),
             "cot_parent_symbol": _cot_data_raw.get("parent_symbol"),
+            # P0_2_SNAPSHOT_ID_READ_V1 (Reis onayli, dar kapsam): bu kararin
+            # DAYANDIGI COT kaydinin TAM icerigini sonradan birebir geri
+            # okumak icin kullanilacak anahtar (evidence_history.snapshot_id).
+            # None ise ("SNAPSHOT_NOT_FOUND" veya hic COT verisi yoksa)
+            # uydurma YAPILMAZ -- get_decision_provenance() bunu acikca
+            # isaretler. Radar/Tickmill HENUZ versiyonlanmiyor (duz JSON
+            # dosyalari, snapshot_id'leri YOK) -- bu KAPSAM DISI birakildi,
+            # uydurma yerine acikca False ile isaretleniyor.
+            "cot_snapshot_id": _cot_data_raw.get("cot_snapshot_id_used"),
+            "radar_snapshot_versioned": False,
+            "tickmill_snapshot_versioned": False,
             # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): Radar/Tickmill/Trend
             # icin de ayni "karar aninda neye dayandi" izini ekler. ONEMLI: burada
             # kaydedilen radar/tickmill yas degerleri SADECE bu denetim alaninda

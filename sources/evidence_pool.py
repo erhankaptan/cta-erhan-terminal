@@ -216,6 +216,37 @@ class EvidencePool:
                 d["metadata"] = {}
         return d
 
+    def get_by_snapshot_id(self, snapshot_id: str) -> Optional[Dict[str, Any]]:
+        """GET_BY_SNAPSHOT_ID_V1 (2026-12-22, Reis onayli, P0-2 tam cozum,
+        dar kapsam): evidence_history'den (append-only, P0_2_EVIDENCE_
+        HISTORY_V1) TEK bir gecmis kaydi, o anki TAM icerigiyle okur --
+        add_evidence() sonradan "evidence" tablosunu uzerine yazsa/
+        duzeltse bile, bu fonksiyon o ANIN donusunu GARANTI eder. Kayit
+        yoksa (yanlis/eski/hic var olmayan snapshot_id) None doner --
+        exception FIRLATILMAZ, uydurma deger URETILMEZ; cagiran taraf
+        (core/signal_engine.py) bunu fail-closed "SNAPSHOT_NOT_FOUND"
+        olarak isler. "evidence" tablosunun OKUMA davranisi (get_
+        evidence_for_product, get_by_evidence_id) HICBIR SEKILDE
+        DEGISTIRILMEDI."""
+        with self._connection() as conn:
+            conn.row_factory = sqlite3.Row
+            row = conn.execute(
+                "SELECT * FROM evidence_history WHERE snapshot_id = ?"
+                " ORDER BY history_id DESC LIMIT 1",
+                (snapshot_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        d = dict(row)
+        if d.get("metadata_json"):
+            try:
+                d["metadata"] = json.loads(d["metadata_json"])
+            except Exception:
+                d["metadata"] = {}
+        else:
+            d["metadata"] = {}
+        return d
+
     def count(self, product: str | None = None) -> int:
         with self._connection() as connection:
             if product is None:

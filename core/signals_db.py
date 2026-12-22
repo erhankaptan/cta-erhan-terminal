@@ -248,7 +248,30 @@ class SignalsDB:
         """Bir kararin (signal_id) hangi kanit durumuna (COT/Radar/Tickmill/
         Trend yaslari, proxy/snapshot dosyalari -- calculate_signal()'in
         source_of_truth_shadow zarfi) dayandigini geri getirir. Kayit yoksa
-        None doner, exception firlatmaz (fail-closed)."""
+        None doner, exception firlatmaz (fail-closed).
+
+        P0_2_SNAPSHOT_ID_READ_V1 (2026-12-22, Reis onayli, dar kapsam): artik
+        evidence_refs icindeki "cot_snapshot_id" varsa, evidence_history'den
+        (sources/evidence_pool.py) o kararin dayandigi COT kaydinin TAM
+        icerigini de geri getirir ("cot_snapshot_full"). Kural basit: veri
+        VARSA getir, YOKSA uydurmadan acik bir "provenance_completeness"
+        durumu dondur -- hicbir sekilde sessizce eksik birakmaz/fabrike
+        etmez:
+          "FULL_COT"                 -> cot_snapshot_id vardi VE tam icerik
+                                         basariyla okundu.
+          "PARTIAL_NO_COT_SNAPSHOT"  -> karar aninda COT verisi yoktu/
+                                         SNAPSHOT_NOT_FOUND idi (cot_snapshot_
+                                         id zaten None kaydedilmisti).
+          "PARTIAL_SNAPSHOT_PURGED"  -> cot_snapshot_id kayitliydi ama
+                                         evidence_history'de artik bulunamadi
+                                         (ör. veritabani sifirlanmis/tasinmis).
+          "PARTIAL_LEGACY"           -> bu kayit P0_2_SNAPSHOT_ID_READ_V1'den
+                                         ONCE olusturulmus, evidence_refs'te
+                                         "cot_snapshot_id" alani hic yok.
+        Radar/Tickmill icin HICBIR snapshot-tam-icerik okumasi YAPILMAZ --
+        onlar hic versiyonlanmiyor (evidence_refs icindeki radar_snapshot_
+        versioned/tickmill_snapshot_versioned=False zaten bunu isaretliyor,
+        burada tekrar uydurulmuyor)."""
         with self._connection() as conn:
             row = conn.execute(
                 "SELECT signal_id, product, created_at, evidence_refs "
@@ -265,6 +288,28 @@ class SignalsDB:
                 d["evidence_refs"] = {}
         else:
             d["evidence_refs"] = {}
+
+        evidence_refs = d["evidence_refs"]
+        d["cot_snapshot_full"] = None
+        if "cot_snapshot_id" not in evidence_refs:
+            # Bu kayit yeni alan eklenmeden ONCE yazilmis -- eski kayitlar
+            # icin GUVENLI geriye-uyumlu fallback, uydurma yok.
+            d["provenance_completeness"] = "PARTIAL_LEGACY"
+        else:
+            _snap_id = evidence_refs.get("cot_snapshot_id")
+            if not _snap_id:
+                d["provenance_completeness"] = "PARTIAL_NO_COT_SNAPSHOT"
+            else:
+                try:
+                    from sources.evidence_pool import global_evidence_pool
+                    _snap = global_evidence_pool.get_by_snapshot_id(_snap_id)
+                except Exception:
+                    _snap = None
+                if _snap is None:
+                    d["provenance_completeness"] = "PARTIAL_SNAPSHOT_PURGED"
+                else:
+                    d["cot_snapshot_full"] = _snap
+                    d["provenance_completeness"] = "FULL_COT"
         return d
 
     # --------------------------------------------------------
