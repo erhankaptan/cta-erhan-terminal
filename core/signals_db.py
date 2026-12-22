@@ -125,6 +125,12 @@ class SignalsDB:
                 CREATE INDEX IF NOT EXISTS idx_signals_product_created
                 ON signals_audit(product, created_at DESC)
             """)
+            # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): mevcut DB'lerde bu
+            # kolon olmayabilir -- ALTER TABLE ile guvenli, geriye-uyumlu ekleme.
+            # Hicbir mevcut kolon/satir ETKILENMEZ, sadece yeni bir alan eklenir.
+            _cols = [r[1] for r in conn.execute("PRAGMA table_info(signals_audit)").fetchall()]
+            if "evidence_refs" not in _cols:
+                conn.execute("ALTER TABLE signals_audit ADD COLUMN evidence_refs TEXT")
             conn.commit()
 
     # --------------------------------------------------------
@@ -139,6 +145,13 @@ class SignalsDB:
         weights_json = json.dumps(signal_dict.get("weights_used", {}), ensure_ascii=False)
         conflict_json = json.dumps(signal_dict.get("conflict_sources", []), ensure_ascii=False)
         source_ages_json = json.dumps(signal_dict.get("source_ages", {}), ensure_ascii=False)
+        # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): calculate_signal()'in
+        # ZATEN urettigi "source_of_truth_shadow" zarfini kalici olarak sakla --
+        # boylece bir karari sonradan "hangi kanit durumuna dayandi" diye
+        # sorgulamak mumkun olur (get_decision_provenance). Yoksa bos obje.
+        evidence_refs_json = json.dumps(
+            signal_dict.get("source_of_truth_shadow", {}), ensure_ascii=False
+        )
 
         with self._connection() as conn:
             conn.execute("""
@@ -151,8 +164,8 @@ class SignalsDB:
                     independent_evidence_count, source_ages,
                     signal_type, primary_source, validity_reason,
                     previous_signal_id, change_reason,
-                    price_at_signal, atr_at_signal
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    price_at_signal, atr_at_signal, evidence_refs
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 signal_id,
                 signal_dict.get("product"),
@@ -177,6 +190,7 @@ class SignalsDB:
                 signal_dict.get("change_reason"),
                 signal_dict.get("price_at_signal"),
                 signal_dict.get("atr_at_signal"),
+                evidence_refs_json,
             ))
             conn.commit()
         return signal_id
@@ -212,6 +226,32 @@ class SignalsDB:
                 LIMIT ?
             """, (product, limit)).fetchall()
             return [self._row_to_dict(r) for r in rows]
+
+    # --------------------------------------------------------
+    # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): KARAR KANIT IZI
+    # --------------------------------------------------------
+    def get_decision_provenance(self, signal_id: str) -> Optional[Dict[str, Any]]:
+        """Bir kararin (signal_id) hangi kanit durumuna (COT/Radar/Tickmill/
+        Trend yaslari, proxy/snapshot dosyalari -- calculate_signal()'in
+        source_of_truth_shadow zarfi) dayandigini geri getirir. Kayit yoksa
+        None doner, exception firlatmaz (fail-closed)."""
+        with self._connection() as conn:
+            row = conn.execute(
+                "SELECT signal_id, product, created_at, evidence_refs "
+                "FROM signals_audit WHERE signal_id = ?",
+                (signal_id,),
+            ).fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        if d.get("evidence_refs"):
+            try:
+                d["evidence_refs"] = json.loads(d["evidence_refs"])
+            except Exception:
+                d["evidence_refs"] = {}
+        else:
+            d["evidence_refs"] = {}
+        return d
 
     # --------------------------------------------------------
     # ISABET ORANI
@@ -329,7 +369,7 @@ class SignalsDB:
         """SQLite row -> dict (JSON alanlari parse et)."""
         d = dict(row)
         # JSON alanlari parse
-        for key in ("weights_used", "conflict_sources", "source_ages"):
+        for key in ("weights_used", "conflict_sources", "source_ages", "evidence_refs"):
             if d.get(key):
                 try:
                     d[key] = json.loads(d[key])

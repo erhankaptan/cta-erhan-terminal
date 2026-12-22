@@ -987,6 +987,26 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             and signal_type == "cot_based" and trend_data["freshness"] != "OK"):
         status_tags.append("PARTIAL:EWMA")
 
+    # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): source_of_truth_shadow
+    # icin Radar/Tickmill kanitinin GERCEK dosya yasini olcer -- hicbir canli
+    # karari/esigi ETKILEMEZ, sadece asagidaki denetim alaninda kullanilir.
+    _radar_snapshot_path = SNAPSHOTS_DIR / "latest.json"
+    _radar_evidence_age_hours = (
+        _file_age_hours(_radar_snapshot_path) if _radar_snapshot_path.exists() else None
+    )
+    _tickmill_latest_file = None
+    _tickmill_evidence_age_hours = None
+    try:
+        import glob as _glob_p02
+        _rss_files_p02 = sorted(
+            _glob_p02.glob(str(DATA_DIR / "rss" / "rss_20*.json")), reverse=True
+        )
+        if _rss_files_p02:
+            _tickmill_latest_file = Path(_rss_files_p02[0]).name
+            _tickmill_evidence_age_hours = _file_age_hours(Path(_rss_files_p02[0]))
+    except Exception:
+        pass
+
     now = datetime.now(timezone.utc)
     if signal_type == "cot_based":
         expires = now + timedelta(days=COT_MAX_DAYS)
@@ -1074,6 +1094,24 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
             "cot_age_hours_at_decision": cot_age_hours,
             "cot_proxy_source": _cot_data_raw.get("proxy_source"),
             "cot_parent_symbol": _cot_data_raw.get("parent_symbol"),
+            # P0_2_EVIDENCE_REFS_V1 (Reis onayli, Asama 1): Radar/Tickmill/Trend
+            # icin de ayni "karar aninda neye dayandi" izini ekler. ONEMLI: burada
+            # kaydedilen radar/tickmill yas degerleri SADECE bu denetim alaninda
+            # kullanilir -- compute_confidence()'a giden radar_age_hours/
+            # tickmill_age_hours parametreleri (varsayilan 0.0) KASITLI OLARAK
+            # DEGISTIRILMEDI; bu P2-2 kapsaminda, Reis'in ayri onayiyla ele
+            # alinacak. Burada YENI bir esik/karar UYDURULMADI, sadece zaten var
+            # olan dosyalarin olcumu kaydediliyor.
+            "radar_snapshot_file": "latest.json" if _radar_snapshot_path.exists() else None,
+            "radar_evidence_age_hours_at_decision": (
+                round(_radar_evidence_age_hours, 2) if _radar_evidence_age_hours is not None else None
+            ),
+            "tickmill_latest_file": _tickmill_latest_file,
+            "tickmill_evidence_age_hours_at_decision": (
+                round(_tickmill_evidence_age_hours, 2) if _tickmill_evidence_age_hours is not None else None
+            ),
+            "trend_freshness_at_decision": trend_data["freshness"],
+            "trend_age_hours_at_decision": trend_data.get("age_hours"),
             "decision_created_at": now.isoformat(),
         },
     }
