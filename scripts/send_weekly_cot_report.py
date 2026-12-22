@@ -517,6 +517,26 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
     consensus = latest.get("consensus")
     price_info = prices.get(root)
 
+    # P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1 (2026-12-22, Reis onayli, SECENEK A2):
+    # "Taze Giris"/"Taze Kisa Baskisi" senaryosu KILITLENDIYSE (FAZ_B_3_
+    # TAZE_GIRIS_GATE_V1, yukarida spread_sig), rapor-SEVIYESINDE gosterilen
+    # guven% sabit -15 puan dusurulur (0'in altina inmez) ve yildiz o YENI
+    # degerden yeniden hesaplanir. SADECE bu raporun GOSTERDIGI deger --
+    # core/signal_engine.py'deki compute_confidence()/calculate_signal()'a,
+    # dolayisiyla canli AL/SAT/BEKLE kararina veya terminaldeki (app.py)
+    # goruntuye HICBIR SEKILDE dokunulmaz; final_score/km_signal (ok yonu
+    # ve AL/SAT/BEKLE etiketi) de DEGISMEDEN, motorun kendi karariyla kalir.
+    # confidence_raw/stars_raw, orijinal (ceza oncesi) degerleri korur --
+    # testler ve gelecekteki denetim icin.
+    _gated_display = bool(
+        spread_sig.get("taze_giris_gated")
+        and spread_sig.get("net_oi_scenario") in ("TAZE_GIRIS", "TAZE_KISA_BASKISI")
+    )
+    confidence_raw, stars_raw = confidence, stars
+    if _gated_display and confidence is not None:
+        confidence = max(0.0, confidence - 15.0)
+        stars = star_rating(confidence / 100.0)
+
     return {
         "root": root,
         "code": code,
@@ -533,6 +553,9 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "trend": trend,
         "stars": stars,
         "confidence": confidence,
+        "stars_raw": stars_raw,
+        "confidence_raw": confidence_raw,
+        "locked_penalty_applied": _gated_display,
         "final_score": final_score,
         "km_signal": km_signal,
         "km_status_tags": km_status_tags,
@@ -684,6 +707,15 @@ def _format_product_lines(p: dict) -> list:
         if p["confidence"] is not None else "Güven: Veri Yok"
     )
     lines.append(f"    <b>Karar Motoru:</b> {km_arrow} {km_star_str}  ({conf_str})")
+    # P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1: yukarida -15 puan/yildiz yeniden
+    # hesabi uygulandiysa (_build_product_entry), burada acikca belirtiliyor
+    # -- sessiz bir degisiklik OLMASIN, orijinal (ceza oncesi) deger de
+    # gorunsun.
+    if p.get("locked_penalty_applied") and p.get("confidence_raw") is not None:
+        lines.append(
+            f"    (KİLİTLİ: rapor güveni -15p düşürüldü, ham değer "
+            f"%{p['confidence_raw']:.0f} idi — canlı karar/eşik DEĞİŞMEDİ)"
+        )
     # MADDE23_REPORT_PARTIAL_BADGE_V1: STALE_COT / PARTIAL:<alan> rozeti --
     # terminaldeki ayni rozetin rapor karsiligi, YENI bir hesap degil.
     _km_tags = p.get("km_status_tags") or []
@@ -693,6 +725,19 @@ def _format_product_lines(p: dict) -> list:
             for t in _km_tags
         ]
         lines.append(f"    {' '.join(_tag_parts)}")
+        # P2_4_DUSUK_GUVEN_ZAYIF_SKOR_NOT_V1 (2026-12-22, Reis onayli, gosterim
+        # amacli): core/signal_engine.py'deki GERCEK kural (dogrulandi,
+        # degistirilmedi) -- DUSUK_GUVEN: confidence < 55; ZAYIF_SKOR:
+        # confidence >= 55 AMA |final_score| < 0.25. Iki FARKLI eksen
+        # (guven kalitesi vs. yonun gucu), rapor bunu hic aciklamiyordu.
+        if "DUSUK_GUVEN" in _km_tags:
+            lines.append(
+                "    ↳ [DUSUK_GUVEN]: Genel güven puanı eşiğin (%55) altında."
+            )
+        if "ZAYIF_SKOR" in _km_tags:
+            lines.append(
+                "    ↳ [ZAYIF_SKOR]: Güven yeterli ama yönün gücü (skor) zayıf."
+            )
 
     cot_arrow = _direction_arrow(p["cot_yon"])
     cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"
@@ -869,6 +914,61 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
 # format UYDURULMADI -- sadece zaten hesaplanan report_date ve
 # km_status_tags alanlari surfaces ediliyor. Test edilebilirlik icin ayri
 # bir fonksiyon (build_weekly_message()'in kendisi disaridan cagrilamaz).
+# ============================================================
+# P2_4_NASIL_OKUNUR_REHBERI_V1 (2026-12-22, Reis onayli, "finansal
+# okuryazarligi olmayan biri de anlasin" talimatiyla): her raporun EN
+# SONUNA, mevcut 3 kisa ℹ️ notunun YANINA (onlari SILMEDEN) eklenen sade
+# aciklama bolumu. YENI bir kural/esik ACIKLANMIYOR -- sadece zaten
+# raporda kullanilan terimlerin (Karar Motoru/Guven%/Yildiz, COT Raporu
+# Yonu, Pozisyon Trendi, Spread Delta, OI Delta, Konsensus, KILITLI,
+# DUSUK_GUVEN/ZAYIF_SKOR, Radar/Tickmill yas damgasi) sade Turkce
+# karsiligi. Metinler sabit (veriye gore degismez), fail-closed riski yok.
+# ============================================================
+def _build_nasil_okunur_lines() -> list:
+    return [
+        "📖 <b>Bu Rapor Nasıl Okunur?</b>",
+        "",
+        "• <b>Karar Motoru (ok + yıldız + Güven %):</b> Üç ayrı kaynağı"
+        " (COT, Radar, Tickmill) birlikte değerlendiren asıl karar"
+        " mekanizmasıdır. Yıldız arttıkça motor kendi kararından (AL/SAT/"
+        "BEKLE) daha emin demektir. Bir ürün KİLİTLİ ise (aşağıya bakın),"
+        " rapordaki Güven % ve yıldız sayısı -15 puan düşürülerek"
+        " gösterilir — bu sadece RAPORUN görünümünü yumuşatır, motorun"
+        " kendi canlı kararını DEĞİŞTİRMEZ.",
+        "• <b>COT Raporu Yönü:</b> Sadece CFTC'nin haftalık ham verisine"
+        " (Leveraged Funds net pozisyonu) dayanan, Karar Motoru'ndan"
+        " BAĞIMSIZ ayrı bir yön okumasıdır. İkisi bazen aynı, bazen farklı"
+        " yöne işaret edebilir — bu normaldir, iki farklı ölçümdür.",
+        "• <b>Pozisyon Trendi:</b> Son 2-4 haftalık ardışık net pozisyon"
+        " eğilimidir (artıyor/azalıyor/kararsız) — tek haftalık yön"
+        " okumasından (COT Raporu Yönü) farklıdır, daha uzun vadeli bir"
+        " resim verir.",
+        "• <b>Spread Δ / OI Δ:</b> Spread'in düşmesi, tacirlerin kararsız"
+        " (hem long hem short) pozisyonlarını çözüp net bir yöne"
+        " kaydığını gösterir. OI'nin (açık pozisyon) artması, piyasaya"
+        " net yeni para/katılım girdiğini gösterir.",
+        "• <b>Konsensüs (Uyumlu / Karışık / Çelişkili):</b> CFTC'nin 3 ana"
+        " yatırımcı sınıfının (Dealer, Asset Manager, Leveraged Funds)"
+        " kaçının aynı yönde olduğunu gösterir — \"Uyumlu\" üçü de aynı"
+        " yönde, \"Karışık\" ikisi, \"Çelişkili\" sadece biri demektir.",
+        "• <b>⚠️ KİLİTLİ uyarısı:</b> \"Taze giriş\"/\"taze kısa baskısı\""
+        " görünümü, ARKA PLANDA bir sinyalle (spread/net oranı yükseliyor"
+        " ya da Money Manager spread'i çözülüyor) çeliştiği için metni"
+        " BASKILANMIŞTIR — yani bu \"taze para\" iddiasına temkinli"
+        " yaklaşın.",
+        "• <b>[DUSUK_GUVEN] / [ZAYIF_SKOR]:</b> İkisi de \"motor BEKLE"
+        " dedi\" anlamına gelir ama sebepleri farklıdır: [DUSUK_GUVEN]"
+        " genel güven puanı düşük (%55'in altında) demektir; [ZAYIF_SKOR]"
+        " ise güven yeterli AMA yönün kendisi zayıf/belirsiz demektir.",
+        "• <b>Kaynak Yaşı (Radar/Tickmill, saat):</b> O kaynağın kullandığı"
+        " verinin ne kadar süre önce toplandığını gösterir — ne kadar"
+        " büyükse veri o kadar eskidir.",
+        "",
+        "⚠️ <b>Bu rapor tek başına AL/SAT emri değildir</b> — kendi risk"
+        " yönetiminizin ve diğer analizlerinizin yerine geçmez.",
+    ]
+
+
 def _build_stale_data_banner_lines(current: dict) -> list:
     out = []
     report_dates = sorted({p["report_date"] for p in current.values() if p.get("report_date")})
@@ -1021,6 +1121,8 @@ def build_weekly_message() -> str:
         " pozisyonlarını çözüp net bir yöne kaydığını — yani kararsız"
         " paranın yönlü hale geldiğini gösterir."
     )
+    lines.append("")
+    lines.extend(_build_nasil_okunur_lines())
 
     _save_weekly_state(state_to_save, now_label)
 
