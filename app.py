@@ -2456,7 +2456,6 @@ with tab_pano:
             _trend_persist = _sig.get("trend_persistence", 0)
             _skor = _sig.get("final_score", 0)
             _signal_type = _sig.get("signal_type", "mixed")
-            from core.signal_engine import MAJOR_PRODUCTS
             if _extremity.get("status") == "OK":
                 st.caption(f"Ekstremite: %{_extremity['extremity_level']:.0f} "
                            f"(son {_extremity['weeks_available']} hafta)")
@@ -2503,9 +2502,11 @@ with tab_pano:
                 st.caption("   ⚠️ (bireysel görüş / scrape, kurumsal GEX değil)")
 
             st.caption(f"Skor: {_skor:+.4f} | Sinyal Tipi: {_signal_type}")
-
-            if selected_product not in MAJOR_PRODUCTS:
-                st.caption(f"ℹ️ Bu ürün Faz 2A kapsamı dışında. Sadece {', '.join(MAJOR_PRODUCTS)} için tam analiz var.")
+            # FAZ_2A_KAPSAM_GENISLETME_V1 (Reis onayli): oncesinde burada
+            # "Faz 2A kapsami disinda" dipnotu vardi -- ama Karar Motoru,
+            # Spread/Net-OI ve Ek Yapisal COT & Akis Bolumu zaten TUM urunler
+            # icin calisiyordu (MAJOR_PRODUCTS hicbir hesaplamayi KISITLAMIYORDU,
+            # sadece bu dipnotu yazdiriyordu) -- yaniltici oldugu icin kaldirildi.
 
 
         st.divider()

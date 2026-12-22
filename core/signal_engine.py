@@ -92,7 +92,20 @@ GAMMA_NEGATIVE_CONFIDENCE_MULT = 0.85  # negatif gamma rejimi: guveni kirp
 GAMMA_POSITIVE_CONFIDENCE_MULT = 1.0   # pozitif gamma: notr (yapay sisirme yok)
 GAMMA_FRESH_HOURS = 7 * 24
 
-MAJOR_PRODUCTS = ["ES", "NQ", "CL", "GC", "6E"]
+# FAZ_2A_KAPSAM_GENISLETME_V1 (Reis onayli): oncesinde her gruptan tek bir
+# 'amiral gemisi' urun vardi (ES/NQ/CL/GC/6E). Hazirlik probu (gunluk OI /
+# gunluk kapanis / COT haftalik gecmis) TUM 30 urunde (26 gercek + 4 mikro-
+# proxy) VAR oldugunu gosterdi -- calculate_signal() zaten hepsinde calisiyordu,
+# YENI bir hesap/esik UYDURULMADI. Mikro-proxy'ler (MES/MNQ/MCL/MGC) kendi
+# COT'u olmadigi icin BILINCLI OLARAK disarida birakildi (davranislari
+# DEGISMEDI -- hala parent sembolden COT PROXY alirlar).
+MAJOR_PRODUCTS = [
+    "ES", "NQ", "RTY", "YM",
+    "CL", "NG", "BZ", "RB", "HO",
+    "GC", "SI", "HG", "PL", "PA",
+    "6E", "6J", "6B", "6A", "6C", "6S", "DX",
+    "ZC", "ZS", "ZW", "ZL", "ZM",
+]
 
 
 # ============================================================
