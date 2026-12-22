@@ -28,18 +28,26 @@ TARGET_ACCOUNTS = [
     "JuanJesusMontoy",
     "misterpuertas",
 ]
+# MIRROR_LISTESI_YENILEME_V1 (Reis onayli, 2026-12-22): eski 11 mirror GitHub Actions
+# calistirmalarinda (son 5+ run, 2026-12-20/21) hepsi hata verdi (ConnectionError / HTTP 502 /
+# HTTP 401 / HTTP 403 / gecersiz RSS) -- kamuya acik nitter aynalarinin cogu X'in 2026 yasal
+# baskisi sonucu kapandi. Liste, bu tarihte ayakta oldugu bildirilen aynalarla degistirildi.
+# Bu kalici bir cozum DEGIL (aynalar haftalar icinde tekrar olebilir); kalici cozum (resmi X API)
+# ayri konu, butce musait oldugunda degerlendirilecek.
 NITTER_INSTANCES = [
-    "https://nitter.meowing.monster",
-    "https://nitter.kareem.one",
-    "https://nitter.miningtcup.me",
-    "https://shitter.thepixora.com",
-    "https://nitter.xitter.cc",
-    "https://nitter.jaydenha.uk",
-    "https://nitter.click",
-    "https://x.n0g.xyz",
-    "https://tw.eir-nya.gay",
-    "https://nitter.poast.org",
-    "https://nitter.privacydev.net",
+    "https://xcancel.com",
+    "https://nitter.pussthecat.org",
+    "https://nitter.nixnet.services",
+    "https://nitter.fdn.fr",
+    "https://nitter.1d4.us",
+    "https://nitter.kavin.rocks",
+    "https://nitter.vxempire.xyz",
+    "https://nitter.unixfox.eu",
+    "https://nitter.eu",
+    "https://nitter.ethibox.fr",
+    "https://nitter.namazso.eu",
+    "https://nitter.mailstation.de",
+    "https://nitter.actionsack.com",
 ]
 
 DATA_DIR = Path("data")
