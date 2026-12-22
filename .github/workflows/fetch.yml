@@ -71,11 +71,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Nitter çekim adımı (Maksimum 8 dakika)
-      - name: Fetch tweets from Nitter
-        timeout-minutes: 8
+      # X_API_V2_GECIS_V1 (2026-12-22, Reis onayli): Nitter mirror'lari ve
+      # ucretli-ama-gayriresmi twitterapi.io (19 Aralik 2026'da kalici
+      # kapandi) ikisi de tukendi, resmi X API v2'ye gecildi. fetch_nitter.py
+      # SILINMEDI (repoda duruyor, gerekirse geri donulebilir) ama artik bu
+      # adimda CAGRILMIYOR -- Reis'in acik talimati: "api aldik reis gerek
+      # yok artik mirror lar".
+      - name: Fetch tweets from X API v2
+        timeout-minutes: 3
         continue-on-error: true
-        run: python scripts/fetch_nitter.py
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python scripts/fetch_x_api.py
 
       # Gemini Tweet Analizi (10 dk yerine hızlı 3 dk limit)
       - name: Analyze tweets with Gemini
