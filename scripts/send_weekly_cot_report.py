@@ -426,13 +426,18 @@ def _cot_star_count(consensus) -> int:
 def _confidence_stars(code: str):
     """Dönüş: (yıldız 0-5, güven% veya None, final_score veya None,
     signal veya None -- AL/SAT/BEKLE, calculate_signal()'ın classify_
-    signal() ile zaten verdiği karar). Motor kullanılamıyorsa/patlarsa
-    fail-closed: hepsi None/0 (uydurma yok). final_score ve signal,
+    signal() ile zaten verdiği karar, source_ages). Motor kullanılamıyorsa/
+    patlarsa fail-closed: hepsi None/0 (uydurma yok). final_score ve signal,
     Karar Motoru'nun KENDİ yön okunu (_karar_motoru_arrow) çizmek için
     -- ayrı bir hesap değil, aynı calculate_signal() çağrısının zaten
-    döndürdüğü alanlar."""
+    döndürdüğü alanlar.
+    # P2_3_SOURCE_AGES_DISPLAY_V1 (2026-12-22, Reis onayli, "gosterim
+    # amacli, hesap/formul degismeyecek"): calculate_signal() zaten
+    # source_ages={"COT":..,"Radar":..,"Tickmill":..,"Trend":..} dondu-
+    # ruyordu (core/signal_engine.py satir ~1110), rapor bunu hic OKUMU-
+    # YORDU. YENI bir hesap YOK -- sadece zaten var olan alan tasiniyor."""
     if not KARAR_MOTORU_AVAILABLE:
-        return 0, None, None, None, []
+        return 0, None, None, None, [], {}
     try:
         sig = _karar_motoru_hesapla(code)
         conf = sig.get("confidence")
@@ -442,13 +447,23 @@ def _confidence_stars(code: str):
         # dondurdugu status_tags (STALE_COT / PARTIAL:<alan>) -- YENI bir
         # hesap degil, sadece tasiniyor.
         status_tags = sig.get("status_tags") or []
+        # DUZELTME: "source_ages" alani KULLANILMAYAN varsayilan parametreleri
+        # (radar_age_hours/tickmill_age_hours=0.0) tasir -- rapor'a verirsek
+        # HER URUNDE "0.0 saat" (sahte taze) gosterir, bu FABRIKASYON olurdu.
+        # GERCEK olculen yaslar source_of_truth_shadow.*_evidence_age_hours_
+        # at_decision alanlarinda (P0_2_EVIDENCE_REFS_V1) -- onlar kullanilir.
+        _sotc = sig.get("source_of_truth_shadow") or {}
+        real_ages = {
+            "radar_age_hours": _sotc.get("radar_evidence_age_hours_at_decision"),
+            "tickmill_age_hours": _sotc.get("tickmill_evidence_age_hours_at_decision"),
+        }
         if conf is None:
-            return 0, None, final_score, signal, status_tags
+            return 0, None, final_score, signal, status_tags, real_ages
         # Reis'in onayladığı %20/40/60/80 bantları -- YENİ bir eşik DEĞİL,
         # aynı star_rating() güven%/100 girdisiyle çağrılıyor.
-        return star_rating(conf / 100.0), conf, final_score, signal, status_tags
+        return star_rating(conf / 100.0), conf, final_score, signal, status_tags, real_ages
     except Exception:
-        return 0, None, None, None, []
+        return 0, None, None, None, [], {}
 
 
 # P3_REPORT_PROXY_BADGE_V1 (Reis onayli): ekrandaki (app.py, P2_PROXY_BADGE_V1)
@@ -498,7 +513,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
     )
 
     trend = _trend_label(history)
-    stars, confidence, final_score, km_signal, km_status_tags = _confidence_stars(code)
+    stars, confidence, final_score, km_signal, km_status_tags, real_ages = _confidence_stars(code)
     consensus = latest.get("consensus")
     price_info = prices.get(root)
 
@@ -521,6 +536,7 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "final_score": final_score,
         "km_signal": km_signal,
         "km_status_tags": km_status_tags,
+        "real_ages": real_ages,
         "cot_stars": _cot_star_count(consensus),
         "price": price_info,
         "spread_now": spread_sig.get("spread_now"),
@@ -544,6 +560,37 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
 # hangi bilgi önce geliyorsa o KALIN, altında alt alta devam eder)
 # ============================================================
 
+# P2_3_KILIT_SEBEBI_ACIKLAMA_V1 (2026-12-22, Reis onayli, gosterim
+# amacli): FAZ_B_3_TAZE_GIRIS_GATE_V1'in urettigi ham sebep kodlarinin
+# (sources/cot_spread_interpreter.py) TAM listesi -- 4 olasi deger
+# ("SPREAD_NET_ORANI_SISIYOR" ve "MM_SPREAD_COZULUYOR:" + 3 siniftan
+# biri: AGRESIF_AYI_PIYASASI / KISA_KAPATMA_PANIK / BELIRSIZ_AZALMA).
+# Her biri icin kisa Turkce aciklama + "ceza mi blokaj mi" notu --
+# YENI bir kural/esik UYDURULMADI, sadece zaten var olan ham kodun
+# okunabilir karsiligi. Not: Bu kilit SADECE METIN etiketini
+# ("Taze Giris" -> "KILITLI") degistirir; confidence/yildiz puanina
+# HICBIR SEKILDE dokunmaz (madde 1, ayri onay bekliyor).
+KILIT_SEBEBI_ACIKLAMA = {
+    "SPREAD_NET_ORANI_SISIYOR": (
+        "spread/net oranı yükseliyor — \"taze yönlü para\" iddiası "
+        "güvenilmez sayıldı"
+    ),
+    "MM_SPREAD_COZULUYOR:AGRESIF_AYI_PIYASASI": (
+        "Money Manager spread'i agresif ayı piyasasında çözülüyor — "
+        "\"taze\" iddiası muhtemelen panik kapanış"
+    ),
+    "MM_SPREAD_COZULUYOR:KISA_KAPATMA_PANIK": (
+        "Money Manager spread'i panik kısa kapatmayla çözülüyor — "
+        "\"taze\" iddiası muhtemelen pozisyon tasfiyesi"
+    ),
+    "MM_SPREAD_COZULUYOR:BELIRSIZ_AZALMA": (
+        "Money Manager spread'i azalıyor ama net/OI yönü net değil — "
+        "\"taze\" iddiası belirsiz"
+    ),
+}
+KILIT_ETKI_NOTU = "blokaj: sadece METİN baskılanır, confidence/yıldıza ceza YOK"
+
+
 def _yorum_parcalari(p: dict) -> list:
     """Mevcut bilgileri (trend, konsensüs, net/OI senaryosu) öncelik
     sırasıyla liste olarak döner. Hiçbiri yoksa fail-closed tek satır.
@@ -555,9 +602,15 @@ def _yorum_parcalari(p: dict) -> list:
     talimatı budur, yeni bir kural İCAT EDİLMEDİ."""
     parcalar = []
 
+    # P2_3_POZISYON_TREND_BASLIK_V1 (2026-12-22, Reis onayli, gosterim
+    # amacli): bu satir Karar Motoru yonu VE COT Raporu Yonu'ndan FARKLI
+    # bir sey olcuyor (son 2-4 haftalik ARDISIK net pozisyon egilimi,
+    # bkz. _trend_label) ama baslik etiketi yoktu -- ucu de birbirine
+    # karisiyordu (Reis'in tespiti). YENI bir hesap YOK, sadece baslik
+    # eklendi.
     trend_disp = _trend_display(p["trend"])
     if trend_disp:
-        parcalar.append(trend_disp)
+        parcalar.append(f"Pozisyon Trendi: {trend_disp}")
 
     konsensus_etiket = KONSENSUS_ETIKET.get(p["consensus"])
     if konsensus_etiket:
@@ -575,10 +628,20 @@ def _yorum_parcalari(p: dict) -> list:
         # basiliyor -- yeni bir metin/esik UYDURULMUYOR, sebep zaten
         # sources/cot_spread_interpreter.py'de hesaplandi.
         if p.get("taze_giris_gated") and p["net_oi_scenario"] in ("TAZE_GIRIS", "TAZE_KISA_BASKISI"):
-            parcalar.append(
-                f"⚠️ {senaryo_etiket} — KİLİTLİ ({p.get('taze_giris_gate_reason')}, "
-                "taze iddiası baskılandı)"
-            )
+            _ham_kod = p.get("taze_giris_gate_reason")
+            _aciklama = KILIT_SEBEBI_ACIKLAMA.get(_ham_kod)
+            if _aciklama:
+                parcalar.append(
+                    f"⚠️ {senaryo_etiket} — KİLİTLİ: {_aciklama} "
+                    f"({KILIT_ETKI_NOTU})"
+                )
+            else:
+                # Bilinmeyen/yeni bir ham kod -- fail-closed, haritada
+                # olmayani UYDURMADAN ham haliyle goster.
+                parcalar.append(
+                    f"⚠️ {senaryo_etiket} — KİLİTLİ ({_ham_kod}, "
+                    f"taze iddiası baskılandı, {KILIT_ETKI_NOTU})"
+                )
         else:
             parcalar.append(senaryo_etiket)
 
@@ -642,6 +705,18 @@ def _format_product_lines(p: dict) -> list:
     # tarafindan toplanan "report_date" alani gorunur kilindi.
     if p.get("report_date"):
         lines.append(f"    Veri Kesilimi (CFTC): {p['report_date']}")
+
+    # P2_3_SOURCE_AGES_DISPLAY_V1 (2026-12-22, Reis onayli, gosterim amacli):
+    # Radar/Tickmill kanitinin GERCEK yasini (saat) goster -- hicbir karari/
+    # formulu ETKILEMEZ, sadece zaten source_of_truth_shadow'da olculmus
+    # degerin raporda GORUNUR kilinmasi. Ikisi de yoksa (olculemediyse)
+    # satir TAMAMEN ATLANIR -- "0 saat" gibi sahte bir taze deger UYDURULMAZ.
+    _ra = (p.get("real_ages") or {}).get("radar_age_hours")
+    _ta = (p.get("real_ages") or {}).get("tickmill_age_hours")
+    if _ra is not None or _ta is not None:
+        _ra_str = f"Radar {_ra:.1f}sa" if _ra is not None else "Radar: Veri Yok"
+        _ta_str = f"Tickmill {_ta:.1f}sa" if _ta is not None else "Tickmill: Veri Yok"
+        lines.append(f"    Kaynak Yaşı: {_ra_str} / {_ta_str}")
 
     # 4) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
     for i, parca in enumerate(_yorum_parcalari(p)):
