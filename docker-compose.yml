@@ -106,6 +106,16 @@ services:
         volume:
           nocopy: true
           subpath: historical_bars.json
+      # X oturum dosyasi -- (2026-12-18, "nitter calismiyor, kendi X
+      # oturumumla cekelim" cozumu): scripts/x_session_login.py'nin
+      # urettigi storage_state, salt-okunur bind mount. ONEMLI: dosya
+      # yoksa Docker burada BOS BIR KLASOR olusturur (bilinen davranis)
+      # -- bu yuzden "docker compose up" calistirmadan ONCE
+      # x_session_login.py ile x_session.json'u olusturmus olman lazim.
+      - type: bind
+        source: ./x_session.json
+        target: /app/x_session.json
+        read_only: true
     restart: unless-stopped
 
   cta_erhan_sync:
@@ -135,16 +145,45 @@ services:
       - CTA_ERHAN_PROJECT_ROOT=/app
       - CTA_ERHAN_COT_WEEKLY_TIME=23:30
       - CTA_ERHAN_COT_WEEKLY_DAY=friday
+      # DUZELTME (2026-12-23, bu akscamki test sirasinda bulundu): bu
+      # servis HICBIR ZAMAN MERKEZ COT koprusunu gormuyordu (sadece
+      # cta_erhan_ui'ye vardi) -- cot_unwind_runner.py artik BU servisten
+      # cagrildigi icin (asagidaki FAZ4 notuna bkz.), ayni koprunun BIREBIR
+      # AYNISI (cta_erhan_ui'deki ile AYNI env var/mount, YENI bir yol
+      # UYDURULMADI) buraya da eklendi.
+      - CTA_ERHAN_MERKEZ_COT_EXPORT_PATH=/mnt/cta_terminal/cme_cot_raw_export.json
+      # FAZ4 koprusu (cta_terminal'e salt-okunur export icin, bkz. asagidaki
+      # cta_erhan_unwind_export volume'u): haftalik COT guncellemesinden
+      # SONRA uretilen export/audit dosyalari bu koprulenmis volume'a yazilir.
+      - CTA_ERHAN_UNWIND_EXPORT_PATH=/app/cot_unwind_bridge/cot_unwind_export.json
+      - CTA_ERHAN_UNWIND_AUDIT_PATH=/app/cot_unwind_bridge/cot_unwind_audit_chain.jsonl
     volumes:
       - cta_erhan_data:/app/data
       - cta_erhan_data_store:/app/data_store
       - cta_erhan_logs:/app/logs
+      - cta_erhan_unwind_export:/app/cot_unwind_bridge
+      # MERKEZ COT koprusu (DUZELTME, 2026-12-23) -- cta_erhan_ui'deki ile
+      # BIREBIR AYNI subpath/yontem.
+      - type: volume
+        source: merkez_data
+        target: /mnt/cta_terminal
+        read_only: true
+        volume:
+          nocopy: true
+          subpath: cta_terminal_bridge
     restart: unless-stopped
 
 volumes:
   cta_erhan_data:
   cta_erhan_data_store:
   cta_erhan_logs:
+  # FAZ4 koprusu (YENI, bu segment): cta_erhan_cot_weekly'nin ustunde
+  # YAZILABILIR mount edilir, docker_terminals/cta_terminal/docker-compose.yml
+  # tarafindan 'external: true' + READ-ONLY olarak okunur -- merkez_data/
+  # cta_terminal_state'in AYNI cross-project bridging konvansiyonu (acik
+  # 'name:' ile proje-adi belirsizligi ONLENIR).
+  cta_erhan_unwind_export:
+    name: cta_erhan_unwind_export
   merkez_data:
     external: true
     name: merkez_merkez_data

@@ -17,3 +17,8 @@ python-dotenv==1.0.1
 # API key gerektirmez, GitHub Actions'ın bulut runner'ından sorunsuz
 # çalışır (Reis'in Windows makinesine/MERKEZ'e bağımlı değil).
 yfinance==0.2.54
+# EKLENEN (2026-12-18, "nitter artik calismiyor, kendi X oturumumla
+# cekelim" cozumu -- Reis'nin talebi): sources/x_session_scraper.py ve
+# scripts/x_session_login.py icin. Dockerfile'da "playwright install
+# --with-deps chromium" ile tarayici ikili dosyasi da kuruluyor.
+playwright==1.49.0

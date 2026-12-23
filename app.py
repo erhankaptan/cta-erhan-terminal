@@ -1302,6 +1302,28 @@ with tab_pano:
 
         st.divider()
 
+        # FAZ 6 (2026-12-22): tek, sade COT Unwind (Pozisyon Cozulmesi) ozet
+        # karti -- cot_unwind/cot_unwind_ui_card.py'den bare-name import ile
+        # cagrilir (cot_unwind/ bir Python paketi DEGIL, Faz 5'teki ayni
+        # sys.path deseni kullanilir). Salt-okunur: gercek kilitli
+        # config/unwind_thresholds.json'u SADECE okur, hicbir export/audit
+        # yazmaz. Herhangi bir hata burada YUTULMAZ-gizlenmez -- fail-closed
+        # geregi kullaniciya gorunur bir uyari olarak gosterilir, sayfanin
+        # geri kalani (COT RAPORU bolumu) bundan ETKILENMEZ.
+        try:
+            import sys as _sys
+            from pathlib import Path as _Path
+
+            _cot_unwind_dir = _Path(__file__).resolve().parent / "cot_unwind"
+            if str(_cot_unwind_dir) not in _sys.path:
+                _sys.path.insert(0, str(_cot_unwind_dir))
+
+            import cot_unwind_ui_card as _cot_unwind_ui_card
+
+            _cot_unwind_ui_card.render_unwind_card(selected_product)
+        except Exception as _e:
+            st.warning(f"⚠️ COT Unwind karti yuklenemedi: {_e}")
+
         st.markdown(
             f'<h3>📊 COT RAPORU: <span class="cta-code-white">{selected_product}</span></h3>',
             unsafe_allow_html=True,

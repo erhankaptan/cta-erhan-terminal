@@ -81,3 +81,14 @@ __pycache__/
 !test_p2_2_secenek_a_bantlar.py
 !test_p2_4_kilit_yildiz_baskilama.py
 !test_p0_2_snapshot_id_read.py
+x_session.json
+*.db-shm
+*.db-wal
+cot_unwind/_pytest_tmp/
+cot_unwind/.pytest_cache/
+cot_unwind/__pycache__/
+!cot_unwind/test_contracts_redteam.py
+!cot_unwind/test_phase2_redteam.py
+!cot_unwind/test_phase3_redteam.py
+!cot_unwind/test_phase4_cot_unwind_export_redteam.py
+!cot_unwind/test_phase5_runner_redteam.py

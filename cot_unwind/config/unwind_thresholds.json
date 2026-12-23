@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "calibration_status": "PROXY",
+  "calibration_note": "GUNCELLENDI (2026-12-23, Reis onayli): PROXY kalibrasyona gecildi -- 'CALIBRATED' DEGIL, cunku her sembol icin sadece 4-5 haftalik veri var (istatistiksel olarak ince/kirilgan bir ornek). Yontem: cot_unwind_calibration_candidate.py, HER sembolun KENDI haftalik |managed_money_net_change| medyanini o sembolun min_significant_oi_change ADAYI yapti (bkz. per_symbol_overrides) -- boylece 26 urun arasindaki ~53x-547x olcek farkina (kucuk/buyuk piyasa) tek bir global esik dayatilmadi. squeeze_magnitude_multiplier/evidence_weight_*/reward_penalty_* alanlari ISTATISTIKSEL TURETILMEDI -- Kokboru'nun KENDI config.py'sindeki ZATEN VAR OLAN bonus/ceza olcegine (CTA_ALIGNMENT_BONUS=5, COT_ALIGNMENT_BONUS=7, COT_CONTRADICTION_PENALTY=-12) capalandi, YENI bir olcek UYDURULMADI -- bu yuzden PROXY (yaklasik ama kullanilabilir), CALIBRATED degil. freshness_*/rollover_window_days HALA null birakildi -- bu oturumda hic analiz edilmedi, sessizce bir sayi UYDURULMADI. Global (sembol-basi OLMAYAN) min_significant_oi_change de KASITLI OLARAK null birakildi: su an 26 sembolun TAMAMI per_symbol_overrides'ta karsilaniyor, ileride eklenecek YENI bir sembol icin (override'i olmadigi surece) fail-closed davranis (gurultu filtresi uygulanmaz) korunsun diye genel bir medyan SESSIZCE atanmadi.",
+  "freshness_fresh_max_hours": null,
+  "freshness_stale_max_hours": null,
+  "freshness_note": "Bu oturumda analiz edilmedi, null kaldi -- fail-closed: esik yoksa yas hakkinda hukum VERILEMEZ.",
+  "rollover_window_days": null,
+  "rollover_note": "Bu oturumda analiz edilmedi, null kaldi -- bu filtre HIC UYGULANMAZ (atlanir, sessizce 'rollover yok' VARSAYILMAZ).",
+  "min_significant_oi_change": null,
+  "min_significant_oi_change_note": "GLOBAL (fallback) deger KASITLI OLARAK null -- su an TUM semboller per_symbol_overrides icinde kendi esigine sahip (asagiya bak). Bu alan sadece ileride per_symbol_overrides'ta OLMAYAN yeni bir sembol icin fallback olarak kullanilir; o ana kadar sessizce bir sayi UYDURULMADI.",
+  "squeeze_magnitude_multiplier": 3.0,
+  "squeeze_magnitude_multiplier_note": "PROXY, istatistiksel DEGIL -- yaygin bir baslangic konvansiyonu (esigin 3 kati). Artik FONKSIYONEL OLARAK ETKILI (daily_oi/evidence_completeness canli), per_symbol_overrides'taki sembol-basi esigin uzerine bir ORAN olarak uygulanir -- bu yuzden kendisinin ayrica sembol-basi olmasina gerek yok.",
+  "evidence_weight_full": 1.0,
+  "evidence_weight_market_only": 0.5,
+  "evidence_weight_note": "PROXY, istatistiksel DEGIL -- FULL/MARKET_ONLY arasinda 2x fark, Kokboru'nun kendi mevcut agirlik oranlariyla TUTARLI bir baslangic konvansiyonu.",
+  "reward_penalty_scale": 1.0,
+  "reward_penalty_cap": 12.0,
+  "reward_penalty_note": "PROXY -- cap=12.0, Kokboru'nun config.py'sindeki ZATEN VAR OLAN en buyuk tekil ceza (COT_CONTRADICTION_PENALTY=-12) ile AYNI olcege capalandi, YENI bir olcek UYDURULMADI.",
+  "per_symbol_overrides": {
+    "6A": {
+      "min_significant_oi_change": 4702.0
+    },
+    "6B": {
+      "min_significant_oi_change": 11006.0
+    },
+    "6C": {
+      "min_significant_oi_change": 12165.0
+    },
+    "6E": {
+      "min_significant_oi_change": 7954.5
+    },
+    "6J": {
+      "min_significant_oi_change": 22069.0
+    },
+    "6S": {
+      "min_significant_oi_change": 1086.0
+    },
+    "BZ": {
+      "min_significant_oi_change": 830.5
+    },
+    "CL": {
+      "min_significant_oi_change": 4392.5
+    },
+    "DX": {
+      "min_significant_oi_change": 2245.0
+    },
+    "ES": {
+      "min_significant_oi_change": 21541.0
+    },
+    "GC": {
+      "min_significant_oi_change": 7667.5
+    },
+    "HG": {
+      "min_significant_oi_change": 3189.5
+    },
+    "HO": {
+      "min_significant_oi_change": 2207.5
+    },
+    "NG": {
+      "min_significant_oi_change": 578.0
+    },
+    "NQ": {
+      "min_significant_oi_change": 8984.0
+    },
+    "PA": {
+      "min_significant_oi_change": 803.0
+    },
+    "PL": {
+      "min_significant_oi_change": 1651.5
+    },
+    "RB": {
+      "min_significant_oi_change": 785.5
+    },
+    "RTY": {
+      "min_significant_oi_change": 10796.5
+    },
+    "SI": {
+      "min_significant_oi_change": 1098.5
+    },
+    "YM": {
+      "min_significant_oi_change": 1948.0
+    },
+    "ZC": {
+      "min_significant_oi_change": 32087.0
+    },
+    "ZL": {
+      "min_significant_oi_change": 2891.0
+    },
+    "ZM": {
+      "min_significant_oi_change": 12238.0
+    },
+    "ZS": {
+      "min_significant_oi_change": 13040.5
+    },
+    "ZW": {
+      "min_significant_oi_change": 3864.5
+    }
+  },
+  "per_symbol_overrides_note": "EKLENDI (2026-12-23): her sembolun KENDI haftalik |managed_money_net_change| medyanindan turetilen min_significant_oi_change adayi -- kaynak: cot_unwind_calibration_candidate.py (4-5 haftalik veri, DX 4 hafta). Veri biriktikce bu degerler YENIDEN hesaplanmali (script'i tekrar calistirip buraya kopyalayarak) -- bu sayilar bir defaya mahsus degil, veri arttikca guncellenmesi gereken aday degerlerdir."
+}

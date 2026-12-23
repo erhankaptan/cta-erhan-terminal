@@ -89,10 +89,14 @@ def _extract_image_url(entry: dict) -> Optional[str]:
     return matches[0] if matches else None
 
 
-def _download_image(image_url: str) -> bytes:
+def _download_image(image_url: str, base_url: str) -> bytes:
+    # DUZELTME (2026-12-18, nitter fallback fix -- veri_cekici.py'deki
+    # ayni tarihli notla ayni sebep): base_url artik sabit degil,
+    # cagiran yerden (hangi nitter instance'i basarili oldu ise)
+    # geliyor.
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
     if image_url.startswith("/"):
-        image_url = "https://nitter.meowing.monster" + image_url
+        image_url = base_url + image_url
     resp = requests.get(image_url, headers=headers, stream=True, timeout=20)
     resp.raise_for_status()
     return resp.content
@@ -178,12 +182,12 @@ SADECE JSON dondur.
 """
 
 
-def process_misterpuertas_entry(entry: dict) -> Optional[dict]:
+def process_misterpuertas_entry(entry: dict, base_url: str) -> Optional[dict]:
     """Tek bir misterpuertas tweet girdisini isler, yapilandirilmis veri doner."""
     image_url = _extract_image_url(entry)
     try:
         if image_url:
-            image_bytes = _download_image(image_url)
+            image_bytes = _download_image(image_url, base_url)
             data = _gemini_vision_json(image_bytes, MISTERPUERTAS_PROMPT)
         else:
             text = _strip_html(entry.get("summary", ""))
@@ -241,12 +245,12 @@ SADECE JSON dondur.
 """
 
 
-def process_montoya_entry(entry: dict) -> Optional[dict]:
+def process_montoya_entry(entry: dict, base_url: str) -> Optional[dict]:
     """Tek bir juanjesusmontoy tweet girdisini isler, yapilandirilmis veri doner."""
     image_url = _extract_image_url(entry)
     try:
         if image_url:
-            image_bytes = _download_image(image_url)
+            image_bytes = _download_image(image_url, base_url)
             data = _gemini_vision_json(image_bytes, MONTOYA_PROMPT)
         else:
             text = _strip_html(entry.get("summary", ""))

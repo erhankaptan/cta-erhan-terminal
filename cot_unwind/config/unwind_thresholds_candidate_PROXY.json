@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "calibration_status": "PROXY",
+  "calibration_note": "ADAY/DRAFT -- gercek config/unwind_thresholds.json DEGIL. SADECE managed_money_net_change/cot_oi_change (haftalik COT eksenleri) dagiliminin p25/medyan/p75 degerlerinden turetildi. evidence_weight_full/evidence_weight_market_only/reward_penalty_scale/reward_penalty_cap istatistiksel olarak TURETILEMEZ (risk/boyutlandirma karari) -- burada Kokboru'nun kendi config.py'sindeki ZATEN VAR OLAN bonus/ceza olcegine (CTA_ALIGNMENT_BONUS=5, COT_ALIGNMENT_BONUS=7, COT_CONTRADICTION_PENALTY=-12 vb.) CAPA edilerek, YENI bir olcek UYDURULMADAN onerildi -- bunlar Reis'in ACIK onayi olmadan KULLANILMAMALIDIR. rollover_window_days takvim/vade verisi olmadan HALA null -- hicbir aday deger ONERILMEDI.",
+  "freshness_fresh_max_hours": null,
+  "freshness_stale_max_hours": null,
+  "rollover_window_days": null,
+  "rollover_note": "cme_oi_history.json baglanmadan days_to_expiry hic saglanmiyor -- bu esik hala ANLAMSIZ, aday deger ONERILMEDI.",
+  "min_significant_oi_change": 1046.0,
+  "min_significant_oi_change_note": "ADAY: managed_money_net_change dagiliminin p25'i (1046.0) -- OLCEK UYARISI icin asagidaki rapora bak, sembol-basi tek bir esigin kucuk/buyuk piyasalar arasi tutarsizligi BILEREK KABUL EDILMISTIR.",
+  "squeeze_magnitude_multiplier": 3.0,
+  "squeeze_magnitude_multiplier_note": "ADAY, istatistiksel DEGIL -- yaygin bir baslangic konvansiyonu (esigin 3 kati). Su an cme_oi_history baglanmadigi icin bu deger FONKSIYONEL OLARAK ETKISIZ (bkz. dosya docstring'i) -- Reis'in ACIK onayi gerekir.",
+  "evidence_weight_full": 1.0,
+  "evidence_weight_market_only": 0.5,
+  "evidence_weight_note": "ADAY, istatistiksel DEGIL -- FULL/MARKET_ONLY arasinda 2x fark, Kokboru'nun kendi mevcut filtrelerindeki agirlik oranlariyla TUTARLI bir baslangic konvansiyonu. Su an evidence_completeness HICBIR sembolde FULL/MARKET_ONLY olamadigi icin (daily_oi yok) bu deger de FONKSIYONEL OLARAK ETKISIZ. Reis'in ACIK onayi gerekir.",
+  "reward_penalty_scale": 1.0,
+  "reward_penalty_cap": 12.0,
+  "reward_penalty_note": "ADAY -- cap=12.0, Kokboru'nun config.py'sindeki ZATEN VAR OLAN en buyuk tekil ceza (COT_CONTRADICTION_PENALTY=-12) ile AYNI olcege capalandi, YENI bir olcek UYDURULMADI. Reis'in ACIK onayi gerekir."
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "schedule_version": "2026-12-22-v1",
+  "schedule_confirmed": false,
+  "source_note": "CFTC'nin kamuya acik genel COT yayin rutini: kesim her hafta SALI gunu (America/New_York 'close of business'), yayin takip eden CUMA saat 15:30 America/New_York. FAZ 3 TARAMASI (2026-12-22): .github/workflows/weekly_cot_report.yml ve fetch.yml ile karsilastirildi. SONUC: BU IKI DOSYA BU VARSAYIMI NE DOGRULAR NE CELISIR -- cunku farkli bir soruyu cevaplarlar: weekly_cot_report.yml, CTA Erhan'in KENDI downstream raporunu GONDERME zamanlamasidir (Cuma 22:30 UTC fiyat cekimi, Cumartesi 09:00 UTC rapor gonderimi) -- CFTC'nin ne zaman yayinladigiyla ilgili degil. Asil COT VERI CEKIMI (fetch.yml -> scripts/fetch_cot.py) ise SAATLIK calisir (cron '0 * * * *') ve sources/adapters/cftc_cot.py::should_fetch_cot()'un 6 GUNLUK kendi-kendine soguma penceresiyle sinirlanir -- yani CTA Erhan'in kodu HICBIR YERDE CFTC'nin Sali-kesim/Cuma-15:30-yayin varsayimini sabit olarak KULLANMAZ veya DOGRULAMAZ; sadece CFTC'nin API yanitindaki report_date alanini oldugu gibi alir ve saatte bir kontrol ederek er ya da gec yakalar. Bu nedenle schedule_confirmed=false OLARAK KALMALIDIR -- CTA Erhan'in kendi mimarisi bu varsayima bagli olmadigi icin onu dogrulayacak bir ic kanit YOKTUR (ama celisen bir kanit da yoktur). unwind_detector.py bu durumu, takvimden tahmin edilen cutoff/published yerine, verinin kendi ingested_at/report_date alanlarindan hesaplanan FreshnessState'e agirlik vererek ele alir (bkz. unwind_detector.py basligindaki not).",
+  "timezone": "America/New_York",
+  "cutoff_weekday": "TUE",
+  "cutoff_time_local": "00:00:00",
+  "cutoff_time_note": "CFTC kesimi 'Sali kapanisi (close of business)' olarak tanimlar; dakika hassasiyetinde resmi bir saat yayinlanmaz. Bu alan GUN bazli kesinligi temsil eder (Sali gunu baslangici, yerel saat 00:00 America/New_York) -- dakika hassasiyeti gerekiyorsa bu deger guncellenmeden once Reis'ten teyit alinmalidir.",
+  "published_weekday": "FRI",
+  "published_time_local": "15:30:00",
+  "published_time_note": "CFTC COT raporlari rutin olarak Cuma gunu 15:30 America/New_York saatinde yayinlanir (resmi CFTC aciklamasi). Tatil kaymasi olan haftalarda bu gun/saat kayar -- asagidaki holiday_shifts listesi veya genel ABD federal tatil kontrolu ile isaretlenir.",
+  "holiday_shifts": []
+}

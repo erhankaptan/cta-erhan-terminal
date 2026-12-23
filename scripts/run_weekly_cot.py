@@ -39,6 +39,13 @@ logger = logging.getLogger("cot_weekly")
 
 from sources.ingestion import run_ingestion_pipelineForProduct
 
+# COT ÇÖZÜLME MOTORU (FAZ4 köprüsü) -- opsiyonel, zaten var olan
+# cot_unwind_runner.py CLI'sini (ÖNCEDEN TEST EDİLMİŞ, run_all()+
+# finalize_and_export()) programatik olarak çağırır. Burada HİÇBİR YENİ
+# hesaplama/eşik/mantık YOK -- sadece zaten var olan motoru haftalık COT
+# güncellemesinden SONRA tetikler.
+from cot_unwind.cot_unwind_runner import main as _cot_unwind_main
+
 
 URUNLER = [
     "ES", "MES", "NQ", "MNQ", "RTY", "YM",
@@ -96,6 +103,22 @@ def main() -> int:
     logger.info("=" * 60)
 
     return 0 if toplam_hata == 0 else 1
+
+    # COT ÇÖZÜLME MOTORU (FAZ4 köprüsü): haftalık COT güncellemesi
+    # bittikten SONRA, mevcut export/audit CLI'sini çalıştır. Bu TAMAMEN
+    # opsiyonel bir ek-bilgi katmanıdır -- burada bir hata OLURSA bile
+    # haftalık COT çekiminin kendi exit code'u (yukarıdaki return) bundan
+    # ETKİLENMEZ (fail-closed: unwind export başarısız olsa da COT verisi
+    # zaten yazıldı, pipeline bloklanmaz/crash olmaz).
+    logger.info("-" * 60)
+    logger.info("COT COZULME MOTORU (FAZ4 kopru) baslatiliyor...")
+    try:
+        _cot_unwind_main([])
+        logger.info("COT COZULME MOTORU TAMAMLANDI.")
+    except Exception as e:
+        logger.error(f"COT COZULME MOTORU HATA (opsiyonel katman, haftalik COT verisi ETKILENMEDI): "
+                     f"{type(e).__name__}: {e}")
+    logger.info("=" * 60)
 
 
 if __name__ == "__main__":

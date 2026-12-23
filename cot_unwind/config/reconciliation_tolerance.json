@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "source_note": "Bu dosyadaki tum tolerance degerleri null OLARAK BASLAR. CTA Erhan'in gercek CotBreakdown mutabakat farklarindan (kategori toplami vs reported_oi_delta) olusan bir ornek/kalibrasyon seti henuz uretilmedi -- bu yuzden hicbir sayi UYDURULMAMISTIR. default_tolerance ve per_symbol_overrides icindeki her deger, tolerance_loader.calibration_report() ile gercek veri uzerinde kalibre edildikten SONRA Reis onayiyla doldurulmalidir. Doldurulana kadar validate_cot_breakdown() tolerance=None alir ve FAIL-CLOSED olarak reconciliation_status='UNRESOLVED' doner -- hicbir sembol icin sessizce 'OK' varsayilmaz.",
+  "default_tolerance": null,
+  "per_symbol_overrides": {}
+}

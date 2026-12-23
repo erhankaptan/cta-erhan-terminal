@@ -89,6 +89,28 @@ def get_close_on_date(symbol: str, date_str: str) -> Optional[float]:
     return None
 
 
+def get_volume_on_date(symbol: str, date_str: str) -> Optional[float]:
+    """EKLENDI (2026-12-23, Reis onayli -- 'hafta ici ara takip' icin):
+    verilen tarihe TAM eslesen gunluk hacim. get_close_on_date ile AYNI
+    disiplin: yuvarlama/en-yakin-tarih YOK, o tarih yoksa None. YENI bir
+    veri kaynagi/kopru ACILMADI -- historical_daily_closes.json'daki her
+    bar zaten 'volume' alanini tasiyor (bkz. merkez tarafindaki
+    historical_bar_adapter.py), sadece bu alan simdiye kadar hic
+    okunmuyordu."""
+    if not date_str:
+        return None
+    target = str(date_str)[:10]
+    for bar in _bars(symbol):
+        t = bar.get("time")
+        if t and str(t)[:10] == target:
+            v = bar.get("volume")
+            try:
+                return float(v) if v is not None else None
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
 def get_latest_close(symbol: str) -> Optional[Dict[str, Any]]:
     """En son gunluk kapanis kaydi: {"date": ..., "close": ...}. Veri
     yoksa None."""
