@@ -1,0 +1,125 @@
+[
+  {
+    "tweet_id": "2135784685183606859",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Cierre en video\nEsta mañana les decía que el PCE andaba al filo de la navaja. ¿Han visto por qué poquito ha salido una cifra…",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.109936+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde PCE verisine değinilmiş ancak spesifik bir finansal varlık veya CTA panosu verisi yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2135737336667189676",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- Las empresas de semis tienen dificultades y malas noticias.\n- Repunte inesperado de Bitcoin... ¿Por q…",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.109980+00:00",
+    "varliklar": [
+      {
+        "sembol": "BTC",
+        "isim": "Bitcoin",
+        "yon": "YUKARI",
+        "gerekce": "Beklenmedik repunte (yükseliş) hareketi, kurumsal akış ve likidite dinamikleriyle destekleniyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Yarı iletken sektöründeki zorluklara rağmen Bitcoin'de görülen beklenmedik yükseliş, kısa vadeli long yönlü fırsatları öne çıkarıyor.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2135736849402343777",
+    "username": "JuanJesusMontoy",
+    "text": "🎄 El SPX se mantiene por encima de los 7.300 y la volatilidad implícita comienza a relajarse.\n\n🔹 G-Flip: 7.400.\\\n🔹 Call Wall: 7.500.\\\n🔹 Rango esperado: 7.291–7.365.\n\n¿Continuará el rally de Navidad?\n\nMañana no habrá informe diario.\n\n¡Feliz Navidad a todos y gracias por estar https://t.co/PMHyCh5gSM",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110000+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat 7.300 üzerinde tutunuyor, volatilite gevşiyor. Call Wall 7.500 ve G-Flip 7.400 seviyelerine doğru noel rallisi potansiyeli var.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500 (SPX) kritik 7.300 desteğinin üzerinde tutunarak Noel rallisi sinyalleri veriyor. Volatilitenin azalması ve 7.500 Call Wall hedefi yukarı yönlü beklentileri destekliyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2135737506788237719",
+    "username": "misterpuertas",
+    "text": "En directo analizando lso últimos días del año con @darwinexzero_es \nhttps://t.co/rVSwlSDuDJ",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110014+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi yer almamaktadır.",
+    "confidence": 0.1
+  },
+  {
+    "tweet_id": "2135737175908237472",
+    "username": "misterpuertas",
+    "text": "RT @JuanJesusMontoy: 🎄 El SPX se mantiene por encima de los 7.300 y la volatilidad implícita comienza a relajarse.\n\n🔹 G-Flip: 7.400.\\\n🔹 Cal…",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110029+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Fiyat 7.300 üzerinde tutunuyor, volatilite gevşiyor. Kurumsal akış ve G-Flip 7.400 direncine doğru yukarı yönlü potansiyeli destekliyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500 (SPX) 7.300 seviyesinin üzerinde kalıcılık sağlarken, azalan volatilite ve G-Flip seviyesi (7.400) eşliğinde kurumsal akış yukarı yönlü momentumu koruyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2135670952331792720",
+    "username": "misterpuertas",
+    "text": "Demasiado grande para caer: Las acciones representan casi la mitad de los activos financieros de los hogares.\n\nLa asignación del 49% se compara con los picos del 39% en 2000 y del 41% en 2021.\n\nVía Rubner de Citadel https://t.co/HaUOAkII5a",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110042+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde hanehalkı hisse senedi varlıklarının payının tarihi zirvelerde (49%) olduğunu belirtmekte olup, spesifik bir CTA panosu verisi veya finansal varlık kodu yer almamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2135670639461560494",
+    "username": "misterpuertas",
+    "text": "Los hogares y los ETF poseen el 52,9% de las acciones de empresas estadounidenses.\n\nLa participación de los fondos de pensiones y de jubilación gubernamentales ha caído del 23,3% en el primer trimestre de 1990 al 8,2%, mientras que los fondos de inversión representan el 14,6%. https://t.co/Z89liq0cKH",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110055+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni ABD hisse senetleri piyasasındaki sahiplik yapısının değişimini (hanehalkı ve ETF'lerin payının artışını) incelemektedir. Doğrudan spesifik bir vadeli işlem veya CTA tablosu verisi içermediği için varlık çıkarılamamıştır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2135659804098179417",
+    "username": "misterpuertas",
+    "text": "Disponible también en Spotify: https://t.co/0UgoqqlglL",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110071+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2135656844538307025",
+    "username": "misterpuertas",
+    "text": "RT @bison_trade: 🔌 Nueva ley sobre la exportación de chips a China y PCE hoy: las claves para Wall Street antes de Navidad.\n\nLas claves @mi…",
+    "images": [],
+    "analyzed_at": "2026-12-23T19:52:13.110083+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet, çip ihracatı yasası ve PCE verilerine odaklanmakta olup spesifik vadeli işlem veya CTA varlık verisi içermemektedir.",
+    "confidence": 0.9
+  }
+]
