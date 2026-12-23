@@ -1,0 +1,117 @@
+[
+  {
+    "id": "gbpaud-h4-bearish-drop-off-22nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "GBPAUD H4 | Bearish drop-off",
+    "title_tr": "GBPAUD H4 | Ayı Eğilimli Düşüş",
+    "content_en": "Title: GBPAUD H4 | Bearish drop-offType: Bearish reversal Preference: The price could rise toward the pivot at 1.9754, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 1.9555, a pullback support. Alternative Scenario:...",
+    "content_tr": "Başlık: GBPAUD H4 | Ayı Eğilimli Düşüş\nTür: Ayı Eğilimli Dönüş (Bearish reversal)\nTercih: Fiyat, bir geri çekilme direnci olan 1.9754 seviyesindeki pivot noktasına doğru yükselebilir. Bu seviyeden yaşanabilecek bir dönüş, fiyatı ilk destek seviyesi olan 1.9555'teki geri çekilme desteğine doğru taşıyabilir.\nAlternatif Senaryo: ...",
+    "url": "https://www.tickmill.com/blog/gbpaud-h4-bearish-drop-off-22nd-december-2026",
+    "published_at": "Tue, 22 Dec 2026 13:38:00 +0000",
+    "fetched_at": "2026-12-22T09:59:46.037695+00:00",
+    "translation_hash": "",
+    "yorum": "GBPAUD paritesinde 1.9754 direnç seviyesine olası bir yükselişin ardından satış baskısının artması bekleniyor. Bu durum parite genelinde kısa vadeli aşağı yönlü bir hareketi tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6B",
+        "isim": "İngiliz Sterlini",
+        "yon": "AŞAĞI",
+        "gerekce": "GBPAUD paritesindeki ayı eğilimli dönüş beklentisi sterlin üzerinde baskı yaratıyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "6A",
+        "isim": "Avustralya Doları",
+        "yon": "YUKARI",
+        "gerekce": "Çapraz kurdaki düşüş beklentisi AUD lehine bir görünüm sunuyor.",
+        "skor": 0.65
+      }
+    ],
+    "translated_at": "2026-12-22T09:59:47.864656+00:00"
+  },
+  {
+    "id": "usousd-h4-heading-toward-key-resistance-22nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USOUSD H4 | Heading toward key resistance",
+    "title_tr": "USOUSD H4 | Önemli Direnç Seviyesine Doğru İlerliyor",
+    "content_en": "Title: USOUSD H4 | Heading toward key resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 83.12, an overlap resistance that aligns with the 50% Fibonacci retracement. A reversal from this level could lead the price toward the 1st s...",
+    "content_tr": "Başlık: USOUSD H4 | Önemli direnç seviyesine doğru ilerliyor. Tür: Ayı piyasası dönüşü (Bearish reversal). Tercih: Fiyat, %50 Fibonacci düzeltmesi ile uyumlu bir örtüşme direnci olan 83.12'deki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı ilk destek seviyesine doğru hareket ettirebilir.",
+    "url": "https://www.tickmill.com/blog/usousd-h4-heading-toward-key-resistance-22nd-december-2026",
+    "published_at": "Tue, 22 Dec 2026 13:36:00 +0000",
+    "fetched_at": "2026-12-22T09:59:46.037717+00:00",
+    "translation_hash": "",
+    "yorum": "Petrol piyasasında kritik bir direnç test ediliyor. Bu seviyeden gelebilecek olası bir satış baskısı emtia fiyatlarında aşağı yönlü bir hareketi tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "USOUSD",
+        "isim": "Petrol",
+        "yon": "AŞAĞI",
+        "gerekce": "83.12 direnç seviyesinden olası aşağı yönlü dönüş beklentisi.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-22T09:59:51.994000+00:00"
+  },
+  {
+    "id": "eurjpy-h4-bearish-reversal-at-pullback-resistance-22nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "EURJPY H4 | Bearish reversal at pullback resistance",
+    "title_tr": "EURJPY H4 | Geri çekilme direncinde ayı dönüşü",
+    "content_en": "Title: EURJPY H4 | Bearish reversal at pullback resistance Type: Bearish reversal Preference: The price is rising toward the pivot at 173.46, a pullback resistance. A reversal from this level could lead the price toward the 1st support at 171.96, a pullback suppor...",
+    "content_tr": "Başlık: EURJPY H4 | Geri çekilme direncinde ayı dönüşü\nTür: Ayı dönüşü\nTercih: Fiyat, geri çekilme direnci olan 173.46 seviyesindeki pivot noktasına doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 1. destek seviyesi olan 171.96'ya (geri çekilme desteği) doğru geriletebilir.",
+    "url": "https://www.tickmill.com/blog/eurjpy-h4-bearish-reversal-at-pullback-resistance-22nd-december-2026",
+    "published_at": "Tue, 22 Dec 2026 13:26:00 +0000",
+    "fetched_at": "2026-12-22T09:59:46.037732+00:00",
+    "translation_hash": "",
+    "yorum": "EURJPY paritesi kritik direnç bölgesine yaklaşırken satış baskısıyla karşılaşabilir. Bu durum kısa vadeli aşağı yönlü hareketleri tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "6E",
+        "isim": "Euro / Japon Yeni",
+        "yon": "AŞAĞI",
+        "gerekce": "Geri çekilme direnci seviyesinden ayı dönüşü bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-22T09:59:56.254770+00:00"
+  },
+  {
+    "id": "audusd-h4-bearish-continuation-setup-22nd-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "AUDUSD H4 | Bearish continuation setup",
+    "title_tr": "AUDUSD H4 | Düşüş yönlü devam formasyonu",
+    "content_en": "Title: AUDUSD H4 | Bearish continuation setup Type: Bearish reversal Preference: The price is rising toward the pivot at 0.6559, a pullback support that is slightly above the 23.6% Fibonacci retracement. A reversal from this level could lead the price toward the 1s...",
+    "content_tr": "Başlık: AUDUSD H4 | Düşüş yönlü devam formasyonu. Tür: Düşüş yönlü dönüş. Tercih: Fiyat, %23.6 Fibonacci düzeltmesinin biraz üzerinde yer alan bir geri çekilme desteği olan 0.6559'daki pivota doğru yükseliyor. Bu seviyeden yaşanacak bir dönüş, fiyatı aşağı yönlü hareket ettirebilir.",
+    "url": "https://www.tickmill.com/blog/audusd-h4-bearish-continuation-setup-22nd-december-2026",
+    "published_at": "Tue, 22 Dec 2026 13:34:00 +0000",
+    "fetched_at": "2026-12-22T09:59:46.037747+00:00",
+    "translation_hash": "",
+    "yorum": "Paritedeki bu teknik geri çekilme, satış baskısının devam edebileceğini gösteriyor. Kısa vadeli yükseliş denemeleri direnç bulursa düşüş derinleşebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "AUDUSD",
+        "isim": "Avustralya Doları / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Pivot seviyesinden olası dönüş ve düşüş yönlü devam formasyonu beklentisi.",
+        "skor": 0.8
+      }
+    ],
+    "translated_at": "2026-12-22T10:00:00.377320+00:00"
+  }
+]

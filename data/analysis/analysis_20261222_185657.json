@@ -1,0 +1,92 @@
+[
+  {
+    "tweet_id": "2135444528630772196",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Cierre en video\nExplico detenidamente las causas de las bajadas que son varias y todas importantes. Y les cuento dos curiosid…",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046490+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2135343183982690571",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 22 DE DICIEMBRE – SPX: se acerca a los 7.400, pero comienza a agotarse el impulso de la compresión de volatilidad.\n\nhttps://t.co/jhj7sZomuI\n\n⚡ TL;DR\n\nLa bolsa estadounidense continúa prolongando el fuerte rebote de las últimas sesiones, aunque comenzamos a https://t.co/HNvjdmRTJY",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046531+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "7400 sınırına yaklaşırken volatilite sıkışması ve momentum tükenmesi görülüyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "ABD borsası güçlü reböytü sürdürse de, SPX 7400 direncine yaklaşırken volatilite sıkışması momentum kaybına işaret ediyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2135342333164245447",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- Las \"maquinas\" siguen listas para acelerar el movimiento al alza.\n- Este rebote tiene un gran riesgo…",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046549+00:00",
+    "varliklar": [],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet metninde spesifik bir finansal varlık geçmemektedir. Algoritmaların yukarı yönlü harekete hazır olduğu ancak risk barındırdığı belirtilmiştir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2135342273881620924",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video\nLa aprobación de las nuevas leyes sobre exportaciones en chips supone un frenazo para el Nasdaq, pero tambi…",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046566+00:00",
+    "varliklar": [
+      {
+        "sembol": "NDX",
+        "isim": "Nasdaq",
+        "yon": "AŞAĞI",
+        "gerekce": "Yeni çip ihracat yasaları Nasdaq'ta kurumsal satış baskısı yarattı, tepe tuzağı riski var.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Çip ihracatı düzenlemeleri Nasdaq üzerinde baskı yaratırken, kurumsal akışlar ve regülasyon kaygıları kısa vadeli zayıflığa işaret ediyor.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2135343868971548904",
+    "username": "misterpuertas",
+    "text": "RT @JuanJesusMontoy: 🧠 MORNING NOTE 22 DE DICIEMBRE – SPX: se acerca a los 7.400, pero comienza a agotarse el impulso de la compresión de v…",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046581+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "7400 seviyesine yaklaşırken momentum tükeniyor, kurumsal akış ve iğne beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX 7400 direncine yaklaşırken momentum yavaşlıyor; kurumsal net akış ve seans açılışındaki olası likidite temizliği beklenmeli.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2135337554845262055",
+    "username": "misterpuertas",
+    "text": "Los futuros americanos a la baja:\n\nEEUU ultima una normativa que prohibirá a las empresas chinas acceder de forma remota a la capacidad de computación de los centros de datos estadounidenses, cerrando una de las últimas vías para sortear las restricciones a los chips de IA.\n\nEl https://t.co/ybXNa4Zifs",
+    "images": [],
+    "analyzed_at": "2026-12-22T18:56:57.046593+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.5
+  }
+]

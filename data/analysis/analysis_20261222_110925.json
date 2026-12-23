@@ -1,0 +1,21 @@
+[
+  {
+    "tweet_id": "2135322958461603970",
+    "username": "misterpuertas",
+    "text": "Un múltiplo de 17 veces las ganancias futuras resulta cada vez más atractivo. Un múltiplo de 26 veces el flujo de caja libre futuro parece considerablemente menos atractivo. \n\nEl gasto trimestral en inversiones de capital de Oracle, de 30.800 millones de dólares, y su flujo de https://t.co/jm2zRalFLh",
+    "images": [],
+    "analyzed_at": "2026-12-22T11:09:25.768833+00:00",
+    "varliklar": [
+      {
+        "sembol": "ORCL",
+        "isim": "Oracle",
+        "yon": "NÖTR",
+        "gerekce": "17x ileri kazanç cazip görünse de 26x FCF ve yüksek capex maliyeti kurumsal akışta kararsızlık yaratıyor.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Oracle'ın yüksek yatırım harcamaları ve serbest nakit akışı değerlemesi kurumsal tarafta temkinli ve nötr bir duruşa neden olmaktadır.",
+    "confidence": 0.75
+  }
+]

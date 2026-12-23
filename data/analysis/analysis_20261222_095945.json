@@ -1,0 +1,32 @@
+[
+  {
+    "tweet_id": "2135310100571079118",
+    "username": "misterpuertas",
+    "text": "Disponible también en Spotify: https://t.co/BgiVPRUKze",
+    "images": [],
+    "analyzed_at": "2026-12-22T09:59:45.178569+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2135304724358344789",
+    "username": "misterpuertas",
+    "text": "Jonathan Krinsky, estratega técnico de BTIG, considera que el espectacular rebote del S&amp;P 500 no representa el inicio de una recuperación sostenible, sino un rebote dentro de un mercado bajista.\n\nDe hecho, Krinsky introduce el concepto de la «Fed Call», lo contrario de la https://t.co/L1yLEgWYJ1",
+    "images": [],
+    "analyzed_at": "2026-12-22T09:59:45.178609+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "AŞAĞI",
+        "gerekce": "BTIG stratejisti Krinsky'ye göre yükseliş kalıcı değil, ayı piyasasında bir tepki rebote niteliğinde.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "S&P 500'deki son toparlanmanın sürdürülebilir bir boğa başlangıcı olmadığı, aksine ayı piyasası içinde geçici bir tepki olduğu vurgulanıyor.",
+    "confidence": 0.85
+  }
+]
