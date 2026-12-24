@@ -1,0 +1,35 @@
+[
+  {
+    "tweet_id": "2136076552878108710",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- Sólidos datos de inflación y débiles datos económicos.\n- El rally de Navidad más odiado.\n- Recuperaci…",
+    "images": [],
+    "analyzed_at": "2026-12-24T13:30:10.552375+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık veya CTA tablo verisi yer almadığından varlık çıkarılamadı.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2136076464239882537",
+    "username": "JuanJesusMontoy",
+    "text": "RT @carpatos: Apertura en video\nBuenas noticias de China\nhttps://t.co/vg6ThXdWtS",
+    "images": [],
+    "analyzed_at": "2026-12-24T13:30:10.552412+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet ve ekli görsellerde spesifik bir finansal varlık (emtia, endeks veya hisse) yer almamaktadır. Sadece genel piyasa açılışına ve Çin'den gelen haberlere değinilmiştir.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2136035072394555570",
+    "username": "misterpuertas",
+    "text": "RT @bison_trade: 🎄 ¡Felices fiestas de parte de todo el equipo de BisonTrade!\n\nGracias por vuestra confianza y por permitirnos acompañaros…",
+    "images": [],
+    "analyzed_at": "2026-12-24T13:30:10.552426+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni sadece yeni yıl kutlaması içermekte olup herhangi bir finansal varlık, veri veya CTA panosu barındırmamaktadır.",
+    "confidence": 1.0
+  }
+]
