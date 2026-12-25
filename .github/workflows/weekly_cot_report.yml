@@ -2,29 +2,47 @@ name: CTA Terminal - Weekly COT Report
 
 # Reis'in talimatı (2026-12-13): hafta içi birkaç kez gelen MEVCUT CTA
 # ERHAN raporuna (fetch.yml + send_report.py) hiç dokunulmuyor, o aynen
-# devam ediyor. Bu, TAMAMEN AYRI, haftada BİR giden bağımsız bir rapor --
+# devam ediyor. Bu, TAMAMEN AYRI, COT'a özel bağımsız bir rapor --
 # listedeki tüm ürünlerin COT'unun yorumlanmış hali + son kapanış fiyatı +
 # 5 yıldızlı değerlendirme.
 #
-# İKİ AYRI ZAMANLAMA, TEK WORKFLOW:
+# GÜNCELLEME (2026-12-25, Reis'in acik talimati -- "iki yerde de degisiklik
+# yap, arkamizda bir sey kalmasin"): CFTC basin aciklamasi 9336-26
+# (WebSearch ile dogrulandi) ile COT artik haftada BIR degil, haftada IKI
+# KEZ yayinlaniyor (Pazartesi gozlem -> Carsamba 15:30 ET yayin; Carsamba
+# gozlem -> Cuma 15:30 ET yayin). Eskiden bu workflow SADECE Cuma'nin
+# yayinladigi raporu yakaliyordu -- Carsamba yayinlanan rapor hic
+# Telegram/Email'e gitmiyordu. Reis'in talimatiyla DORT ayri zamanlama,
+# TEK workflow'a eklendi (asagidaki `on.schedule`):
+#   - Carsamba 22:00 UTC -- yfinance ile kapanis fiyatlari cekilir (CFTC'nin
+#     Carsamba 15:30 ET yayinindan sonra, Reis'in verdigi saat).
+#   - Persembe 09:00 UTC (~10:00 Paris, kis saati) -- Carsamba'nin raporu
+#     hazirlanip gonderilir.
 #   - Cuma 22:30 UTC (~17:30 New York, Reis'in talimatı: "piyasa
 #     kapanışından yarım saat sonra çekeriz, rakamlar oturmuş olur") --
 #     yfinance ile kapanış fiyatları çekilir.
-#   - Cumartesi 09:00 UTC (~10:00 Paris, kış saati) -- rapor hazırlanıp
-#     gönderilir. NOT: GitHub Actions'ın native cron'u saat dilimi
-#     bilmez (sadece UTC) -- yaz saatinde (CEST) bu adım Paris'te 11:00
-#     gibi düşer, yılda iki kez ~1 saatlik kayma olur. fetch.yml'deki
-#     3-slot/gün hassas pencere mantığı burada YOK çünkü haftada bir,
-#     yaklaşık bir saat yeterli hassasiyet (Reis'in kendi talimatı
-#     "sabah 10 da falan olur" -- kesin dakika istemedi).
-#   - Pazar "yakalama" çalıştırması YOK (Reis'in açık talimatı: "pazar
-#     yakalama bırak").
+#   - Cumartesi 09:00 UTC (~10:00 Paris, kış saati) -- Cuma'nin raporu
+#     hazirlanip gönderilir. NOT: GitHub Actions'ın native cron'u saat
+#     dilimi bilmez (sadece UTC) -- yaz saatinde (CEST) bu adımlar
+#     Paris'te ~1 saat ileri düşer, yılda iki kez kayma olur. fetch.yml'deki
+#     3-slot/gün hassas pencere mantığı burada YOK çünkü haftada iki, kabaca
+#     bir saat yeterli hassasiyet (Reis'in kendi talimatı "sabah 10 da
+#     falan olur" -- kesin dakika istemedi).
+#   - Pazar/Pazartesi "yakalama" çalıştırması YOK (Reis'in Cuma/Cumartesi
+#     icin verdigi "pazar yakalama bırak" talimatı, Carsamba/Persembe
+#     ciftine de AYNI mantıkla uygulandı).
 #
 # `github.event.schedule`, bu çalıştırmayı HANGİ cron'un tetiklediğini
-# verir -- bu sayede tek workflow içinde iki farklı adımı doğru günde
-# çalıştırabiliyoruz (ayrı ayrı iki workflow dosyasına gerek yok).
+# verir -- bu sayede tek workflow içinde dört farklı adımı doğru günde
+# çalıştırabiliyoruz (ayrı ayrı workflow dosyalarına gerek yok). Fiyat/
+# rapor script'leri (fetch_weekly_prices.py, send_weekly_cot_report.py)
+# gün/hafta varsaymaz -- sadece evidence.db/history'deki EN GUNCEL
+# report_date'i isler, bu yuzden hangi gun tetiklenirse tetiklensin
+# dogru calisir (degistirilmedi).
 on:
   schedule:
+    - cron: '0 22 * * 3'    # Carsamba 22:00 UTC
+    - cron: '0 9 * * 4'     # Persembe 09:00 UTC
     - cron: '30 22 * * 5'   # Cuma 22:30 UTC
     - cron: '0 9 * * 6'     # Cumartesi 09:00 UTC
 
@@ -75,14 +93,14 @@ jobs:
 
       # FAIL-CLOSED: bir sembol/adım başarısız olsa bile diğeri ve
       # pipeline devam eder -- hiçbir şey kilitlenmez.
-      - name: Fetch weekly closing prices (Friday)
-        if: github.event.schedule == '30 22 * * 5' || github.event.inputs.force_step == 'price' || github.event.inputs.force_step == ''
+      - name: Fetch weekly closing prices (Wednesday/Friday)
+        if: github.event.schedule == '0 22 * * 3' || github.event.schedule == '30 22 * * 5' || github.event.inputs.force_step == 'price' || github.event.inputs.force_step == ''
         timeout-minutes: 5
         continue-on-error: true
         run: python scripts/fetch_weekly_prices.py
 
-      - name: Send weekly COT report (Saturday)
-        if: github.event.schedule == '0 9 * * 6' || github.event.inputs.force_step == 'report' || github.event.inputs.force_step == ''
+      - name: Send weekly COT report (Thursday/Saturday)
+        if: github.event.schedule == '0 9 * * 4' || github.event.schedule == '0 9 * * 6' || github.event.inputs.force_step == 'report' || github.event.inputs.force_step == ''
         timeout-minutes: 5
         continue-on-error: true
         env:

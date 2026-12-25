@@ -102,8 +102,14 @@ case "$MODE" in
         ;;
 
     cot_weekly)
-        echo "[CTA_ERHAN][ENTRYPOINT] Haftalik COT zamanlayicisi aktif (hedef=${CTA_ERHAN_COT_WEEKLY_TIME:-23:30} ${CTA_ERHAN_COT_WEEKLY_DAY:-friday}, TZ=$TZ -- native Windows Task Scheduler'daki ile AYNI)."
-        run_at_time "${CTA_ERHAN_COT_WEEKLY_TIME:-23:30}" "${CTA_ERHAN_COT_WEEKLY_DAY:-friday}" "python scripts/run_weekly_cot.py"
+        # GUNCELLEME (2026-12-25, Reis onayi): CFTC basin aciklamasi 9336-26
+        # (WebSearch ile dogrulandi) ile COT artik haftada 2 kez (Pazartesi+
+        # Carsamba gozlem) yayinlaniyor -- CTA_ERHAN_COT_WEEKLY_DAY artik
+        # docker-compose.yml'de BOS birakiliyor (run_at_time'in kendi
+        # davranisi: "Bos birakilirsa her gun calisir") -- boylece hangi
+        # gun yayinlanirsa yayinlansin ayni gun/ertesi gun yakalanir.
+        echo "[CTA_ERHAN][ENTRYPOINT] COT zamanlayicisi aktif (hedef=${CTA_ERHAN_COT_WEEKLY_TIME:-23:30} ${CTA_ERHAN_COT_WEEKLY_DAY:-her gun}, TZ=$TZ)."
+        run_at_time "${CTA_ERHAN_COT_WEEKLY_TIME:-23:30}" "${CTA_ERHAN_COT_WEEKLY_DAY:-}" "python scripts/run_weekly_cot.py"
         ;;
 
     github_trigger)

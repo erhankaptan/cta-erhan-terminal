@@ -144,7 +144,16 @@ services:
     environment:
       - CTA_ERHAN_PROJECT_ROOT=/app
       - CTA_ERHAN_COT_WEEKLY_TIME=23:30
-      - CTA_ERHAN_COT_WEEKLY_DAY=friday
+      # GUNCELLEME (2026-12-25, Reis'in acik talimati -- "iki yerde de
+      # degisiklik yap, arkamizda bir sey kalmasin"): CFTC basin
+      # aciklamasi 9336-26 (WebSearch ile dogrulandi) ile COT artik
+      # haftada 2 kez yayinlaniyor (Pazartesi+Carsamba gozlem) -- sadece
+      # Cuma calismak bu yuzden artik EKSIK/HATALI olurdu. Bos deger =
+      # entrypoint.sh'nin run_at_time fonksiyonu HER GUN calisir (kendi
+      # belgelenmis davranisi) -- zararsiz, script idempotent (evidence.db
+      # INSERT OR IGNORE). Ayni degisiklik, Reis'in Windows'taki yerel
+      # Docker kurulumunda da (C:\...\docker_terminals\cta_erhan) YAPILDI.
+      - CTA_ERHAN_COT_WEEKLY_DAY=
       # DUZELTME (2026-12-23, bu akscamki test sirasinda bulundu): bu
       # servis HICBIR ZAMAN MERKEZ COT koprusunu gormuyordu (sadece
       # cta_erhan_ui'ye vardi) -- cot_unwind_runner.py artik BU servisten
