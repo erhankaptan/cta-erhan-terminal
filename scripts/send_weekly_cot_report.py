@@ -1656,8 +1656,28 @@ def main() -> int:
     import os as _os
     _onceki_durum = _load_last_weekly_state()
     _eski_tek_snapshot_id = _onceki_durum.get("snapshot_id")
-    _onceki_email_id = _onceki_durum.get("email_sent_snapshot_id") or _eski_tek_snapshot_id
-    _onceki_telegram_id = _onceki_durum.get("telegram_sent_snapshot_id") or _eski_tek_snapshot_id
+    # KANAL_BAZLI_DEDUP_FIX_V2 (Claude tespiti -- 2026-12-26, canli vaka):
+    # eski kalip "X.get('telegram_sent_snapshot_id') or _eski_tek_snapshot_id"
+    # idi -- bu, kanalin ACIKCA basarisiz/hic denenmemis oldugunu belirten
+    # GERCEK bir None degerini, alanin HIC VAR OLMADIGI (gercekten eski
+    # format) durumuyla AYNI muamele edip yanlislikla eski (HER ZAMAN
+    # guncel snapshot_id'ye esit olan) tekil "snapshot_id" alanina
+    # dusuyordu -- bu da Telegram BASARISIZ olsa bile bir SONRAKI
+    # calistirmada "zaten gonderildi" sayilip SONSUZA DEK atlanmasina yol
+    # aciyordu (canli vaka: Reis'in ikinci manuel tetiklemesi Telegram'i
+    # hic denemeden "HER IKI kanalda da ZATEN gonderilmis" dedi). Artik
+    # SADECE alan state'te HIC YOKSA (gercekten eski/kanal-ayrimsiz
+    # format) tekil alana dusuluyor; alan VARSA (None dahil) DOGRUDAN o
+    # deger kullanilir -- ayni fail-closed ilkesi (None'u baska bir seyle
+    # KARISTIRMA) burada da uygulandi.
+    if "email_sent_snapshot_id" in _onceki_durum:
+        _onceki_email_id = _onceki_durum.get("email_sent_snapshot_id")
+    else:
+        _onceki_email_id = _eski_tek_snapshot_id
+    if "telegram_sent_snapshot_id" in _onceki_durum:
+        _onceki_telegram_id = _onceki_durum.get("telegram_sent_snapshot_id")
+    else:
+        _onceki_telegram_id = _eski_tek_snapshot_id
 
     _guncel_urunler = _load_current_products()
     _guncel_snapshot_id = _compute_snapshot_id(_guncel_urunler) if _guncel_urunler else None
