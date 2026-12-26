@@ -81,6 +81,9 @@ __pycache__/
 !test_p2_2_secenek_a_bantlar.py
 !test_p2_4_kilit_yildiz_baskilama.py
 !test_p0_2_snapshot_id_read.py
+# TELEGRAM_PARCALAMA_V1 + FAIL_CLOSED_YILDIZ_V1: Telegram kok-neden/
+# fail-closed yildiz birim testi, bilerek COMMIT ediliyor
+!test_fail_closed_yildiz_ve_telegram_parcalama.py
 x_session.json
 *.db-shm
 *.db-wal

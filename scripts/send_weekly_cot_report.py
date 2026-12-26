@@ -76,7 +76,8 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
@@ -195,6 +196,89 @@ def _weekly_telegram_icin_temizle(s: str) -> str:
     ):
         s = s.replace(ch, "")
     return _telegram_icin_temizle(s)
+
+
+# ============================================================
+# TELEGRAM_PARCALAMA_V1 (Reis'in 2026-12-26 canlı bulgusu — kök neden
+# analizi): send_telegram() (send_report.py, PAYLAŞILAN/kilitli değil
+# ama başka betikler de kullanıyor, DEĞİŞTİRİLMEDİ) tek bir HTTP
+# isteğinde TÜM metni gönderiyor. Telegram'ın sendMessage API'si sert
+# bir 4096 UTF-16-birimlik sınır koyar (bkz. Telegram Bot API resmi
+# dokümantasyonu) — bu haftalık COT raporu metni (26 ürün, "Sol Detay/
+# Sağ Pano" karşılaştırma bloklarıyla) bunun ÇOK üzerinde (ilk canlı
+# denemede ~25.000 karakter). Sonuç: Telegram HTTP 400 ("message is
+# too long") ile REDDEDİYORDU, send_telegram() bunu False döndürüp
+# sadece stdout'a (GitHub Actions log'u, Reis'e hiç ULAŞMIYOR) yazıyordu
+# — "sessiz" bir kanal arızası. YENİ bir mesaj/veri İCAT EDİLMEDİ,
+# sadece AYNI metin, hiçbir <b>...</b> çiftini SATIR ORTASINDA kesmeden
+# (her satır kendi içinde kapalı tag'lara sahip -- bkz.
+# build_weekly_message/_format_product_lines), güvenli parçalara
+# bölünüp HER PARÇA ayrı bir send_telegram() çağrısıyla gönderiliyor.
+# TELEGRAM_PARCA_LIMIT, Telegram'ın kendi 4096 sınırının altında
+# kasıtlı bir pay -- yeni bir iş kuralı/eşik değil, sadece güvenlik
+# marjı.
+# ============================================================
+TELEGRAM_PARCA_LIMIT = 3500
+
+
+def _utf16_uzunluk(s: str) -> int:
+    """Telegram'ın sert sınırı UTF-16 KOD BİRİMİ cinsindendir -- ⭐/▲/▼
+    gibi surrogate-çifti karakterler Python'un len()'ine göre 1 ama
+    UTF-16'da 2 birim sayılır. Gerçek sınırı asla yanlışlıkla aşmamak
+    için len() yerine bu ölçülüyor."""
+    return len(s.encode("utf-16-le")) // 2
+
+
+def _telegram_parcalara_ayir(tam_metin: str) -> list:
+    """Metni SATIR SINIRLARINDAN bölüp TELEGRAM_PARCA_LIMIT'i aşmayan
+    parçalara ayırır. Hiçbir satır ikiye bölünmez (bir <b>...</b> veya
+    sentinel çifti asla parça arasında kesilmez)."""
+    satirlar = tam_metin.split("\n")
+    parcalar = []
+    mevcut = []
+    mevcut_uzunluk = 0
+    for satir in satirlar:
+        satir_uzunluk = _utf16_uzunluk(satir) + 1  # +1: eklenecek "\n"
+        if mevcut and mevcut_uzunluk + satir_uzunluk > TELEGRAM_PARCA_LIMIT:
+            parcalar.append("\n".join(mevcut))
+            mevcut = []
+            mevcut_uzunluk = 0
+        mevcut.append(satir)
+        mevcut_uzunluk += satir_uzunluk
+    if mevcut:
+        parcalar.append("\n".join(mevcut))
+    return parcalar
+
+
+def _telegram_gonder_parcali(tam_metin: str) -> bool:
+    """send_telegram()'ın tek-çağrı sert 4096-birim sınırını sessizce
+    aşıp kanalın HİÇ ÇALIŞMAMASINI önlemek için mesajı güvenli
+    parçalara bölüp HER PARÇAYI ayrı gönderir ve SONUCU AÇIKÇA loglar
+    (sessiz 'pass' yasağı -- Reis'in açık talebi). TÜM parçalar
+    başarılıysa True döner; herhangi biri başarısızsa kanal bu
+    çalıştırmada BAŞARISIZ sayılır (kanal-bazlı dedup state'i
+    ilerletmez, bir SONRAKİ çalıştırmada/force-resend'de TEKRAR
+    denenir — main()'deki KANAL_BAZLI_DEDUP_V1 mantığı değişmedi)."""
+    parcalar = _telegram_parcalara_ayir(tam_metin)
+    toplam = len(parcalar)
+    if toplam > 1:
+        parcalar = [f"({i}/{toplam})\n{parca}" for i, parca in enumerate(parcalar, start=1)]
+    basarili_sayisi = 0
+    for i, parca in enumerate(parcalar, start=1):
+        basarili = send_telegram(parca)
+        if basarili:
+            basarili_sayisi += 1
+        else:
+            print(
+                f"[WEEKLY-TELEGRAM] Parça {i}/{toplam} BAŞARISIZ "
+                f"(uzunluk={_utf16_uzunluk(parca)} UTF-16 birimi)"
+            )
+    tum_basarili = basarili_sayisi == toplam
+    print(
+        f"[WEEKLY-TELEGRAM] {basarili_sayisi}/{toplam} parça başarıyla gönderildi"
+        + ("" if tum_basarili else " -- EN AZ BİR PARÇA BAŞARISIZ, kanal bu çalıştırmada başarısız sayılacak")
+    )
+    return tum_basarili
 
 
 ASSET_CLASS_ORDER = [
@@ -647,8 +731,17 @@ def _karar_motoru_satirlari(d) -> list:
     if not d:
         return ["—"]
     km_arrow = _karar_motoru_arrow(d.get("final_score"), d.get("km_signal"))
-    stars = d.get("stars") or 0
-    km_star_str = "⭐" * stars if stars else "☆"
+    # FAIL_CLOSED_YILDIZ_V1 (Reis tespiti -- 2026-12-26, canlı e-posta
+    # incelemesi): eski "d.get('stars') or 0" kalıbı, eksik veriyi
+    # (None, state'te hiç kaydedilmemiş) GERÇEK 0 yıldızla aynı
+    # muamele edip ikisini de "☆" (boş yıldız) basıyordu -- bu,
+    # projenin "eksik veri asla 0/boş gibi gösterilmez" kuralının
+    # doğrudan ihlaliydi. star_rating() zaten hiçbir zaman 0 üretmez
+    # (1-5 bandı, bkz. send_report.py), yani gerçek bir 0 durumu hiç
+    # YOK -- tek olası durum "veri hiç kaydedilmemiş" (None). Artık
+    # None ise dürüstçe "—" basılıyor, YENİ bir eşik/bant İCAT EDİLMEDİ.
+    stars = d.get("stars")
+    km_star_str = "⭐" * stars if stars is not None else "—"
     confidence = d.get("confidence")
     conf_str = (
         _buyuk(f"Güven %{confidence:.0f}") if confidence is not None else "Güven: Veri Yok"
@@ -673,8 +766,11 @@ def _cot_raporu_satirlari(d) -> list:
     if not d:
         return ["—"]
     arrow = _direction_arrow(d.get("cot_yon", "NOTR"))
-    cot_stars = d.get("cot_stars") or 0
-    star_str = "⭐" * cot_stars if cot_stars else "☆"
+    # FAIL_CLOSED_YILDIZ_V1 -- bkz. _karar_motoru_satirlari() üstündeki
+    # not: cot_stars de (consensus'tan türetilen 1-3 bandı) asla 0
+    # üretmez -- None ise state'te hiç kaydedilmemiş demektir, "—".
+    cot_stars = d.get("cot_stars")
+    star_str = "⭐" * cot_stars if cot_stars is not None else "—"
     return [f"{arrow} {star_str}"]
 
 
@@ -1015,8 +1111,13 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
         arrow = _direction_arrow(p["cot_yon"])
         trend_disp = _trend_display(p["trend"]) or "Trend: Veri Yok"
         konsensus_satiri = _konsensus_satiri(p.get("consensus"), p["cot_yon"]) or "Konsensüs: Veri Yok"
+        # GORSEL_KIMLIK_V2 (Reis talebi, Madde 4): üst fark listesinde
+        # ürün kodu artık <b> (Telegram'da zaten BOZULMADAN kalan gerçek
+        # kalın) + _buyuk() (e-postada 17px/900) ile büyük+kalın -- kolay
+        # seçilsin diye. Yeni bir renk/boyut İCAT EDİLMEDİ, var olan
+        # _buyuk()/<b> ikilisi kullanıldı.
         change_lines.append(
-            (p["stars"], f"  • {p['code']}: {trend_disp} {arrow} "
+            (p["stars"], f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {arrow} "
                          f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}")
         )
 
@@ -1277,6 +1378,44 @@ def _compute_snapshot_id(current: dict) -> str:
     return hashlib.sha256("|".join(parcalar).encode("utf-8")).hexdigest()[:16]
 
 
+_GUN_ADLARI_TR = {
+    0: "PAZARTESİ", 1: "SALI", 2: "ÇARŞAMBA", 3: "PERŞEMBE",
+    4: "CUMA", 5: "CUMARTESİ", 6: "PAZAR",
+}
+_AY_ADLARI_TR = {
+    1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
+    7: "Temmuz", 8: "Ağustos", 9: "Eylül", 10: "Ekim", 11: "Kasım", 12: "Aralık",
+}
+
+
+def _rapor_gun_basligi(current: dict) -> str:
+    """BASLIK_GUN_TARIH_V1 (Reis'in 2026-12-26 ikinci-tur talebi: 'laf
+    kalabalığı yapmadan konuya gir, günü ve tarihiyle yaz' -- örnek:
+    'ÇARŞAMBA COT RAPORU — 23 Aralık 2026'). YENİ bir takvim kuralı
+    İCAT EDİLMEDİ: .github/workflows/weekly_cot_report.yml'in kendi
+    (2026-12-25, basın açıklaması 9336-26 ile Reis onaylı) belgelediği
+    döngü zaten SABİT -- Pazartesi kesim -> Çarşamba yayın, Çarşamba
+    kesim -> Cuma yayın (+2 gün). Bu fonksiyon sadece o ZATEN BELGELİ
+    kuralı, ürünlerin en SIK görülen (mod) report_date'ine uygulayıp
+    yayın gününün adını/tarihini üretir -- karma kesim varsa dahi
+    başlık en baskın kesimi yansıtır, karışıklık zaten ayrı banner'da
+    (bkz. _build_stale_data_banner_lines) açıkça belirtiliyor."""
+    report_dates = [p["report_date"] for p in current.values() if p.get("report_date")]
+    if not report_dates:
+        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
+    baskin_kesim = Counter(report_dates).most_common(1)[0][0]
+    try:
+        kesim_dt = datetime.strptime(baskin_kesim, "%Y-%m-%d")
+    except (ValueError, TypeError):
+        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
+    yayin_dt = kesim_dt + timedelta(days=2)
+    gun_adi = _GUN_ADLARI_TR.get(yayin_dt.weekday())
+    ay_adi = _AY_ADLARI_TR.get(yayin_dt.month)
+    if not gun_adi or not ay_adi:
+        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
+    return f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}"
+
+
 def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str) -> list:
     """GÖRSEL_KIMLIK_V1 (Reis onayi -- 2026-12-26, ikinci tur): üst kısım
     (İKİ RAPOR ARASINDAKİ FARK kutusu + başlık/tarih + kesim banner'ı +
@@ -1286,8 +1425,8 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
     farkı OLMASIN (Reis'in Madde 3/5 talebi)."""
     lines = _build_changes_box(prev_state, current, now_label)
     lines.extend([
-        f"📋 <b>{_baslik('CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK')}</b>",
-        f"🕐 <b>{_buyuk(now_tr)}</b>",
+        f"📋 <b>{_baslik(_rapor_gun_basligi(current))}</b>",
+        f"🕐 <b>{_buyuk(now_tr)}</b> (iki rapor arası kontrol zamanı)",
         "",
     ])
     lines.extend(_build_stale_data_banner_lines(current))
@@ -1589,9 +1728,15 @@ def main() -> int:
         if not items:
             continue
         items.sort(key=lambda p: p["stars"], reverse=True)
+        # BASKI_MUREKKEP_TASARRUFU_V1 (Reis talebi, Madde 4): eskiden
+        # kategori şeridi boydan boya mavi arka planla (beyaz yazı)
+        # basılıyordu -- yazdırınca/okuyunca mürekkep israfı. Artık
+        # ARKA PLAN YOK, sadece başlık METNİ mavi+kalın -- renk kimliği
+        # (aynı #1565c0 mavisi) korunuyor, yeni bir renk İCAT EDİLMEDİ.
         _urun_tablolari_html.append(
-            f'<div style="margin:18px 0 4px 0;padding:4px 8px;background:#1565c0;color:#fff;'
-            f'font-weight:900;font-size:14px;border-radius:3px;">{asset_class.upper()} ({len(items)})</div>'
+            f'<div style="margin:18px 0 4px 0;padding:2px 0;color:#1565c0;'
+            f'font-weight:900;font-size:14px;border-bottom:2px solid #1565c0;">'
+            f'{asset_class.upper()} ({len(items)})</div>'
         )
         for p in items:
             _urun_tablolari_html.append(_urun_karti_html(p, _prev_products_email.get(p["root"])))
@@ -1620,7 +1765,7 @@ def main() -> int:
     if _telegram_zaten_gonderildi:
         telegram_basarili = False  # bu kanal bu kesim icin zaten basariliydi, TEKRAR DENENMEDI
     else:
-        telegram_basarili = send_telegram(telegram_msg)
+        telegram_basarili = _telegram_gonder_parcali(telegram_msg)
 
     # ============================================================
     # KANAL_BAZLI_DEDUP_V1: state SADECE gercekten basarili olan (veya
@@ -1669,7 +1814,8 @@ def main() -> int:
 
     print("=" * 60)
     print(f"İKİ RAPOR ARASINDAKİ FARK (COT) TAMAMLANDI (email={'OK' if email_basarili else ('ATLANDI' if _email_zaten_gonderildi else 'BASARISIZ')}, "
-          f"telegram={'OK' if telegram_basarili else ('ATLANDI' if _telegram_zaten_gonderildi else 'BASARISIZ')})")
+          f"telegram={'OK' if telegram_basarili else ('ATLANDI' if _telegram_zaten_gonderildi else 'BASARISIZ')}, "
+          f"snapshot_id={_guncel_snapshot_id})")
     print("=" * 60)
     return 0
 
