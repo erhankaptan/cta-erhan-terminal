@@ -54,6 +54,11 @@ on:
         description: "Zorla çalıştırılacak adım: 'price' (sadece fiyat), 'report' (sadece rapor), boş = ikisi de"
         required: false
         default: ""
+      force_resend:
+        description: "AYNI CFTC kesimi icin kanal-bazli dedup kapisini bilerek atlat (CTA_ERHAN_COT_FORCE_RESEND=1) -- TEST amacli mukerrer gonderim icin, Reis'in acik onayiyla eklendi (2026-12-26)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -112,6 +117,7 @@ jobs:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          CTA_ERHAN_COT_FORCE_RESEND: ${{ github.event.inputs.force_resend == 'true' && '1' || '' }}
         run: python scripts/send_weekly_cot_report.py
 
       - name: Commit and push (fiyat/state dosyaları)
