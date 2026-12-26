@@ -614,7 +614,78 @@ KILIT_SEBEBI_ACIKLAMA = {
 KILIT_ETKI_NOTU = "blokaj: sadece METİN baskılanır, confidence/yıldıza ceza YOK"
 
 
-def _yorum_parcalari(p: dict) -> list:
+def _konsensus_satiri(consensus, cot_yon):
+    """Konsensüs etiketini (renklendirilmiş) döner, tanınmıyorsa None.
+    _yorum_parcalari()'nden ÇIKARILDI (SOL_DETAY_SAG_PANO_V1, Reis onayi
+    2026-12-26 ikinci tur) -- Konsensüs artik SAG PANO'nun kendi satiri,
+    bu yuzden hem sol-detay metninde (eski davranis) hem de sag panoda
+    (ONCEKI/YENI) AYNI fonksiyonla, AYNI renklendirme kurallariyla
+    uretiliyor -- iki ayri kod yolu/kural UYDURULMADI."""
+    etiket = KONSENSUS_ETIKET.get(consensus)
+    if not etiket:
+        return None
+    if consensus == "UYUMLU" and cot_yon == "YUKSELIS":
+        return _yesil(etiket)
+    if consensus == "UYUMLU" and cot_yon == "DUSUS":
+        return _kirmizi(etiket)
+    return etiket
+
+
+# ============================================================
+# SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26, ikinci tur): "ÖNCEKİ /
+# YENİ" sağ panosunun 3 sabit satırı (Karar Motoru / COT Raporu /
+# Konsensüs) için TEK bir kod yolu -- hem GÜNCEL (current ürün sözlüğü)
+# hem ÖNCEKİ (state dosyasından okunan, aşağıda genişletilen alanlarla)
+# AYNI fonksiyonlarla render edilir, böylece iki rapor arasında format
+# farkı OLMAZ. Eksik/ilk-snapshot durumunda ["—"] döner -- Reis'in açık
+# talebi: "0 veya boş bırakma". Hiçbir YENİ hesap/eşik İCAT EDİLMEDİ --
+# hepsi _format_product_lines()'da zaten var olan mantığın (satır
+# 699-744 civarı) AYNEN tasinmis hali.
+# ============================================================
+
+def _karar_motoru_satirlari(d) -> list:
+    if not d:
+        return ["—"]
+    km_arrow = _karar_motoru_arrow(d.get("final_score"), d.get("km_signal"))
+    stars = d.get("stars") or 0
+    km_star_str = "⭐" * stars if stars else "☆"
+    confidence = d.get("confidence")
+    conf_str = (
+        _buyuk(f"Güven %{confidence:.0f}") if confidence is not None else "Güven: Veri Yok"
+    )
+    out = [f"{km_arrow} {km_star_str}  ({conf_str})"]
+    if d.get("locked_penalty_applied") and d.get("confidence_raw") is not None:
+        out.append(
+            f"(KİLİTLİ: rapor güveni -15p düşürüldü, ham değer "
+            f"%{d['confidence_raw']:.0f} idi)"
+        )
+    km_tags = d.get("km_status_tags") or []
+    if km_tags:
+        tag_parts = [
+            (f"[PARTIAL: {t.split(':', 1)[1]}]" if t.startswith("PARTIAL:") else f"[{t}]")
+            for t in km_tags
+        ]
+        out.append(" ".join(tag_parts))
+    return out
+
+
+def _cot_raporu_satirlari(d) -> list:
+    if not d:
+        return ["—"]
+    arrow = _direction_arrow(d.get("cot_yon", "NOTR"))
+    cot_stars = d.get("cot_stars") or 0
+    star_str = "⭐" * cot_stars if cot_stars else "☆"
+    return [f"{arrow} {star_str}"]
+
+
+def _konsensus_satirlari(d) -> list:
+    if not d:
+        return ["—"]
+    etiket = _konsensus_satiri(d.get("consensus"), d.get("cot_yon"))
+    return [etiket] if etiket else ["—"]
+
+
+def _yorum_parcalari(p: dict, konsensus_dahil: bool = True) -> list:
     """Mevcut bilgileri (trend, konsensüs, net/OI senaryosu) öncelik
     sırasıyla liste olarak döner. Hiçbiri yoksa fail-closed tek satır.
     İlk eleman çağıran tarafta KALIN basılır.
@@ -635,14 +706,10 @@ def _yorum_parcalari(p: dict) -> list:
     if trend_disp:
         parcalar.append(f"Pozisyon Trendi: {trend_disp}")
 
-    konsensus_etiket = KONSENSUS_ETIKET.get(p["consensus"])
-    if konsensus_etiket:
-        if p["consensus"] == "UYUMLU" and p["cot_yon"] == "YUKSELIS":
-            parcalar.append(f"Konsensüs: {_yesil(konsensus_etiket)}")
-        elif p["consensus"] == "UYUMLU" and p["cot_yon"] == "DUSUS":
-            parcalar.append(f"Konsensüs: {_kirmizi(konsensus_etiket)}")
-        else:
-            parcalar.append(f"Konsensüs: {konsensus_etiket}")
+    if konsensus_dahil:
+        konsensus_satiri = _konsensus_satiri(p["consensus"], p["cot_yon"])
+        if konsensus_satiri:
+            parcalar.append(konsensus_satiri)
 
     senaryo_etiket = SENARYO_ETIKET.get(p["net_oi_scenario"])
     if senaryo_etiket:
@@ -677,7 +744,17 @@ def _yorum_parcalari(p: dict) -> list:
 # TEK ÜRÜN SATIRI (Telegram + email ortak, sentinel'li)
 # ============================================================
 
-def _format_product_lines(p: dict) -> list:
+def _format_product_lines(
+    p: dict, prev: dict = None, karsilastirma_bloku: bool = True, konsensus_dahil: bool = True
+) -> list:
+    # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26 ikinci tur):
+    # karsilastirma_bloku/konsensus_dahil -- e-postanın SAĞ PANO'su
+    # (Karar Motoru/COT Raporu/Konsensüs ÖNCEKİ|YENİ tablosu, bkz.
+    # _urun_karti_html) bu bilgiyi ZATEN gerçek bir tabloda gösterdiği
+    # için, e-posta sol detay metninde TEKRAR basılmaz (False geçilir).
+    # Telegram'da (tablo yok, platform sınırı) ikisi de VARSAYILAN True
+    # kalır -- eski davranış AYNEN korunur, hiçbir bilgi Telegram'dan
+    # EKSİLTİLMEZ.
     # 1) Başlık satırı -- kod ARTIK isimle BİRLİKTE aynı mavi kutunun
     # içinde (Reis'in 4. tur talimatı: "ürün kodlarını da o mavi
     # çerçeve içine alalım").
@@ -742,6 +819,26 @@ def _format_product_lines(p: dict) -> list:
     cot_arrow = _direction_arrow(p["cot_yon"])
     cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"
     lines.append(f"    <b>COT Raporu Yönü:</b> {cot_arrow} {cot_star_str}")
+
+    # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26, ikinci tur): e-posta
+    # bu 3 metriği (Karar Motoru/COT Raporu/Konsensüs) gerçek bir ÖNCEKİ|
+    # YENİ tablosunda (SAĞ PANO) gösterir (bkz. main()'deki _urun_karti_
+    # html). Telegram TABLO DESTEKLEMEDİĞİ için (platform sınırı), burada
+    # AYNI 3 metrik -- kırpmasız, "—" ile eksiksiz -- sıralı metin olarak
+    # tekrarlanır, böylece iki kanal da AYNI bilgiyi taşır.
+    if karsilastirma_bloku:
+        lines.append("    ┌─ ÖNCEKİ RAPOR → YENİ RAPOR " + "─" * 10)
+        for etiket, fonk in (
+            ("Karar Motoru", _karar_motoru_satirlari),
+            ("COT Raporu", _cot_raporu_satirlari),
+            ("Konsensüs", _konsensus_satirlari),
+        ):
+            onceki_satirlar = fonk(prev)
+            guncel_satirlar = fonk(p)
+            lines.append(f"    │ {etiket} — ÖNCEKİ: {' / '.join(onceki_satirlar)}")
+            lines.append(f"    │ {etiket} — YENİ:   {' / '.join(guncel_satirlar)}")
+        lines.append("    └" + "─" * 36)
+
     # P2_3_CUTOFF_TIME_LABEL_V1 (Reis onayli): rapor URETIM zamani (bu
     # fonksiyon disinda, now_label/generated_at) ile bu urunun COT
     # verisinin GERCEKTE hangi CFTC haftasina ait oldugu (report_date,
@@ -764,7 +861,7 @@ def _format_product_lines(p: dict) -> list:
         lines.append(f"    Kaynak Yaşı: {_ra_str} / {_ta_str}")
 
     # 4) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
-    for i, parca in enumerate(_yorum_parcalari(p)):
+    for i, parca in enumerate(_yorum_parcalari(p, konsensus_dahil=konsensus_dahil)):
         lines.append(f"    <b>{parca}</b>" if i == 0 else f"    {parca}")
 
     # 5) Spread -- 5. tur talimatı: HAM Δ yerine ÖNCEKİ HAFTAYA göre
@@ -870,24 +967,57 @@ def _save_weekly_state(
 
 
 def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
+    # ISIMLENDIRME_V2 + UST_OZET_V1 (Reis onayi -- 2026-12-26, ikinci tur):
+    # COT artik haftada 2 yayinlaniyor (Car/Cum) -- "SON HAFTALIK RAPORA
+    # GÖRE" baslikli kutu, ARTIK "İKİ RAPOR ARASINDAKİ FARK" olarak
+    # adlandirildi ve HER ZAMAN (degisiklik olsa da olmasa da) iki
+    # raporun ZAMAN DAMGALARINI gosterir -- eskiden degisiklik yoksa
+    # SESSIZCE [] donuyordu, bu da Reis'in Madde 5 talebiyle (iki
+    # raporun zaman damgalarini HER ZAMAN goster) celisiyordu.
     prev_products = prev_state.get("products", {}) if prev_state else {}
-    prev_label = (prev_state.get("generated_at") or "—")[:16] if prev_state else "—"
+    prev_label = (prev_state.get("generated_at") or "—")[:16] if prev_state else None
 
     if not prev_products:
-        return []  # ilk rapor -- kıyaslanacak önceki yok
+        return [
+            "📊 <b>İKİ RAPOR ARASINDAKİ FARK</b>",
+            "  İlk rapor -- kıyaslanacak önceki rapor yok.",
+            "",
+        ]
+
+    # KARMA_KESIM_NOTU_V1 (Reis onayi, Madde 2): raporun kendi icindeki
+    # urunler arasi CFTC kesim tarihi farki ZATEN _build_stale_data_
+    # banner_lines()'da gosteriliyor -- burada AYRICA bu kutunun KENDISININ
+    # "ham diff/kayit verisi" oldugu, canli icra onayi GIBI SUNULMADIGI
+    # acikca belirtiliyor (Reis'in acik talebi).
+    report_dates = sorted({p["report_date"] for p in current.values() if p.get("report_date")})
+    karma_kesim_notu = (
+        " ⚠️ (Bu kesimler arasinda tarih farki var -- asagidaki fark HAM "
+        "diff/kayit verisidir, canli icra onayi DEGILDIR.)"
+        if len(report_dates) > 1 else ""
+    )
 
     change_lines = []
     for root, p in current.items():
         old = prev_products.get(root)
         if old is None:
             continue
-        if old.get("stars") == p["stars"] and old.get("trend") == p["trend"] and old.get("cot_yon") == p["cot_yon"]:
+        # SOL_DETAY_SAG_PANO_V1 (Reis onayi): Konsensüs degisimi de ARTIK
+        # degisiklik sayiliyor -- eskiden sadece stars/trend/cot_yon
+        # bakiliyordu, Reis'in Madde 5 talebi "ozellikle Karar Motoru/
+        # COT Raporu/Konsensüs degisiklikleri" diyor, Konsensüs eksikti.
+        if (
+            old.get("stars") == p["stars"]
+            and old.get("trend") == p["trend"]
+            and old.get("cot_yon") == p["cot_yon"]
+            and old.get("consensus") == p.get("consensus")
+        ):
             continue
         arrow = _direction_arrow(p["cot_yon"])
         trend_disp = _trend_display(p["trend"]) or "Trend: Veri Yok"
+        konsensus_satiri = _konsensus_satiri(p.get("consensus"), p["cot_yon"]) or "Konsensüs: Veri Yok"
         change_lines.append(
             (p["stars"], f"  • {p['code']}: {trend_disp} {arrow} "
-                         f"{'⭐' * p['stars'] if p['stars'] else '☆'}")
+                         f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}")
         )
 
     # MADDE9_MISSING_PRODUCT_WARNING_V1 (2026-12-19, Reis onayli): eskiden
@@ -911,9 +1041,6 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
         missing_lines.append(f"  {', '.join(missing_labels)}")
         missing_lines.append("")
 
-    if not change_lines and not missing_lines:
-        return []
-
     # FAZ_C_6_TAM_DIFF_V1 (Reis talebi, Faz C madde 6): ESKIDEN sadece ilk
     # 10 degisiklik basiliyordu, kalani "... ve N degisiklik daha" ile
     # KIRPILIYORDU -- Reis'in acik talebi tam diff gormek, YENI bir
@@ -922,7 +1049,11 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
     change_lines.sort(key=lambda x: x[0], reverse=True)
     top = [line for _, line in change_lines]
 
-    box = [f"📊 <b>SON HAFTALIK RAPORA GÖRE DEĞİŞENLER</b> ({prev_label} → {now_label})"]
+    box = [f"📊 <b>İKİ RAPOR ARASINDAKİ FARK</b> ({prev_label} → {now_label}){karma_kesim_notu}"]
+    if not change_lines and not missing_lines:
+        box.append("  Değişiklik yok -- iki rapor arasında Karar Motoru/COT Raporu/Konsensüs farkı tespit edilmedi.")
+        box.append("")
+        return box
     box.extend(missing_lines)
     box.extend(top)
     box.append("")
@@ -1004,7 +1135,9 @@ def _build_stale_data_banner_lines(current: dict) -> list:
         else:
             out.append(
                 f"📅 CFTC Kesim Tarihi: <b>{report_dates[0]} → {report_dates[-1]}</b>"
-                " (ürünler arası kesim tarihi farkı var — bazı ürünler farklı haftaya ait olabilir)"
+                " (ürünler arası kesim tarihi farkı var — bazı ürünler farklı kesime ait"
+                " olabilir; bu KARMA kesim bilgisi ham diff/kayıt verisidir, canlı icra"
+                " onayı gibi sunulmamalıdır)"
             )
     else:
         out.append("📅 CFTC Kesim Tarihi: Veri Yok")
@@ -1144,6 +1277,48 @@ def _compute_snapshot_id(current: dict) -> str:
     return hashlib.sha256("|".join(parcalar).encode("utf-8")).hexdigest()[:16]
 
 
+def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str) -> list:
+    """GÖRSEL_KIMLIK_V1 (Reis onayi -- 2026-12-26, ikinci tur): üst kısım
+    (İKİ RAPOR ARASINDAKİ FARK kutusu + başlık/tarih + kesim banner'ı +
+    ÖNE ÇIKANLAR) -- hem Telegram/düz metin (build_weekly_message) hem
+    e-posta (main()) TEK BİR kaynaktan, AYNI içerikle üretsin diye ayrı
+    bir fonksiyona çıkarıldı. İki kanal arasında görsel kimlik/metin
+    farkı OLMASIN (Reis'in Madde 3/5 talebi)."""
+    lines = _build_changes_box(prev_state, current, now_label)
+    lines.extend([
+        f"📋 <b>{_baslik('CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK')}</b>",
+        f"🕐 <b>{_buyuk(now_tr)}</b>",
+        "",
+    ])
+    lines.extend(_build_stale_data_banner_lines(current))
+    lines.extend(_build_one_cikanlar_lines(current))
+    return lines
+
+
+def _build_footer_lines(current: dict) -> list:
+    """Alt kısım (Toplam sayısı + ℹ️ açıklama notları + Nasıl Okunur
+    rehberi) -- AYNI gerekçeyle (bkz. _build_top_lines) ayrı fonksiyona
+    çıkarıldı, içerik/metin DEĞİŞMEDİ."""
+    lines = [f"📈 Toplam: <b>{len(current)}</b> ürün", ""]
+    lines.append(
+        "ℹ️ Yıldız/güven, Karar Motoru'nun (COT+Radar+Tickmill) güven %"
+        " skoruna dayanır. Yön ve trend saf COT (Leveraged Funds) verisine"
+        " dayanır — ikisi farklı kaynaklar, karıştırılmamalıdır."
+    )
+    lines.append(
+        "ℹ️ OI (açık pozisyon) artması, piyasaya net yeni para/kontrat"
+        " girdiğini — katılımın büyüdüğünü gösterir."
+    )
+    lines.append(
+        "ℹ️ Spread azalması, tacirlerin dengeli (long+short) hedge"
+        " pozisyonlarını çözüp net bir yöne kaydığını — yani kararsız"
+        " paranın yönlü hale geldiğini gösterir."
+    )
+    lines.append("")
+    lines.extend(_build_nasil_okunur_lines())
+    return lines
+
+
 def build_weekly_message(current: dict = None) -> str:
     # KANAL_BAZLI_DEDUP_V1 (Reis onayi -- 2026-12-26, ikinci tur): `current`
     # artik OPSIYONEL bir parametre -- main() kendi hesapladigi urun
@@ -1165,20 +1340,12 @@ def build_weekly_message(current: dict = None) -> str:
         current = _load_current_products()
 
     if not current:
-        return f"📋 <b>{_baslik('CTA ERHAN — HAFTALIK COT RAPORU')}</b>\n\nHiçbir ürün için COT verisi bulunamadı."
+        return f"📋 <b>{_baslik('CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK')}</b>\n\nHiçbir ürün için COT verisi bulunamadı."
 
     prev_state = _load_last_weekly_state()
+    prev_products = prev_state.get("products", {}) if prev_state else {}
 
-    lines = _build_changes_box(prev_state, current, now_label)
-    lines.extend([
-        # 4. tur talimatı: başlık büyük + kırmızı, tarih/saat büyük + kalın.
-        f"📋 <b>{_baslik('CTA ERHAN — HAFTALIK COT RAPORU')}</b>",
-        f"🕐 <b>{_buyuk(now_tr)}</b>",
-        "",
-    ])
-
-    lines.extend(_build_stale_data_banner_lines(current))
-    lines.extend(_build_one_cikanlar_lines(current))
+    lines = _build_top_lines(current, prev_state, now_label, now_tr)
 
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in current.values() if p["asset_class"] == asset_class]
@@ -1190,7 +1357,7 @@ def build_weekly_message(current: dict = None) -> str:
         # çakışması notu), böylece _mavi'nin kendi font-size'ı kazanır.
         lines.append(f"═══ <b>{_mavi(f'{asset_class.upper()} ({len(items)})')}</b> ═══")
         for idx, p in enumerate(items):
-            lines.extend(_format_product_lines(p))
+            lines.extend(_format_product_lines(p, prev_products.get(p["root"])))
             if idx < len(items) - 1:
                 # Her ürünü ayır -- yarım genişlik MAVİ çizgi (Reis'in
                 # 4. tur talimatı: "altına mavi bir çizgi çek yarıya
@@ -1203,35 +1370,106 @@ def build_weekly_message(current: dict = None) -> str:
                 lines.append(_kirmizi("━" * 48))
             lines.append("")
 
-    lines.append(f"📈 Toplam: <b>{len(current)}</b> ürün")
-    lines.append("")
-    lines.append(
-        "ℹ️ Yıldız/güven, Karar Motoru'nun (COT+Radar+Tickmill) güven %"
-        " skoruna dayanır. Yön ve trend saf COT (Leveraged Funds) verisine"
-        " dayanır — ikisi farklı kaynaklar, karıştırılmamalıdır."
-    )
-    # 5. tur talimatı: "OI artması" ve "Spread azalması" ne demek, 2
-    # cümleyle özetle -- cot_spread_interpreter.py'nin kendi dokümante
-    # ettiği teoriden (bkz. dosya başı docstring), yeni bir yorum
-    # İCAT EDİLMİYOR.
-    lines.append(
-        "ℹ️ OI (açık pozisyon) artması, piyasaya net yeni para/kontrat"
-        " girdiğini — katılımın büyüdüğünü gösterir."
-    )
-    lines.append(
-        "ℹ️ Spread azalması, tacirlerin dengeli (long+short) hedge"
-        " pozisyonlarını çözüp net bir yöne kaydığını — yani kararsız"
-        " paranın yönlü hale geldiğini gösterir."
-    )
-    lines.append("")
-    lines.extend(_build_nasil_okunur_lines())
+    lines.extend(_build_footer_lines(current))
 
     return "\n".join(lines)
 
 
+def _sentinel_html_cevir(metin: str) -> str:
+    """Sentinel karakterlerini (vurgu/renk/büyüklük) e-posta için inline-
+    CSS span'lerine çevirir. main()'in ESKİDEN TÜM mesaj üzerinde tek
+    seferde yaptığı dönüşüm AYNEN buraya taşındı -- YENİ bir renk/boyut
+    İCAT EDİLMEDİ, sadece tek bir snippet (örn. tek bir ürün kartının sol
+    detay metni ya da sağ panonun tek bir hücresi) üzerinde de
+    çağrılabilsin diye fonksiyona çıkarıldı (SOL_DETAY_SAG_PANO_V1,
+    Reis onayi -- 2026-12-26 ikinci tur)."""
+    metin = re.sub(
+        r"<b>(.*?)</b>",
+        r'<span style="font-size:16px;font-weight:900">\1</span>',
+        metin,
+    )
+    return (
+        metin.replace(_VURGU2_BASLA, '<span style="font-size:14px;font-weight:700">')
+        .replace(_VURGU2_BITIR, "</span>")
+        .replace(_YESIL_BASLA, '<span style="color:#2e7d32;font-weight:700">')
+        .replace(_YESIL_BITIR, "</span>")
+        .replace(_KIRMIZI_BASLA, '<span style="color:#c62828;font-weight:700">')
+        .replace(_KIRMIZI_BITIR, "</span>")
+        .replace(_BUYUK_BASLA, '<span style="font-size:17px;font-weight:900">')
+        .replace(_BUYUK_BITIR, "</span>")
+        .replace(_UCGEN_BUYUK_BASLA, '<span style="font-size:26px">')
+        .replace(_UCGEN_BUYUK_BITIR, "</span>")
+        .replace(_MAVI_BASLA, '<span style="color:#1565c0;font-weight:900;font-size:19px">')
+        .replace(_MAVI_BITIR, "</span>")
+        .replace(_KUTU_BASLA, '<span style="border:2px solid #1565c0;border-radius:4px;padding:1px 7px;display:inline-block;">')
+        .replace(_KUTU_BITIR, "</span>")
+        .replace(_BASLIK_BASLA, '<span style="font-size:21px;font-weight:900;color:#c62828">')
+        .replace(_BASLIK_BITIR, "</span>")
+    )
+
+
+# ============================================================
+# SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26, ikinci tur): tek bir
+# ürünün Gmail/mobil-uyumlu (table + inline CSS) "Sol Detay / Sağ Pano"
+# kartı. SADECE E-POSTA içindir (Telegram tablo DESTEKLEMEDİĞİ için
+# platform sınırı -- orada _format_product_lines()'ın kendi ÖNCEKİ/YENİ
+# metin bloğu kullanılıyor). Sol sütun = _format_product_lines()'ın
+# AYNI içeriği (karşılaştırma bloğu VE Konsensüs HARİÇ, Madde 4: ikisi
+# sağ panoya taşındı) -- YENİ bir veri/hesap İCAT EDİLMEDİ, sadece
+# GÖRÜNÜM ikiye bölündü. Sağ sütun = ÖNCEKİ|YENİ başlıklı, 3 sabit
+# satır (Karar Motoru/COT Raporu/Konsensüs) -- kırpmasız, eksikte "—".
+# ============================================================
+
+def _urun_karti_html(p: dict, prev: dict) -> str:
+    sol_satirlar = _format_product_lines(p, prev, karsilastirma_bloku=False, konsensus_dahil=False)
+    sol_html = "<br>".join(_sentinel_html_cevir(s) for s in sol_satirlar)
+
+    satirlar_tanimlari = (
+        ("Karar Motoru", _karar_motoru_satirlari),
+        ("COT Raporu", _cot_raporu_satirlari),
+        ("Konsensüs", _konsensus_satirlari),
+    )
+    pano_satirlari_html = []
+    for etiket, fonk in satirlar_tanimlari:
+        onceki_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(prev))
+        yeni_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(p))
+        pano_satirlari_html.append((etiket, onceki_html, yeni_html))
+
+    pano_satirlari_tr = "".join(
+        f"""
+        <tr>
+          <td style="padding:4px 6px;font-weight:700;font-size:12px;color:#555;border-bottom:1px solid #eee;white-space:nowrap;">{etiket}</td>
+          <td style="padding:4px 6px;font-size:12px;border-bottom:1px solid #eee;border-left:1px solid #eee;">{onceki_html}</td>
+          <td style="padding:4px 6px;font-size:12px;border-bottom:1px solid #eee;border-left:1px solid #eee;">{yeni_html}</td>
+        </tr>
+        """
+        for etiket, onceki_html, yeni_html in pano_satirlari_html
+    )
+
+    return f"""
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:6px 0 14px 0;">
+      <tr>
+        <td valign="top" width="52%" style="padding:8px 10px;border:1px solid #e0e0e0;border-radius:4px 0 0 4px;font-family:'Courier New',Courier,monospace;font-size:13px;vertical-align:top;">
+          {sol_html}
+        </td>
+        <td valign="top" width="48%" style="padding:0;border:1px solid #e0e0e0;border-left:none;border-radius:0 4px 4px 0;vertical-align:top;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;">
+            <tr>
+              <td style="padding:4px 6px;font-weight:900;font-size:12px;background:#f0f0f0;border-bottom:2px solid #1565c0;">&nbsp;</td>
+              <td style="padding:4px 6px;font-weight:900;font-size:12px;background:#f0f0f0;border-bottom:2px solid #1565c0;border-left:1px solid #eee;">ÖNCEKİ</td>
+              <td style="padding:4px 6px;font-weight:900;font-size:12px;background:#f0f0f0;border-bottom:2px solid #1565c0;border-left:1px solid #eee;">YENİ</td>
+            </tr>
+            {pano_satirlari_tr}
+          </table>
+        </td>
+      </tr>
+    </table>
+    """
+
+
 def main() -> int:
     print("=" * 60)
-    print("CTA ERHAN — Haftalık COT Raporu")
+    print("CTA ERHAN — İki Rapor Arasındaki Fark (COT)")
     print(f"Zaman: {datetime.now(timezone.utc).isoformat()}")
     print("=" * 60)
 
@@ -1303,7 +1541,7 @@ def main() -> int:
             f"bildirimi onlemek icin gonderim TAMAMEN ATLANDI."
         )
         print("=" * 60)
-        print("HAFTALIK COT RAPORU ATLANDI (idempotency)")
+        print("İKİ RAPOR ARASINDAKİ FARK (COT) ATLANDI (idempotency)")
         print("=" * 60)
         return 0
 
@@ -1317,50 +1555,54 @@ def main() -> int:
     print(msg[:1500])
     print("--- Gönderiliyor ---")
 
-    subject = f"CTA ERHAN — Haftalık COT Raporu - {datetime.now(timezone.utc).strftime('%d %b %Y %H:%M')}"
+    subject = f"CTA ERHAN — İki Rapor Arasındaki Fark (COT) - {datetime.now(timezone.utc).strftime('%d %b %Y %H:%M')}"
 
-    email_msg = re.sub(
-        r"<b>(.*?)</b>",
-        r'<span style="font-size:16px;font-weight:900">\1</span>',
-        msg,
+    # ============================================================
+    # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26, ikinci tur, Madde
+    # 4-5): e-posta ARTIK üst/alt kısımlar için Telegram'la AYNI metin
+    # kaynağını (bkz. _build_top_lines/_build_footer_lines -- görsel
+    # kimlik/renk/ikon/alt-açıklama BİREBİR korunuyor) kullanıyor, ama
+    # ÜRÜN LİSTESİ kısmı artık gerçek bir Gmail-uyumlu (table + inline
+    # CSS) "Sol Detay / Sağ Pano (ÖNCEKİ|YENİ)" tablosu -- eski <pre>
+    # düz-metin ürün listesi YERİNE. 26 ürünün TAMAMI aynı tablo
+    # yapısıyla, aynı hizada akar.
+    # ============================================================
+    _prev_state_email = _load_last_weekly_state()
+    _prev_products_email = _prev_state_email.get("products", {}) if _prev_state_email else {}
+    _email_now_utc = datetime.now(timezone.utc)
+    _top_lines_html = "<br>".join(
+        _sentinel_html_cevir(s)
+        for s in _build_top_lines(
+            _guncel_urunler, _prev_state_email,
+            _email_now_utc.strftime("%Y-%m-%dT%H:%M"),
+            _email_now_utc.strftime("%d %b %Y, %H:%M UTC"),
+        )
     )
-    email_msg = (
-        email_msg.replace(_VURGU2_BASLA, '<span style="font-size:14px;font-weight:700">')
-        .replace(_VURGU2_BITIR, "</span>")
-        .replace(_YESIL_BASLA, '<span style="color:#2e7d32;font-weight:700">')
-        .replace(_YESIL_BITIR, "</span>")
-        .replace(_KIRMIZI_BASLA, '<span style="color:#c62828;font-weight:700">')
-        .replace(_KIRMIZI_BITIR, "</span>")
-        # 2. tur (2026-12-13): "Güven" -- kalın + biraz daha büyük.
-        .replace(_BUYUK_BASLA, '<span style="font-size:17px;font-weight:900">')
-        .replace(_BUYUK_BITIR, "</span>")
-        # 2. tur (2026-12-13): yön üçgenleri (▲/▼) -- iki katı büyük
-        # (taban <pre> punto 13px, 2x ~= 26px).
-        .replace(_UCGEN_BUYUK_BASLA, '<span style="font-size:26px">')
-        .replace(_UCGEN_BUYUK_BITIR, "</span>")
-        # 3. tur (2026-12-13): kategori başlıkları -- mavi (nötr, YÖN
-        # anlamı yok, sadece ayrıştırma/kimlik rengi). 4. tur: "biraz
-        # daha büyült" -- font-size eklendi (<b> DIŞARIDA sarıldığı
-        # için bu span'in boyutu artık ezilmiyor, bkz. build_weekly_
-        # message'daki kategori başlığı satırı).
-        .replace(_MAVI_BASLA, '<span style="color:#1565c0;font-weight:900;font-size:19px">')
-        .replace(_MAVI_BITIR, "</span>")
-        # 3. tur: ürün isimleri (4. tur'dan itibaren kod+isim birlikte)
-        # -- mavi çerçeveli kutu (Reis'in talimatı: "bir kare içine al,
-        # mavi şerit çek etrafına"). Telegram border DESTEKLEMEDİĞİ için
-        # (platform sınırı) orada sessizce düşer, sadece kalın metin kalır.
-        .replace(_KUTU_BASLA, '<span style="border:2px solid #1565c0;border-radius:4px;padding:1px 7px;display:inline-block;">')
-        .replace(_KUTU_BITIR, "</span>")
-        # 4. tur (2026-12-13): rapor başlığı -- büyük + kırmızı (<b>
-        # DIŞARIDA sarıldığı için bu span'in boyutu ezilmiyor).
-        .replace(_BASLIK_BASLA, '<span style="font-size:21px;font-weight:900;color:#c62828">')
-        .replace(_BASLIK_BITIR, "</span>")
+    _footer_lines_html = "<br>".join(
+        _sentinel_html_cevir(s)
+        for s in _build_footer_lines(_guncel_urunler)
     )
+
+    _urun_tablolari_html = []
+    for asset_class in ASSET_CLASS_ORDER:
+        items = [p for p in _guncel_urunler.values() if p["asset_class"] == asset_class]
+        if not items:
+            continue
+        items.sort(key=lambda p: p["stars"], reverse=True)
+        _urun_tablolari_html.append(
+            f'<div style="margin:18px 0 4px 0;padding:4px 8px;background:#1565c0;color:#fff;'
+            f'font-weight:900;font-size:14px;border-radius:3px;">{asset_class.upper()} ({len(items)})</div>'
+        )
+        for p in items:
+            _urun_tablolari_html.append(_urun_karti_html(p, _prev_products_email.get(p["root"])))
+
     html_msg = f"""
     <html>
       <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f9f9f9; padding: 20px;">
-        <div style="max-width: 650px; margin: 0 auto; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px;">
-          <pre style="font-family: 'Courier New', Courier, monospace; font-size: 13px; white-space: pre-wrap; word-wrap: break-word;">{email_msg}</pre>
+        <div style="max-width: 820px; margin: 0 auto; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px;">
+          <pre style="font-family: 'Courier New', Courier, monospace; font-size: 13px; white-space: pre-wrap; word-wrap: break-word;">{_top_lines_html}</pre>
+          {''.join(_urun_tablolari_html)}
+          <pre style="font-family: 'Courier New', Courier, monospace; font-size: 13px; white-space: pre-wrap; word-wrap: break-word;">{_footer_lines_html}</pre>
         </div>
       </body>
     </html>
@@ -1393,9 +1635,28 @@ def main() -> int:
     yeni_email_id = _guncel_snapshot_id if (email_basarili or _email_zaten_gonderildi) else _onceki_email_id
     yeni_telegram_id = _guncel_snapshot_id if (telegram_basarili or _telegram_zaten_gonderildi) else _onceki_telegram_id
 
+    # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26, ikinci tur): state'e
+    # ARTIK stars/trend/cot_yon'un YANINA -- bir SONRAKI raporun "ÖNCEKİ"
+    # sağ-pano sütununu doldurabilmesi için -- Karar Motoru/COT Raporu/
+    # Konsensüs panolarının render'ı için gereken TÜM alanlar da
+    # kaydediliyor. Hiçbiri YENİ bir hesap değil, hepsi _build_product_
+    # entry()'nin ZATEN hesapladığı ve bu raporun kendisinin de kullandığı
+    # alanlar -- sadece bir SONRAKİ rapor için SAKLANIYOR.
     _now_utc = datetime.now(timezone.utc)
     _state_to_save = {
-        root: {"stars": p["stars"], "trend": p["trend"], "cot_yon": p["cot_yon"]}
+        root: {
+            "stars": p["stars"],
+            "trend": p["trend"],
+            "cot_yon": p["cot_yon"],
+            "consensus": p.get("consensus"),
+            "cot_stars": p.get("cot_stars"),
+            "confidence": p.get("confidence"),
+            "confidence_raw": p.get("confidence_raw"),
+            "final_score": p.get("final_score"),
+            "km_signal": p.get("km_signal"),
+            "km_status_tags": p.get("km_status_tags"),
+            "locked_penalty_applied": p.get("locked_penalty_applied"),
+        }
         for root, p in _guncel_urunler.items()
     }
     _save_weekly_state(
@@ -1407,7 +1668,7 @@ def main() -> int:
     )
 
     print("=" * 60)
-    print(f"HAFTALIK COT RAPORU TAMAMLANDI (email={'OK' if email_basarili else ('ATLANDI' if _email_zaten_gonderildi else 'BASARISIZ')}, "
+    print(f"İKİ RAPOR ARASINDAKİ FARK (COT) TAMAMLANDI (email={'OK' if email_basarili else ('ATLANDI' if _email_zaten_gonderildi else 'BASARISIZ')}, "
           f"telegram={'OK' if telegram_basarili else ('ATLANDI' if _telegram_zaten_gonderildi else 'BASARISIZ')})")
     print("=" * 60)
     return 0
