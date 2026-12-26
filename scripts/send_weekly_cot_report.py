@@ -837,9 +837,35 @@ def _load_last_weekly_state() -> dict:
         return {}
 
 
-def _save_weekly_state(products: dict, generated_at: str) -> None:
+def _save_weekly_state(
+    products: dict,
+    generated_at: str,
+    snapshot_id: str = None,
+    email_sent_snapshot_id: str = None,
+    telegram_sent_snapshot_id: str = None,
+) -> None:
+    # EKLENDI (Reis onayi -- IDEMPOTENCY_SNAPSHOT_GATE_V1): snapshot_id
+    # alani opsiyonel (None ise eski davranis AYNEN korunur) -- sadece
+    # main()'in idempotency kapisi icin eklendi, mevcut "products"/
+    # "generated_at" alanlarina (DEĞİŞENLER kutusu bunlari okur) DOKUNMADI.
+    #
+    # KANAL_BAZLI_DEDUP_V1 (Reis onayi -- 2026-12-26, ikinci tur):
+    # email_sent_snapshot_id / telegram_sent_snapshot_id AYRI tutulur --
+    # bir kanal (orn. Telegram API gecici hata) basarisiz olursa, state
+    # SADECE basarili olan kanal icin kilitlenir, diger kanal bir
+    # SONRAKI calistirmada hala gonderime ACIK kalir (main()'deki kapi
+    # mantigi bu iki alani ayri ayri okur). Eski tek-alanli "snapshot_id"
+    # GERIYE DONUK UYUMLULUK icin KORUNUYOR (eski state dosyalarini okuyan
+    # kod/denetim bozulmasin), ama main()'in kendi karari artik bu iki
+    # YENI alana dayanir.
     LAST_WEEKLY_REPORTED_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = {"generated_at": generated_at, "products": products}
+    if snapshot_id is not None:
+        payload["snapshot_id"] = snapshot_id
+    if email_sent_snapshot_id is not None:
+        payload["email_sent_snapshot_id"] = email_sent_snapshot_id
+    if telegram_sent_snapshot_id is not None:
+        payload["telegram_sent_snapshot_id"] = telegram_sent_snapshot_id
     LAST_WEEKLY_REPORTED_FILE.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
@@ -1032,11 +1058,18 @@ def _build_one_cikanlar_lines(current: dict) -> list:
     return out
 
 
-def build_weekly_message() -> str:
-    now_utc = datetime.now(timezone.utc)
-    now_label = now_utc.strftime("%Y-%m-%dT%H:%M")
-    now_tr = now_utc.strftime("%d %b %Y, %H:%M UTC")
-
+# ============================================================
+# IDEMPOTENCY_SNAPSHOT_GATE_V1 (Reis onayi -- 2026-12-26, "iki rapor
+# arasindaki fark" cift-rapor kok neden duzeltmesi):
+# _load_current_products()/_compute_snapshot_id() ayri fonksiyonlara
+# CIKARILDI (eskiden build_weekly_message() icinde inline'di) ki main()
+# gonderimden ONCE AYNI hesaplamayi yapip "bu CFTC kesimi icin rapor
+# zaten gonderildi mi" sorusuna cevap verebilsin -- build_weekly_
+# message()'in KENDI davranisi/ciktisi (test_p2_4_kilit_yildiz_
+# baskilama.py onu dogrudan cagiriyor) DEGISMEDI, sadece ayni hesap
+# paylasilan bir fonksiyona tasindi.
+# ============================================================
+def _load_current_products() -> dict:
     prices = {}
     if WEEKLY_PRICES_FILE.exists():
         try:
@@ -1053,19 +1086,88 @@ def build_weekly_message() -> str:
         if entry is not None:
             entry["micros"] = micros
             current[root] = entry
+    return current
+
+
+def _snapshot_alan_normalize(v):
+    """snapshot_id hash'ine giren bir alani DETERMINISTIK bir metne
+    cevirir -- float'larin ondalik gurultusunu (binary temsil farki)
+    onlemek icin 4 hane yuvarlanir, None sabit bir sentinel'e ("—")
+    cevrilir. Yeni bir deger/format UYDURULMUYOR, sadece ZATEN var olan
+    alanlarin hash-stabil string temsili."""
+    if v is None:
+        return "—"
+    if isinstance(v, float):
+        return f"{round(v, 4)}"
+    return str(v)
+
+
+def _compute_snapshot_id(current: dict) -> str:
+    """Bu raporun HANGI CFTC kesimini kapsadigini tek bir kimlige
+    indirger -- Reis'in talep ettigi 'tek run_id/snapshot_id' kavraminin
+    somut karsiligi.
+
+    SERTLESTIRME (Reis onayi -- 2026-12-26, ikinci tur): SADECE
+    report_date'e bakmak yetersizdi -- ayni kesim tarihinde urunun
+    Karar Motoru/COT yonu/Konsensus/OI Δ/Spread Δ degerleri REVIZE
+    edilirse (CFTC'nin kendisi veya pipeline'in yeniden hesaplamasiyla),
+    eski mantik bu YENI raporu da "zaten gonderildi" sanip YUTARDI.
+    Simdi her urunun ZATEN var olan su alanlarindan deterministik bir
+    hash uretiliyor -- YENI bir veri alani UYDURULMADI, hepsi
+    _build_product_entry()'nin zaten hesapladigi degerler:
+      report_date, final_score (Karar Motoru yonu), km_signal (AL/SAT/
+      BEKLE), stars (Karar Motoru yildizi), cot_yon (COT Raporu yonu),
+      consensus (Konsensus), oi_change (OI Δ), spread_change VE
+      traders_spread_change (Spread Δ, hangi metrik kullanildiysa).
+    Ayni kesim + ayni bu alanlar = ayni rapor -- herhangi biri
+    degisirse (revizyon) YENI bir snapshot_id uretilir, gonderim
+    ATLANMAZ."""
+    import hashlib
+    parcalar = []
+    for root in sorted(current):
+        p = current[root]
+        alanlar = "|".join(
+            _snapshot_alan_normalize(v)
+            for v in (
+                p.get("report_date"),
+                p.get("final_score"),
+                p.get("km_signal"),
+                p.get("stars"),
+                p.get("cot_yon"),
+                p.get("consensus"),
+                p.get("oi_change"),
+                p.get("spread_change"),
+                p.get("traders_spread_change"),
+            )
+        )
+        parcalar.append(f"{root}:{alanlar}")
+    return hashlib.sha256("|".join(parcalar).encode("utf-8")).hexdigest()[:16]
+
+
+def build_weekly_message(current: dict = None) -> str:
+    # KANAL_BAZLI_DEDUP_V1 (Reis onayi -- 2026-12-26, ikinci tur): `current`
+    # artik OPSIYONEL bir parametre -- main() kendi hesapladigi urun
+    # kumesini (idempotency kapisi icin zaten hesaplamak ZORUNDA) buraya
+    # verip AYNI COT/Karar Motoru hesabini IKI KEZ yapmaktan kacinir.
+    # Hicbir sey verilmezse (ESKI davranisla TAM UYUMLU -- mevcut testler
+    # build_weekly_message() argumansiz cagiriyor) kendi hesaplar.
+    #
+    # Bu fonksiyon ARTIK state'i KENDISI KAYDETMIYOR -- devir main()'e
+    # tasindi (KANAL_BAZLI_DEDUP_V1), cunku state'in nihai hali (hangi
+    # kanalin basarili oldugu) ancak send_email()/send_telegram()
+    # cagrildiktan SONRA belli olur. build_weekly_message()'in KENDI
+    # ciktisi/davranisi (testlerin dogruladigi) DEGISMEDI.
+    now_utc = datetime.now(timezone.utc)
+    now_label = now_utc.strftime("%Y-%m-%dT%H:%M")
+    now_tr = now_utc.strftime("%d %b %Y, %H:%M UTC")
+
+    if current is None:
+        current = _load_current_products()
 
     if not current:
         return f"📋 <b>{_baslik('CTA ERHAN — HAFTALIK COT RAPORU')}</b>\n\nHiçbir ürün için COT verisi bulunamadı."
 
     prev_state = _load_last_weekly_state()
-
-    # STATE'İ KAYDET (bir sonraki raporun kıyaslayacağı -- gönderim
-    # denemesinden ÖNCE, günlük raporun save_last_reported'ıyla AYNI
-    # desen: amaç mükemmel teslimat değil, tekrar/çifte bildirimi önlemek).
-    state_to_save = {
-        root: {"stars": p["stars"], "trend": p["trend"], "cot_yon": p["cot_yon"]}
-        for root, p in current.items()
-    }
 
     lines = _build_changes_box(prev_state, current, now_label)
     lines.extend([
@@ -1124,8 +1226,6 @@ def build_weekly_message() -> str:
     lines.append("")
     lines.extend(_build_nasil_okunur_lines())
 
-    _save_weekly_state(state_to_save, now_label)
-
     return "\n".join(lines)
 
 
@@ -1135,7 +1235,84 @@ def main() -> int:
     print(f"Zaman: {datetime.now(timezone.utc).isoformat()}")
     print("=" * 60)
 
-    msg = build_weekly_message()
+    # ============================================================
+    # IDEMPOTENCY_SNAPSHOT_GATE_V1 (Reis onayi -- 2026-12-26 cift-rapor
+    # kok neden duzeltmesi). KOK NEDEN (bu oturumda kanitlandi, varsayim
+    # DEGIL): weekly_cot_report.yml'nin DORT cron'u (Carsamba/Persembe/
+    # Cuma/Cumartesi) GitHub Actions'in bilinen "best effort" zamanlama
+    # gecikmesine tabi (fetch.yml'de AYNI sinif sorun -- bkz. core/
+    # notification_schedule.py'deki itiraf notu) -- bir calistirma
+    # gecikip bir SONRAKI'nin tetiklenme penceresine tasarsa, HER IKISI
+    # de "Send weekly COT report" adimini kosulsuz calistirir, cunku
+    # eskiden main() hicbir "zaten gonderildi mi" kontrolu YAPMIYORDU --
+    # build_weekly_message() + send_email()/send_telegram() HER
+    # CAGIRILDIGINDA kosulsuz gonderim yapiyordu. Bu, Reis'in 2026-12-26
+    # tarihinde ayni gun 02:30 UTC ve 15:31 UTC'de iki ayri CTA ERHAN COT
+    # raporu almasinin dogrulanmis kok nedenidir.
+    #
+    # DUZELTME: gonderimden ONCE, su an hesaplanacak raporun hangi CFTC
+    # kesimini (snapshot_id = report_date'lerin ozeti) kapsadigi, EN SON
+    # BASARIYLA GONDERILMIS raporunkiyle karsilastirilir. Ayniysa (ayni
+    # CFTC yayini icin ikinci bir tetikleme) gonderim TAMAMEN ATLANIR --
+    # yeni bir zaman penceresi/esik UYDURULMADI, sadece ZATEN var olan
+    # report_date alanlarindan turetilen icerik-kimligi kullanildi.
+    #
+    # CTA_ERHAN_COT_FORCE_RESEND=1 ortam degiskeni bu kapiyi BILEREK
+    # atlatir -- Reis'in GitHub Actions'tan elle (workflow_dispatch)
+    # tekrar test etmek istedigi durumlar icin (fetch.yml'deki
+    # TRIGGER_SOURCE="" manuel-kosulsuz desenine benzer bir kacis kapisi).
+    # ============================================================
+    # ============================================================
+    # KANAL_BAZLI_DEDUP_V1 (Reis onayi -- 2026-12-26, ikinci tur):
+    # eski kapi TEK bir "snapshot_id" alanina bakip HER IKI kanali
+    # (email+Telegram) BIRLIKTE kilitliyordu -- bir kanal (orn.
+    # Telegram API'nin gecici hatasi) basarisiz olursa, state HIC
+    # kaydedilmiyordu, bu da BASARILI OLAN kanala bir SONRAKI
+    # calistirmada MUKERRER gonderim yaptirirdi. Simdi email_sent_
+    # snapshot_id / telegram_sent_snapshot_id AYRI tutuluyor -- her
+    # kanal SADECE KENDI basarili gonderimini kaydeder, digeri
+    # ETKILENMEZ. Eski tek-alanli state dosyalari (snapshot_id, kanal
+    # ayrimi olmadan) GERIYE DONUK UYUMLU okunur: o tek deger HER IKI
+    # kanal icin de "zaten gonderildi" sayilir (konservatif varsayim --
+    # eski davranista zaten ikisi birlikte gonderiliyordu).
+    # ============================================================
+    import os as _os
+    _onceki_durum = _load_last_weekly_state()
+    _eski_tek_snapshot_id = _onceki_durum.get("snapshot_id")
+    _onceki_email_id = _onceki_durum.get("email_sent_snapshot_id") or _eski_tek_snapshot_id
+    _onceki_telegram_id = _onceki_durum.get("telegram_sent_snapshot_id") or _eski_tek_snapshot_id
+
+    _guncel_urunler = _load_current_products()
+    _guncel_snapshot_id = _compute_snapshot_id(_guncel_urunler) if _guncel_urunler else None
+    _zorla_gonder = _os.environ.get("CTA_ERHAN_COT_FORCE_RESEND", "").strip() == "1"
+
+    _email_zaten_gonderildi = bool(
+        not _zorla_gonder and _guncel_snapshot_id is not None
+        and _guncel_snapshot_id == _onceki_email_id
+    )
+    _telegram_zaten_gonderildi = bool(
+        not _zorla_gonder and _guncel_snapshot_id is not None
+        and _guncel_snapshot_id == _onceki_telegram_id
+    )
+
+    if _email_zaten_gonderildi and _telegram_zaten_gonderildi:
+        print(
+            f"[IDEMPOTENCY] Bu CFTC kesimi icin rapor HER IKI kanalda da "
+            f"ZATEN gonderilmis (snapshot_id={_guncel_snapshot_id}, "
+            f"son gonderim={_onceki_durum.get('generated_at')}) -- cifte "
+            f"bildirimi onlemek icin gonderim TAMAMEN ATLANDI."
+        )
+        print("=" * 60)
+        print("HAFTALIK COT RAPORU ATLANDI (idempotency)")
+        print("=" * 60)
+        return 0
+
+    if _email_zaten_gonderildi:
+        print(f"[IDEMPOTENCY] E-posta bu kesim icin zaten gonderilmis -- SADECE e-posta atlanacak, Telegram denenecek.")
+    if _telegram_zaten_gonderildi:
+        print(f"[IDEMPOTENCY] Telegram bu kesim icin zaten gonderilmis -- SADECE Telegram atlanacak, e-posta denenecek.")
+
+    msg = build_weekly_message(_guncel_urunler)
     print("--- Mesaj önizleme ---")
     print(msg[:1500])
     print("--- Gönderiliyor ---")
@@ -1189,16 +1366,49 @@ def main() -> int:
     </html>
     """
 
-    email_basarili = send_email(subject, html_msg)
+    if _email_zaten_gonderildi:
+        email_basarili = False  # bu kanal bu kesim icin zaten basariliydi, TEKRAR DENENMEDI
+    else:
+        email_basarili = send_email(subject, html_msg)
 
     telegram_msg = _weekly_telegram_icin_temizle(msg)
-    if not email_basarili:
+    if not email_basarili and not _email_zaten_gonderildi:
         telegram_msg = telegram_msg + "\n\n[EMAIL GÖNDERİMİ BAŞARISIZ]"
 
-    send_telegram(telegram_msg)
+    if _telegram_zaten_gonderildi:
+        telegram_basarili = False  # bu kanal bu kesim icin zaten basariliydi, TEKRAR DENENMEDI
+    else:
+        telegram_basarili = send_telegram(telegram_msg)
+
+    # ============================================================
+    # KANAL_BAZLI_DEDUP_V1: state SADECE gercekten basarili olan (veya
+    # bu calistirmada zaten "atlanan", yani onceden basarili olmus)
+    # kanal icin GUNCELLENIR -- basarisiz/denenmemis bir kanal eski
+    # degerinde KALIR, bir SONRAKI calistirmada hala gonderime ACIK.
+    # "products"/"generated_at" (DEGISENLER kutusunun baz aldigi) EN AZ
+    # BIR kanal gercekten denendiyse (atlanmadiysa) guncellenir -- ikisi
+    # de onceden atlanmissa (teorik olarak bu noktaya hic gelinmezdi,
+    # yukaridaki TAM ATLAMA kontrolu yakalardi) zaten degismez.
+    # ============================================================
+    yeni_email_id = _guncel_snapshot_id if (email_basarili or _email_zaten_gonderildi) else _onceki_email_id
+    yeni_telegram_id = _guncel_snapshot_id if (telegram_basarili or _telegram_zaten_gonderildi) else _onceki_telegram_id
+
+    _now_utc = datetime.now(timezone.utc)
+    _state_to_save = {
+        root: {"stars": p["stars"], "trend": p["trend"], "cot_yon": p["cot_yon"]}
+        for root, p in _guncel_urunler.items()
+    }
+    _save_weekly_state(
+        _state_to_save,
+        _now_utc.strftime("%Y-%m-%dT%H:%M"),
+        snapshot_id=_guncel_snapshot_id,
+        email_sent_snapshot_id=yeni_email_id,
+        telegram_sent_snapshot_id=yeni_telegram_id,
+    )
 
     print("=" * 60)
-    print("HAFTALIK COT RAPORU TAMAMLANDI")
+    print(f"HAFTALIK COT RAPORU TAMAMLANDI (email={'OK' if email_basarili else ('ATLANDI' if _email_zaten_gonderildi else 'BASARISIZ')}, "
+          f"telegram={'OK' if telegram_basarili else ('ATLANDI' if _telegram_zaten_gonderildi else 'BASARISIZ')})")
     print("=" * 60)
     return 0
 
