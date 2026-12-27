@@ -1,0 +1,40 @@
+[
+  {
+    "tweet_id": "2137252379594719736",
+    "username": "JuanJesusMontoy",
+    "text": "INFORME SEMANAL JJ. MONTOYA.          \n\nNOTE SEMANAL –  SPX cierra en 7.430 (+0,71 %), recupera la media de 200 sesiones y entra en gamma positiva.\n\nAnálisis del mercado: 👉🔗📌⬇️⬇️⬇️📊 \n\nhttps://t.co/BEpUxGvdxx\n\nCon la volatilidad en mínimos, espero mayor lateralidad hasta fin https://t.co/1wzbuLhkph",
+    "images": [],
+    "analyzed_at": "2026-12-27T20:31:48.424972+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.430 seviyesinde kapanarak 200 günlük ortalamayı geri aldı ve pozitif gamma bölgesine girdi.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX 200 günlük hareketli ortalamasını geri alarak pozitif gamma bölgesine geçti. Volatilidadenin düşük olması nedeniyle kısa vadede yatay seyir bekleniyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2137254412464816526",
+    "username": "misterpuertas",
+    "text": "RT @JuanJesusMontoy: INFORME SEMANAL JJ. MONTOYA.          \n\nNOTE SEMANAL –  SPX cierra en 7.430 (+0,71 %), recupera la media de 200 sesion…",
+    "images": [],
+    "analyzed_at": "2026-12-27T20:31:48.425032+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.430 seviyesinde kapanarak %0,71 artış kaydetti ve 200 günlük hareketli ortalamasını geri kazandı.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX 7.430 seviyesine yükselerek 200 günlük hareketli ortalamasını geri aldı ve yukarı yönlü momentum sergiledi.",
+    "confidence": 0.8
+  }
+]
