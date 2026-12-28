@@ -1,0 +1,40 @@
+[
+  {
+    "tweet_id": "2137314690003034487",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- Impulso mecánico que supera los niveles clave.\n- Última semana del año de baja liquidez.\n- El dólar c…",
+    "images": [],
+    "analyzed_at": "2026-12-28T00:46:10.559611+00:00",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "NÖTR",
+        "gerekce": "Düşük likidite haftası ve mekanik impuls, kurumsal akış verisi beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Yılın son haftasının düşük likidite ortamında, mekanik impuls seviyeleri test ediliyor. Kurumsal net akışlar netleşene kadar işlemde seçici olunmalı.",
+    "confidence": 0.6
+  },
+  {
+    "tweet_id": "2137291726197010529",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube\n\n- Impulso mecánico que supera los niveles clave.\n- Última semana del año de baja liquidez.\n- El dólar como activo que ofrece alivio.\n\nhttps://t.co/1yxTXpMAcZ https://t.co/7GqYQLtssh",
+    "images": [],
+    "analyzed_at": "2026-12-28T00:46:10.559654+00:00",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Yılın son haftası düşük likiditede dolar rahatlama sunuyor.",
+        "skor": 0.6
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Düşük likiditeli yıl sonu seansında mekanik impuls ve doların sunduğu rahatlama ön planda; kurumsal akışlar için seans açılışları ve iğne hareketleri beklenmeli.",
+    "confidence": 0.5
+  }
+]
