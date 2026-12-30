@@ -1,0 +1,69 @@
+[
+  {
+    "tweet_id": "2137903561090466168",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 29 DE DICIEMBRE  | El SPX vuelve a entrar en gamma negativa a las puertas del cierre de año.\n\nhttps://t.co/3ZVM2378aR\n\n📈 Situación del mercado\n\nEl S&amp;P 500 cerró ayer en los 7.418 puntos (−0,2 %), mientras que el VIX repuntó un 5,3 %, hasta los 15,60 puntos, https://t.co/87JKyCcJIl",
+    "images": [],
+    "analyzed_at": "2026-12-29T18:39:48.284947+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "NÖTR",
+        "gerekce": "SPX negatif gamma bölgesine döndü, -%0,2 düşüşle 7.418 seviyesinde kararsız seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "VIX",
+        "isim": "Volatility Index",
+        "yon": "YUKARI",
+        "gerekce": "VIX %5,3 repon yaparak 15,60 seviyesine yükseldi, piyasada oynaklık artıyor.",
+        "skor": 0.7
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Yıl kapanışına girerken S&P 500 negatif gamma bölgesine döndü ve hafif geriledi, VIX ise artan oynaklıkla birlikte yükseliş gösterdi.",
+    "confidence": 0.85
+  },
+  {
+    "tweet_id": "2137910736424952118",
+    "username": "misterpuertas",
+    "text": "RT @JuanJesusMontoy: 🧠 MORNING NOTE 29 DE DICIEMBRE  | El SPX vuelve a entrar en gamma negativa a las puertas del cierre de año.\n\nhttps://t…",
+    "images": [],
+    "analyzed_at": "2026-12-29T18:39:48.284988+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "NÖTR",
+        "gerekce": "Yıl sonu kapanışında gamma negatif bölgeye girilmesi nedeniyle likidite ve silkeleme iğneleri beklenmeli.",
+        "skor": 0.5
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "SPX yıl sonu kapanışında negatif gamma bölgesinde; kurumsal akışlar netleşene ve seans açılışındaki iğneler temizlenene kadar temkinli olunmalıdır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2137908427221266551",
+    "username": "misterpuertas",
+    "text": "RT @hectorchamizo: Ya estamos en directo! Empezamos el especial con @misterpuertas. \"Creo que habrá punto de inflexión en la liquidez de 20…",
+    "images": [],
+    "analyzed_at": "2026-12-29T18:39:48.285004+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2137896414319452603",
+    "username": "misterpuertas",
+    "text": "En directo con Hector Chamizo en el especial Fin de Año: \n\nhttps://t.co/C5DQGGoepF https://t.co/OMUyQX6TUV",
+    "images": [],
+    "analyzed_at": "2026-12-29T18:39:48.285017+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır, bu nedenle analiz yapılamamıştır.",
+    "confidence": 0.9
+  }
+]

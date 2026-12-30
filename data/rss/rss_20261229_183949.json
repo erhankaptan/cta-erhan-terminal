@@ -1,0 +1,43 @@
+[
+  {
+    "id": "soft-commodities",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "Soft Commodities Trading: What They Are and How to Trade Them",
+    "title_tr": "Yumuşak Emtia Ticareti: Ne Oldukları ve Nasıl Ticaret Yapılacağı",
+    "content_en": "Soft commodities are agricultural products that are grown, harvested or cultivated rather than mined or extracted. Common examples include coffee, cocoa, sugar, cotton, corn, wheat and soybeans. Their prices can change quickly as weather, crop conditions, supply an...",
+    "content_tr": "Yumuşak emtialar, madenciliği yapılan veya çıkarılan değil, yetiştirilen, hasat edilen veya ekilen tarımsal ürünlerdir. Yaygın örnekler arasında kahve, kakao, şeker, pamuk, mısır, buğday ve soya fasulyesi yer alır. Hava durumu, mahsul koşulları, arz ve talep dengeleri değiştikçe fiyatları hızla dalgalanabilir.",
+    "url": "https://www.tickmill.com/blog/soft-commodities",
+    "published_at": "Tue, 29 Dec 2026 08:53:00 +0000",
+    "fetched_at": "2026-12-29T18:39:49.262077+00:00",
+    "translation_hash": "",
+    "yorum": "Tarımsal emtialardaki hava durumu ve arz kaynaklı dalgalanmalar, ilgili tahıl piyasalarında yakından takip edilmelidir. Bu durum, portföy çeşitlendirmesi ve enflasyon hedge amaçlı işlemler için fırsatlar sunar.",
+    "genel_yon": "NÖTR",
+    "varliklar": [
+      {
+        "sembol": "ZC",
+        "isim": "Mısır",
+        "yon": "NÖTR",
+        "gerekce": "Mahsul koşulları ve hava durumu belirsizlikleri nedeniyle fiyatlar yatay seyrediyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ZS",
+        "isim": "Soya Fasulyesi",
+        "yon": "NÖTR",
+        "gerekce": "Arz ve talep dengesindeki değişimler piyasada denge arayışına yol açıyor.",
+        "skor": 0.5
+      },
+      {
+        "sembol": "ZW",
+        "isim": "Buğday",
+        "yon": "NÖTR",
+        "gerekce": "Küresel hasat beklentileri ve hava olayları yakından izleniyor.",
+        "skor": 0.5
+      }
+    ],
+    "translated_at": "2026-12-29T18:39:51.271233+00:00"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "tweet_id": "2137687935315255578",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- Trump ataca Cuba, de momento, sin gran impacto bursátil.\n- El dólar salta de nuevo, en contra de su e…",
+    "images": [],
+    "analyzed_at": "2026-12-29T02:16:21.998205+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde spesifik bir finansal varlık (emtia, hisse veya parite) kodu geçmemektedir. Jeopolitik haber akışı ve dolar hareketleri takip edilmektedir.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2137678187857330317",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube\n\n- Trump ataca Cuba, de momento, sin gran impacto bursátil.\n- El dólar salta de nuevo, en contra de su estacionalidad.\n- Baja liquidez y limitados movimientos. Por encima de niveles clave.\n\nhttps://t.co/9lCIZWtKzP https://t.co/tpK5ONBsOi",
+    "images": [],
+    "analyzed_at": "2026-12-29T02:16:21.998251+00:00",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Dolar estasyonelliğe aykırı olarak yeniden yukarı yönlü sıçrama yapıyor, düşük likidite ortamında dikkat.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Trump'ın Küba hamlesi piyasada büyük bir sarsıntı yaratmazken, dolar estasyonelliğe ters şekilde yükseliyor. Düşük likidite ve sınırlı hareketler nedeniyle kritik seviyeler takip ediliyor.",
+    "confidence": 0.75
+  }
+]

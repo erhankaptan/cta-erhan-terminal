@@ -1,0 +1,110 @@
+[
+  {
+    "id": "usdjpy-h1-bullish-bounce-setup-29th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USDJPY H1 | Bullish bounce setup",
+    "title_tr": "USDJPY H1 | Yükseliş Tepkisi Kurulumu",
+    "content_en": "Title: USDJPY H1 | Bullish bounce setup Type: Bullish bounce Preference: The price is falling toward the pivot at 162.26, a pullback support. A bounce from this level could lead the price toward the 1st resistance at 162.89, a pullback resistance. Alternative Scen...",
+    "content_tr": "USDJPY H1 grafiğinde yükseliş tepkisi bekleniyor. Fiyat, bir geri çekilme desteği olan 162.26 seviyesindeki pivota doğru geriliyor. Bu seviyeden gerçekleşebilecek bir tepki, fiyatı ilk direnç seviyesi olan ve geri çekilme direnci konumundaki 162.89'a taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usdjpy-h1-bullish-bounce-setup-29th-december-2026",
+    "published_at": "Tue, 29 Dec 2026 12:20:00 +0000",
+    "fetched_at": "2026-12-29T10:35:18.349064+00:00",
+    "translation_hash": "",
+    "yorum": "USDJPY paritesinin 162.26 destek seviyesinden alacağı olası tepki alımları, kısa vadeli yukarı yönlü hareketleri tetikleyebilir. Piyasa genelinde bu destek bölgesinin çalışıp çalışmayacağı yakından izleniyor.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USDJPY",
+        "isim": "Dolar/Japon Yeni",
+        "yon": "YUKARI",
+        "gerekce": "162.26 destek seviyesinden yükseliş tepkisi bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-29T10:35:19.942676+00:00"
+  },
+  {
+    "id": "audusd-h4-potential-bullish-bounce-29th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "AUDUSD H4 | Potential bullish bounce",
+    "title_tr": "AUDUSD H4 | Potansiyel boğa tepkisi",
+    "content_en": "Title: AUDUSD H4 | Potential bullish bounce Type: Bullish bounce Preference: The price is falling toward the pivot at 0.6457, a pullback support that aligns with the 50% Fibonacci retracement. A bounce from this level could lead the price toward the 1st resistance ...",
+    "content_tr": "Başlık: AUDUSD H4 | Potansiyel boğa tepkisi. Tür: Boğa tepkisi. Tercih: Fiyat, %50 Fibonacci düzeltmesi ile uyumlu olan 0.6457'deki pivot desteğine doğru geriliyor. Bu seviyeden yaşanabilecek bir tepki, fiyatı ilk direnç seviyesine taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/audusd-h4-potential-bullish-bounce-29th-december-2026",
+    "published_at": "Tue, 29 Dec 2026 12:32:00 +0000",
+    "fetched_at": "2026-12-29T10:35:18.349087+00:00",
+    "translation_hash": "",
+    "yorum": "Avustralya Doları kritik destek bölgesine yaklaşırken, buradan gelebilecek olası alımlar paritede yukarı yönlü hareketleri tetikleyebilir. Kısa vadede teknik tepki alımları beklenmektedir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "AUDUSD",
+        "isim": "Avustralya Doları / Amerikan Doları",
+        "yon": "YUKARI",
+        "gerekce": "0.6457 pivot desteği ve %50 Fibonacci seviyesinden potansiyel boğa tepkisi bekleniyor.",
+        "skor": 0.7
+      }
+    ],
+    "translated_at": "2026-12-29T10:35:24.141017+00:00"
+  },
+  {
+    "id": "nzdusd-h4-overlap-resistance-ahead-29th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "NZDUSD H4 | Overlap resistance ahead",
+    "title_tr": "NZDUSD H4 | Örtüşen direnç yukarıda",
+    "content_en": "Title: NZDUSD H4 | Overlap resistance ahead Type: Bearish reversal Preference: The price is rising toward the pivot at 0.5433, an overlap resistance that aligns with the 61.8% Fibonacci retracement. A reversal from this level could lead the price toward the 1st sup...",
+    "content_tr": "Başlık: NZDUSD H4 | Örtüşen direnç yukarıda\nTür: Düşüş yönlü dönüş\nTercih: Fiyat, %61.8 Fibonacci düzeltmesiyle aynı hizada olan örtüşen bir direnç konumundaki 0.5433 seviyesindeki pivota doğru yükseliyor. Bu seviyeden yaşanabilecek bir dönüş, fiyatı 1. desteğe doğru götürebilir.",
+    "url": "https://www.tickmill.com/blog/nzdusd-h4-overlap-resistance-ahead-29th-december-2026",
+    "published_at": "Tue, 29 Dec 2026 12:25:00 +0000",
+    "fetched_at": "2026-12-29T10:35:18.349100+00:00",
+    "translation_hash": "",
+    "yorum": "NZDUSD paritesi kritik bir direnç bölgesine yaklaşırken düşüş sinyalleri veriyor. Bu seviyeden gelebilecek olası satış baskısı paritede aşağı yönlü hareketleri tetikleyebilir.",
+    "genel_yon": "AŞAĞI",
+    "varliklar": [
+      {
+        "sembol": "NZDUSD",
+        "isim": "Yeni Zelanda Doları / Amerikan Doları",
+        "yon": "AŞAĞI",
+        "gerekce": "Örtüşen direnç ve Fibonacci seviyesinden düşüş yönlü dönüş bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-29T10:35:28.279639+00:00"
+  },
+  {
+    "id": "usousd-h4-could-we-see-a-bounce-from-here-29th-december-2026",
+    "source": "Tickmill",
+    "source_type": "RSS",
+    "language_original": "en",
+    "language_display": "tr",
+    "title_en": "USOUSD H4 | Could we see a bounce from here",
+    "title_tr": "USOUSD H4 | Buradan bir tepki yükselişi görebilir miyiz?",
+    "content_en": "Title: USOUSD H4 | Could we see a bounce from here? Type: Bullish bounce Preference: The price is falling toward the pivot at 78.27, a pullback support that aligns with the 78.6% Fibonacci retracement. A bounce from this level could lead the price toward the 1st re...",
+    "content_tr": "Başlık: USOUSD H4 | Buradan bir tepki yükselişi görebilir miyiz? Tür: Boğa tepkisi. Tercih: Fiyat, %78.6 Fibonacci düzeltmesi ile uyumlu olan 78.27 seviyesindeki pivot noktasına doğru düşüyor. Bu seviyeden gerçekleşecek bir tepki yükselişi, fiyatı ilk direnç seviyelerine taşıyabilir.",
+    "url": "https://www.tickmill.com/blog/usousd-h4-could-we-see-a-bounce-from-here-29th-december-2026",
+    "published_at": "Tue, 29 Dec 2026 12:26:00 +0000",
+    "fetched_at": "2026-12-29T10:35:18.349114+00:00",
+    "translation_hash": "",
+    "yorum": "USOUSD için kritik destek seviyesi olan 78.27 civarında boğa tepkisi bekleniyor. Bu durum kısa vadeli yukarı yönlü hareketleri tetikleyebilir.",
+    "genel_yon": "YUKARI",
+    "varliklar": [
+      {
+        "sembol": "USOUSD",
+        "isim": "Ham Petrol",
+        "yon": "YUKARI",
+        "gerekce": "78.27 pivot desteği ve %78.6 Fibonacci seviyesinden tepki bekleniyor.",
+        "skor": 0.75
+      }
+    ],
+    "translated_at": "2026-12-29T10:35:32.278391+00:00"
+  }
+]
