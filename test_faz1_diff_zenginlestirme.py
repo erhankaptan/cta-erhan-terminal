@@ -380,5 +380,108 @@ class TestBug4CardLevelStaleData(unittest.TestCase):
         self.assertNotIn("STALE_DATA", joined)
 
 
+class TestFaz2FxMacroCluster(unittest.TestCase):
+    """FAZ_2_FX_MACRO_CLUSTER_V1 (Reis onayi -- 2026-12-30): 6E/6J/6B/
+    6A/6S/6C grubu, >=4/6 ayni yon -> ACTIVE, DX anchor ayri izlenir."""
+
+    def test_4_den_fazla_ayni_yon_active(self):
+        from scripts.send_weekly_cot_report import _fx_macro_cluster_info
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"}, "6A": {"cot_yon": "YUKSELIS"},
+            "6S": {"cot_yon": "DUSUS"}, "6C": {"cot_yon": "DUSUS"},
+            "DX": {"cot_yon": "DUSUS"},
+        }
+        info = _fx_macro_cluster_info(current)
+        self.assertEqual(info["fx_cluster_state"], "ACTIVE")
+        self.assertEqual(info["fx_anchor_status"], "OK")
+        self.assertEqual(info["up_count"], 4)
+        self.assertEqual(info["down_count"], 2)
+
+    def test_3_e_3_mixed(self):
+        from scripts.send_weekly_cot_report import _fx_macro_cluster_info
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"}, "6A": {"cot_yon": "DUSUS"},
+            "6S": {"cot_yon": "DUSUS"}, "6C": {"cot_yon": "DUSUS"},
+        }
+        info = _fx_macro_cluster_info(current)
+        self.assertEqual(info["fx_cluster_state"], "MIXED")
+
+    def test_hic_veri_yoksa_insufficient_data(self):
+        from scripts.send_weekly_cot_report import _fx_macro_cluster_info
+        info = _fx_macro_cluster_info({})
+        self.assertEqual(info["fx_cluster_state"], "INSUFFICIENT_DATA")
+        self.assertEqual(info["fx_anchor_status"], "NO_ANCHOR")
+
+    def test_veri_yok_pariteler_ayni_yon_sayilmaz(self):
+        from scripts.send_weekly_cot_report import _fx_macro_cluster_info
+        # 3 pariteden veri var (hepsi YUKSELIS), 3'u VERI YOK -- 3/6 ile
+        # ACTIVE esigine (4) ulasilamaz, MIXED'e duser (veri eksikligi
+        # "ayni yon" olarak sayilmiyor).
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"},
+        }
+        info = _fx_macro_cluster_info(current)
+        self.assertEqual(info["fx_cluster_state"], "MIXED")
+        self.assertEqual(info["available_count"], 3)
+
+    def test_anchor_veri_yoksa_no_anchor_ama_cluster_etkilenmez(self):
+        from scripts.send_weekly_cot_report import _fx_macro_cluster_info
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"}, "6A": {"cot_yon": "YUKSELIS"},
+        }
+        info = _fx_macro_cluster_info(current)
+        self.assertEqual(info["fx_cluster_state"], "ACTIVE")
+        self.assertEqual(info["fx_anchor_status"], "NO_ANCHOR")
+
+    def test_build_fx_cluster_lines_metinde_gorunur(self):
+        from scripts.send_weekly_cot_report import _build_fx_cluster_lines
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"}, "6A": {"cot_yon": "YUKSELIS"},
+            "DX": {"cot_yon": "DUSUS"},
+        }
+        joined = "\n".join(_build_fx_cluster_lines(current))
+        self.assertIn("FX_MACRO_CLUSTER", joined)
+        self.assertIn("ACTIVE", joined)
+        self.assertIn("Anchor (DX)", joined)
+
+
+class TestFaz2OneCikanlarKilitFiltresi(unittest.TestCase):
+    def test_kilitli_urun_one_cikanlardan_cikarilir(self):
+        from scripts.send_weekly_cot_report import _build_one_cikanlar_lines
+        current = {
+            "PL": {
+                "code": "PL", "consensus": "UYUMLU", "oi_change": 2000,
+                "oi_prev": 10000, "locked_penalty_applied": True,
+            },
+        }
+        out = _build_one_cikanlar_lines(current)
+        joined = "\n".join(out)
+        self.assertNotIn("PL:", joined)
+        self.assertIn("KİLİTLİ", joined)
+
+    def test_kilitli_olmayan_hala_listelenir(self):
+        from scripts.send_weekly_cot_report import _build_one_cikanlar_lines
+        current = {
+            "PL": {
+                "code": "PL", "consensus": "UYUMLU", "oi_change": 2000,
+                "oi_prev": 10000, "locked_penalty_applied": True,
+            },
+            "GC": {
+                "code": "GC", "consensus": "UYUMLU", "oi_change": 1500,
+                "oi_prev": 10000, "locked_penalty_applied": False,
+            },
+        }
+        out = _build_one_cikanlar_lines(current)
+        joined = "\n".join(out)
+        self.assertIn("GC:", joined)
+        self.assertNotIn("PL:", joined)
+        self.assertIn("1 ürün", joined)
+
+
 if __name__ == "__main__":
     unittest.main()

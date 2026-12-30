@@ -1543,6 +1543,86 @@ def _build_stale_data_banner_lines(current: dict) -> list:
 # AYNI formul (change/abs(prev)*100) ile hesaplaniyor -- ikinci bir
 # format UYDURULMUYOR.
 # ============================================================
+# ============================================================
+# FAZ_2_FX_MACRO_CLUSTER_V1 (Reis onayi -- 2026-12-30): 6 majör FX
+# paritesinin (6E/6J/6B/6A/6S/6C) DX/DXY anchor'una gore COT yonu
+# uyumunu olcer. Grup uyeligi/esik Reis'in KENDI verdigi degerler
+# (>=4/6 ayni yon -> ACTIVE, yoksa MIXED); "veri yok/okunamayan"
+# parite "ayni yon" SAYILMAZ (Reis'in acik talimati) -- ne UP ne DOWN
+# sayilir, sadece mevcut-veri sayacindan dusulur. DX/anchor yoklugu
+# AYRI bir alanda (fx_anchor_status) izlenir, cluster hesabini
+# ETKILEMEZ. YENI bir esik UYDURULMADI -- 4/6 esigi Reis'in kendi
+# onayladigi deger, INSUFFICIENT_DATA SADECE grubun TAMAMEN veri
+# gelmedigi (0/6 okunabilir) durumda tetiklenir -- Reis kismi veri icin
+# ayri bir esik VERMEDI, bu yuzden YENI bir kismi-veri esigi
+# UYDURULMADI; en muhafazakar/belirsizlik icermeyen sinir (sifir veri)
+# kullanildi.
+# ============================================================
+FX_MACRO_CLUSTER_MEMBERS = ["6E", "6J", "6B", "6A", "6S", "6C"]
+FX_MACRO_CLUSTER_ANCHOR = "DX"
+FX_MACRO_CLUSTER_MIN_SAME_DIRECTION = 4  # Reis onayli: 6'da 4
+
+
+def _fx_macro_cluster_info(current: dict) -> dict:
+    up = down = available = 0
+    for root in FX_MACRO_CLUSTER_MEMBERS:
+        p = current.get(root)
+        cot_yon = p.get("cot_yon") if p else None
+        if cot_yon not in ("YUKSELIS", "DUSUS", "NOTR"):
+            continue  # veri yok/okunamiyor -- "ayni yon" SAYILMAZ
+        available += 1
+        if cot_yon == "YUKSELIS":
+            up += 1
+        elif cot_yon == "DUSUS":
+            down += 1
+        # NOTR: available'a girer ama UP/DOWN'a girmez (ne ayni yon ne zit)
+
+    if available == 0:
+        fx_cluster_state = "INSUFFICIENT_DATA"
+    else:
+        majority = max(up, down)
+        fx_cluster_state = (
+            "ACTIVE" if majority >= FX_MACRO_CLUSTER_MIN_SAME_DIRECTION else "MIXED"
+        )
+
+    anchor_p = current.get(FX_MACRO_CLUSTER_ANCHOR)
+    anchor_cot_yon = anchor_p.get("cot_yon") if anchor_p else None
+    fx_anchor_status = "OK" if anchor_cot_yon in ("YUKSELIS", "DUSUS", "NOTR") else "NO_ANCHOR"
+
+    return {
+        "fx_cluster_state": fx_cluster_state,
+        "fx_anchor_status": fx_anchor_status,
+        "up_count": up,
+        "down_count": down,
+        "available_count": available,
+        "anchor_cot_yon": anchor_cot_yon,
+    }
+
+
+def _build_fx_cluster_lines(current: dict) -> list:
+    info = _fx_macro_cluster_info(current)
+    state = info["fx_cluster_state"]
+    missing = len(FX_MACRO_CLUSTER_MEMBERS) - info["available_count"]
+
+    if state == "INSUFFICIENT_DATA":
+        return [
+            "🧭 <b>FX_MACRO_CLUSTER</b>: INSUFFICIENT_DATA"
+            " (6E/6J/6B/6A/6S/6C için COT verisi yok)"
+        ]
+
+    detay = f"{info['up_count']}▲ {info['down_count']}▼"
+    if missing:
+        detay += f", {missing} veri yok"
+
+    _anchor_yon_etiket = {"YUKSELIS": "▲", "DUSUS": "▼", "NOTR": "▬"}
+    if info["fx_anchor_status"] == "OK":
+        anchor_str = f"Anchor (DX): {_anchor_yon_etiket.get(info['anchor_cot_yon'], '—')}"
+    else:
+        anchor_str = "Anchor (DX): NO_ANCHOR (veri yok)"
+
+    return [f"🧭 <b>FX_MACRO_CLUSTER</b>: {state} ({detay}) | {anchor_str}"]
+
+
 def _oi_delta_pct(p: dict):
     change = p.get("oi_change")
     prev = p.get("oi_prev")
@@ -1553,20 +1633,32 @@ def _oi_delta_pct(p: dict):
 
 def _build_one_cikanlar_lines(current: dict) -> list:
     adaylar = []
+    kilitli_haric = 0
     for p in current.values():
         if p.get("consensus") != "UYUMLU":
             continue
         pct = _oi_delta_pct(p)
         if pct is None or abs(pct) < 10.0:
             continue
+        if p.get("locked_penalty_applied"):
+            kilitli_haric += 1
+            continue
         adaylar.append((abs(pct), p["code"], pct))
     if not adaylar:
+        if kilitli_haric:
+            return [
+                f"🌟 <b>ÖNE ÇIKANLAR</b>: uygun aday yok ({kilitli_haric} ürün"
+                " KİLİTLİ olduğu için hariç tutuldu).",
+                "",
+            ]
         return []
     adaylar.sort(key=lambda x: x[0], reverse=True)
     out = ["🌟 <b>ÖNE ÇIKANLAR</b> (Konsensüs Uyumlu + |OI Δ| ≥ %10):"]
     for _, code, pct in adaylar:
         tri = "▲" if pct > 0 else "▼"
         out.append(f"  • {code}: {tri} %{pct:+.1f}")
+    if kilitli_haric:
+        out.append(f"  ℹ️ ({kilitli_haric} ürün KİLİTLİ olduğu için hariç tutuldu)")
     out.append("")
     return out
 
@@ -1753,6 +1845,8 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
         )
     lines.append("")
     lines.extend(_build_stale_data_banner_lines(current))
+    lines.extend(_build_fx_cluster_lines(current))
+    lines.append("")
     lines.extend(_build_one_cikanlar_lines(current))
     return lines
 
