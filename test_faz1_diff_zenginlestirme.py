@@ -483,5 +483,84 @@ class TestFaz2OneCikanlarKilitFiltresi(unittest.TestCase):
         self.assertIn("1 ürün", joined)
 
 
+class TestFaz2FxClusterTelemetry(unittest.TestCase):
+    """FAZ_2_FX_MACRO_CLUSTER_TELEMETRY_V1 (Reis onayi -- 2026-12-30):
+    esik sabit kalir, ama her calistirmada kume durumu KALICI bir
+    JSONL log'a ekleniyor (ileride manuel kalibrasyon icin)."""
+
+    def test_telemetri_satiri_dogru_alanlarla_yazilir(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from datetime import datetime, timezone
+        import scripts.send_weekly_cot_report as mod
+
+        current = {
+            "6E": {"cot_yon": "YUKSELIS"}, "6J": {"cot_yon": "YUKSELIS"},
+            "6B": {"cot_yon": "YUKSELIS"}, "6A": {"cot_yon": "YUKSELIS"},
+            "6S": {"cot_yon": "DUSUS"}, "6C": {"cot_yon": "DUSUS"},
+            "DX": {"cot_yon": "DUSUS"},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            eski_dosya = mod.FX_CLUSTER_TELEMETRY_FILE
+            mod.FX_CLUSTER_TELEMETRY_FILE = Path(tmp) / "fx_cluster_telemetry.jsonl"
+            try:
+                mod._append_fx_cluster_telemetry(
+                    current, datetime(2026, 12, 30, 15, 0, tzinfo=timezone.utc)
+                )
+                satirlar = mod.FX_CLUSTER_TELEMETRY_FILE.read_text(
+                    encoding="utf-8"
+                ).strip().splitlines()
+                self.assertEqual(len(satirlar), 1)
+                kayit = json.loads(satirlar[0])
+                self.assertEqual(kayit["fx_cluster_state"], "ACTIVE")
+                self.assertEqual(kayit["valid_fx_count"], 6)
+                self.assertEqual(kayit["missing_fx_count"], 0)
+                self.assertEqual(kayit["anchor_status"], "OK")
+                self.assertEqual(kayit["ts_utc"], "2026-12-30T15:00:00Z")
+            finally:
+                mod.FX_CLUSTER_TELEMETRY_FILE = eski_dosya
+
+    def test_birden_fazla_calistirma_birikir_ustune_yazilmaz(self):
+        import tempfile
+        from pathlib import Path
+        from datetime import datetime, timezone
+        import scripts.send_weekly_cot_report as mod
+
+        with tempfile.TemporaryDirectory() as tmp:
+            eski_dosya = mod.FX_CLUSTER_TELEMETRY_FILE
+            mod.FX_CLUSTER_TELEMETRY_FILE = Path(tmp) / "fx_cluster_telemetry.jsonl"
+            try:
+                for _ in range(3):
+                    mod._append_fx_cluster_telemetry(
+                        {}, datetime(2026, 12, 30, 15, 0, tzinfo=timezone.utc)
+                    )
+                satirlar = mod.FX_CLUSTER_TELEMETRY_FILE.read_text(
+                    encoding="utf-8"
+                ).strip().splitlines()
+                self.assertEqual(len(satirlar), 3)
+            finally:
+                mod.FX_CLUSTER_TELEMETRY_FILE = eski_dosya
+
+    def test_yazma_hatasi_sessizce_yutulur_raporu_engellemez(self):
+        from datetime import datetime, timezone
+        import scripts.send_weekly_cot_report as mod
+        from pathlib import Path
+
+        eski_dosya = mod.FX_CLUSTER_TELEMETRY_FILE
+        # Var olmayan bir sürücü/yol -- yazma hatasi UYDURULUYOR.
+        mod.FX_CLUSTER_TELEMETRY_FILE = Path(
+            "/nonexistent_root_only_for_test/x/fx_cluster_telemetry.jsonl"
+        )
+        try:
+            # Exception firlatmamali (fail-closed: telemetri kaybı
+            # raporun gonderimini ENGELLEMEMELI).
+            mod._append_fx_cluster_telemetry(
+                {}, datetime(2026, 12, 30, 15, 0, tzinfo=timezone.utc)
+            )
+        finally:
+            mod.FX_CLUSTER_TELEMETRY_FILE = eski_dosya
+
+
 if __name__ == "__main__":
     unittest.main()

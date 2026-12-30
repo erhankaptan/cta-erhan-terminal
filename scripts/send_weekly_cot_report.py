@@ -93,6 +93,15 @@ DATA_DIR = PROJECT_ROOT / "data"
 COT_HISTORY_FILE = DATA_DIR / "cot_weekly_history.json"
 WEEKLY_PRICES_FILE = DATA_DIR / "weekly_prices.json"
 LAST_WEEKLY_REPORTED_FILE = DATA_DIR / "last_weekly_cot_reported.json"
+# FAZ_2_FX_MACRO_CLUSTER_TELEMETRY_V1 (Reis onayi -- 2026-12-30): esik
+# OTOMATIK AYARLANMAZ (fail-closed -- sessiz rejim kaymasi istenmiyor),
+# esik SABIT kalir (0/6 INSUFFICIENT_DATA, >=4/6 ACTIVE, arasi MIXED).
+# Buna KARSILIK her rapor calistirmasinda valid_fx_count/missing_fx_
+# count/anchor_status/fx_cluster_state KALICI bir log'a (JSONL, append-
+# only) yaziliyor -- ileride Reis'in MANUEL kalibrasyon yapabilmesi
+# icin. Bu sadece GOZLEM/TELEMETRI -- hicbir skor/esigi KENDI BASINA
+# degistirmez.
+FX_CLUSTER_TELEMETRY_FILE = DATA_DIR / "fx_cluster_telemetry.jsonl"
 
 from master_source.asset_catalog import ASSET_CATALOG  # noqa: E402
 from sources.cot_spread_interpreter import compute_spread_signal  # noqa: E402
@@ -1623,6 +1632,34 @@ def _build_fx_cluster_lines(current: dict) -> list:
     return [f"🧭 <b>FX_MACRO_CLUSTER</b>: {state} ({detay}) | {anchor_str}"]
 
 
+def _append_fx_cluster_telemetry(current: dict, now_utc: datetime) -> None:
+    """FAZ_2_FX_MACRO_CLUSTER_TELEMETRY_V1 (Reis onayi -- 2026-12-30):
+    esigi OTOMATIK degistirmeden, her rapor calistirmasinda kumesin
+    durumunu KALICI bir JSONL log'a ekler -- ileride Reis'in MANUEL
+    kalibrasyon yapabilmesi icin ham veri biriktirir. Bu fonksiyon
+    SADECE yazar/gozlemler, hicbir karari/esigi ETKILEMEZ. Hata
+    durumunda (disk/izin sorunu vb.) sessizce yutulur -- telemetri
+    kaybı raporun GONDERIMINI ENGELLEMEMELI (fail-closed'in "sistem
+    asla kilitlenmesin" tarafi)."""
+    try:
+        info = _fx_macro_cluster_info(current)
+        FX_CLUSTER_TELEMETRY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        kayit = {
+            "ts_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "fx_cluster_state": info["fx_cluster_state"],
+            "valid_fx_count": info["available_count"],
+            "missing_fx_count": len(FX_MACRO_CLUSTER_MEMBERS) - info["available_count"],
+            "up_count": info["up_count"],
+            "down_count": info["down_count"],
+            "anchor_status": info["fx_anchor_status"],
+            "anchor_cot_yon": info["anchor_cot_yon"],
+        }
+        with open(FX_CLUSTER_TELEMETRY_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"[FX_CLUSTER_TELEMETRY] Yazilamadi (yoksayildi): {e}")
+
+
 def _oi_delta_pct(p: dict):
     change = p.get("oi_change")
     prev = p.get("oi_prev")
@@ -2260,6 +2297,11 @@ def main() -> int:
         }
         for root, p in _guncel_urunler.items()
     }
+    # FAZ_2_FX_MACRO_CLUSTER_TELEMETRY_V1 (Reis onayi -- 2026-12-30):
+    # esik SABIT (otomatik ayarlanmiyor), ama her calistirmada kume
+    # durumu KALICI log'a ekleniyor -- ileride manuel kalibrasyon icin.
+    _append_fx_cluster_telemetry(_guncel_urunler, _now_utc)
+
     _save_weekly_state(
         _state_to_save,
         _now_utc.strftime("%Y-%m-%dT%H:%M"),
