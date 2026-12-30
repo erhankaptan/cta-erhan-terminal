@@ -171,7 +171,8 @@ class TestBuildChangesBoxIntegration(unittest.TestCase):
         lines = _build_changes_box(prev_state, current, "2026-12-20T09:00", datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc))
         joined = "\n".join(lines)
         self.assertIn("Yön Tersine Dönenler", joined)
-        self.assertIn("Fiyat: +2.0%", joined)
+        self.assertIn("Fiyat: %+2.0", joined)
+        self.assertIn("[YENİ KESİM]", joined)
         self.assertIn("📌 Özet:", joined)
         self.assertIn("1 yön dönüşü", joined)
 
@@ -192,6 +193,155 @@ class TestBuildChangesBoxIntegration(unittest.TestCase):
         self.assertIn("KALDIRILAN ÜRÜNLER (DROPPED)", joined)
         self.assertIn("HAYALI", joined)
         self.assertNotIn("VERİ GELMEYEN ÜRÜNLER (MISSING)", joined)
+
+
+class TestFaz1Bugfix20261230(unittest.TestCase):
+    """Reis'in 2026-12-30 gercek e-posta incelemesinde bulunan 5 bug
+    (STALE_HEADER, kilitli ok sondurme, fiyat Veri Yok + satir bazli
+    kesim etiketi, kart seviyesi STALE_DATA/KARMA_KESIM, %format
+    tutarliligi) icin dogrulama testleri."""
+
+    def test_bug2_kilitli_urunde_cot_yon_oku_sonduruluyor(self):
+        prev_state = {
+            "generated_at": "2026-12-26T20:51",
+            "products": {"BZ": {"stars": 2, "trend": "AZALIYOR", "cot_yon": "DUSUS", "consensus": "Karışık", "report_date": "2026-12-16", "price": {"price": 75.0}}},
+        }
+        current = {
+            "BZ": {
+                "code": "BZ", "stars": 2, "trend": "AZALIYOR", "cot_yon": "YUKSELIS",
+                "consensus": "Karışık", "report_date": "2026-12-16", "price": {"price": 76.0},
+                "km_status_tags": [], "locked_penalty_applied": True,
+                "taze_giris_gate_reason": "SPREAD_NET_ORANI_SISIYOR",
+            }
+        }
+        lines = _build_changes_box(prev_state, current, "2026-12-30T13:53", datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("🔒", joined)
+        self.assertIn("⚠️ KİLİTLİ", joined)
+        # Ham cot_yon'un (YUKSELIS) ucgeni artik BASILMIYOR (celiskili gorunumu
+        # onlemek icin) -- tek urun oldugu icin tum metinde aranmasi yeterli.
+        self.assertNotIn("▲", joined)
+
+    def test_bug3_fiyat_veri_yoksa_veri_yok_yazar(self):
+        prev_state = {
+            "generated_at": "2026-12-26T20:51",
+            "products": {"RB": {"stars": 2, "trend": "KARARSIZ", "cot_yon": "NOTR", "consensus": "Karışık", "report_date": "2026-12-16", "price": None}},
+        }
+        current = {
+            "RB": {
+                "code": "RB", "stars": 3, "trend": "ARTIYOR", "cot_yon": "YUKSELIS",
+                "consensus": "Karışık", "report_date": "2026-12-16", "price": None,
+                "km_status_tags": [], "locked_penalty_applied": False,
+            }
+        }
+        lines = _build_changes_box(prev_state, current, "2026-12-30T13:53", datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("Fiyat: Veri Yok", joined)
+
+    def test_bug3_satir_bazli_kesim_etiketi_gorunur(self):
+        prev_state = {
+            "generated_at": "2026-12-26T20:51",
+            "products": {"HO": {"stars": 2, "trend": "KARARSIZ", "cot_yon": "NOTR", "consensus": "Karışık", "report_date": "2026-12-16", "price": {"price": 2.5}}},
+        }
+        current = {
+            "HO": {
+                "code": "HO", "stars": 3, "trend": "ARTIYOR", "cot_yon": "YUKSELIS",
+                "consensus": "Karışık", "report_date": "2026-12-21", "price": {"price": 2.6},
+                "km_status_tags": [], "locked_penalty_applied": False,
+            }
+        }
+        lines = _build_changes_box(prev_state, current, "2026-12-30T13:53", datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("YENİ KESİM", joined)
+
+    def test_bug5_yuzde_formati_projenin_standardina_uyuyor(self):
+        # Proje standardi: %{deger} (yuzde ONCE), {deger}% DEGIL.
+        prev_state = {
+            "generated_at": "2026-12-26T20:51",
+            "products": {"PA": {"stars": 2, "trend": "KARARSIZ", "cot_yon": "DUSUS", "consensus": "Karışık", "report_date": "2026-12-16", "price": {"price": 1000.0}}},
+        }
+        current = {
+            "PA": {
+                "code": "PA", "stars": 3, "trend": "AZALIYOR", "cot_yon": "DUSUS",
+                "consensus": "Karışık", "report_date": "2026-12-16", "price": {"price": 950.0},
+                "km_status_tags": [], "locked_penalty_applied": False,
+            }
+        }
+        lines = _build_changes_box(prev_state, current, "2026-12-30T13:53", datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("%-5.0", joined)
+        self.assertNotIn("-5.0%", joined)
+
+
+class TestBug1StaleHeader(unittest.TestCase):
+    def test_baskin_kesim_en_guncelden_geriyse_stale_header_basar(self):
+        from scripts.send_weekly_cot_report import _build_top_lines
+        # 3 urun 2026-12-21 (en sik/mod), 1 urun 2026-12-23 (en guncel/max)
+        # -- baslik moda gore 23+2=25 Aralik degil, 21+2=23 Aralik olarak
+        # hesaplanacak, bu da en guncelden (23 Aralik - 2 = 21'den zaten
+        # az farkli ama kasitli ayri bir tarih secelim) GERIDE kalacak.
+        current = {
+            "A": {"report_date": "2026-12-16"},
+            "B": {"report_date": "2026-12-16"},
+            "C": {"report_date": "2026-12-16"},
+            "D": {"report_date": "2026-12-21"},
+        }
+        prev_state = {"generated_at": "2026-12-26T20:51", "products": {}}
+        now_utc = datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc)
+        lines = _build_top_lines(current, prev_state, "2026-12-30T13:53", "30 Ara 2026, 13:53 UTC", now_utc)
+        joined = "\n".join(lines)
+        self.assertIn("STALE_HEADER", joined)
+        self.assertIn("2026-12-21", joined)
+
+    def test_hepsi_ayni_kesimse_stale_header_basmaz(self):
+        from scripts.send_weekly_cot_report import _build_top_lines
+        current = {
+            "A": {"report_date": "2026-12-21"},
+            "B": {"report_date": "2026-12-21"},
+        }
+        prev_state = {"generated_at": "2026-12-26T20:51", "products": {}}
+        now_utc = datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc)
+        lines = _build_top_lines(current, prev_state, "2026-12-30T13:53", "30 Ara 2026, 13:53 UTC", now_utc)
+        joined = "\n".join(lines)
+        self.assertNotIn("STALE_HEADER", joined)
+
+
+class TestBug4CardLevelStaleData(unittest.TestCase):
+    def test_kart_genelden_geriyse_stale_data_karma_kesim_basar(self):
+        from scripts.send_weekly_cot_report import _format_product_lines
+        p = {
+            "code": "ES", "name_tr": "E-mini S&P 500", "report_date": "2026-12-16",
+            "stars": 3, "cot_stars": 3, "cot_yon": "DUSUS", "trend": "KARARSIZ",
+            "confidence": 54.0, "confidence_raw": 54.0, "final_score": -0.1,
+            "km_signal": "BEKLE", "km_status_tags": [], "locked_penalty_applied": False,
+            "micros": [], "spread_change": None, "spread_prev": None,
+            "traders_spread_change": None, "traders_spread_prev": None,
+            "used_metric": "DEGISIM", "spread_now": None, "oi_change": None,
+            "oi_prev": None, "oi": None, "price": {"price": 7490.25}, "real_ages": {},
+            "consensus": "Karışık", "net_oi_scenario": None, "taze_giris_gated": False,
+        }
+        lines = _format_product_lines(p, prev=None, report_overall_max_cutoff="2026-12-21")
+        joined = "\n".join(lines)
+        self.assertIn("STALE_DATA", joined)
+        self.assertIn("KARMA KESİM", joined)
+        self.assertIn("2026-12-21", joined)
+
+    def test_kart_en_guncelse_stale_data_basmaz(self):
+        from scripts.send_weekly_cot_report import _format_product_lines
+        p = {
+            "code": "ES", "name_tr": "E-mini S&P 500", "report_date": "2026-12-21",
+            "stars": 3, "cot_stars": 3, "cot_yon": "DUSUS", "trend": "KARARSIZ",
+            "confidence": 54.0, "confidence_raw": 54.0, "final_score": -0.1,
+            "km_signal": "BEKLE", "km_status_tags": [], "locked_penalty_applied": False,
+            "micros": [], "spread_change": None, "spread_prev": None,
+            "traders_spread_change": None, "traders_spread_prev": None,
+            "used_metric": "DEGISIM", "spread_now": None, "oi_change": None,
+            "oi_prev": None, "oi": None, "price": {"price": 7490.25}, "real_ages": {},
+            "consensus": "Karışık", "net_oi_scenario": None, "taze_giris_gated": False,
+        }
+        lines = _format_product_lines(p, prev=None, report_overall_max_cutoff="2026-12-21")
+        joined = "\n".join(lines)
+        self.assertNotIn("STALE_DATA", joined)
 
 
 if __name__ == "__main__":

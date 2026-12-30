@@ -841,7 +841,8 @@ def _yorum_parcalari(p: dict, konsensus_dahil: bool = True) -> list:
 # ============================================================
 
 def _format_product_lines(
-    p: dict, prev: dict = None, karsilastirma_bloku: bool = True, konsensus_dahil: bool = True
+    p: dict, prev: dict = None, karsilastirma_bloku: bool = True, konsensus_dahil: bool = True,
+    report_overall_max_cutoff=None,
 ) -> list:
     # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26 ikinci tur):
     # karsilastirma_bloku/konsensus_dahil -- e-postanın SAĞ PANO'su
@@ -943,6 +944,21 @@ def _format_product_lines(
     # tarafindan toplanan "report_date" alani gorunur kilindi.
     if p.get("report_date"):
         lines.append(f"    Veri Kesilimi (CFTC): {p['report_date']}")
+        # FAZ_1_BUGFIX_V1 (Reis'in 2026-12-30 gercek e-posta incelemesi,
+        # madde 4): bu URUNUN KENDI kesimi, raporun GENELINDEKI en guncel
+        # kesimden GERIDE ise acikca STALE_DATA rozeti basiliyor -- eskiden
+        # sadece ustteki genel "CFTC Kesim Tarihi: X -> Y" banner'i vardi,
+        # HANGI urunun geride oldugu kartta gorunmuyordu. YENI bir esik
+        # UYDURULMADI -- zaten var olan STALE_DATA terimi (bkz.
+        # _build_stale_data_banner_lines) ayni anlamda, urun bazinda tekrar
+        # kullanildi.
+        if report_overall_max_cutoff and p["report_date"] != report_overall_max_cutoff:
+            lines.append(
+                f"    ⚠️ <b>STALE_DATA</b> (KARMA KESİM): bu ürünün kesimi"
+                f" raporun en güncel kesiminden ({report_overall_max_cutoff})"
+                f" geride — aşağıdaki ÖNCEKİ/YENİ karşılaştırması bu yüzden"
+                f" değişmemiş görünebilir."
+            )
 
     # P2_3_SOURCE_AGES_DISPLAY_V1 (2026-12-22, Reis onayli, gosterim amacli):
     # Radar/Tickmill kanitinin GERCEK yasini (saat) goster -- hicbir karari/
@@ -1154,6 +1170,34 @@ def _product_direction_info(p: dict):
     return "NEUTRAL", None, None
 
 
+def _report_overall_max_cutoff(current: dict):
+    """Rapordaki tum urunler arasindaki EN GUNCEL (max) report_date --
+    YENI bir veri degil, zaten var olan report_date alaninin max'i
+    (FAZ_1_BUGFIX_V1, Reis'in 2026-12-30 gercek e-posta incelemesi,
+    madde 1 ve 4)."""
+    dates = [p.get("report_date") for p in current.values() if p.get("report_date")]
+    return max(dates) if dates else None
+
+
+def _product_cutoff_tag(report_date, prev_report_date, overall_max_cutoff):
+    """Tek bir urunun KENDI report_date'ini (a) bir onceki raporda AYNI
+    urunun report_date'iyle ve (b) bu raporun GENELINDEKI en guncel
+    kesimle kiyaslar. YENI bir esik/kural UYDURULMADI -- sadece string
+    esitligi/siralamasi, zaten onayli SAME_CUTOFF/NEW_CUTOFF sozlugunun
+    urun bazinda uygulanmasi (FAZ_1_BUGFIX_V1, madde 3 ve 4)."""
+    if not report_date:
+        return []
+    etiketler = []
+    if prev_report_date:
+        if report_date == prev_report_date:
+            etiketler.append("AYNI KESİM — yeni veri yok")
+        else:
+            etiketler.append("YENİ KESİM")
+    if overall_max_cutoff and report_date != overall_max_cutoff:
+        etiketler.append(f"KARMA KESİM: raporun güncel kesiminden ({overall_max_cutoff}) geride")
+    return etiketler
+
+
 def _classify_change_type(old: dict, p: dict) -> str:
     """REGIME_LOCK > DIRECTION_FLIP > CONFIDENCE_CHANGE > CONSENSUS_ONLY
     (Reis'in verdigi oncelik sirasi). REGIME_LOCK SADECE zaten var olan
@@ -1233,6 +1277,7 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         "CONSENSUS_ONLY": "consensus_only_changes",
     }
 
+    _overall_max_cutoff = _report_overall_max_cutoff(current)
     for root, p in current.items():
         old = prev_products.get(root)
         if old is None:
@@ -1262,11 +1307,34 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         # kaydedilen "price" alanindan (bkz. main()'deki _state_to_save),
         # yeni bir fiyat kaynagi UYDURULMADI, zaten fetch_weekly_prices.py
         # ile cekilen deger kullaniliyor.
+        # FAZ_1_BUGFIX_V1 (Reis'in 2026-12-30 gercek e-posta incelemesi,
+        # madde 5): yuzde formati projenin KENDI var olan standardina
+        # (bkz. satir ~879, ~1479: "%{deger}") uyacak sekilde duzeltildi
+        # -- eskiden "{deger}%"di, TEK dosyada iki farkli format vardi.
+        # Madde 3: fiyat verisi yoksa satir SESSIZCE atlanmiyor, "Veri
+        # Yok" ile ACIKCA gosteriliyor (fail-closed, yeni bir deger
+        # UYDURULMADI).
         price_pct = _price_pct_change(p.get("price"), (old or {}).get("price"))
-        price_str = f" | Fiyat: {price_pct:+.1f}%" if price_pct is not None else ""
+        price_str = f" | Fiyat: %{price_pct:+.1f}" if price_pct is not None else " | Fiyat: Veri Yok"
 
         direction, _lock_reason, bias_context = _product_direction_info(p)
         kilit_notu = f" ⚠️ KİLİTLİ ({bias_context})" if direction == "LOCKED" and bias_context else ""
+        # FAZ_1_BUGFIX_V1 (madde 2): urun KILITLI ise ham cot_yon okunu
+        # (arrow) ARTIK basmiyoruz -- o ok, trend_disp'in KENDI oku ile
+        # (ayri bir eksen -- trend vs. yon) celisip "▼ ... ▲" gibi
+        # kendi icinde celiskili gorunuyordu, ustune bir de KILITLI
+        # notuyla birlesince yaniltici oluyordu. Yerine kilit rozetini
+        # (🔒) koyuyoruz -- YENI bir yon/karar UYDURULMADI, sadece zaten
+        # var olan locked_penalty_applied durumunun GORUNUMU netlestirildi.
+        gosterilen_ok = "🔒" if direction == "LOCKED" else arrow
+        # FAZ_1_BUGFIX_V1 (madde 3): satir bazli kesim etiketi -- bu
+        # URUNUN KENDI report_date'i onceki/genel kesimle farkli mi,
+        # ayri ayri her satirda gorunur (eskiden sadece kutu basliginda
+        # TEK bir genel etiket vardi).
+        cutoff_tags = _product_cutoff_tag(
+            p.get("report_date"), (old or {}).get("report_date"), _overall_max_cutoff,
+        )
+        cutoff_tag_str = f" [{', '.join(cutoff_tags)}]" if cutoff_tags else ""
 
         # GORSEL_KIMLIK_V2 (Reis talebi, Madde 4): üst fark listesinde
         # ürün kodu artık <b> (Telegram'da zaten BOZULMADAN kalan gerçek
@@ -1274,9 +1342,9 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         # seçilsin diye. Yeni bir renk/boyut İCAT EDİLMEDİ, var olan
         # _buyuk()/<b> ikilisi kullanıldı.
         satir = (
-            f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {arrow} "
+            f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {gosterilen_ok} "
             f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}"
-            f"{price_str}{kilit_notu}"
+            f"{price_str}{cutoff_tag_str}{kilit_notu}"
         )
         groups[change_type].append((p["stars"], satir))
 
@@ -1589,20 +1657,29 @@ def _rapor_gun_basligi(current: dict) -> str:
     yayın gününün adını/tarihini üretir -- karma kesim varsa dahi
     başlık en baskın kesimi yansıtır, karışıklık zaten ayrı banner'da
     (bkz. _build_stale_data_banner_lines) açıkça belirtiliyor."""
+    # FAZ_1_BUGFIX_V1 (Reis'in 2026-12-30 gercek e-posta incelemesi,
+    # madde 1): artik (baslik, basligin_geride_mi, en_guncel_kesim) uclusu
+    # donuyor -- YENI bir takvim kurali degil, sadece ZATEN hesaplanan
+    # "baskin_kesim" (mod) ile "en_guncel_kesim" (max) birbirinden FARKLI
+    # ise cagiran tarafin (bkz. _build_top_lines) acik bir STALE_HEADER
+    # uyarisi basabilmesi icin bu bilgiyi disariya tasidik.
+    FALLBACK = ("CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK", False, None)
     report_dates = [p["report_date"] for p in current.values() if p.get("report_date")]
     if not report_dates:
-        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
+        return FALLBACK
     baskin_kesim = Counter(report_dates).most_common(1)[0][0]
+    en_guncel_kesim = max(report_dates)
+    basligin_geride_mi = baskin_kesim != en_guncel_kesim
     try:
         kesim_dt = datetime.strptime(baskin_kesim, "%Y-%m-%d")
     except (ValueError, TypeError):
-        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
+        return FALLBACK
     yayin_dt = kesim_dt + timedelta(days=2)
     gun_adi = _GUN_ADLARI_TR.get(yayin_dt.weekday())
     ay_adi = _AY_ADLARI_TR.get(yayin_dt.month)
     if not gun_adi or not ay_adi:
-        return "CTA ERHAN — İKİ RAPOR ARASINDAKİ FARK"
-    return f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}"
+        return FALLBACK
+    return f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}", basligin_geride_mi, en_guncel_kesim
 
 
 def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str, now_utc=None) -> list:
@@ -1615,11 +1692,25 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
     snapshot_gap_minutes hesabi icin) -- verilmezse _build_changes_box
     kendi icinde datetime.now(timezone.utc) kullanir, davranis degismez."""
     lines = _build_changes_box(prev_state, current, now_label, now_utc)
+    _rapor_basligi, _basligin_geride_mi, _en_guncel_kesim = _rapor_gun_basligi(current)
     lines.extend([
-        f"📋 <b>{_baslik(_rapor_gun_basligi(current))}</b>",
+        f"📋 <b>{_baslik(_rapor_basligi)}</b>",
         f"🕐 <b>{_buyuk(now_tr)}</b> (iki rapor arası kontrol zamanı)",
-        "",
     ])
+    if _basligin_geride_mi:
+        # FAZ_1_BUGFIX_V1 (madde 1): baslik ürünlerin EN SIK görülen (mod)
+        # kesimine göre hesaplanıyor (bkz. _rapor_gun_basligi) -- bu,
+        # raporun GENELİNDEKİ en güncel kesimden GERİDE kalabilir (örn.
+        # force_resend ile eski bir çalıştırma tekrar gönderildiğinde).
+        # Sessizce yanlış izlenim vermek yerine (fail-closed) açıkça
+        # belirtiliyor -- YENİ bir esik UYDURULMADI, sadece mod/max
+        # karşılaştırması.
+        lines.append(
+            f"⚠️ <b>STALE_HEADER</b>: Bu başlık ürünlerin en sık görülen"
+            f" kesimine göre hesaplandı; raporun en güncel kesimi"
+            f" <b>{_en_guncel_kesim}</b> — başlık geride kalmış olabilir."
+        )
+    lines.append("")
     lines.extend(_build_stale_data_banner_lines(current))
     lines.extend(_build_one_cikanlar_lines(current))
     return lines
@@ -1676,6 +1767,7 @@ def build_weekly_message(current: dict = None) -> str:
     prev_products = prev_state.get("products", {}) if prev_state else {}
 
     lines = _build_top_lines(current, prev_state, now_label, now_tr, now_utc)
+    _overall_max_cutoff_bwm = _report_overall_max_cutoff(current)
 
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in current.values() if p["asset_class"] == asset_class]
@@ -1687,7 +1779,10 @@ def build_weekly_message(current: dict = None) -> str:
         # çakışması notu), böylece _mavi'nin kendi font-size'ı kazanır.
         lines.append(f"═══ <b>{_mavi(f'{asset_class.upper()} ({len(items)})')}</b> ═══")
         for idx, p in enumerate(items):
-            lines.extend(_format_product_lines(p, prev_products.get(p["root"])))
+            lines.extend(_format_product_lines(
+                p, prev_products.get(p["root"]),
+                report_overall_max_cutoff=_overall_max_cutoff_bwm,
+            ))
             if idx < len(items) - 1:
                 # Her ürünü ayır -- yarım genişlik MAVİ çizgi (Reis'in
                 # 4. tur talimatı: "altına mavi bir çizgi çek yarıya
@@ -1750,8 +1845,11 @@ def _sentinel_html_cevir(metin: str) -> str:
 # satır (Karar Motoru/COT Raporu/Konsensüs) -- kırpmasız, eksikte "—".
 # ============================================================
 
-def _urun_karti_html(p: dict, prev: dict) -> str:
-    sol_satirlar = _format_product_lines(p, prev, karsilastirma_bloku=False, konsensus_dahil=False)
+def _urun_karti_html(p: dict, prev: dict, report_overall_max_cutoff=None) -> str:
+    sol_satirlar = _format_product_lines(
+        p, prev, karsilastirma_bloku=False, konsensus_dahil=False,
+        report_overall_max_cutoff=report_overall_max_cutoff,
+    )
     sol_html = "<br>".join(_sentinel_html_cevir(s) for s in sol_satirlar)
 
     satirlar_tanimlari = (
@@ -1933,6 +2031,7 @@ def main() -> int:
         for s in _build_footer_lines(_guncel_urunler)
     )
 
+    _overall_max_cutoff_email = _report_overall_max_cutoff(_guncel_urunler)
     _urun_tablolari_html = []
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in _guncel_urunler.values() if p["asset_class"] == asset_class]
@@ -1950,7 +2049,10 @@ def main() -> int:
             f'{asset_class.upper()} ({len(items)})</div>'
         )
         for p in items:
-            _urun_tablolari_html.append(_urun_karti_html(p, _prev_products_email.get(p["root"])))
+            _urun_tablolari_html.append(_urun_karti_html(
+                p, _prev_products_email.get(p["root"]),
+                report_overall_max_cutoff=_overall_max_cutoff_email,
+            ))
 
     html_msg = f"""
     <html>
