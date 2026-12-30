@@ -1266,8 +1266,18 @@ with tab_pano:
                         _tag_badges.append(f"[DATA_HEALTH: {_data_health}]")
                     if _override_applied:
                         _tag_badges.append(f"[OVERRIDE_APPLIED: {', '.join(_override_applied)}]")
-                except Exception:
-                    pass
+                except Exception as _dh_exc:
+                    # DUZELTME (2026-12-30, Reis talebi -- "sessiz yutma
+                    # bitsin, UI kirilmasin"): daha once burada "except
+                    # Exception: pass" vardi -- bu, derive_data_health/
+                    # derive_override_applied icinde (veya import'ta) bir
+                    # hata olsa dahi EKRANDA/LOGDA HICBIR IZ birakmiyordu,
+                    # kor nokta yaratiyordu. Artik ana BEKLE/AL/SAT karti
+                    # ETKILENMEDEN (bu blok hala ayri try/except icinde,
+                    # disaridaki render'i KIRMAZ) kucuk, gorunur bir uyari
+                    # basiliyor -- YENI bir hesap/skor YOK, sadece sessiz
+                    # yutmanin yerine gorunurluk eklendi.
+                    st.caption(f"⚠️ DATA_HEALTH/OVERRIDE_APPLIED türetilemedi: {_dh_exc}")
                 _badge_line = (
                     f'<div style="font-size:11px;color:#FFB300;margin-top:4px;">{" ".join(_tag_badges)}</div>'
                     if _tag_badges else ""
