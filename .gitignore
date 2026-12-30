@@ -74,6 +74,8 @@ test_*.py
 !test_faz_c13_one_cikanlar.py
 # FAZ_C8_PROXY_DUSENLER_TEST_V1: Karar Motoru X/Y sayaci dusme-sebebi birim testi, bilerek COMMIT ediliyor
 !test_faz_c8_motor_dusenler.py
+# FAZ_1_DIFF_ZENGINLESTIRME_TEST_V1: fiyat% + kesim siniflandirma + degisim tipi birim testi, bilerek COMMIT ediliyor
+!test_faz1_diff_zenginlestirme.py
 
 # Python cache
 __pycache__/

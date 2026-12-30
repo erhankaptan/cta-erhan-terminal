@@ -1062,7 +1062,124 @@ def _save_weekly_state(
     LAST_WEEKLY_REPORTED_FILE.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
-def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
+# ============================================================
+# FAZ_1_DIFF_ZENGINLESTIRME_V1 (Reis onayi -- 2026-12-30, "İKİ RAPOR
+# ARASINDAKİ FARK" kutusunun zenginlestirilmesi talebi): fiyat %
+# degisimi, SAME_CUTOFF/NEW_CUTOFF/INTRA_DAY_NOISE siniflandirmasi,
+# degisim TIPINE gore gruplama (REGIME_LOCK > DIRECTION_FLIP >
+# CONFIDENCE_CHANGE > CONSENSUS_ONLY -- Reis'in verdigi oncelik sirasi),
+# yonetici ozeti ve DROPPED/MISSING ayrimi. YENI bir is esigi/yorum
+# kurali UYDURULMADI -- hepsi zaten var olan alanlarin (price,
+# report_date, cot_yon, km_status_tags, locked_penalty_applied, stars,
+# consensus) birlikte okunmasi. SOURCE_MISMATCH ve "Short Covering/
+# UNWIND_RISK" celiski tespiti BILEREK bu faza DAHIL EDILMEDI -- ilki
+# ayri bir veri-hatti incelemesi gerektiriyor (bu script'in kullandigi
+# data/cot_weekly_history.json ile sources/merkez_cot_loader.py'nin
+# ayri evidence hatti arasinda rapor_tipi karsilastirmasi), ikincisi
+# cot_unwind koprusunu (Faz 3, Reis onayi bekliyor) gerektiriyor --
+# ikisi de erken/dogrulanmamis sekilde uydurulmadi.
+# ============================================================
+
+def _price_pct_change(price_now, price_prev):
+    """İki rapor arasındaki fiyat yüzdesel değişimi. Biri yoksa/0 ise
+    None döner (sahte deger veya sifira bolme YOK)."""
+    if not price_now or not price_prev:
+        return None
+    now_val = price_now.get("price")
+    prev_val = price_prev.get("price")
+    if not isinstance(now_val, (int, float)) or not isinstance(prev_val, (int, float)):
+        return None
+    if prev_val == 0:
+        return None
+    return (now_val - prev_val) / abs(prev_val) * 100.0
+
+
+def _classify_cutoff(prev_state: dict, current: dict, now_utc) -> dict:
+    """meta.cutoff_match / cutoff_relation / snapshot_gap_minutes.
+    INTRA_DAY_NOISE esigi (60 dakika) is/veri-tazeligi esigi DEGIL --
+    saf muhendislik/gurultu-ayirma sabiti (Reis'in kendi promptundaki
+    "ör. 17 dk" ornegiyle uyumlu), rule #3'un "pure engineering
+    constant" istisnasina girer, ayrica onay gerektirmez."""
+    INTRA_DAY_NOISE_MINUTES = 60
+
+    current_dates = sorted({p.get("report_date") for p in current.values() if p.get("report_date")})
+    current_cutoff = current_dates[-1] if current_dates else None
+
+    prev_products = prev_state.get("products", {}) if prev_state else {}
+    prev_dates = sorted({v.get("report_date") for v in prev_products.values() if v.get("report_date")})
+    prev_cutoff = prev_dates[-1] if prev_dates else None
+
+    snapshot_gap_minutes = None
+    prev_generated_at = prev_state.get("generated_at") if prev_state else None
+    if prev_generated_at:
+        try:
+            prev_dt = datetime.strptime(prev_generated_at, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+            snapshot_gap_minutes = int((now_utc - prev_dt).total_seconds() // 60)
+        except ValueError:
+            snapshot_gap_minutes = None
+
+    if prev_cutoff is None:
+        cutoff_relation = None
+        cutoff_match = False
+    else:
+        cutoff_match = bool(current_cutoff and current_cutoff == prev_cutoff)
+        if cutoff_match and snapshot_gap_minutes is not None and snapshot_gap_minutes < INTRA_DAY_NOISE_MINUTES:
+            cutoff_relation = "INTRA_DAY_NOISE"
+        elif cutoff_match:
+            cutoff_relation = "SAME_CUTOFF"
+        else:
+            cutoff_relation = "NEW_CUTOFF"
+
+    return {
+        "cutoff_match": cutoff_match,
+        "cutoff_relation": cutoff_relation,
+        "snapshot_gap_minutes": snapshot_gap_minutes,
+    }
+
+
+def _product_direction_info(p: dict):
+    """direction (UP/DOWN/NEUTRAL/LOCKED) + lock_reason + bias_context.
+    LOCKED SADECE zaten var olan P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1
+    mekanizmasi (locked_penalty_applied) devredeyken donuyor -- YENI bir
+    kilit turu UYDURULMADI."""
+    if p.get("locked_penalty_applied"):
+        reason = p.get("taze_giris_gate_reason")
+        bias_context = KILIT_SEBEBI_ACIKLAMA.get(reason, reason)
+        return "LOCKED", reason, bias_context
+    cot_yon = p.get("cot_yon")
+    if cot_yon == "YUKSELIS":
+        return "UP", None, None
+    if cot_yon == "DUSUS":
+        return "DOWN", None, None
+    return "NEUTRAL", None, None
+
+
+def _classify_change_type(old: dict, p: dict) -> str:
+    """REGIME_LOCK > DIRECTION_FLIP > CONFIDENCE_CHANGE > CONSENSUS_ONLY
+    (Reis'in verdigi oncelik sirasi). REGIME_LOCK SADECE zaten var olan
+    STALE_COT bayragina veya KİLİTLİ (locked_penalty_applied) durumuna
+    bakar -- Short Covering/UNWIND_RISK celiski tespiti BILEREK DAHIL
+    EDILMEDI (Faz 3/cot_unwind koprusu isi, ayri onay bekliyor)."""
+    old_tags = set(old.get("km_status_tags") or [])
+    new_tags = set(p.get("km_status_tags") or [])
+    regime_lock_now = bool(p.get("locked_penalty_applied")) or ("STALE_COT" in new_tags)
+    regime_lock_before = bool(old.get("locked_penalty_applied")) or ("STALE_COT" in old_tags)
+    if regime_lock_now != regime_lock_before or (regime_lock_now and old_tags != new_tags):
+        return "REGIME_LOCK"
+    if (
+        old.get("cot_yon") != p.get("cot_yon")
+        and old.get("cot_yon") in ("YUKSELIS", "DUSUS")
+        and p.get("cot_yon") in ("YUKSELIS", "DUSUS")
+    ):
+        return "DIRECTION_FLIP"
+    if old.get("stars") != p.get("stars") or old.get("trend") != p.get("trend"):
+        return "CONFIDENCE_CHANGE"
+    if old.get("consensus") != p.get("consensus"):
+        return "CONSENSUS_ONLY"
+    return "DIGER"  # fail-closed: kategorize edilemese bile satir GIZLENMEZ
+
+
+def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=None) -> list:
     # ISIMLENDIRME_V2 + UST_OZET_V1 (Reis onayi -- 2026-12-26, ikinci tur):
     # COT artik haftada 2 yayinlaniyor (Car/Cum) -- "SON HAFTALIK RAPORA
     # GÖRE" baslikli kutu, ARTIK "İKİ RAPOR ARASINDAKİ FARK" olarak
@@ -1070,6 +1187,9 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
     # raporun ZAMAN DAMGALARINI gosterir -- eskiden degisiklik yoksa
     # SESSIZCE [] donuyordu, bu da Reis'in Madde 5 talebiyle (iki
     # raporun zaman damgalarini HER ZAMAN goster) celisiyordu.
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+
     prev_products = prev_state.get("products", {}) if prev_state else {}
     prev_label = (prev_state.get("generated_at") or "—")[:16] if prev_state else None
 
@@ -1079,6 +1199,8 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
             "  İlk rapor -- kıyaslanacak önceki rapor yok.",
             "",
         ]
+
+    cutoff_info = _classify_cutoff(prev_state, current, now_utc)
 
     # KARMA_KESIM_NOTU_V1 (Reis onayi, Madde 2): raporun kendi icindeki
     # urunler arasi CFTC kesim tarihi farki ZATEN _build_stale_data_
@@ -1091,8 +1213,26 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
         "diff/kayit verisidir, canli icra onayi DEGILDIR.)"
         if len(report_dates) > 1 else ""
     )
+    cutoff_relation_etiket = {
+        "SAME_CUTOFF": " [AYNI KESİM]",
+        "NEW_CUTOFF": " [YENİ KESİM]",
+        "INTRA_DAY_NOISE": " [GÜN İÇİ TEKRAR — yeni CFTC verisi yok]",
+    }.get(cutoff_info["cutoff_relation"], "")
+    gap_str = (
+        f", {cutoff_info['snapshot_gap_minutes']} dk önce"
+        if cutoff_info["snapshot_gap_minutes"] is not None else ""
+    )
 
-    change_lines = []
+    GROUP_SIRASI = ["REGIME_LOCK", "DIRECTION_FLIP", "CONFIDENCE_CHANGE", "CONSENSUS_ONLY", "DIGER"]
+    groups = {k: [] for k in GROUP_SIRASI}
+    exec_counts = {"direction_flips": 0, "regime_lock_changes": 0, "confidence_changes": 0, "consensus_only_changes": 0}
+    EXEC_KEY_BY_TYPE = {
+        "REGIME_LOCK": "regime_lock_changes",
+        "DIRECTION_FLIP": "direction_flips",
+        "CONFIDENCE_CHANGE": "confidence_changes",
+        "CONSENSUS_ONLY": "consensus_only_changes",
+    }
+
     for root, p in current.items():
         old = prev_products.get(root)
         if old is None:
@@ -1108,55 +1248,104 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str) -> list:
             and old.get("consensus") == p.get("consensus")
         ):
             continue
+
+        change_type = _classify_change_type(old, p)
+        exec_key = EXEC_KEY_BY_TYPE.get(change_type)
+        if exec_key:
+            exec_counts[exec_key] += 1
+
         arrow = _direction_arrow(p["cot_yon"])
         trend_disp = _trend_display(p["trend"]) or "Trend: Veri Yok"
         konsensus_satiri = _konsensus_satiri(p.get("consensus"), p["cot_yon"]) or "Konsensüs: Veri Yok"
+
+        # EKLENDI (Faz 1): fiyat % degisimi -- onceki raporun ARTIK
+        # kaydedilen "price" alanindan (bkz. main()'deki _state_to_save),
+        # yeni bir fiyat kaynagi UYDURULMADI, zaten fetch_weekly_prices.py
+        # ile cekilen deger kullaniliyor.
+        price_pct = _price_pct_change(p.get("price"), (old or {}).get("price"))
+        price_str = f" | Fiyat: {price_pct:+.1f}%" if price_pct is not None else ""
+
+        direction, _lock_reason, bias_context = _product_direction_info(p)
+        kilit_notu = f" ⚠️ KİLİTLİ ({bias_context})" if direction == "LOCKED" and bias_context else ""
+
         # GORSEL_KIMLIK_V2 (Reis talebi, Madde 4): üst fark listesinde
         # ürün kodu artık <b> (Telegram'da zaten BOZULMADAN kalan gerçek
         # kalın) + _buyuk() (e-postada 17px/900) ile büyük+kalın -- kolay
         # seçilsin diye. Yeni bir renk/boyut İCAT EDİLMEDİ, var olan
         # _buyuk()/<b> ikilisi kullanıldı.
-        change_lines.append(
-            (p["stars"], f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {arrow} "
-                         f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}")
+        satir = (
+            f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {arrow} "
+            f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}"
+            f"{price_str}{kilit_notu}"
         )
+        groups[change_type].append((p["stars"], satir))
 
-    # MADDE9_MISSING_PRODUCT_WARNING_V1 (2026-12-19, Reis onayli): eskiden
-    # bu fonksiyon SADECE current.items() uzerinde donuyordu -- bir urun
-    # onceki haftada vardi ama bu hafta current'ta hic yoksa (ornegin
-    # master_source/asset_catalog.py'den kazayla silinmisse, 7f86520
-    # commit'indeki gibi), bu loop onu HICBIR ZAMAN gormuyordu, yani urun
-    # sessizce kayboluyordu. Artik prev_products'ta olup current'ta
-    # OLMAYAN kokler ayrica tespit edilip GORUNUR bir uyari satiri olarak
-    # raporlaniyor -- fail-closed: sessiz kayip yasak, yeni bir esik/format
-    # UYDURULMADI, sadece zaten var olan prev/current karsilastirmasi
-    # genisletildi.
-    missing_roots = [root for root in prev_products if root not in current]
+    # MADDE9_MISSING_PRODUCT_WARNING_V1 (2026-12-19, Reis onayli) + FAZ 1
+    # DROPPED/MISSING AYRIMI (Reis'in talebi -- 2026-12-30): onceki
+    # raporda olup bu raporda gorunmeyen urunler artik ikiye ayriliyor --
+    # hala takip kataloğunda (_canonical_products(), master_source/
+    # asset_catalog.py'den) olup bu donem COT verisi gelmeyenler MISSING
+    # (veri hatti sorunu), kataloğun kendisinden cikarilmis olanlar
+    # DROPPED (kasitli/konfigurasyon degisikligi) -- YENI bir veri
+    # UYDURULMADI, zaten var olan katalog listesiyle karsilastirma.
+    canonical_roots = set(_canonical_products().keys())
+    missing_roots_all = [root for root in prev_products if root not in current]
+    missing_only = sorted(r for r in missing_roots_all if r in canonical_roots)
+    dropped_only = sorted(r for r in missing_roots_all if r not in canonical_roots)
+
     missing_lines = []
-    if missing_roots:
-        missing_labels = []
-        for root in sorted(missing_roots):
-            old = prev_products.get(root) or {}
-            missing_labels.append(old.get("code") or root)
-        missing_lines.append("⚠️ <b>KAYBOLAN ÜRÜNLER</b> (önceki raporda vardı, bu raporda yok):")
-        missing_lines.append(f"  {', '.join(missing_labels)}")
+    if missing_only:
+        labels = [prev_products.get(r, {}).get("code") or r for r in missing_only]
+        missing_lines.append("⚠️ <b>VERİ GELMEYEN ÜRÜNLER (MISSING)</b> (katalogda var, bu dönem COT verisi yok):")
+        missing_lines.append(f"  {', '.join(labels)}")
+        missing_lines.append("")
+    if dropped_only:
+        labels = [prev_products.get(r, {}).get("code") or r for r in dropped_only]
+        missing_lines.append("ℹ️ <b>KALDIRILAN ÜRÜNLER (DROPPED)</b> (artık takip kataloğunda değil):")
+        missing_lines.append(f"  {', '.join(labels)}")
         missing_lines.append("")
 
-    # FAZ_C_6_TAM_DIFF_V1 (Reis talebi, Faz C madde 6): ESKIDEN sadece ilk
-    # 10 degisiklik basiliyordu, kalani "... ve N degisiklik daha" ile
-    # KIRPILIYORDU -- Reis'in acik talebi tam diff gormek, YENI bir
-    # siralama/format UYDURULMADI, sadece [:10] kirpmasi kaldirildi, AYNI
-    # siralama (yildiz sayisina gore azalan) TUM satirlara uygulanıyor.
-    change_lines.sort(key=lambda x: x[0], reverse=True)
-    top = [line for _, line in change_lines]
+    # FAZ_C_6_TAM_DIFF_V1 (Reis talebi, Faz C madde 6): kirpma YOK, tum
+    # satirlar gosterilir -- Faz 1'de bu kurala DOKUNULMADI, sadece
+    # gruplama eklendi (her grup kendi icinde yildiz sayisina gore azalan
+    # sirali, AYNI eski siralama mantigi).
+    GRUP_BASLIKLARI = {
+        "REGIME_LOCK": "🔒 Kilit / Rejim Değişimleri",
+        "DIRECTION_FLIP": "🔄 Yön Tersine Dönenler",
+        "CONFIDENCE_CHANGE": "⭐ Güven / Yıldız Değişenler",
+        "CONSENSUS_ONLY": "🤝 Sadece Konsensüs Değişenler",
+        "DIGER": "• Diğer Değişimler",
+    }
+    detail_lines = []
+    for key in GROUP_SIRASI:
+        rows = groups[key]
+        if not rows:
+            continue
+        rows.sort(key=lambda x: x[0], reverse=True)
+        detail_lines.append(f"  {GRUP_BASLIKLARI[key]} ({len(rows)}):")
+        detail_lines.extend(line for _, line in rows)
 
-    box = [f"📊 <b>İKİ RAPOR ARASINDAKİ FARK</b> ({prev_label} → {now_label}){karma_kesim_notu}"]
-    if not change_lines and not missing_lines:
+    toplam_degisim = sum(len(v) for v in groups.values())
+    ozet_satiri = (
+        f"📌 Özet: {exec_counts['direction_flips']} yön dönüşü, "
+        f"{exec_counts['regime_lock_changes']} kilit/rejim değişimi, "
+        f"{exec_counts['confidence_changes']} güven/yıldız değişimi, "
+        f"{exec_counts['consensus_only_changes']} sadece konsensüs, "
+        f"{len(missing_only)} veri eksik (MISSING), {len(dropped_only)} kaldırılmış (DROPPED)."
+    )
+
+    box = [
+        f"📊 <b>İKİ RAPOR ARASINDAKİ FARK</b> ({prev_label} → {now_label})"
+        f"{cutoff_relation_etiket}{gap_str}{karma_kesim_notu}"
+    ]
+    if toplam_degisim == 0 and not missing_lines:
         box.append("  Değişiklik yok -- iki rapor arasında Karar Motoru/COT Raporu/Konsensüs farkı tespit edilmedi.")
         box.append("")
         return box
+    box.append(ozet_satiri)
+    box.append("")
     box.extend(missing_lines)
-    box.extend(top)
+    box.extend(detail_lines)
     box.append("")
     return box
 
@@ -1416,14 +1605,16 @@ def _rapor_gun_basligi(current: dict) -> str:
     return f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}"
 
 
-def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str) -> list:
+def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str, now_utc=None) -> list:
     """GÖRSEL_KIMLIK_V1 (Reis onayi -- 2026-12-26, ikinci tur): üst kısım
     (İKİ RAPOR ARASINDAKİ FARK kutusu + başlık/tarih + kesim banner'ı +
     ÖNE ÇIKANLAR) -- hem Telegram/düz metin (build_weekly_message) hem
     e-posta (main()) TEK BİR kaynaktan, AYNI içerikle üretsin diye ayrı
     bir fonksiyona çıkarıldı. İki kanal arasında görsel kimlik/metin
-    farkı OLMASIN (Reis'in Madde 3/5 talebi)."""
-    lines = _build_changes_box(prev_state, current, now_label)
+    farkı OLMASIN (Reis'in Madde 3/5 talebi). now_utc EKLENDI (Faz 1,
+    snapshot_gap_minutes hesabi icin) -- verilmezse _build_changes_box
+    kendi icinde datetime.now(timezone.utc) kullanir, davranis degismez."""
+    lines = _build_changes_box(prev_state, current, now_label, now_utc)
     lines.extend([
         f"📋 <b>{_baslik(_rapor_gun_basligi(current))}</b>",
         f"🕐 <b>{_buyuk(now_tr)}</b> (iki rapor arası kontrol zamanı)",
@@ -1484,7 +1675,7 @@ def build_weekly_message(current: dict = None) -> str:
     prev_state = _load_last_weekly_state()
     prev_products = prev_state.get("products", {}) if prev_state else {}
 
-    lines = _build_top_lines(current, prev_state, now_label, now_tr)
+    lines = _build_top_lines(current, prev_state, now_label, now_tr, now_utc)
 
     for asset_class in ASSET_CLASS_ORDER:
         items = [p for p in current.values() if p["asset_class"] == asset_class]
@@ -1821,6 +2012,14 @@ def main() -> int:
             "km_signal": p.get("km_signal"),
             "km_status_tags": p.get("km_status_tags"),
             "locked_penalty_applied": p.get("locked_penalty_applied"),
+            # EKLENDI (Faz 1, Reis onayi -- 2026-12-30): "İKİ RAPOR
+            # ARASINDAKİ FARK" kutusunda fiyat %  değişimi ve kesim
+            # tarihi eşleşmesi (SAME_CUTOFF/NEW_CUTOFF) gösterebilmek
+            # için -- YENİ bir hesap değil, _build_product_entry()'nin
+            # ZATEN ürettiği alanlar sadece bir SONRAKİ rapor için de
+            # saklanıyor (üstteki diğer alanlarla AYNI gerekçe).
+            "price": p.get("price"),
+            "report_date": p.get("report_date"),
         }
         for root, p in _guncel_urunler.items()
     }
