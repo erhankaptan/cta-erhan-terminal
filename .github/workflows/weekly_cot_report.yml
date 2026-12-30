@@ -119,6 +119,20 @@ jobs:
           CTA_ERHAN_COT_FORCE_RESEND: ${{ github.event.inputs.force_resend == 'true' && '1' || '' }}
         run: python scripts/send_weekly_cot_report.py
 
+      # FAZ_COT_UNWIND_EXPORT_KOPRUSU_V1 (Reis onayi, 2026-12-30): "cot_unwind
+      # -> data/ -> GitHub Actions kalici koprusu". C:\cta_terminal (merkez)
+      # bu runner'dan erisilemez -- cot_unwind_runner.py'nin weekly_history
+      # fallback'i (data/cot_weekly_history.json, yukaridaki rapor adiminda
+      # taze tutulur) devreye girer. report_date degismediyse scripts/
+      # export_cot_unwind.py calistirmayi KENDI ICINDE atlar (gereksiz
+      # diff/commit uretilmez) -- unwind_thresholds.json, kapsam_raporu.json,
+      # CHURN_WATCH dokunulmadan kalir.
+      - name: COT unwind export (data/cot_unwind_export.json)
+        if: github.event.schedule == '0 9 * * 4' || github.event.schedule == '0 9 * * 6' || github.event.inputs.force_step == 'report' || github.event.inputs.force_step == ''
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python scripts/export_cot_unwind.py
+
       - name: Commit and push (fiyat/state dosyaları)
         run: |
           git config --local user.email "action@github.com"

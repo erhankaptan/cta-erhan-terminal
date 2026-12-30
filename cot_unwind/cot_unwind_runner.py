@@ -265,6 +265,28 @@ def _category_long_short_net(categories: Optional[dict], key: str):
     return long_v, short_v, net_v
 
 
+def _category_long_short_net_from_cta_proxy(cta_proxy: Optional[dict]):
+    """FAZ_FALLBACK_WEEKLY_HISTORY_V1 (Reis onayi -- 2026-12-30):
+    data/cot_weekly_history.json'daki cta_proxy sozlugu ZATEN primary
+    kategorinin (TFF->LEVERAGED_FUNDS, DISAGG->MANAGED_MONEY) kendisi --
+    merkez_cot_loader.py ile AYNI secim kurali -- bu yuzden burada YENI
+    bir kategori esleme UYDURULMUYOR, dogrudan cta_proxy.long/short
+    okunuyor. net alani varsa ONA guvenilir (zaten long-short'tan
+    turetilmis oldugu dogrulandi), yoksa long-short'tan hesaplanir --
+    HICBIR DEGER icat edilmez, sadece ZATEN var olan alan okunur."""
+    if not isinstance(cta_proxy, dict):
+        return None, None, None
+    long_v = cta_proxy.get("long")
+    short_v = cta_proxy.get("short")
+    long_v = float(long_v) if isinstance(long_v, (int, float)) and not isinstance(long_v, bool) else None
+    short_v = float(short_v) if isinstance(short_v, (int, float)) and not isinstance(short_v, bool) else None
+    net_v = cta_proxy.get("net")
+    net_v = float(net_v) if isinstance(net_v, (int, float)) and not isinstance(net_v, bool) else None
+    if net_v is None and long_v is not None and short_v is not None:
+        net_v = long_v - short_v
+    return long_v, short_v, net_v
+
+
 def _as_float(value) -> Optional[float]:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
@@ -296,6 +318,33 @@ def _build_breakdown(report_type: str, latest_obs: dict) -> CotBreakdown:
         # ZAMAN "UNRESOLVED" doner -- commercial_net/non_commercial_net zaten
         # None oldugu icin bu deger, fonksiyonu AYRICA cagirmaya gerek
         # KALMADAN dogrudan ayni sonucu verir (UYDURULMUS bir deger degil).
+        reconciliation_status="UNRESOLVED",
+        tolerance=None,
+    )
+
+
+def _build_breakdown_from_weekly_history(report_type: str, wh_entry: dict) -> CotBreakdown:
+    """FAZ_FALLBACK_WEEKLY_HISTORY_V1 (Reis onayi -- 2026-12-30):
+    _build_breakdown()'in weekly_history (data/cot_weekly_history.json)
+    kaynakli esdegeri -- AYNI alanlar (managed_money_long/short/net),
+    merkez yerine cta_proxy'den okunur. Geri kalan her sey (commercial_*
+    None, reconciliation_status=UNRESOLVED) _build_breakdown() ile
+    BIREBIR AYNI -- YENI bir kural UYDURULMADI."""
+    cta_proxy = wh_entry.get("cta_proxy") if isinstance(wh_entry, dict) else None
+    mm_long, mm_short, mm_net = _category_long_short_net_from_cta_proxy(cta_proxy)
+    return CotBreakdown(
+        commercial_long=None,
+        commercial_short=None,
+        commercial_net=None,
+        non_commercial_long=None,
+        non_commercial_short=None,
+        non_commercial_net=None,
+        managed_money_long=mm_long,
+        managed_money_short=mm_short,
+        managed_money_net=mm_net,
+        reported_oi_delta=None,
+        side_resolved=None,
+        institutional_leg=None,
         reconciliation_status="UNRESOLVED",
         tolerance=None,
     )
@@ -339,6 +388,36 @@ def build_detector_inputs(
         as_of_str = latest_obs.get("as_of_date")
     as_of_ts = _parse_date_utc(as_of_str)
 
+    # FAZ_FALLBACK_WEEKLY_HISTORY_V1 (Reis onayi -- 2026-12-30, "cot_unwind
+    # -> data/ -> GitHub Actions kalici koprusu"): merkez (C:\cta_terminal\
+    # cme_cot_raw_export.json, KILITLI CTA Terminal projesine ait, GitHub
+    # Actions runner'indan ERISILEMEZ) kullanilamiyorsa/eksikse, data/cot_
+    # weekly_history.json'daki (weekly_history -- bu reponun KENDI, zaten
+    # git'e commit'lenen verisi) en-yeni kayit fallback olarak kullanilir.
+    # YENI bir veri UYDURULMUYOR -- report_date/open_interest/cta_proxy
+    # ZATEN var olan, ayni semantikteki alanlar (bkz. _category_long_
+    # short_net_from_cta_proxy). Hangi kaynagin kullanildigi SESSIZCE
+    # degil, CotOiSeries.source_id alaninda ACIKCA izlenir (MERKEZ_CME_
+    # COT_EXPORT vs WEEKLY_HISTORY_FALLBACK) + bir log satiriyla.
+    _source_id = "MERKEZ_CME_COT_EXPORT"
+    _weekly_fallback_obs = None
+    if as_of_str is None or as_of_ts is None:
+        _wh_latest = weekly_history[0] if isinstance(weekly_history, list) and weekly_history else None
+        if isinstance(_wh_latest, dict) and _wh_latest.get("report_date"):
+            _fallback_as_of_ts = _parse_date_utc(_wh_latest.get("report_date"))
+            if _fallback_as_of_ts is not None:
+                as_of_str = _wh_latest.get("report_date")
+                as_of_ts = _fallback_as_of_ts
+                _weekly_fallback_obs = _wh_latest
+                _source_id = "WEEKLY_HISTORY_FALLBACK"
+                if not (symbol_map_entry or {}).get("report_type") and not (merkez_entry or {}).get("report_type"):
+                    report_type = _wh_latest.get("report_type") or report_type
+                print(
+                    f"[COT-UNWIND] {symbol}: merkez (C:\\cta_terminal) verisi yok/eksik -- "
+                    f"data/cot_weekly_history.json'daki en-yeni kayit ({as_of_str}) fallback "
+                    f"olarak kullanildi (source_id=WEEKLY_HISTORY_FALLBACK)."
+                )
+
     # FAIL-CLOSED ERKEN CIKIS (2026-12-22 smoke-test bulgusu): detect()'in
     # kendisi report_date_str'yi ISO-tarih olarak ZORUNLU kilar
     # (resolve_cot_timestamps icinde) -- bos/None gecilirse ContractValidationError
@@ -346,10 +425,14 @@ def build_detector_inputs(
     # ama caginan tarafin (biz) BUNU TAHMIN EDIP net bir "veri yok" mesajiyla
     # ERKEN durmasi gerekir -- yoksa hata mesaji alt katmanin ic detayini
     # (resolve_cot_timestamps) sizdirir, okunakli bir RunnerSymbolError yerine.
+    # DUZELTME (2026-12-30, FAZ_FALLBACK_WEEKLY_HISTORY_V1): mesaj artik
+    # IKI kaynagin da (merkez VE weekly_history) denendigini soyluyor --
+    # tek kaynagin adini anmak yaniltici olurdu, cunku artik ikisi de
+    # denendi ve ikisi de basarisiz oldu.
     if not as_of_str or as_of_ts is None:
         raise RunnerSymbolError(
-            f"{symbol}: cme_cot_raw_export.json'da gecerli bir hafta kaydi yok "
-            f"(dosya okunamadi/erisilemedi, sembol export'ta yok, veya as_of_date bos/hatali) -- "
+            f"{symbol}: ne merkez (cme_cot_raw_export.json) ne de data/cot_weekly_history.json'da "
+            f"gecerli bir hafta kaydi yok (ikisi de okunamadi/erisilemedi/bos/hatali) -- "
             f"VERI YOK, bu calistirmada atlandi."
         )
 
@@ -364,11 +447,29 @@ def build_detector_inputs(
             cutoff_ts=as_of_ts,
             published_ts=as_of_ts,
             open_interest=oi_val,
-            source_id="MERKEZ_CME_COT_EXPORT",
+            source_id=_source_id,
+            schema_version=SCHEMA_VERSION,
+        )
+    elif _weekly_fallback_obs is not None:
+        oi_val = _as_float(_weekly_fallback_obs.get("open_interest"))
+        cot_oi = CotOiSeries(
+            symbol=symbol,
+            market_code=cot_market_code,
+            report_family=normalize_report_family(report_type),
+            as_of_ts=as_of_ts,
+            cutoff_ts=as_of_ts,
+            published_ts=as_of_ts,
+            open_interest=oi_val,
+            source_id=_source_id,
             schema_version=SCHEMA_VERSION,
         )
 
-    breakdown = _build_breakdown(report_type, latest_obs) if isinstance(latest_obs, dict) else None
+    if isinstance(latest_obs, dict):
+        breakdown = _build_breakdown(report_type, latest_obs)
+    elif _weekly_fallback_obs is not None:
+        breakdown = _build_breakdown_from_weekly_history(report_type, _weekly_fallback_obs)
+    else:
+        breakdown = None
 
     daily_oi = None
     rollover_in_progress: Optional[bool] = None

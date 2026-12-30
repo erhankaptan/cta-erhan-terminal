@@ -97,3 +97,5 @@ cot_unwind/__pycache__/
 !cot_unwind/test_phase3_redteam.py
 !cot_unwind/test_phase4_cot_unwind_export_redteam.py
 !cot_unwind/test_phase5_runner_redteam.py
+# FAZ_COT_UNWIND_EXPORT_KOPRUSU_V1: export_cot_unwind.py entegrasyon testi, bilerek COMMIT ediliyor
+!test_export_cot_unwind.py

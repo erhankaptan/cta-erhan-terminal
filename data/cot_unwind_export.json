@@ -1,0 +1,853 @@
+{
+  "generated_at": "2026-12-30T16:32:37.294272+00:00",
+  "schema_version": "1.0",
+  "symbols": {
+    "6A": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "d6709bba47ff5ecc677fef9cfd3498118b8ef0633217dc894537649894cd4b16",
+      "chain_prev_hash": "GENESIS",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "0d4e7249aace4443d65d619fad87cccf299057350651456f0536f511a327ffaf",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6A",
+      "unwind_score_adjustment": null
+    },
+    "6B": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "1cea12660a692c0a6a517d5677f6ebfd497cfd2699cf42eb1ac3c1f1be3c8e23",
+      "chain_prev_hash": "d6709bba47ff5ecc677fef9cfd3498118b8ef0633217dc894537649894cd4b16",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "d54992824ee718f1678b0e6933915e2fb12aa182f22c7494a7d9c033bd0124a6",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6B",
+      "unwind_score_adjustment": null
+    },
+    "6C": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "b8fb180328105e0963af386b63acafe0ac1333b04e3a4565dad9a3e799c589bd",
+      "chain_prev_hash": "1cea12660a692c0a6a517d5677f6ebfd497cfd2699cf42eb1ac3c1f1be3c8e23",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "0b238cce75cd8c1b60708b0e0046973cb359e6bca135bfbe2776e3fac3017e82",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6C",
+      "unwind_score_adjustment": null
+    },
+    "6E": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "42f5e80cd90d105422db38d66fe8a6495f3090116d78f2bc884e739dc92b5d0a",
+      "chain_prev_hash": "b8fb180328105e0963af386b63acafe0ac1333b04e3a4565dad9a3e799c589bd",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "d5815d865bc26c82d92d0a6c3b099ffce361b6eda7ee4a7638e00a1285798759",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6E",
+      "unwind_score_adjustment": null
+    },
+    "6J": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "a7a96763f7abfeeb00758e0b030851464be2540549317301437c0a1d6d8a338b",
+      "chain_prev_hash": "42f5e80cd90d105422db38d66fe8a6495f3090116d78f2bc884e739dc92b5d0a",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "8665bf4a4b5163a5b6ca4fbd4ad91f9d323ae4fb7a74e1b9ae6a5c54ecdc8a64",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6J",
+      "unwind_score_adjustment": null
+    },
+    "6N": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "54d05968b4a9eb1ea18a1ed4ad8e58633aef970d8b2e31b9322ddccfbc97ed3f",
+      "chain_prev_hash": "a7a96763f7abfeeb00758e0b030851464be2540549317301437c0a1d6d8a338b",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "6N: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "6eeb1b1a683dd36051c40c53c3b8fabf00753da9d8bf95a6a8c49e176cc5cef8",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6N",
+      "unwind_score_adjustment": null
+    },
+    "6S": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "f5b41bc50ef739a587698c68b629a33324a7f6b19040af43873d72cbb0f0135e",
+      "chain_prev_hash": "54d05968b4a9eb1ea18a1ed4ad8e58633aef970d8b2e31b9322ddccfbc97ed3f",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "f1d4f2791dca52324d1571a9922a5156b07c8106dd5e445cac06d94bbbe9f7f1",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "6S",
+      "unwind_score_adjustment": null
+    },
+    "BZ": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "d6d8390dcebca0bef45f014f6e4e319f2cd3e6ca85623a4fe3de2b14e39894ec",
+      "chain_prev_hash": "f5b41bc50ef739a587698c68b629a33324a7f6b19040af43873d72cbb0f0135e",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "e750b7d53c7919eea3ce5b33f538a872b3bfc2224b66fa3f5073a9ad8111eba8",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "BZ",
+      "unwind_score_adjustment": null
+    },
+    "CL": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "26d95ff96179b65514853a967b68de4c794b55edef76f062565d0ba89c5268e0",
+      "chain_prev_hash": "d6d8390dcebca0bef45f014f6e4e319f2cd3e6ca85623a4fe3de2b14e39894ec",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "CL: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "f5b8af6fafe36393368e4d3d61af7717e558fadeb834e9aaf4f32a30dcaef662",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "CL",
+      "unwind_score_adjustment": null
+    },
+    "DX": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "88abd2446d635d86f20717c896961094e020465622bd0b0e8af2100c73a5f9c6",
+      "chain_prev_hash": "26d95ff96179b65514853a967b68de4c794b55edef76f062565d0ba89c5268e0",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "1194ac4a104e09e3d4dcb44c5de755f256e0066926198289d2bffa13a1c0e7ad",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "DX",
+      "unwind_score_adjustment": null
+    },
+    "DXY": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "8a4d41128cb0561688567500dc2d071fc2d82ccd3e6e14a159d6aac60e5936ce",
+      "chain_prev_hash": "88abd2446d635d86f20717c896961094e020465622bd0b0e8af2100c73a5f9c6",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "DXY: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "78d238e644bf9c12db2fd23cbda0b0aec02db4d3617920878bd1b1a347348de3",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "DXY",
+      "unwind_score_adjustment": null
+    },
+    "ES": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "f8b1538b73d745f6f00908b04665806343685ba4f383274a80574dca72131417",
+      "chain_prev_hash": "8a4d41128cb0561688567500dc2d071fc2d82ccd3e6e14a159d6aac60e5936ce",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ES: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "0f3c6293240afcd6733540e1e622c8bc1de4ae27d30a872c8da8ee815432362e",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ES",
+      "unwind_score_adjustment": null
+    },
+    "GC": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "278b27e20ceed668f3f78c6f67cf593fba232580b300342a7edfcf1e1ae0fbb5",
+      "chain_prev_hash": "f8b1538b73d745f6f00908b04665806343685ba4f383274a80574dca72131417",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "GC: gurultu filtresi devreye girdi (UNRESOLVED, LOW_OI_NOISE) -- etkisiz birakildi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "438825b22d762592ca1e7ba0a248761c641b98a018649dbc869f849e72271c40",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "LOW_OI_NOISE"
+      ],
+      "regime": "LOW_LIQUIDITY_NOISE",
+      "symbol": "GC",
+      "unwind_score_adjustment": null
+    },
+    "HG": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "a0de4a88f538009cd94c6122c03b1e8cb999dfcebaa143f0f0f1f2d71df74f35",
+      "chain_prev_hash": "278b27e20ceed668f3f78c6f67cf593fba232580b300342a7edfcf1e1ae0fbb5",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "86b88680f23a889a794d475ada68bac5fb634dd5431df13fab5edd1cec99a036",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "HG",
+      "unwind_score_adjustment": null
+    },
+    "HO": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "e6a93993f76d0488e9080812dd9a57f88ddae556abe71e3514364e9dd62a78bd",
+      "chain_prev_hash": "a0de4a88f538009cd94c6122c03b1e8cb999dfcebaa143f0f0f1f2d71df74f35",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "7844ef87c5fa18837cd821535c159b3c3eacaf8ee489d5d491e7fd117683ba89",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "HO",
+      "unwind_score_adjustment": null
+    },
+    "KE": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "9f7824067a72cd4abf38acd4af6c555b697fc17d4ddee1db02f0605becb82fd6",
+      "chain_prev_hash": "e6a93993f76d0488e9080812dd9a57f88ddae556abe71e3514364e9dd62a78bd",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "KE: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "67cae14c3c97ef5f0ea853914f563bc692b15f0004b2db8fcdf4f8ea59a59df8",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "KE",
+      "unwind_score_adjustment": null
+    },
+    "MCL": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "04db0147c9da4fedb05ce88298ae01f4de0c9d12dc50c2e9ce07358e1d6fbe34",
+      "chain_prev_hash": "9f7824067a72cd4abf38acd4af6c555b697fc17d4ddee1db02f0605becb82fd6",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "bab1cad3b03ed26736720939748c25288660e602829d6c48011cdaf6e9f5a59a",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MCL",
+      "unwind_score_adjustment": null
+    },
+    "MES": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "af70efcb84c1d01ec4c03bba451b8c4953256ac0357d00b84a5b9fb1eb9988ea",
+      "chain_prev_hash": "04db0147c9da4fedb05ce88298ae01f4de0c9d12dc50c2e9ce07358e1d6fbe34",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "90f0e4720427ab03b5e8bbb88a46e044b48fb205df514bb54a125ef1f68ae0dc",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MES",
+      "unwind_score_adjustment": null
+    },
+    "MGC": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "7837a972793d5e0274c0c05a646f93728d93c9e98c0bce378fcf8b97d35ad62e",
+      "chain_prev_hash": "af70efcb84c1d01ec4c03bba451b8c4953256ac0357d00b84a5b9fb1eb9988ea",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "85af95f1a4cf747369a2fdca113f2fc097e121a068db7d4688c69e9f478e3832",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MGC",
+      "unwind_score_adjustment": null
+    },
+    "MNQ": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "2969c5318faa5e4084144421b6eb06d9057c1bd4b3051b885e1b4be92634a8bb",
+      "chain_prev_hash": "7837a972793d5e0274c0c05a646f93728d93c9e98c0bce378fcf8b97d35ad62e",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "0d7b585c8d63e1b5f0bb5f4248375597a6805abbeefc6c333f4d84ad7a4ee1e0",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MNQ",
+      "unwind_score_adjustment": null
+    },
+    "MSCI_EAFE": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "021379abcf69ca24c368b92e64827a3629a3848b6101f74c4c818457fd4c8893",
+      "chain_prev_hash": "2969c5318faa5e4084144421b6eb06d9057c1bd4b3051b885e1b4be92634a8bb",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "MSCI_EAFE: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "f401327f4112827c726d5f0c30c8bae8855f08286c50b7bcc2312f3a988e7145",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MSCI_EAFE",
+      "unwind_score_adjustment": null
+    },
+    "MSCI_EM": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "877357c11a075fb9aadf6c204f5a4d26d59ed5f8504bbc504de228e24155b573",
+      "chain_prev_hash": "021379abcf69ca24c368b92e64827a3629a3848b6101f74c4c818457fd4c8893",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "MSCI_EM: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "2413bd994d35e4616b760b0672bcbacf280084e1e88df5055e157a0871387fa2",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "MSCI_EM",
+      "unwind_score_adjustment": null
+    },
+    "NG": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "71fdbc4e3b76ed364469b3a16bda3e7adcaf8472e8fb2fe187195bb84a7a5729",
+      "chain_prev_hash": "877357c11a075fb9aadf6c204f5a4d26d59ed5f8504bbc504de228e24155b573",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "b17aa554df5329555fd841229e1768d6e3cd0890d46443d5d1c8b3ac87b28222",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "NG",
+      "unwind_score_adjustment": null
+    },
+    "NK": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "12046da66ad065a6c0729031e35d13fb8bb237d8f42d45bd85ce4536c48f72a0",
+      "chain_prev_hash": "71fdbc4e3b76ed364469b3a16bda3e7adcaf8472e8fb2fe187195bb84a7a5729",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "NK: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "c3d4d82b230a061556f09267be79958f2eddaba0af0a6e72f48198326aff49d0",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "NK",
+      "unwind_score_adjustment": null
+    },
+    "NQ": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "95c380cea54a292a6df089e3799c53c5a765a910cdfec7b161fcee18edb44581",
+      "chain_prev_hash": "12046da66ad065a6c0729031e35d13fb8bb237d8f42d45bd85ce4536c48f72a0",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "NQ: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "46d02402b1d2ba3a1389cfd7514d256b03c0cb31393a6a5a8af6e164fb056bbe",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "NQ",
+      "unwind_score_adjustment": null
+    },
+    "PA": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "3ede65ee12c007cd501e8fcf720b5df85672b6b0c975aa2e0a8ca30298879b45",
+      "chain_prev_hash": "95c380cea54a292a6df089e3799c53c5a765a910cdfec7b161fcee18edb44581",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "9f20f558d8490bdae8742116bee2e0b4053f0a2dbd48bf3a1d177978b46e8a2c",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "PA",
+      "unwind_score_adjustment": null
+    },
+    "PL": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "8415264d32974db676c77aa5c8f8c2961e91f71171e61d34023649cc7950d6e8",
+      "chain_prev_hash": "3ede65ee12c007cd501e8fcf720b5df85672b6b0c975aa2e0a8ca30298879b45",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "9ed47d88dc85de15e7d14d949562b30cad06f117b403e76b5eed9c870241fe7f",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "PL",
+      "unwind_score_adjustment": null
+    },
+    "RB": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "c684c273852079bd2bdf4063c7495784e12f373be13b4112416f2ca2707fc59e",
+      "chain_prev_hash": "8415264d32974db676c77aa5c8f8c2961e91f71171e61d34023649cc7950d6e8",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "559ce098c79c49056638cd4ada2064581d3e2a7c4a5bb6b5263711d2845ee707",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "RB",
+      "unwind_score_adjustment": null
+    },
+    "RTY": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "54ffb724d1502cdbe6ca7d7a1fc8f588aacbf42ff70a1c0d9afc4b88ee786875",
+      "chain_prev_hash": "c684c273852079bd2bdf4063c7495784e12f373be13b4112416f2ca2707fc59e",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "fa3a7c1e056f97ab9d6a8bda4c07398a9cbf76653d83e4ed5d4a78062bb35c12",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "RTY",
+      "unwind_score_adjustment": null
+    },
+    "SI": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "b17c50d4921543c943fb2ddbe848e1f5b58bbc96dad1dc42ef6e940aacd8d8c0",
+      "chain_prev_hash": "54ffb724d1502cdbe6ca7d7a1fc8f588aacbf42ff70a1c0d9afc4b88ee786875",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "5e3bb29b71d42af57783e30575ca4aa637d994e39b0200141232f4297ddeb4f0",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "SI",
+      "unwind_score_adjustment": null
+    },
+    "SR1": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "e239096cd7ba75a2ef2e8faeb83415f02b78266cf02a74ff7405894b3c9ae3e2",
+      "chain_prev_hash": "b17c50d4921543c943fb2ddbe848e1f5b58bbc96dad1dc42ef6e940aacd8d8c0",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "SR1: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "3607b69660523e53091113024475c62fdb6bf40cad92ea1b7cd5cec1c2a5b8a0",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "SR1",
+      "unwind_score_adjustment": null
+    },
+    "SR3": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "8fd19d2bb7c0d6b0facaba96a4cbbedbe7ba7bd345a5d0f34c4d4123924623b0",
+      "chain_prev_hash": "e239096cd7ba75a2ef2e8faeb83415f02b78266cf02a74ff7405894b3c9ae3e2",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "SR3: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "ceccc8092f6222d6045590ef2333667feaa26097334683558d173c929816cbe7",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "SR3",
+      "unwind_score_adjustment": null
+    },
+    "UB": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "58d9bd0c5cfdf3487cbafd49831abb7ed85be7df7e3624ccd58fbe7330f562cd",
+      "chain_prev_hash": "8fd19d2bb7c0d6b0facaba96a4cbbedbe7ba7bd345a5d0f34c4d4123924623b0",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "UB: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "00dc022edd7d37ba5a08349470070e96f0b83e09f148c277a1ae0713cc76c4f5",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "UB",
+      "unwind_score_adjustment": null
+    },
+    "UWB": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "fd4e78590b2dd1cefabd6ee2b6cb2c0c35bf97e83a6c5d78951cebd6666e4382",
+      "chain_prev_hash": "58d9bd0c5cfdf3487cbafd49831abb7ed85be7df7e3624ccd58fbe7330f562cd",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "UWB: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "58e9ab7f0ca3124f0199903e31385217bb319709a0f82a4833101ed2e88ed1d9",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "UWB",
+      "unwind_score_adjustment": null
+    },
+    "YM": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "19ef7ae4e40d2f08a6aaf981b1b8ebbcd842b68400c61fdb31e220d0b6563687",
+      "chain_prev_hash": "fd4e78590b2dd1cefabd6ee2b6cb2c0c35bf97e83a6c5d78951cebd6666e4382",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "a21323f6cc1cec597fcf4431e593892ac6b04a50ed50a2057fee9e9f51b0f451",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "YM",
+      "unwind_score_adjustment": null
+    },
+    "ZB": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "2f8c2ff11f84a816bb16ada8dbc64dea78240512cb6836053e316566cadecb01",
+      "chain_prev_hash": "19ef7ae4e40d2f08a6aaf981b1b8ebbcd842b68400c61fdb31e220d0b6563687",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ZB: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "3c5b982d9ac0574130bd0b5a56e1bf63e57896a0d8dc73fac4cd5c11d6edfc44",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZB",
+      "unwind_score_adjustment": null
+    },
+    "ZC": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "9b11d0c86f173f5fd16dd818497e1cc02ae04415e4f3db3ba78e3806e2dc6e65",
+      "chain_prev_hash": "2f8c2ff11f84a816bb16ada8dbc64dea78240512cb6836053e316566cadecb01",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "d743b40cd3d4add4fd17b7b737706dfbed8d5d45e6dd6fa77a7faab9f5fd7493",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZC",
+      "unwind_score_adjustment": null
+    },
+    "ZF": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "7563afb87d8eb047bb2ee59b88bbfa63077b1266fdb509d8d2852c9624823d19",
+      "chain_prev_hash": "9b11d0c86f173f5fd16dd818497e1cc02ae04415e4f3db3ba78e3806e2dc6e65",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ZF: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "efb38661d113240e794a20cff9e97dbe416b2df7a65324a01cc16178ee856bef",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZF",
+      "unwind_score_adjustment": null
+    },
+    "ZL": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "c359f6d38c9cafafb4da6899e72057b03b2f46d1893925ccba05c910f3f3aaa0",
+      "chain_prev_hash": "7563afb87d8eb047bb2ee59b88bbfa63077b1266fdb509d8d2852c9624823d19",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "dd5f1418f64ec37fa98ae3f659a64605d1728fb7cafb441706ccb2fe08761668",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZL",
+      "unwind_score_adjustment": null
+    },
+    "ZM": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "64aa4b94ef5ed72ddd8731b8a7f33cd15c3847d9e28a0f1835cbf8b88a54f692",
+      "chain_prev_hash": "c359f6d38c9cafafb4da6899e72057b03b2f46d1893925ccba05c910f3f3aaa0",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "032c9cd4af60913c055f28a3ba37e512fbbf9b1b15e7267634c858ce39ff27e2",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZM",
+      "unwind_score_adjustment": null
+    },
+    "ZN": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "79e91115a541158fe89cb9905440d490f845de7a3565e4eafb28435cbe2b5f6b",
+      "chain_prev_hash": "64aa4b94ef5ed72ddd8731b8a7f33cd15c3847d9e28a0f1835cbf8b88a54f692",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ZN: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "e0a47a58a337a8e55d84cb68e4254555a7aa6919c5e47ec1a3759d0fe9f95ae8",
+      "institutional_unwind_confirmed": true,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZN",
+      "unwind_score_adjustment": null
+    },
+    "ZQ": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "7baf70f8e83adb27cbd23d6577bd9db55f468ca98d4537338c62be6109bc4135",
+      "chain_prev_hash": "79e91115a541158fe89cb9905440d490f845de7a3565e4eafb28435cbe2b5f6b",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ZQ: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "73c1e4d8973f7b154852c4cb39475ae532114eda5ee61572430dc1316dfd4733",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZQ",
+      "unwind_score_adjustment": null
+    },
+    "ZS": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "73e2cc41d1e91ed871870955a8276352e7d1dd956eb04b37c23f66357012b016",
+      "chain_prev_hash": "7baf70f8e83adb27cbd23d6577bd9db55f468ca98d4537338c62be6109bc4135",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "a87b0577b02701ef71ae7c05c9695f8c8b728678bc9aa8cf23948d214f9ca817",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZS",
+      "unwind_score_adjustment": null
+    },
+    "ZT": {
+      "adjustment_type": "NONE",
+      "calibration_status": "PROXY",
+      "chain_hash": "567a7b239cf15059e365873ee173bb23b2075d96e676e11de0608798f4162020",
+      "chain_prev_hash": "73e2cc41d1e91ed871870955a8276352e7d1dd956eb04b37c23f66357012b016",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "ZT: rejim=UNDETERMINED, kanit=NONE, tazelik=UNKNOWN, kalibrasyon=PROXY -- skor uretilmedi (bilgilendirme amacli, kilit/veto degil).",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "5355c69cd0e88a51aaa1068c30fee0617b69afc5cd0a92b67204c899da68f995",
+      "institutional_unwind_confirmed": false,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "UNRESOLVED",
+        "EVIDENCE_INCOMPLETE",
+        "MISSING_SERIES"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZT",
+      "unwind_score_adjustment": null
+    },
+    "ZW": {
+      "adjustment_type": "UNRESOLVED",
+      "calibration_status": "PROXY",
+      "chain_hash": "968852c31437b51a097257ecf17348049dff3f03bf5b2bba6cfa0044b6e4e30c",
+      "chain_prev_hash": "567a7b239cf15059e365873ee173bb23b2075d96e676e11de0608798f4162020",
+      "evidence_completeness": "NONE",
+      "evidence_only_note": "2026-12-21 haftasi ABD federal tatiline (2026-12-25) denk geliyor ve schedule_cftc.json'da bu tarih icin confirmed=true bir holiday_shifts kaydi yok. Fail-closed: zaman damgalari uretilmedi.",
+      "freshness_state": "UNKNOWN",
+      "inputs_hash": "9d3265909b762b67680ff69dc591a2deb3d664532a9d0a12e81c0b823f3e5157",
+      "institutional_unwind_confirmed": null,
+      "market_unwind_detected": null,
+      "reason_codes": [
+        "HOLIDAY_SHIFT_UNCONFIRMED"
+      ],
+      "regime": "UNDETERMINED",
+      "symbol": "ZW",
+      "unwind_score_adjustment": null
+    }
+  }
+}

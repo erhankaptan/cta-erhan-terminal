@@ -80,15 +80,30 @@ class TestMissingSources:
         assert "VERI YOK" in results[0].error or "veri yok" in results[0].error.lower()
 
     def test_corrupt_json_file_is_fail_closed_not_crash(self, tmp_path):
+        # FAZ_FALLBACK_WEEKLY_HISTORY_V1 (2026-12-30): weekly_history_path
+        # da BILEREK yok/bos bir dosyaya isaret ediyor -- yoksa test,
+        # DEFAULT_WEEKLY_HISTORY_PATH'in gercek data/cot_weekly_history.json'a
+        # dustugu ve ES icin FALLBACK ile basariyla cozuldugu durumu test
+        # eder, bu testin ASIL niyeti (merkez VE weekly_history IKISI DE
+        # yok/bozuk -> fail-closed) DEGIL.
         bad = tmp_path / "corrupt.json"
         bad.write_text("{not valid json", encoding="utf-8")
-        results = runner.run_all(symbols=["ES"], merkez_export_path=str(bad))
+        results = runner.run_all(
+            symbols=["ES"], merkez_export_path=str(bad),
+            weekly_history_path=str(tmp_path / "no_history.json"),
+        )
         assert results[0].error is not None
 
     def test_empty_symbols_dict_no_crash(self, tmp_path):
+        # FAZ_FALLBACK_WEEKLY_HISTORY_V1 (2026-12-30): bkz. yukaridaki
+        # test_corrupt_json_file_is_fail_closed_not_crash yorumu -- ayni
+        # izolasyon gerekcesi.
         export = tmp_path / "export.json"
         _write_json(export, {"symbols": {}})
-        results = runner.run_all(symbols=["ES"], merkez_export_path=str(export))
+        results = runner.run_all(
+            symbols=["ES"], merkez_export_path=str(export),
+            weekly_history_path=str(tmp_path / "no_history.json"),
+        )
         assert results[0].error is not None
 
     def test_missing_weekly_history_preserves_none_not_zero(self, tmp_path):
@@ -214,29 +229,120 @@ class TestUncalibratedDryRun:
 
 class TestPerSymbolIsolation:
     def test_one_bad_symbol_does_not_drop_others(self, tmp_path):
+        # FAZ_FALLBACK_WEEKLY_HISTORY_V1 (2026-12-30): weekly_history_path
+        # BILEREK izole edildi -- yoksa GC, gercek data/cot_weekly_
+        # history.json'daki KENDI (gecerli) haftalik gecmisi uzerinden
+        # FALLBACK ile basariyla cozulur, bu testin "GC bozuk -> hata
+        # vermeli ama ES'i ETKILEMEMELI" niyetini test edemez hale gelir.
         export = tmp_path / "export.json"
         _write_json(export, {"symbols": {
             "ES": _merkez_entry(),
             "GC": {"report_type": "DISAGG", "weekly_observations": [{"as_of_date": "", "open_interest": 1.0}]},  # bozuk
         }})
-        results = runner.run_all(symbols=["ES", "GC"], merkez_export_path=str(export))
+        results = runner.run_all(
+            symbols=["ES", "GC"], merkez_export_path=str(export),
+            weekly_history_path=str(tmp_path / "no_history.json"),
+        )
         by_symbol = {r.symbol: r for r in results}
         assert by_symbol["ES"].error is None
         assert by_symbol["GC"].error is not None
 
     def test_failed_symbol_excluded_from_export_entirely(self, tmp_path):
+        # FAZ_FALLBACK_WEEKLY_HISTORY_V1 (2026-12-30): bkz. yukaridaki
+        # test_one_bad_symbol_does_not_drop_others yorumu -- ayni
+        # izolasyon gerekcesi.
         export = tmp_path / "export.json"
         _write_json(export, {"symbols": {
             "ES": _merkez_entry(),
             "GC": {"report_type": "DISAGG", "weekly_observations": []},
         }})
-        results = runner.run_all(symbols=["ES", "GC"], merkez_export_path=str(export))
+        results = runner.run_all(
+            symbols=["ES", "GC"], merkez_export_path=str(export),
+            weekly_history_path=str(tmp_path / "no_history.json"),
+        )
         final = runner.finalize_and_export(
             results, audit_path=str(tmp_path / "audit.jsonl"), export_out_path=str(tmp_path / "out.json")
         )
         payload = json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
         assert "ES" in payload["symbols"]
         assert "GC" not in payload["symbols"]
+
+
+# ============================================================================
+# 4b) FAZ_FALLBACK_WEEKLY_HISTORY_V1 (Reis onayi -- 2026-12-30): "cot_unwind
+# -> data/ -> GitHub Actions kalici koprusu". Merkez (C:\cta_terminal,
+# KILITLI, GitHub Actions runner'indan ERISILEMEZ) yoksa/eksikse, data/
+# cot_weekly_history.json (bu reponun KENDI verisi) fallback olarak
+# kullanilir. Merkez VARSA, oncelik DEGISMEDEN merkez'de kalir.
+# ============================================================================
+
+def _wh_entry(report_date="2026-12-23", oi=2000.0, long_v=300.0, short_v=100.0,
+              report_type="TFF", net=None):
+    cta_proxy = {"long": long_v, "short": short_v}
+    if net is not None:
+        cta_proxy["net"] = net
+    return {"report_date": report_date, "report_type": report_type,
+            "open_interest": oi, "cta_proxy": cta_proxy}
+
+
+class TestWeeklyHistoryFallback:
+    def test_merkez_yoksa_weekly_history_fallback_kullanilir(self):
+        schedule = _real_schedule()
+        tolerance = _real_tolerance()
+        wh = _wh_entry()
+        inputs, _ = runner.build_detector_inputs(
+            "ES", None, [wh], None, schedule, tolerance,
+        )
+        assert inputs.report_date_str == "2026-12-23"
+        assert inputs.cot_oi is not None
+        assert inputs.cot_oi.source_id == "WEEKLY_HISTORY_FALLBACK"
+        assert inputs.cot_oi.open_interest == 2000.0
+        assert inputs.breakdown.managed_money_long == 300.0
+        assert inputs.breakdown.managed_money_short == 100.0
+        assert inputs.breakdown.managed_money_net == 200.0  # long-short
+
+    def test_cta_proxy_net_varsa_dogrudan_kullanilir_yeniden_hesaplanmaz(self):
+        schedule = _real_schedule()
+        tolerance = _real_tolerance()
+        # KASITLI tutarsiz net (long-short'a esit DEGIL) -- fonksiyon
+        # varsa SAGLANAN net'e guvenmeli, sessizce yeniden hesaplamamali.
+        wh = _wh_entry(long_v=300.0, short_v=100.0, net=999.0)
+        inputs, _ = runner.build_detector_inputs(
+            "ES", None, [wh], None, schedule, tolerance,
+        )
+        assert inputs.breakdown.managed_money_net == 999.0
+
+    def test_merkez_varsa_oncelik_merkezde_kalir_weekly_kullanilmaz(self):
+        schedule = _real_schedule()
+        tolerance = _real_tolerance()
+        merkez = _merkez_entry(as_of="2026-12-16", oi=1000.0, long_v=100.0, short_v=50.0)
+        wh = _wh_entry(report_date="2026-12-23", oi=9999.0)  # farkli deger -- KULLANILMAMALI
+        inputs, _ = runner.build_detector_inputs(
+            "ES", merkez, [wh], None, schedule, tolerance,
+        )
+        assert inputs.report_date_str == "2026-12-16"  # merkez'in tarihi, weekly'ninki DEGIL
+        assert inputs.cot_oi.source_id == "MERKEZ_CME_COT_EXPORT"
+        assert inputs.cot_oi.open_interest == 1000.0  # merkez'in OI'si
+
+    def test_merkez_ve_weekly_ikisi_de_yoksa_fail_closed(self):
+        schedule = _real_schedule()
+        tolerance = _real_tolerance()
+        with pytest.raises(runner.RunnerSymbolError):
+            runner.build_detector_inputs("ES", None, None, None, schedule, tolerance)
+
+    def test_run_all_weekly_history_ile_ucdan_uca_basarili_olur(self, tmp_path):
+        # Merkez export dosyasi HIC YOK (C:\cta_terminal erisilemez senaryosu)
+        # -- sadece weekly_history uzerinden calisabilmeli.
+        missing_merkez = tmp_path / "merkez_yok.json"
+        weekly = tmp_path / "weekly.json"
+        _write_json(weekly, {"ES": [_wh_entry(report_date="2026-12-23", oi=2000.0),
+                                     _wh_entry(report_date="2026-12-16", oi=1900.0)]})
+        results = runner.run_all(
+            symbols=["ES"], merkez_export_path=str(missing_merkez),
+            weekly_history_path=str(weekly),
+        )
+        assert results[0].error is None
+        assert results[0].detection is not None
 
 
 # ============================================================================
