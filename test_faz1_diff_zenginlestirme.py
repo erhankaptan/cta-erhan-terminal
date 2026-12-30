@@ -602,5 +602,71 @@ class TestFaz2IsDataStaleYardimcisi(unittest.TestCase):
         self.assertFalse(mod._is_data_stale(47.9, mod._COT_FRESH_HOURS))
 
 
+class TestFaz2DataHealthOverrideTuretimi(unittest.TestCase):
+    """FAZ_2_DATA_HEALTH_OVERRIDE_DISPLAY_V1 (Reis onayi -- 2026-12-30):
+    core/signal_engine.py::derive_data_health/derive_override_applied --
+    status_tags'tan SAF turetim, YENI esik/skor YOK. locked_penalty_
+    applied (rapor-ozel KILITLI) BILEREK bu turetimin DISINDA -- 2026-
+    12-22 A2 izolasyonu korunuyor."""
+
+    def test_bos_status_tags_ok(self):
+        from core.signal_engine import derive_data_health, derive_override_applied
+        self.assertEqual(derive_data_health([]), "OK")
+        self.assertEqual(derive_override_applied([]), [])
+
+    def test_stale_cot_stale_ve_override(self):
+        from core.signal_engine import derive_data_health, derive_override_applied
+        tags = ["STALE_COT"]
+        self.assertEqual(derive_data_health(tags), "STALE")
+        self.assertEqual(derive_override_applied(tags), ["STALE_COT"])
+
+    def test_hard_lock_tff_combined_mismatch(self):
+        from core.signal_engine import derive_data_health, derive_override_applied
+        tags = ["HARD_LOCK:TFF_COMBINED"]
+        self.assertEqual(derive_data_health(tags), "MISMATCH")
+        self.assertEqual(derive_override_applied(tags), ["HARD_LOCK:TFF_COMBINED"])
+
+    def test_net_aritmetik_celiski_mismatch(self):
+        from core.signal_engine import derive_data_health
+        self.assertEqual(derive_data_health(["NET_ARITMETIK_CELISKI"]), "MISMATCH")
+
+    def test_mismatch_stale_dan_oncelikli(self):
+        # Oncelik: MISMATCH > STALE (Reis onayli sozlesme sirasi).
+        from core.signal_engine import derive_data_health
+        tags = ["STALE_COT", "NET_ARITMETIK_CELISKI"]
+        self.assertEqual(derive_data_health(tags), "MISMATCH")
+
+    def test_partial_kismi(self):
+        from core.signal_engine import derive_data_health, derive_override_applied
+        tags = ["PARTIAL:EWMA"]
+        self.assertEqual(derive_data_health(tags), "KISMI")
+        self.assertEqual(derive_override_applied(tags), [])  # PARTIAL bir override DEGIL
+
+    def test_dusuk_guven_zayif_skor_override_sayilmaz(self):
+        # DUSUK_GUVEN/ZAYIF_SKOR tanisal etiketler -- sinyali ZORLAMAZ,
+        # override_applied'a GIRMEMELI.
+        from core.signal_engine import derive_data_health, derive_override_applied
+        tags = ["DUSUK_GUVEN"]
+        self.assertEqual(derive_override_applied(tags), [])
+        self.assertEqual(derive_data_health(tags), "OK")
+
+    def test_kor_nokta_ve_trend_celiski_hard_override(self):
+        from core.signal_engine import derive_override_applied
+        self.assertEqual(derive_override_applied(["KOR_NOKTA"]), ["KOR_NOKTA"])
+        self.assertEqual(
+            derive_override_applied(["TREND_CELISKI_HARD"]), ["TREND_CELISKI_HARD"]
+        )
+
+    def test_locked_penalty_applied_turetimde_yok_izolasyon_korunuyor(self):
+        # 2026-12-22 A2 karari: locked_penalty_applied raporA OZEL kalir,
+        # bu SAF turetim fonksiyonlarinin ADI/KAPSAMINDA hic gecmez.
+        import core.signal_engine as mod
+        import inspect
+        kaynak = inspect.getsource(mod.derive_data_health) + inspect.getsource(
+            mod.derive_override_applied
+        )
+        self.assertNotIn("locked_penalty_applied", kaynak)
+
+
 if __name__ == "__main__":
     unittest.main()

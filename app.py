@@ -1245,6 +1245,29 @@ with tab_pano:
                 _proxy_parent = _sig.get("cot_parent_symbol")
                 if _sig.get("cot_proxy_source") == "PROXY_PARENT" and _proxy_parent:
                     _tag_badges.append(f"[COT PROXY: {_proxy_parent}]")
+
+                # FAZ_2_DATA_HEALTH_OVERRIDE_DISPLAY_V1 (Reis onayi --
+                # 2026-12-30): calculate_signal()'in ZATEN urettigi
+                # status_tags'tan core.signal_engine.derive_data_health/
+                # derive_override_applied ile SAF, salt-okunur bir ozet
+                # turetilip rozet satirina eklenir. YENI bir hesap/esik
+                # YOK, skor/sinyale HICBIR SEKILDE geri yazilmaz. NOT:
+                # locked_penalty_applied (rapor-ozel KILITLI/-15p cezasi)
+                # BILEREK burada YOK -- 2026-12-22 tarihli Reis karari
+                # (P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1) geregi bu alan
+                # SADECE haftalik rapora (email/Telegram) ozel kalir,
+                # terminale (burasi) sizmaz; bu izolasyon 2026-12-30'da
+                # yeniden onaylanip DEGISTIRILMEDI.
+                try:
+                    from core.signal_engine import derive_data_health, derive_override_applied
+                    _data_health = derive_data_health(_status_tags)
+                    _override_applied = derive_override_applied(_status_tags)
+                    if _data_health != "OK":
+                        _tag_badges.append(f"[DATA_HEALTH: {_data_health}]")
+                    if _override_applied:
+                        _tag_badges.append(f"[OVERRIDE_APPLIED: {', '.join(_override_applied)}]")
+                except Exception:
+                    pass
                 _badge_line = (
                     f'<div style="font-size:11px;color:#FFB300;margin-top:4px;">{" ".join(_tag_badges)}</div>'
                     if _tag_badges else ""

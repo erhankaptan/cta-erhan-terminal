@@ -66,6 +66,55 @@ TICKMILL_TTL_HOURS = 24
 TREND_FRESH_HOURS = 36
 COT_MAX_DAYS = 7
 
+# FAZ_2_DATA_HEALTH_OVERRIDE_DISPLAY_V1 (Reis onayi -- 2026-12-30):
+# app.py'nin terminal ekraninda data_health/override_applied[] gosterimi
+# icin, calculate_signal()'in ZATEN urettigi status_tags listesinden SAF
+# bir siniflandirma turetir. YENI bir esik/kural/skor UYDURULMADI -- bu
+# etiketler zaten var olan hard-lock blocklarinin (cot_stale_hard,
+# cot_variant_conflict, cot_kor_nokta, cot_net_arithmetic_conflict,
+# trend_divergence HARD) KENDI urettigi degerler, burada sadece 4'lu bir
+# saglik sozlugune (OK/KISMI/STALE/MISMATCH) ve bir override listesine
+# YENIDEN PAKETLENIYOR. HICBIR SEKILDE skor/sinyal/confidence'a geri
+# yazilmiyor -- SADECE gosterim icin saf, yan etkisiz bir okuma.
+#
+# locked_penalty_applied (P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1) BILEREK
+# burada YOK -- Reis'in 2026-12-22 tarihli acik karari geregi, o alan
+# SADECE rapora (email/Telegram) ozel kalir, terminaldeki (app.py)
+# goruntuye HICBIR SEKILDE sizmaz (bkz. scripts/send_weekly_cot_report.py
+# _build_product_entry() yorumu). Bu izolasyon 2026-12-30'da yeniden
+# onaylandi, DEGISTIRILMEDI.
+_DATA_HEALTH_MISMATCH_TAGS = frozenset({"HARD_LOCK:TFF_COMBINED", "NET_ARITMETIK_CELISKI"})
+_DATA_HEALTH_STALE_TAGS = frozenset({"STALE_COT"})
+_OVERRIDE_APPLIED_TAGS = frozenset({
+    "STALE_COT", "HARD_LOCK:TFF_COMBINED", "KOR_NOKTA",
+    "NET_ARITMETIK_CELISKI", "TREND_CELISKI_HARD",
+})
+
+
+def derive_data_health(status_tags) -> str:
+    """SAF turetme: status_tags -> "OK" | "KISMI" | "STALE" | "MISMATCH".
+    Oncelik sirasi (Reis onayli sozlesme): MISMATCH > STALE > KISMI > OK.
+    Hicbir YENI esik/kural yok -- sadece ZATEN var olan etiketlerin
+    4'lu bir kelimeye tasnifi."""
+    tags = set(status_tags or [])
+    if tags & _DATA_HEALTH_MISMATCH_TAGS:
+        return "MISMATCH"
+    if tags & _DATA_HEALTH_STALE_TAGS:
+        return "STALE"
+    if any(str(t).startswith("PARTIAL:") for t in tags):
+        return "KISMI"
+    return "OK"
+
+
+def derive_override_applied(status_tags) -> list:
+    """SAF turetme: status_tags icindeki, sinyali BEKLE'ye zorlayan
+    (hard-lock) etiketlerin alt kumesi -- DUSUK_GUVEN/ZAYIF_SKOR gibi
+    tanisal (ama zorlamayan) etiketler DAHIL DEGIL. Sira, status_tags
+    icindeki ORIJINAL sirayla korunur (yeni bir oncelik UYDURULMADI)."""
+    tags = status_tags or []
+    return [t for t in tags if t in _OVERRIDE_APPLIED_TAGS]
+
+
 def is_data_stale(age_hours, threshold_hours) -> bool:
     """FAZ_2_STALE_YARDIMCI_BIRLESTIRME_V1 (Reis onayi -- 2026-12-30,
     Secenek A): SAF mekanik karsilastirma, HICBIR esik/is kurali
