@@ -410,10 +410,17 @@ class TestThresholdConfig:
         assert cfg.reward_penalty_cap is None
 
     def test_gercek_proje_config_dosyasi_yuklenebilir(self):
+        # GUNCELLEME (2026-12-30, Reis onayi -- PROXY kalibrasyon
+        # hizalamasi): calibration_status 2026-12-23'te onayli sekilde
+        # UNCALIBRATED'dan PROXY'ye, reward_penalty_cap da null'dan 12.0'a
+        # (Kokboru'nun KENDI config.py'sindeki mevcut COT_CONTRADICTION_
+        # PENALTY=-12 olcegine capalanarak) gecti -- config/davranis
+        # DEGISMEDI, sadece bu test ESKI (UNCALIBRATED) beklentiyi
+        # tasiyordu, gercek (onayli) degere hizalandi.
         path = HERE / "config" / "unwind_thresholds.json"
         cfg = ud.load_thresholds(str(path))
-        assert cfg.calibration_status == CalibrationStatus.UNCALIBRATED
-        assert cfg.reward_penalty_cap is None
+        assert cfg.calibration_status == CalibrationStatus.PROXY
+        assert cfg.reward_penalty_cap == 12.0
 
 
 # ============================================================================

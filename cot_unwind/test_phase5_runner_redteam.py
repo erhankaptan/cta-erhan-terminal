@@ -116,7 +116,13 @@ class TestMissingSources:
         assert results[0].error is None
         inputs_breakdown_change = results[0].detection.adjustment
         # managed_money_net_change 0.0 DEGIL, None olmali (gecmis yok)
-        assert results[0].detection.calibration_status == CalibrationStatus.UNCALIBRATED
+        # GUNCELLEME (2026-12-30, Reis onayi -- PROXY kalibrasyon hizalamasi):
+        # config/unwind_thresholds.json'daki calibration_status 2026-12-23'te
+        # UNCALIBRATED'dan PROXY'ye gecti (bkz. per_symbol_overrides). Bu test
+        # o config DEGISIKLIGINDEN ONCE yazilmisti, test ESKI kalmisti --
+        # davranis/esik/config DEGISMEDI, sadece test beklentisi gercek
+        # (zaten onayli) degere hizalandi.
+        assert results[0].detection.calibration_status == CalibrationStatus.PROXY
 
     def test_short_weekly_history_single_entry_yields_none_deltas(self, tmp_path):
         mm_change, oi_change = runner._weekly_deltas([{"cta_proxy": {"net": 5.0}, "open_interest": 100.0}])
@@ -196,20 +202,36 @@ class TestUncalibratedDryRun:
         results = runner.run_all(symbols=["ES"], merkez_export_path=str(export))
         assert results[0].error is None
         d = results[0].detection
-        assert d.calibration_status == CalibrationStatus.UNCALIBRATED
+        # GUNCELLEME (2026-12-30, Reis onayi -- PROXY kalibrasyon hizalamasi):
+        # bkz. yukaridaki test_missing_weekly_history_preserves_none_not_zero
+        # yorumu -- ayni gerekce. Bu test fixture'i icin regime=UNDETERMINED
+        # ve evidence_completeness=NONE kaliyor (PROXY'de dahi _score()
+        # erken AdjustmentType.NONE/None donuyor) -- unwind_score/adjustment_
+        # type beklentileri DEGISMEDI, sadece calibration_status hizalandi.
+        assert d.calibration_status == CalibrationStatus.PROXY
         assert d.unwind_score is None
         assert d.adjustment_type.value == "NONE"
 
     def test_thresholds_file_still_all_null(self):
-        """Faz 5 talimati: config/unwind_thresholds.json'daki null degerler
-        bu asamada DOLDURULMAMALI. Bu test, ileride biri yanlislikla sayi
-        girerse erken uyarir."""
+        """Faz 5 talimati: config/unwind_thresholds.json'daki freshness/
+        rollover/global-min_significant_oi_change alanlari HALA
+        DOLDURULMAMALI (bu oturumda hic analiz edilmedi, fail-closed
+        kalmali). GUNCELLEME (2026-12-30, Reis onayi -- PROXY kalibrasyon
+        hizalamasi): evidence_weight_*/reward_penalty_* alanlari 2026-12-23
+        tarihinde Reis onayiyla PROXY degerlerle DOLDURULDU (Kokboru'nun
+        KENDI config.py'sindeki mevcut bonus/ceza olcegine capalanarak,
+        yeni bir esik UYDURULMADAN) -- bu test artik HALA null kalan
+        alanlari kontrol eder, PROXY ile doldurulmus alanlari ayrica
+        gercek (onayli) degerleriyle dogrular."""
         t = _real_thresholds()
+        assert t.freshness_fresh_max_hours is None
+        assert t.freshness_stale_max_hours is None
         assert t.rollover_window_days is None
-        assert t.evidence_weight_full is None
-        assert t.evidence_weight_market_only is None
-        assert t.reward_penalty_scale is None
-        assert t.reward_penalty_cap is None
+        assert t.min_significant_oi_change is None  # global/fallback -- hala null
+        assert t.evidence_weight_full == 1.0
+        assert t.evidence_weight_market_only == 0.5
+        assert t.reward_penalty_scale == 1.0
+        assert t.reward_penalty_cap == 12.0
 
     def test_days_to_expiry_always_none(self, tmp_path):
         export = tmp_path / "export.json"
@@ -445,9 +467,14 @@ class TestStaticIsolation:
         assert collision == set(), f"import edilen isim yeniden tanimlanmis: {collision}"
 
     def test_thresholds_config_file_untouched_by_this_phase(self):
+        # GUNCELLEME (2026-12-30, Reis onayi -- PROXY kalibrasyon
+        # hizalamasi): calibration_status 2026-12-23'te onayli sekilde
+        # PROXY'ye gecti -- bu testin ADI/amaci (bu FAZIN config'e
+        # DOKUNMADIGINI kanitlamak) degismedi, sadece beklenen deger
+        # gercek (onayli) PROXY'ye hizalandi.
         raw = (HERE / "config" / "unwind_thresholds.json").read_text(encoding="utf-8")
         data = json.loads(raw)
-        assert data["calibration_status"] == "UNCALIBRATED"
+        assert data["calibration_status"] == "PROXY"
 
 
 if __name__ == "__main__":
