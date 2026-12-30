@@ -146,6 +146,21 @@ class TestBuildChangesBoxIntegration(unittest.TestCase):
     MISSING/DROPPED ayrimi uctan uca (gercek _canonical_products() kullanir,
     ASSET_CATALOG'daki gercek kok sembollerle calisiyoruz)."""
 
+    def test_degisiklik_yoksa_da_ozet_satiri_gorunur(self):
+        # Reis'in 2026-12-30 ikinci tur geri bildirimi: "Degisiklik yok"
+        # dalinda bile Ozet satiri ARTIK gosterilmeli (eskiden erken
+        # return ile atlaniyordu).
+        prev_state = {
+            "generated_at": "2026-12-18T09:00",
+            "products": {"ES": {"stars": 3, "trend": "ARTIYOR", "cot_yon": "YUKSELIS", "consensus": "UYUMLU", "report_date": "2026-12-16", "price": {"price": 6000.0}}},
+        }
+        current = {"ES": {"code": "ES", "stars": 3, "trend": "ARTIYOR", "cot_yon": "YUKSELIS", "consensus": "UYUMLU", "report_date": "2026-12-16", "price": {"price": 6000.0}, "km_status_tags": [], "locked_penalty_applied": False}}
+        lines = _build_changes_box(prev_state, current, "2026-12-20T09:00", datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("📌 Özet:", joined)
+        self.assertIn("0 yön dönüşü", joined)
+        self.assertIn("Değişiklik yok", joined)
+
     def test_degisiklik_yoksa_sabit_mesaj(self):
         prev_state = {
             "generated_at": "2026-12-18T09:00",
@@ -171,7 +186,8 @@ class TestBuildChangesBoxIntegration(unittest.TestCase):
         lines = _build_changes_box(prev_state, current, "2026-12-20T09:00", datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc))
         joined = "\n".join(lines)
         self.assertIn("Yön Tersine Dönenler", joined)
-        self.assertIn("Fiyat: %+2.0", joined)
+        self.assertIn("Fiyat:", joined)
+        self.assertIn("%+2.0", joined)
         self.assertIn("[YENİ KESİM]", joined)
         self.assertIn("📌 Özet:", joined)
         self.assertIn("1 yön dönüşü", joined)
@@ -219,8 +235,10 @@ class TestFaz1Bugfix20261230(unittest.TestCase):
         self.assertIn("🔒", joined)
         self.assertIn("⚠️ KİLİTLİ", joined)
         # Ham cot_yon'un (YUKSELIS) ucgeni artik BASILMIYOR (celiskili gorunumu
-        # onlemek icin) -- tek urun oldugu icin tum metinde aranmasi yeterli.
-        self.assertNotIn("▲", joined)
+        # onlemek icin) -- kilit rozeti dogrudan yildizlardan ONCE gelmeli,
+        # arada ham yon oku OLMAMALI (fiyat degisim ucgeni ayri bir yerde,
+        # bu kontrolu etkilemez).
+        self.assertIn("🔒 ⭐⭐", joined)
 
     def test_bug3_fiyat_veri_yoksa_veri_yok_yazar(self):
         prev_state = {
@@ -293,8 +311,26 @@ class TestBug1StaleHeader(unittest.TestCase):
         self.assertIn("STALE_HEADER", joined)
         self.assertIn("2026-12-21", joined)
 
-    def test_hepsi_ayni_kesimse_stale_header_basmaz(self):
+    def test_ayni_kesim_ve_taze_ise_stale_header_basmaz(self):
         from scripts.send_weekly_cot_report import _build_top_lines
+        # Kesim 2026-12-21 -> yayin tarihi (kesim+2) 2026-12-23. now_utc bu
+        # tarihten SADECE birkac saat sonra (48 saatin ALTINDA) -- taze.
+        current = {
+            "A": {"report_date": "2026-12-21"},
+            "B": {"report_date": "2026-12-21"},
+        }
+        prev_state = {"generated_at": "2026-12-20T09:00", "products": {}}
+        now_utc = datetime(2026, 12, 23, 10, 0, tzinfo=timezone.utc)
+        lines = _build_top_lines(current, prev_state, "2026-12-23T10:00", "23 Ara 2026, 10:00 UTC", now_utc)
+        joined = "\n".join(lines)
+        self.assertNotIn("STALE_HEADER", joined)
+
+    def test_mod_esit_max_ama_simdiden_cok_geride_ise_stale_header_basar(self):
+        from scripts.send_weekly_cot_report import _build_top_lines
+        # Reis'in gercek senaryosu (2026-12-30, force_resend): TUM urunler
+        # AYNI kesimde (mod == max, kutu ic tutarli) ama bu kesimin yayin
+        # tarihi "simdi"den COT_FRESH_HOURS'tan (48 saat) cok daha eski --
+        # eski kod bunu SESSIZCE geciyordu, artik STALE_HEADER basilmali.
         current = {
             "A": {"report_date": "2026-12-21"},
             "B": {"report_date": "2026-12-21"},
@@ -303,7 +339,7 @@ class TestBug1StaleHeader(unittest.TestCase):
         now_utc = datetime(2026, 12, 30, 13, 53, tzinfo=timezone.utc)
         lines = _build_top_lines(current, prev_state, "2026-12-30T13:53", "30 Ara 2026, 13:53 UTC", now_utc)
         joined = "\n".join(lines)
-        self.assertNotIn("STALE_HEADER", joined)
+        self.assertIn("STALE_HEADER", joined)
 
 
 class TestBug4CardLevelStaleData(unittest.TestCase):

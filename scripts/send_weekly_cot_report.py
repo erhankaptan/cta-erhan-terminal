@@ -121,6 +121,14 @@ try:
 except Exception:
     KARAR_MOTORU_AVAILABLE = False
 
+try:
+    from core.signal_engine import COT_FRESH_HOURS as _COT_FRESH_HOURS
+except Exception:
+    # Fallback -- bu dosyanin HER YERINDE zaten literal olarak atif
+    # yapilan AYNI onayli deger (bkz. _build_stale_data_banner_lines
+    # yorumu), YENI bir esik UYDURULMUYOR.
+    _COT_FRESH_HOURS = 48
+
 
 # ============================================================
 # "BÜYÜK PUNTO" SENTINEL'LERİ — Reis'in talimatı (2026-12-13, 2. tur):
@@ -1314,8 +1322,17 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         # Madde 3: fiyat verisi yoksa satir SESSIZCE atlanmiyor, "Veri
         # Yok" ile ACIKCA gosteriliyor (fail-closed, yeni bir deger
         # UYDURULMADI).
-        price_pct = _price_pct_change(p.get("price"), (old or {}).get("price"))
-        price_str = f" | Fiyat: %{price_pct:+.1f}" if price_pct is not None else " | Fiyat: Veri Yok"
+        # FAZ_1_BUGFIX_V2 (Reis'in "% formatini son bir temizlikle
+        # halledelim" talebi): fiyat degisimi artik Spread Delta/OI
+        # Delta ile AYNI, zaten var olan _yuzde_degisim_str() ile
+        # (ucgen + yesil/kirmizi renk + %deger) gosteriliyor -- YENI
+        # bir format UYDURULMADI, dosyadaki TEK standart kullanildi.
+        _fiyat_now = (p.get("price") or {}).get("price")
+        _fiyat_prev = ((old or {}).get("price") or {}).get("price")
+        _fiyat_degisim_str = None
+        if isinstance(_fiyat_now, (int, float)) and isinstance(_fiyat_prev, (int, float)) and _fiyat_prev != 0:
+            _fiyat_degisim_str = _yuzde_degisim_str(_fiyat_now - _fiyat_prev, _fiyat_prev)
+        price_str = f" | Fiyat: {_fiyat_degisim_str}" if _fiyat_degisim_str is not None else " | Fiyat: Veri Yok"
 
         direction, _lock_reason, bias_context = _product_direction_info(p)
         kilit_notu = f" ⚠️ KİLİTLİ ({bias_context})" if direction == "LOCKED" and bias_context else ""
@@ -1406,12 +1423,17 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         f"📊 <b>İKİ RAPOR ARASINDAKİ FARK</b> ({prev_label} → {now_label})"
         f"{cutoff_relation_etiket}{gap_str}{karma_kesim_notu}"
     ]
+    # FAZ_1_BUGFIX_V2 (Reis'in 2026-12-30 ikinci tur geri bildirimi):
+    # ozet satiri ARTIK degisiklik olsun olmasin HER ZAMAN basiliyor --
+    # eskiden "Degisiklik yok" dalinda erken return ile ozet
+    # ATLANIYORDU, bu da MISSING/DROPPED sayilarinin bile gorunmemesine
+    # yol aciyordu (hepsi 0 olsa da tutarlilik icin gosterilmeli).
+    box.append(ozet_satiri)
+    box.append("")
     if toplam_degisim == 0 and not missing_lines:
         box.append("  Değişiklik yok -- iki rapor arasında Karar Motoru/COT Raporu/Konsensüs farkı tespit edilmedi.")
         box.append("")
         return box
-    box.append(ozet_satiri)
-    box.append("")
     box.extend(missing_lines)
     box.extend(detail_lines)
     box.append("")
@@ -1645,7 +1667,7 @@ _AY_ADLARI_TR = {
 }
 
 
-def _rapor_gun_basligi(current: dict) -> str:
+def _rapor_gun_basligi(current: dict, now_utc=None):
     """BASLIK_GUN_TARIH_V1 (Reis'in 2026-12-26 ikinci-tur talebi: 'laf
     kalabalığı yapmadan konuya gir, günü ve tarihiyle yaz' -- örnek:
     'ÇARŞAMBA COT RAPORU — 23 Aralık 2026'). YENİ bir takvim kuralı
@@ -1679,7 +1701,24 @@ def _rapor_gun_basligi(current: dict) -> str:
     ay_adi = _AY_ADLARI_TR.get(yayin_dt.month)
     if not gun_adi or not ay_adi:
         return FALLBACK
-    return f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}", basligin_geride_mi, en_guncel_kesim
+    baslik = f"{gun_adi} COT RAPORU — {yayin_dt.day} {ay_adi} {yayin_dt.year}"
+
+    # FAZ_1_BUGFIX_V2 (Reis'in 2026-12-30 ikinci tur geri bildirimi):
+    # mod == max olsa BILE (yani baslik ic tutarli olsa bile), bu
+    # kesimin temsil ettigi YAYIN tarihi "simdi"den COT_FRESH_HOURS'tan
+    # (48 saat, core/signal_engine.py'nin KENDI onayli esigi) fazla
+    # geride ise YINE STALE_HEADER basilsin -- Reis'in gercek
+    # senaryosunda (force_resend ile 9 gun onceki kesim tekrar
+    # gonderiliyordu) mod==max oldugu icin eski kontrol SESSIZ
+    # kaliyordu. YENI bir esik UYDURULMADI, zaten projenin her yerinde
+    # kullanilan 48 saatlik esik tekrar kullanildi.
+    if now_utc is not None:
+        yayin_dt_utc = yayin_dt.replace(tzinfo=timezone.utc)
+        gecen_saat = (now_utc - yayin_dt_utc).total_seconds() / 3600.0
+        if gecen_saat > _COT_FRESH_HOURS:
+            basligin_geride_mi = True
+
+    return baslik, basligin_geride_mi, en_guncel_kesim
 
 
 def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: str, now_utc=None) -> list:
@@ -1691,8 +1730,10 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
     farkı OLMASIN (Reis'in Madde 3/5 talebi). now_utc EKLENDI (Faz 1,
     snapshot_gap_minutes hesabi icin) -- verilmezse _build_changes_box
     kendi icinde datetime.now(timezone.utc) kullanir, davranis degismez."""
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
     lines = _build_changes_box(prev_state, current, now_label, now_utc)
-    _rapor_basligi, _basligin_geride_mi, _en_guncel_kesim = _rapor_gun_basligi(current)
+    _rapor_basligi, _basligin_geride_mi, _en_guncel_kesim = _rapor_gun_basligi(current, now_utc)
     lines.extend([
         f"📋 <b>{_baslik(_rapor_basligi)}</b>",
         f"🕐 <b>{_buyuk(now_tr)}</b> (iki rapor arası kontrol zamanı)",
