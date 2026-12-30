@@ -66,6 +66,21 @@ TICKMILL_TTL_HOURS = 24
 TREND_FRESH_HOURS = 36
 COT_MAX_DAYS = 7
 
+def is_data_stale(age_hours, threshold_hours) -> bool:
+    """FAZ_2_STALE_YARDIMCI_BIRLESTIRME_V1 (Reis onayi -- 2026-12-30,
+    Secenek A): SAF mekanik karsilastirma, HICBIR esik/is kurali
+    icermez. Bu dosyadaki UC farkli STALE kavrami (COT_FRESH_HOURS=48h
+    yumusak guven cezasi, COT_MAX_DAYS*24=168h sert BEKLE kilidi,
+    RADAR_TTL_HOURS/TICKMILL_TTL_HOURS/CTA_FLOW_FRESH_HOURS/
+    GAMMA_FRESH_HOURS ayri TTL'ler) ve scripts/send_weekly_cot_report.py
+    'nin rapor-seviyesi gorsel STALE_HEADER uyarisi HEPSI bu TEK
+    fonksiyonu kullanir -- ama HER cagiran KENDI mevcut esigini
+    (DEGISMEDEN) gecirmeye devam eder. Esikler BIRLESTIRILMEDI, sadece
+    tekrarlanan "age > threshold" deseni tek yerde yasıyor. Davranis/
+    skor/kilit mantigi HICBIR SEKILDE degismedi (pure refactor)."""
+    return age_hours > threshold_hours
+
+
 OFFLIST_CONFIDENCE_CAP = 60.0
 
 # ============================================================
@@ -619,7 +634,7 @@ def get_cta_flow_data(product: str) -> Dict[str, Any]:
             return out
         flat = _safe_float(flat)
         score = max(-1.0, min(1.0, flat / CTA_FLOW_NORMALIZE_BN))
-        freshness = "OK" if age_hours <= CTA_FLOW_FRESH_HOURS else "STALE"
+        freshness = "STALE" if is_data_stale(age_hours, CTA_FLOW_FRESH_HOURS) else "OK"
         out.update({
             "score": score, "freshness": freshness, "age_hours": round(age_hours, 2),
             "raw_flat_bn": flat, "report_date": data.get("report_date"),
@@ -649,7 +664,7 @@ def get_gamma_regime_data(product: str) -> Dict[str, Any]:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         regime = data.get("regime")
-        freshness = "OK" if age_hours <= GAMMA_FRESH_HOURS else "STALE"
+        freshness = "STALE" if is_data_stale(age_hours, GAMMA_FRESH_HOURS) else "OK"
         mult = 1.0
         if freshness == "OK":
             if regime == "negative":
@@ -790,11 +805,11 @@ def compute_confidence(cot_score, radar_score, tickmill_score, is_conflict,
     kalite = max(0.0, min(1.0, kalite))
 
     tazelik = 1.0
-    if cot_age_hours > COT_FRESH_HOURS:
+    if is_data_stale(cot_age_hours, COT_FRESH_HOURS):
         tazelik -= 0.2
-    if radar_age_hours > RADAR_TTL_HOURS:
+    if is_data_stale(radar_age_hours, RADAR_TTL_HOURS):
         tazelik -= 0.3
-    if tickmill_age_hours > TICKMILL_TTL_HOURS:
+    if is_data_stale(tickmill_age_hours, TICKMILL_TTL_HOURS):
         tazelik -= 0.2
     tazelik = max(0.0, tazelik)
 
@@ -1012,7 +1027,7 @@ def calculate_signal(product, *, is_offlist=False, price_at_signal=None,
         elif abs(final_score) < THRESHOLD_NORMAL:
             status_tags.append("ZAYIF_SKOR")
 
-    cot_stale_hard = signal_type == "cot_based" and cot_age_hours > COT_MAX_DAYS * 24
+    cot_stale_hard = signal_type == "cot_based" and is_data_stale(cot_age_hours, COT_MAX_DAYS * 24)
     if cot_stale_hard:
         signal = "BEKLE"
         status_tags.append("STALE_COT")

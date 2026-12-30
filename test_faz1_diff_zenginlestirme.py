@@ -562,5 +562,45 @@ class TestFaz2FxClusterTelemetry(unittest.TestCase):
             mod.FX_CLUSTER_TELEMETRY_FILE = eski_dosya
 
 
+class TestFaz2IsDataStaleYardimcisi(unittest.TestCase):
+    """FAZ_2_STALE_YARDIMCI_BIRLESTIRME_V1 (Reis onayi -- 2026-12-30,
+    Secenek A): core/signal_engine.py::is_data_stale() SAF mekanik
+    karsilastirma -- esikler BIRLESTIRILMEDI, sadece "age > threshold"
+    deseni tek yerde. Hem signal_engine'in kendi UC esigini (48h/168h/
+    TTL'ler) hem de raporun gorsel STALE_HEADER kontrolunu dogru
+    sekilde kullandigini dogrular."""
+
+    def test_esik_altinda_stale_degil(self):
+        from core.signal_engine import is_data_stale
+        self.assertFalse(is_data_stale(47.9, 48))
+
+    def test_esik_ustunde_stale(self):
+        from core.signal_engine import is_data_stale
+        self.assertTrue(is_data_stale(48.1, 48))
+
+    def test_esige_tam_esitse_stale_degil_sinir_davranisi_degismedi(self):
+        # Mevcut kod HER YERDE ">" kullaniyordu (">=" degil) -- bu sinir
+        # davranisi AYNEN korunmali (pure refactor, davranis degisikligi
+        # YOK).
+        from core.signal_engine import is_data_stale
+        self.assertFalse(is_data_stale(48.0, 48))
+
+    def test_168_saatlik_sert_kilit_esigi_de_calisir(self):
+        # COT_MAX_DAYS*24 = 168 -- ayni fonksiyon, FARKLI esik, BIRLESTIRME
+        # yok.
+        from core.signal_engine import is_data_stale
+        self.assertFalse(is_data_stale(167.9, 168))
+        self.assertTrue(is_data_stale(168.1, 168))
+
+    def test_rapor_stale_header_ayni_yardimciyi_kullanir(self):
+        # scripts/send_weekly_cot_report.py artik core.signal_engine.
+        # is_data_stale'i kullaniyor -- import zincirini ve esik
+        # DEGISMEDIGINI (hala _COT_FRESH_HOURS=48h, 168h DEGIL) dogrula.
+        import scripts.send_weekly_cot_report as mod
+        self.assertEqual(mod._COT_FRESH_HOURS, 48)
+        self.assertTrue(mod._is_data_stale(48.1, mod._COT_FRESH_HOURS))
+        self.assertFalse(mod._is_data_stale(47.9, mod._COT_FRESH_HOURS))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -138,6 +138,20 @@ except Exception:
     # yorumu), YENI bir esik UYDURULMUYOR.
     _COT_FRESH_HOURS = 48
 
+try:
+    # FAZ_2_STALE_YARDIMCI_BIRLESTIRME_V1 (Reis onayi -- 2026-12-30,
+    # Secenek A): core/signal_engine.py'deki UC farkli STALE esigiyle
+    # (48h/168h/TTL'ler) bu dosyanin rapor-seviyesi gorsel STALE_HEADER
+    # uyarisi AYNI SAF karsilastirma fonksiyonunu kullanir -- esikler
+    # BIRLESTIRILMEDI (bu dosya KENDI _COT_FRESH_HOURS'unu kullanmaya
+    # devam eder), sadece "age > threshold" deseni tek yerde yasiyor.
+    from core.signal_engine import is_data_stale as _is_data_stale
+except Exception:
+    # Fallback -- import basarisiz olursa davranis AYNEN (eski inline
+    # karsilastirma) korunur, YENI bir mantik UYDURULMAZ.
+    def _is_data_stale(age_hours, threshold_hours):
+        return age_hours > threshold_hours
+
 
 # ============================================================
 # "BÜYÜK PUNTO" SENTINEL'LERİ — Reis'in talimatı (2026-12-13, 2. tur):
@@ -1844,7 +1858,7 @@ def _rapor_gun_basligi(current: dict, now_utc=None):
     if now_utc is not None:
         yayin_dt_utc = yayin_dt.replace(tzinfo=timezone.utc)
         gecen_saat = (now_utc - yayin_dt_utc).total_seconds() / 3600.0
-        if gecen_saat > _COT_FRESH_HOURS:
+        if _is_data_stale(gecen_saat, _COT_FRESH_HOURS):
             basligin_geride_mi = True
 
     return baslik, basligin_geride_mi, en_guncel_kesim
