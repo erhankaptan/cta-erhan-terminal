@@ -1,0 +1,12 @@
+# GITATTRIBUTES_ENTRYPOINT_LF_FIX_V1 (Reis onayi -- 2026-12-30): sadece
+# bu kadar DAR tutuldu, projenin geri kalanindaki KARISIK CRLF/LF
+# kuralina (Windows'tan duzenlenen .py dosyalari CRLF, diger bazilari LF)
+# BILEREK DOKUNULMADI -- su an repoda tek .sh dosyasi var (docker/
+# entrypoint.sh), Linux container icinde ENTRYPOINT olarak CALISTIRILIYOR,
+# bu yuzden hangi platformdan checkout edilirse edilsin (Windows'ta
+# core.autocrlf=true ile bile) MUTLAKA LF kalmali -- yoksa shebang
+# (#!/bin/bash) kernel tarafindan bulunamiyor, container "exec: no such
+# file or directory" ile crash-loop'a giriyor (2026-12-30'da canli
+# tespit edildi, kok neden: git deposundaki icerik HER ZAMAN LF'ydi,
+# ama bu dosya olmadan Windows checkout'u CRLF'ye ceviriyordu).
+*.sh text eol=lf
