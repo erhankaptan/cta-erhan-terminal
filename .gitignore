@@ -58,6 +58,9 @@ test_*.py
 !test_faz_a1_merkez_spread.py
 # FAZ_A4_STALE_DATA_BANNER_TEST_V1
 !test_faz_a4_stale_data_banner.py
+# FAZ_1_SSOT_UYELIK_REGRESYONU_V1: Paket 1 Madde 3 -- diff kutusu uyelik
+# testi <-> siniflandirici simetri regresyon testi, bilerek COMMIT ediliyor
+!test_faz1_ssot_uyelik_regresyonu.py
 # FAZ_A3_KOR_NOKTA_LOCK_TEST_V1
 !test_faz_a3_kor_nokta_lock.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor
