@@ -1300,6 +1300,29 @@ def _classify_change_type(old: dict, p: dict) -> str:
     return "DIGER"  # fail-closed: kategorize edilemese bile satir GIZLENMEZ
 
 
+def _urun_degisti_mi(old: dict, p: dict) -> bool:
+    """SSOT UYELIK TESTI -- TEK YER (Reis onayi -- 2026-12-31, Paket
+    4/Madde 3.1). Eskiden bu 7-alanli karsilastirma SADECE _build_
+    changes_box() icinde, inline olarak vardi -- simdi AYRI bir
+    fonksiyona CIKARILDI ki _urun_karti_html() de (e-posta ÖNCEKİ/YENİ
+    tablosunu kisaltma karari icin) AYNI tanimi kullansin. Bu, Paket
+    1'in FAZ_1_UYELIK_TESTI_GENISLETME_V1 ile cozdugu PA/DX turunden
+    "iki yerde ayri ayri tanimlanmis ayni kontrol zamanla birbirinden
+    sapar" sorununun bir DAHA olusmamasini garanti eder. Alan listesi
+    DEGISMEDI, sadece TEK fonksiyona tasindi."""
+    if old is None:
+        return True  # eslesen onceki yok -- "degisti" sayilir (ilk rapor)
+    return not (
+        old.get("stars") == p.get("stars")
+        and old.get("trend") == p.get("trend")
+        and old.get("cot_yon") == p.get("cot_yon")
+        and old.get("consensus") == p.get("consensus")
+        and old.get("km_signal") == p.get("km_signal")
+        and bool(old.get("locked_penalty_applied")) == bool(p.get("locked_penalty_applied"))
+        and set(old.get("km_status_tags") or []) == set(p.get("km_status_tags") or [])
+    )
+
+
 def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=None) -> list:
     # ISIMLENDIRME_V2 + UST_OZET_V1 (Reis onayi -- 2026-12-26, ikinci tur):
     # COT artik haftada 2 yayinlaniyor (Car/Cum) -- "SON HAFTALIK RAPORA
@@ -1375,15 +1398,7 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         # icinde REGIME_LOCK/CONFIDENCE_CHANGE siniflandirmasinda
         # kullaniliyor, sadece uyelik testi o fonksiyonun baktigi
         # alanlarla hizalandi.
-        if (
-            old.get("stars") == p["stars"]
-            and old.get("trend") == p["trend"]
-            and old.get("cot_yon") == p["cot_yon"]
-            and old.get("consensus") == p.get("consensus")
-            and old.get("km_signal") == p.get("km_signal")
-            and bool(old.get("locked_penalty_applied")) == bool(p.get("locked_penalty_applied"))
-            and set(old.get("km_status_tags") or []) == set(p.get("km_status_tags") or [])
-        ):
+        if not _urun_degisti_mi(old, p):
             continue
 
         change_type = _classify_change_type(old, p)
@@ -1437,6 +1452,22 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         )
         cutoff_tag_str = f" [{', '.join(cutoff_tags)}]" if cutoff_tags else ""
 
+        # PAKET4_MADDE_3_4_KILIT_REJIM_TAKSONOMI_AYRIMI_V1 (Reis onayi --
+        # 2026-12-31, Paket 4/Madde 3.4): "🔒 Kilit / Rejim Değişimleri"
+        # grubu, _classify_change_type()'in KENDI (Paket 1'de test edilip
+        # sabitlenmiş) REGIME_LOCK önceliği/sınıflandırması DEĞİŞTİRİLMEDEN
+        # iki FARKLI kök nedeni (GÜVEN KİLİDİ -- bir karar/senaryo kilidi
+        # VE STALE_COT -- sadece veri tazeliği sorunu) TEK başlık altında
+        # gösteriyordu; satırın kendisi bu ikisini AYIRT ETMİYORDU (bir
+        # ürün SADECE STALE_COT'a düştüğü için bu grupta görünüyorsa,
+        # kilit_notu BOŞ kalıyor, okuyucu "neden burada?" diyebiliyordu).
+        # YENİ bir sınıflandırma/eşik UYDURULMADI -- grup/öncelik/testler
+        # AYNEN kaldı, sadece satırın kendisine zaten var olan STALE_COT
+        # bilgisinden turetilen AÇIK bir etiket eklendi.
+        _veri_tazeligi_notu = ""
+        if change_type == "REGIME_LOCK" and not kilit_notu and "STALE_COT" in (p.get("km_status_tags") or []):
+            _veri_tazeligi_notu = " 📅 VERİ TAZELİĞİ (STALE_COT — karar/senaryo kilidi DEĞİL)"
+
         # GORSEL_KIMLIK_V2 (Reis talebi, Madde 4): üst fark listesinde
         # ürün kodu artık <b> (Telegram'da zaten BOZULMADAN kalan gerçek
         # kalın) + _buyuk() (e-postada 17px/900) ile büyük+kalın -- kolay
@@ -1445,7 +1476,7 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         satir = (
             f"  • <b>{_buyuk(p['code'])}</b>: {trend_disp} {gosterilen_ok} "
             f"{'⭐' * p['stars'] if p['stars'] else '☆'} — {konsensus_satiri}"
-            f"{price_str}{cutoff_tag_str}{kilit_notu}"
+            f"{price_str}{cutoff_tag_str}{kilit_notu}{_veri_tazeligi_notu}"
         )
         groups[change_type].append((p["stars"], satir))
 
@@ -1900,8 +1931,20 @@ def _build_core_legs_status_lines(current: dict) -> list:
 
 
 def _build_one_cikanlar_lines(current: dict) -> list:
+    # PAKET4_MADDE_1_4_STALE_KARANTINA_ONE_CIKANLAR_V1 (Reis onayi --
+    # 2026-12-31, Paket 4/Madde 1.4, somut bulgu sonrasi onay: "A
+    # onaylı"): eskiden SADECE locked_penalty_applied (GÜVEN KİLİDİ)
+    # urunler hariç tutuluyordu -- KARMA KESİM (eski kesimde kalmış ama
+    # henüz kilitlenmemiş) ürünler haric TUTULMUYORDU. Teorik olarak
+    # eski veriye dayanan bir urun buyuk bir OI degisimiyle "Öne Çıkan"
+    # gorunebiliyordu. YENI bir esik UYDURULMADI -- zaten var olan
+    # _report_overall_max_cutoff()/report_date karsilastirmasi (ayni
+    # mantik _product_cutoff_tag()'in KARMA KESİM kontrolunde) tekrar
+    # kullanildi.
+    _overall_max_cutoff = _report_overall_max_cutoff(current)
     adaylar = []
     kilitli_haric = 0
+    stale_haric = 0
     for p in current.values():
         if p.get("consensus") != "UYUMLU":
             continue
@@ -1911,12 +1954,20 @@ def _build_one_cikanlar_lines(current: dict) -> list:
         if p.get("locked_penalty_applied"):
             kilitli_haric += 1
             continue
+        if _overall_max_cutoff and p.get("report_date") != _overall_max_cutoff:
+            stale_haric += 1
+            continue
         adaylar.append((abs(pct), p["code"], pct))
     if not adaylar:
-        if kilitli_haric:
+        if kilitli_haric or stale_haric:
+            _sebepler = []
+            if kilitli_haric:
+                _sebepler.append(f"{kilitli_haric} ürün KİLİTLİ")
+            if stale_haric:
+                _sebepler.append(f"{stale_haric} ürün KARMA KESİM (eski veri)")
             return [
-                f"🌟 <b>ÖNE ÇIKANLAR</b>: uygun aday yok ({kilitli_haric} ürün"
-                " KİLİTLİ olduğu için hariç tutuldu).",
+                f"🌟 <b>ÖNE ÇIKANLAR</b>: uygun aday yok ({', '.join(_sebepler)}"
+                " olduğu için hariç tutuldu).",
                 "",
             ]
         return []
@@ -1925,8 +1976,13 @@ def _build_one_cikanlar_lines(current: dict) -> list:
     for _, code, pct in adaylar:
         tri = "▲" if pct > 0 else "▼"
         out.append(f"  • {code}: {tri} %{pct:+.1f}")
+    _notlar = []
     if kilitli_haric:
-        out.append(f"  ℹ️ ({kilitli_haric} ürün KİLİTLİ olduğu için hariç tutuldu)")
+        _notlar.append(f"{kilitli_haric} ürün KİLİTLİ")
+    if stale_haric:
+        _notlar.append(f"{stale_haric} ürün KARMA KESİM (eski veri)")
+    if _notlar:
+        out.append(f"  ℹ️ ({', '.join(_notlar)} olduğu için hariç tutuldu)")
     out.append("")
     return out
 
@@ -2364,30 +2420,67 @@ def _urun_karti_html(p: dict, prev: dict, report_overall_max_cutoff=None, now_ut
         ("COT Raporu", _cot_raporu_satirlari),
         ("Konsensüs", _konsensus_satirlari),
     )
-    pano_satirlari_html = []
-    for etiket, fonk in satirlar_tanimlari:
-        onceki_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(prev))
-        yeni_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(p))
-        pano_satirlari_html.append((etiket, onceki_html, yeni_html))
 
-    pano_satirlari_tr = "".join(
-        f"""
+    # PAKET4_MADDE_3_1_ONCEKI_YENI_BUDAMA_V1 (Reis onayi -- 2026-12-31,
+    # Paket 4/Madde 3.1, "Seçenek 2"): "değişmemiş ve STALE kartlarda
+    # ÖNCEKİ/YENİ tekrarını kısalt, değişen kartlarda tam kalsın."
+    # "Değişti mi" sorusu AYNI SSOT uyelik testiyle (_urun_degisti_mi,
+    # Paket 1'in 7 alani) cevaplaniyor -- YENI bir tanim UYDURULMADI.
+    # "STALE" = ZATEN var olan STALE_COT etiketi VEYA raporun en guncel
+    # kesiminden geride olma (KARMA KESİM). Kisaltma SADECE GORUNUMU
+    # degistirir -- YENİ degerler (tek kaynak) HICBIR BILGI KAYBI
+    # OLMADAN gosterilmeye devam eder, SADECE tekrar eden/anlamsiz
+    # ÖNCEKİ sütunu (degismedigi icin YENİ ile ozdes, ya da STALE
+    # oldugu icin karsilastirmasi guvenilir degil) kaldirilir.
+    _degisti = _urun_degisti_mi(prev, p)
+    _stale_tags = set(p.get("km_status_tags") or [])
+    _stale = bool("STALE_COT" in _stale_tags) or bool(
+        report_overall_max_cutoff and p.get("report_date") != report_overall_max_cutoff
+    )
+    _kisalt = prev is not None and (not _degisti or _stale)
+
+    if _kisalt:
+        if not _degisti and _stale:
+            _kisalt_sebep = "Değişmedi + STALE/KARMA KESİM"
+        elif _stale:
+            _kisalt_sebep = "STALE/KARMA KESİM"
+        else:
+            _kisalt_sebep = "Değişmedi"
+        pano_satirlari_tr = "".join(
+            f"""
+        <tr>
+          <td style="padding:4px 6px;font-weight:700;font-size:12px;color:#555;border-bottom:1px solid #eee;white-space:nowrap;">{etiket}</td>
+          <td style="padding:4px 6px;font-size:12px;border-bottom:1px solid #eee;border-left:1px solid #eee;">{"<br>".join(_sentinel_html_cevir(s) for s in fonk(p))}</td>
+        </tr>
+        """
+            for etiket, fonk in satirlar_tanimlari
+        )
+        pano_tablosu = f"""
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;">
+            <tr>
+              <td colspan="2" style="padding:3px 6px;font-size:11px;font-style:italic;color:#777;background:#f8f8f8;border-bottom:1px solid #eee;">ℹ️ {_kisalt_sebep} — ÖNCEKİ/YENİ karşılaştırması kısaltıldı, sadece güncel durum gösteriliyor</td>
+            </tr>
+            {pano_satirlari_tr}
+          </table>
+        """
+    else:
+        pano_satirlari_html = []
+        for etiket, fonk in satirlar_tanimlari:
+            onceki_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(prev))
+            yeni_html = "<br>".join(_sentinel_html_cevir(s) for s in fonk(p))
+            pano_satirlari_html.append((etiket, onceki_html, yeni_html))
+
+        pano_satirlari_tr = "".join(
+            f"""
         <tr>
           <td style="padding:4px 6px;font-weight:700;font-size:12px;color:#555;border-bottom:1px solid #eee;white-space:nowrap;">{etiket}</td>
           <td style="padding:4px 6px;font-size:12px;border-bottom:1px solid #eee;border-left:1px solid #eee;">{onceki_html}</td>
           <td style="padding:4px 6px;font-size:12px;border-bottom:1px solid #eee;border-left:1px solid #eee;">{yeni_html}</td>
         </tr>
         """
-        for etiket, onceki_html, yeni_html in pano_satirlari_html
-    )
-
-    return f"""
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:6px 0 14px 0;">
-      <tr>
-        <td valign="top" width="52%" style="padding:8px 10px;border:1px solid #e0e0e0;border-radius:4px 0 0 4px;font-family:'Courier New',Courier,monospace;font-size:13px;vertical-align:top;">
-          {sol_html}
-        </td>
-        <td valign="top" width="48%" style="padding:0;border:1px solid #e0e0e0;border-left:none;border-radius:0 4px 4px 0;vertical-align:top;">
+            for etiket, onceki_html, yeni_html in pano_satirlari_html
+        )
+        pano_tablosu = f"""
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:'Courier New',Courier,monospace;">
             <tr>
               <td style="padding:4px 6px;font-weight:900;font-size:12px;background:#f0f0f0;border-bottom:2px solid #1565c0;">&nbsp;</td>
@@ -2396,6 +2489,16 @@ def _urun_karti_html(p: dict, prev: dict, report_overall_max_cutoff=None, now_ut
             </tr>
             {pano_satirlari_tr}
           </table>
+        """
+
+    return f"""
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:6px 0 14px 0;">
+      <tr>
+        <td valign="top" width="52%" style="padding:8px 10px;border:1px solid #e0e0e0;border-radius:4px 0 0 4px;font-family:'Courier New',Courier,monospace;font-size:13px;vertical-align:top;">
+          {sol_html}
+        </td>
+        <td valign="top" width="48%" style="padding:0;border:1px solid #e0e0e0;border-left:none;border-radius:0 4px 4px 0;vertical-align:top;">
+          {pano_tablosu}
         </td>
       </tr>
     </table>

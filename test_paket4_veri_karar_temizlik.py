@@ -23,11 +23,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.send_weekly_cot_report import (
+    _build_changes_box,
     _build_core_legs_status_lines,
     _build_footer_lines,
+    _build_one_cikanlar_lines,
     _build_tatil_rejim_notu_lines,
     _format_product_lines,
     _karar_motoru_satirlari,
+    _urun_degisti_mi,
+    _urun_karti_html,
     _write_gross_ls_archive,
     CEKIRDEK_7_BACAK,
 )
@@ -223,6 +227,97 @@ class TestMadde23GrossLsArsiv(unittest.TestCase):
     def test_bos_current_veya_snapshot_id_yoksa_yazilmaz(self):
         self.assertIsNone(_write_gross_ls_archive({}, "x"))
         self.assertIsNone(_write_gross_ls_archive({"ES": _urun()}, None))
+
+
+class TestMadde14StaleKarantinaOneCikanlar(unittest.TestCase):
+    def test_karma_kesim_urun_one_cikanlardan_haric_tutulur(self):
+        # Guncel kesim 2026-12-28, ama bu urun 2026-12-16'da kalmis
+        # (KARMA KESİM) -- buyuk OI Δ ve Uyumlu konsensus olsa bile
+        # artik "Öne Çıkan" olarak GOSTERILMEMELI.
+        current = {
+            "ES": _urun(code="ES", report_date="2026-12-16", consensus="UYUMLU"),
+            "NQ": _urun(code="NQ", report_date="2026-12-28", consensus="UYUMLU"),
+        }
+        lines = _build_one_cikanlar_lines(current)
+        joined = "\n".join(lines)
+        self.assertNotIn("ES:", joined)
+        self.assertIn("NQ:", joined)
+        self.assertIn("KARMA KESİM", joined)
+
+    def test_hepsi_karma_kesimse_aday_yok_notu_verir(self):
+        current = {
+            "ES": _urun(code="ES", report_date="2026-12-16", consensus="UYUMLU"),
+            # Raporun genel en guncel kesimini 2026-12-28 yapmak icin
+            # (ES'i GORELI olarak KARMA KESİM kilan) -- bu urun Konsensus
+            # UYUMLU DEGIL, o yuzden kendisi hic aday olamaz.
+            "NQ": _urun(code="NQ", report_date="2026-12-28", consensus="KARISIK"),
+        }
+        lines = _build_one_cikanlar_lines(current)
+        joined = "\n".join(lines)
+        self.assertIn("uygun aday yok", joined)
+        self.assertIn("KARMA KESİM", joined)
+
+
+class TestMadde31OncekiYeniBudama(unittest.TestCase):
+    def test_degisen_kart_tam_tabloyu_korur(self):
+        p = _urun(code="ES", report_date="2026-12-28", stars=4, km_signal="AL")
+        prev = _urun(code="ES", report_date="2026-12-28", stars=2, km_signal="BEKLE")
+        html = _urun_karti_html(p, prev, report_overall_max_cutoff="2026-12-28")
+        self.assertNotIn("kısaltıldı", html)
+        self.assertIn("ÖNCEKİ", html)
+
+    def test_degismeyen_kart_kisaltilir(self):
+        p = _urun(code="ES", report_date="2026-12-28", stars=4, km_signal="AL")
+        html = _urun_karti_html(p, dict(p), report_overall_max_cutoff="2026-12-28")
+        self.assertIn("kısaltıldı", html)
+        self.assertIn("Değişmedi", html)
+
+    def test_stale_kart_kisaltilir(self):
+        p = _urun(code="ES", report_date="2026-12-16", stars=4, km_signal="AL")
+        html = _urun_karti_html(p, dict(p), report_overall_max_cutoff="2026-12-28")
+        self.assertIn("kısaltıldı", html)
+        self.assertIn("STALE", html)
+
+    def test_ilk_rapor_prev_yoksa_kisaltilmaz(self):
+        p = _urun(code="ES", report_date="2026-12-28")
+        html = _urun_karti_html(p, None, report_overall_max_cutoff="2026-12-28")
+        self.assertNotIn("kısaltıldı", html)
+
+    def test_urun_degisti_mi_ssot_tanimiyla_tutarli(self):
+        old = _urun(stars=3, trend="KARARSIZ", cot_yon="DUSUS", consensus="KARISIK",
+                     km_signal="BEKLE", locked_penalty_applied=False, km_status_tags=[])
+        ayni = dict(old)
+        self.assertFalse(_urun_degisti_mi(old, ayni))
+        degisen = dict(old, stars=4)
+        self.assertTrue(_urun_degisti_mi(old, degisen))
+        self.assertTrue(_urun_degisti_mi(None, old))
+
+
+class TestMadde34KilitRejimTaksonomiAyrimi(unittest.TestCase):
+    """Madde 3.4: "🔒 Kilit / Rejim Değişimleri" grubu REGIME_LOCK
+    sınıflandırmasını/önceliğini (Paket 1'de sabitlenmiş, test_faz1_*
+    dosyalarında pinlenmiş) DEĞİŞTİRMEDEN, satırın kendisine GÜVEN
+    KİLİDİ (locked_penalty_applied) ile STALE_COT (veri tazeliği)
+    nedenlerini ayırt eden açık bir etiket ekler."""
+
+    def test_sadece_stale_cot_ile_giren_urunde_veri_tazeligi_notu_var(self):
+        old = _urun(code="GC", locked_penalty_applied=False, km_status_tags=[])
+        new = _urun(code="GC", locked_penalty_applied=False, km_status_tags=["STALE_COT"])
+        prev_state = {"generated_at": "2026-12-24T00:00", "products": {"GC": old}}
+        lines = _build_changes_box(prev_state, {"GC": new}, "now", now_utc=datetime(2026, 12, 31, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("Kilit / Rejim Değişimleri", joined)
+        self.assertIn("VERİ TAZELİĞİ (STALE_COT", joined)
+        self.assertNotIn("⚠️ KİLİTLİ (", joined)
+
+    def test_guven_kilidi_ile_giren_urunde_veri_tazeligi_notu_yok(self):
+        old = _urun(code="PA", locked_penalty_applied=False, km_status_tags=[])
+        new = _urun(code="PA", locked_penalty_applied=True, km_status_tags=[])
+        prev_state = {"generated_at": "2026-12-24T00:00", "products": {"PA": old}}
+        lines = _build_changes_box(prev_state, {"PA": new}, "now", now_utc=datetime(2026, 12, 31, tzinfo=timezone.utc))
+        joined = "\n".join(lines)
+        self.assertIn("Kilit / Rejim Değişimleri", joined)
+        self.assertNotIn("VERİ TAZELİĞİ (STALE_COT", joined)
 
 
 if __name__ == "__main__":
