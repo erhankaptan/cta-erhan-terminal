@@ -2278,9 +2278,16 @@ def _build_footer_lines(current: dict) -> list:
                 "  • [DUSUK_GUVEN]: Genel güven puanı eşiğin (%55) altında."
             )
         if "ZAYIF_SKOR" in _hepsi_tags:
+            # BUGFIX_V1 (2026-12-31, canli calistirmada bulundu): ham "<"
+            # karakteri Telegram'in SIKI HTML parse_mode'unda "Unsupported
+            # start tag" HTTP 400'une yol aciyordu (parca 8/9 basarisiz
+            # oluyordu) -- metin/esik DEGISTIRILMEDI, sadece "<" karakteri
+            # HTML entity'si olan "&lt;" ile kaciriliyor (hem e-posta hem
+            # Telegram zaten HTML olarak render ediyor, ikisinde de dogru
+            # gorunur).
             lines.append(
                 "  • [ZAYIF_SKOR]: Güven eşiği geçildi ama yön gücü"
-                " (final_score, ham skor) zayıf: |final_score| < 0.25"
+                " (final_score, ham skor) zayıf: |final_score| &lt; 0.25"
                 " (bu, %0-100 güven ölçeğiyle AYNI ölçek DEĞİLDİR —"
                 " birebir yüzde karşılığı yoktur)."
             )

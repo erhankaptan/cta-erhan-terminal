@@ -22,6 +22,8 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
+import re
+
 from scripts.send_weekly_cot_report import (
     _build_changes_box,
     _build_core_legs_status_lines,
@@ -32,7 +34,9 @@ from scripts.send_weekly_cot_report import (
     _karar_motoru_satirlari,
     _urun_degisti_mi,
     _urun_karti_html,
+    _weekly_telegram_icin_temizle,
     _write_gross_ls_archive,
+    build_weekly_message,
     CEKIRDEK_7_BACAK,
 )
 
@@ -127,7 +131,12 @@ class TestMadde22ZayifSkorEsik(unittest.TestCase):
         current = {"ES": _urun(km_status_tags=["ZAYIF_SKOR"])}
         lines = _build_footer_lines(current)
         joined = "\n".join(lines)
-        self.assertIn("|final_score| < 0.25", joined)
+        # BUGFIX_V1 (2026-12-31): ham "<" artik HTML entity'si "&lt;" ile
+        # kaciyor (bkz. TestMadde32OrtakDipnot.
+        # test_zayif_skor_dipnotu_ham_kucuktur_isareti_kacmaz) -- esik
+        # DEGISMEDI, sadece Telegram'in SIKI HTML parse'ini KIRMAYACAK
+        # sekilde yaziliyor.
+        self.assertIn("|final_score| &lt; 0.25", joined)
         self.assertIn("AYNI ölçek DEĞİLDİR", joined)
 
     def test_dusuk_guven_satiri_artik_kartta_tekrarlanmiyor(self):
@@ -161,6 +170,19 @@ class TestMadde32OrtakDipnot(unittest.TestCase):
         lines = _build_footer_lines(current)
         joined = "\n".join(lines)
         self.assertIn("GÜVEN KİLİDİ:", joined)
+
+    def test_zayif_skor_dipnotu_ham_kucuktur_isareti_kacmaz(self):
+        """BUGFIX_V1 (2026-12-31 canli calistirma bulgusu): [ZAYIF_SKOR]
+        dipnotundaki ham "<" karakteri Telegram'in SIKI HTML parse_mode'unda
+        'Unsupported start tag' HTTP 400'une yol aciyordu (parca 8/9
+        BASARISIZ oluyordu, canli ilk denemede gorulup duzeltildi). "<"
+        artik HTML entity'si "&lt;" ile kaciyor olmali, ham "< 0.25"
+        GERI GELMEMELI."""
+        current = {"ES": _urun(km_status_tags=["ZAYIF_SKOR"])}
+        lines = _build_footer_lines(current)
+        joined = "\n".join(lines)
+        self.assertIn("&lt; 0.25", joined)
+        self.assertNotIn("| < 0.25", joined)
 
 
 class TestMadde13TatilRejimNotu(unittest.TestCase):
@@ -318,6 +340,29 @@ class TestMadde34KilitRejimTaksonomiAyrimi(unittest.TestCase):
         joined = "\n".join(lines)
         self.assertIn("Kilit / Rejim Değişimleri", joined)
         self.assertNotIn("VERİ TAZELİĞİ (STALE_COT", joined)
+
+
+class TestTelegramHtmlGuvenligi(unittest.TestCase):
+    """BUGFIX_V1 (2026-12-31 canli calistirma bulgusu): tam rapor metninde
+    Telegram'a giden temizlenmis metinde <b>/</b> DISINDA hicbir '<...'
+    (basliyor gibi gorunen) dizisi KALMAMALI -- Telegram'in SIKI HTML
+    parse_mode'u bunu 'Unsupported start tag' HTTP 400'u ile reddediyor
+    ve kanal sessizce BASARISIZ oluyor. Bu, ZAYIF_SKOR dipnotundaki ham
+    "<" karakterinin (bu tur duzeltildi) BIR DAHA geri gelmemesi icin
+    uctan uca bir koruma testi -- yeni bir metin/alan icat EDILMEDI."""
+
+    def test_tam_rapor_metninde_yabanci_html_tag_yok(self):
+        current = {
+            "ES": _urun(code="ES", km_status_tags=["ZAYIF_SKOR", "DUSUK_GUVEN"], locked_penalty_applied=True),
+            "NQ": _urun(code="NQ", root="NQ"),
+        }
+        msg = build_weekly_message(current)
+        clean = _weekly_telegram_icin_temizle(msg)
+        yabanci_tagler = [
+            m.group(0) for m in re.finditer(r"<[^>]{0,40}", clean)
+            if not re.match(r"^</?b$", m.group(0))
+        ]
+        self.assertEqual(yabanci_tagler, [])
 
 
 if __name__ == "__main__":
