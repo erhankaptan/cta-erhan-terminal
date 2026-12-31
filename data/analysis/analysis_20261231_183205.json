@@ -1,0 +1,176 @@
+[
+  {
+    "tweet_id": "2138599176577696109",
+    "username": "wayneterprises",
+    "text": "@KrakenUnbound @mariaelisasmith that's just in the last 2 centuries when East Asia was primarily in the gutter working its way back (ex-Japan). Before it was the Italians 'copying' noodles from China to create pasta, Western Europe copying gunpowder (that the Chinese used for entertainment purposes) to create",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558394+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni tarihsel ve kültürel bir tartışma içermekte olup, herhangi bir finansal varlık, emtia veya CTA akış verisi içermemektedir.",
+    "confidence": 1.0
+  },
+  {
+    "tweet_id": "2138687186513871213",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: El SPX camino a los 7250 para terminar el año, nivel PIN que tanto indicaba el amigo @JuanJesusMontoy https://t.co/anEno…",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558436+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Tweet'e göre S&P 500 yıl sonuna kadar 7250 PIN seviyesine doğru yükseliş hedefliyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet, S&P 500 endeksinin yıl sonuna kadar 7250 seviyesindeki PIN hedefine doğru yükseliş hareketini sürdürmesini bekliyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2138654978520871045",
+    "username": "JuanJesusMontoy",
+    "text": "RT @misterpuertas: 👉 Video YouTube\n\n- La IA genera más dudas y los semis sufren.\n- Tensiones de liquidez para terminar el año, con el dólar…",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558456+00:00",
+    "varliklar": [
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Yıl sonu likidite gerilimleri ve dolar talebi kısa vadeli yukarı yönlü akışı destekliyor.",
+        "skor": 0.65
+      },
+      {
+        "sembol": "NVDA",
+        "isim": "Semconductors / Tech",
+        "isim_orj": "Semis",
+        "yon": "AŞAĞI",
+        "gerekce": "Yapay zeka şüpheleri ve yarı iletken hisselerindeki kurumsal satış baskısı düşüşü tetikliyor.",
+        "skor": -0.6
+      }
+    ],
+    "genel_yon": "NÖTR",
+    "ozet": "Yarı iletken sektöründe yapay zeka kaynaklı satış baskısı görülürken, yıl sonu likidite gerilimleri dolar lehine hareket yaratmaktadır.",
+    "confidence": 0.75
+  },
+  {
+    "tweet_id": "2138645550727647664",
+    "username": "JuanJesusMontoy",
+    "text": "🧠 MORNING NOTE 31 DE DICIEMBRE | El SPX vuelve a poner a prueba los 7.300 puntos en la última sesión del año.\n\nhttps://t.co/kDrcjzJpaj\n\n📈 Situación del mercado\n\nEl SPX cerró ayer en los 7.331 puntos (−0,8 %), después de encontrar soporte en la Put Wall de los 7.300 puntos. https://t.co/fDUMJ0ff5Z",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558469+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "SPX 7.300 Put Wall desteğinden döndü, kurumsal akış ve seans açılışı long fırsatı kolluyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500 (SPX) yılın son seansında 7.300 Put Wall desteğini test ederek tepki aldı; likidite ve seans açılışı takip edilerek long yönlü fırsatlar kollanıyor.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2138689993228857636",
+    "username": "misterpuertas",
+    "text": "Taiwán podría convertirse en el epicentro de las tensiones geopolíticas en 2027.\n\n- Xi Jinping ha reclamado la reunificación con Taiwán por cuarto discurso de Año Nuevo consecutivo.\n- EEUU está debilitando la influencia china y su acceso a recursos estratégicos en Venezuela, https://t.co/08bEMFDOzL",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558481+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde Tayvan ve Venezuela odaklı jeopolitik riskler tartışılmakta olup, spesifik bir vadeli işlem varlığı veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.5
+  },
+  {
+    "tweet_id": "2138674642285916269",
+    "username": "misterpuertas",
+    "text": "El SPX camino a los 7250 para terminar el año, nivel PIN que tanto indicaba el amigo @JuanJesusMontoy https://t.co/anEnol0DIQ",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558492+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Tweet'e göre S&P 500 yıl sonu 7250 PIN seviyesine doğru yükseliş hedefliyor.",
+        "skor": 0.8
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "Tweet verilerine göre S&P 500 endeksinin yıl sonuna kadar 7250 hedef seviyesine doğru yukarı yönlü hareketini sürdürmesi beklenmektedir.",
+    "confidence": 0.8
+  },
+  {
+    "tweet_id": "2138649856642331107",
+    "username": "misterpuertas",
+    "text": "RT @bison_trade: 🎉 ¡Feliz 2027!\n\nAntes de cambiar de calendario, nos quedaba una pequeña tarea pendiente: dar la última pincelada a nuestro…",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558503+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metni 2027 yeni yıl kutlaması içerdiğinden ve herhangi bir finansal varlık veya CTA pano verisi barındırmadığından işlem yapılamaz.",
+    "confidence": 0.0
+  },
+  {
+    "tweet_id": "2138649838678155507",
+    "username": "misterpuertas",
+    "text": "RT @JuanJesusMontoy: 🧠 MORNING NOTE 31 DE DICIEMBRE | El SPX vuelve a poner a prueba los 7.300 puntos en la última sesión del año.\n\nhttps:/…",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558516+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "SPX yılın son seansında 7.300 puanı test ediyor, kurumsal para akışı takip ediliyor.",
+        "skor": 0.65
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500 (SPX) yılın son seansında 7.300 seviyesini test ediyor. Kurumsal akış ve likidite durumuna göre Londra/NY açılışı beklenmeli.",
+    "confidence": 0.7
+  },
+  {
+    "tweet_id": "2138595708424818933",
+    "username": "misterpuertas",
+    "text": "El rendimiento del bono estadounidense a 10 años se mantiene por encima del 5%.\n\nSi termina hoy por encima de ese nivel, ¡será el primer cierre anual por encima del 5% en 25 años, desde 2001! https://t.co/4Av1Rm3Ger",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558529+00:00",
+    "varliklar": [
+      {
+        "sembol": "US10Y",
+        "isim": "ABD 10 Yıllık Tahvil Faizi",
+        "yon": "YUKARI",
+        "gerekce": "10 yıllık tahvil faizi %5 üzerinde kalıcılık sağlıyor; kurumsal para akışı ve yıllık kapanış baskısı yukarı yönlü.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "ABD 10 yıllık tahvil faizinin %5 üzerinde seyretmesi, 25 yıllık tarihi bir eşiğin test edildiğini gösteriyor ve makro piyasalarda volatiliteyi artırıyor.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2138586102369845736",
+    "username": "misterpuertas",
+    "text": "Hoy puede ocurrir algo histórico:\n\nEl SPX está a punto de terminar el año al alza a pesar de haber registrado 8 meses de pérdidas (por primera vez en su historia). https://t.co/Su4cvB7Grg",
+    "images": [],
+    "analyzed_at": "2026-12-31T18:32:05.558541+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "YUKARI",
+        "gerekce": "Tarihi bir yıllık kapanış rallisi potansiyeli; kurumsal para akışı desteğiyle güçlü long fırsatı.",
+        "skor": 0.85
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "SPX, tarihi bir yıllık kapanış rekoruna doğru ilerliyor. Wayne Enterprise akış kurallarına göre kurumsal momentum yukarı yönlü korunuyor.",
+    "confidence": 0.85
+  }
+]
