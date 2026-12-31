@@ -45,7 +45,7 @@ check("rapor bos degil", isinstance(msg, str) and len(msg) > 100)
 # 1) En az bir kilitli urun oldugunu ve ceza notunun gorundugunu dogrula
 check(
     "en az bir KİLİTLİ ceza notu rapor icinde goruluyor",
-    "(KİLİTLİ: rapor güveni -15p düşürüldü" in msg,
+    "(GÜVEN KİLİDİ: rapor güveni -15p düşürüldü" in msg,
 )
 
 # 2) star_rating() fonksiyonunun kendisi degismedi -- YENI bir esik/bant
@@ -69,7 +69,7 @@ check("A2: %54 -> %39", apply_a2(54.0) == 39.0)
 # Motoru:" satiri var mi (yani her urun kilitlenmemis, kontrol grubu mevcut).
 _lines = msg.split("\n")
 _km_satir_sayisi = sum(1 for l in _lines if l.strip().startswith("<b>Karar Motoru:"))
-_kilitli_satir_sayisi = sum(1 for l in _lines if "KİLİTLİ: rapor güveni" in l)
+_kilitli_satir_sayisi = sum(1 for l in _lines if "GÜVEN KİLİDİ: rapor güveni" in l)
 check("en az 1 kilitli OLMAYAN urun var (kontrol grubu)",
       _km_satir_sayisi > _kilitli_satir_sayisi)
 

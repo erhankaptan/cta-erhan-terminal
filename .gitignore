@@ -64,6 +64,11 @@ test_*.py
 # PAKET_2_CEKIRDEK_7_DURUM_V1: Paket 2/Secenek A -- cekirdek-7 hizli-bakis
 # durum tablosu birim testi, bilerek COMMIT ediliyor
 !test_paket2_cekirdek7_durum.py
+# PAKET_4_VERI_KARAR_TEMIZLIK_V1: Paket 4 -- CFTC kesim yasi, kilit
+# cumlesi birlestirme, tatil rejimi notu, Cekirdek-7 Dikkat satiri,
+# ZAYIF_SKOR esik netlestirme, brut L/S arsivi, ortak dipnot testleri,
+# bilerek COMMIT ediliyor
+!test_paket4_veri_karar_temizlik.py
 # FAZ_A3_KOR_NOKTA_LOCK_TEST_V1
 !test_faz_a3_kor_nokta_lock.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor

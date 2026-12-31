@@ -658,6 +658,20 @@ def _build_product_entry(root: str, code: str, name_tr: str, asset_class: str, p
         "name_tr": name_tr,
         "asset_class": asset_class,
         "report_date": latest.get("report_date"),
+        # PAKET4_MADDE_2_3_BRUT_LS_ARSIV_V1 (Reis onayi -- 2026-12-31,
+        # Paket 4/Madde 2.3): data/cot_weekly_history.json'da ZATEN var
+        # olan "report_type" (TFF/DISAGG) ve "cta_proxy.long/short" ham
+        # alanlari -- YENI bir hesap/alan UYDURULMADI, sadece e-posta/
+        # Telegram govdesine hic girmeyen ayri bir haftalik JSON arsivi
+        # (bkz. _write_gross_ls_archive) icin burada tasiniyor. NOT:
+        # "report_variant" (COMBINED/FUTURES_ONLY) bu kayit katmaninda
+        # HIC YOK (Paket 3 bulgusuyla tutarli -- merkez_cot_loader.py bu
+        # alani baska bir kayitta uretir, cot_weekly_history.json'a
+        # gecmez); bu yuzden arsivde SADECE report_type tasiniyor,
+        # olmayan bir "variant" degeri UYDURULMUYOR.
+        "report_type": latest.get("report_type"),
+        "cta_long": cta_now.get("long"),
+        "cta_short": cta_now.get("short"),
         "net": cta_now.get("net"),
         "change_net": cta_now.get("change_net"),
         "oi": oi_now,
@@ -726,7 +740,21 @@ KILIT_SEBEBI_ACIKLAMA = {
         "\"taze\" iddiası belirsiz"
     ),
 }
-KILIT_ETKI_NOTU = "blokaj: sadece METİN baskılanır, confidence/yıldıza ceza YOK"
+# PAKET4_MADDE_1_2_KILIT_CUMLESI_BIRLESTIRME_V1 (Reis onayi --
+# 2026-12-31, Paket 4/Madde 1.2): KOK NEDEN BULGUSU (kod okunarak
+# dogrulandi, varsayim DEGIL) -- bu sabit, FAZ_B_3_TAZE_GIRIS_GATE_V1
+# ("taze_giris_gated" + net_oi_scenario TAZE_GIRIS/TAZE_KISA_BASKISI)
+# olayinin "sadece metin baskilanir, ceza YOK" dedigi 2026-12-22 tarihli
+# ESKI bir aciklamaydi. AYNI GUN, P2_4_KILIT_YILDIZ_BASKILAMA_A2_V1
+# (_build_product_entry icindeki _gated_display) BIREBIR AYNI kosulu
+# kullanarak rapora -15p guven cezasi EKLEDI -- ama bu eski "ceza YOK"
+# cumlesi GUNCELLENMEDI. Sonuc: AYNI olay icin ayni kartta iki celisik
+# cumle ("ceza YOK" ve "-15p dusuruldu") yan yana goruluyordu (Reis'in
+# tespit ettigi tam budur). Iki AYRI mekanizma degil, TEK mekanizma --
+# YENI bir kural UYDURULMADI, sadece ESKI/YANLIS hale gelmis metin
+# duzeltildi ve tek bir tutarli isimlendirmeye (GÜVEN KİLİDİ = -15p
+# cezasi / METİN KİLİDİ = senaryo etiketinin baskilanmasi) baglandi.
+KILIT_ETKI_NOTU = "METİN KİLİDİ: senaryo etiketi baskılanır — etkisi için yukarıdaki GÜVEN KİLİDİ notuna bakın"
 
 
 def _konsensus_satiri(consensus, cot_yon):
@@ -780,7 +808,7 @@ def _karar_motoru_satirlari(d) -> list:
     out = [f"{km_arrow} {km_star_str}  ({conf_str})"]
     if d.get("locked_penalty_applied") and d.get("confidence_raw") is not None:
         out.append(
-            f"(KİLİTLİ: rapor güveni -15p düşürüldü, ham değer "
+            f"(GÜVEN KİLİDİ: rapor güveni -15p düşürüldü, ham değer "
             f"%{d['confidence_raw']:.0f} idi)"
         )
     km_tags = d.get("km_status_tags") or []
@@ -849,15 +877,14 @@ def _yorum_parcalari(p: dict, konsensus_dahil: bool = True) -> list:
             _aciklama = KILIT_SEBEBI_ACIKLAMA.get(_ham_kod)
             if _aciklama:
                 parcalar.append(
-                    f"⚠️ {senaryo_etiket} — KİLİTLİ: {_aciklama} "
-                    f"({KILIT_ETKI_NOTU})"
+                    f"⚠️ {senaryo_etiket} — {KILIT_ETKI_NOTU} (sebep: {_aciklama})"
                 )
             else:
                 # Bilinmeyen/yeni bir ham kod -- fail-closed, haritada
                 # olmayani UYDURMADAN ham haliyle goster.
                 parcalar.append(
-                    f"⚠️ {senaryo_etiket} — KİLİTLİ ({_ham_kod}, "
-                    f"taze iddiası baskılandı, {KILIT_ETKI_NOTU})"
+                    f"⚠️ {senaryo_etiket} — {KILIT_ETKI_NOTU} "
+                    f"(sebep: {_ham_kod}, taze iddiası baskılandı)"
                 )
         else:
             parcalar.append(senaryo_etiket)
@@ -873,8 +900,15 @@ def _yorum_parcalari(p: dict, konsensus_dahil: bool = True) -> list:
 
 def _format_product_lines(
     p: dict, prev: dict = None, karsilastirma_bloku: bool = True, konsensus_dahil: bool = True,
-    report_overall_max_cutoff=None,
+    report_overall_max_cutoff=None, now_utc=None,
 ) -> list:
+    # PAKET4_MADDE_1_1_CFTC_KESIM_YASI_V1 (Reis onayi -- 2026-12-31,
+    # Paket 4/Madde 1.1): "Kaynak Yaşı" satırına CFTC kesim tarihi +
+    # gün farkını eklemek için test edilebilirlik amaçlı now_utc
+    # parametresi -- ZATEN var olan _build_changes_box(..., now_utc=None)
+    # deseniyle BİREBİR aynı, yeni bir kural UYDURULMADI.
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
     # SOL_DETAY_SAG_PANO_V1 (Reis onayi -- 2026-12-26 ikinci tur):
     # karsilastirma_bloku/konsensus_dahil -- e-postanın SAĞ PANO'su
     # (Karar Motoru/COT Raporu/Konsensüs ÖNCEKİ|YENİ tablosu, bkz.
@@ -918,7 +952,7 @@ def _format_product_lines(
     # gorunsun.
     if p.get("locked_penalty_applied") and p.get("confidence_raw") is not None:
         lines.append(
-            f"    (KİLİTLİ: rapor güveni -15p düşürüldü, ham değer "
+            f"    (GÜVEN KİLİDİ: rapor güveni -15p düşürüldü, ham değer "
             f"%{p['confidence_raw']:.0f} idi — canlı karar/eşik DEĞİŞMEDİ)"
         )
     # MADDE23_REPORT_PARTIAL_BADGE_V1: STALE_COT / PARTIAL:<alan> rozeti --
@@ -929,20 +963,15 @@ def _format_product_lines(
             (f"[PARTIAL: {t.split(':', 1)[1]}]" if t.startswith("PARTIAL:") else f"[{t}]")
             for t in _km_tags
         ]
+        # PAKET4_MADDE_3_2_ORTAK_DIPNOT_V1 (Reis onayi -- 2026-12-31,
+        # Paket 4/Madde 3.2): "Tekrarlayan [DUSUK_GUVEN]/[ZAYIF_SKOR]/
+        # KİLİTLİ açıklamalarını ortak dipnota taşı." Eskiden bu iki
+        # aciklama HER urun karti icin TEKRAR basiliyordu (26 urun =
+        # potansiyel 26 tekrar) -- simdi SADECE kompakt etiket ([DUSUK_
+        # GUVEN]/[ZAYIF_SKOR]) burada kalir, tam aciklama cumlesi TEK
+        # SEFER _build_footer_lines()'daki ortak dipnotta gosterilir
+        # (bkz. asagisi). Anlam/esik DEGISMEDI, sadece TEKRAR kaldirildi.
         lines.append(f"    {' '.join(_tag_parts)}")
-        # P2_4_DUSUK_GUVEN_ZAYIF_SKOR_NOT_V1 (2026-12-22, Reis onayli, gosterim
-        # amacli): core/signal_engine.py'deki GERCEK kural (dogrulandi,
-        # degistirilmedi) -- DUSUK_GUVEN: confidence < 55; ZAYIF_SKOR:
-        # confidence >= 55 AMA |final_score| < 0.25. Iki FARKLI eksen
-        # (guven kalitesi vs. yonun gucu), rapor bunu hic aciklamiyordu.
-        if "DUSUK_GUVEN" in _km_tags:
-            lines.append(
-                "    ↳ [DUSUK_GUVEN]: Genel güven puanı eşiğin (%55) altında."
-            )
-        if "ZAYIF_SKOR" in _km_tags:
-            lines.append(
-                "    ↳ [ZAYIF_SKOR]: Güven yeterli ama yönün gücü (skor) zayıf."
-            )
 
     cot_arrow = _direction_arrow(p["cot_yon"])
     cot_star_str = "⭐" * p["cot_stars"] if p["cot_stars"] else "☆"
@@ -1001,7 +1030,24 @@ def _format_product_lines(
     if _ra is not None or _ta is not None:
         _ra_str = f"Radar {_ra:.1f}sa" if _ra is not None else "Radar: Veri Yok"
         _ta_str = f"Tickmill {_ta:.1f}sa" if _ta is not None else "Tickmill: Veri Yok"
-        lines.append(f"    Kaynak Yaşı: {_ra_str} / {_ta_str}")
+        # PAKET4_MADDE_1_1_CFTC_KESIM_YASI_V1 (Reis onayi -- 2026-12-31):
+        # Radar/Tickmill "ne kadar taze" bilgisinin yanina, CFTC'nin
+        # KENDI kesim tarihini ve bugune gore kac gun geride oldugunu
+        # ekliyoruz -- Radar/Tickmill saatlik bir gercek-zamanli kaynak,
+        # CFTC ise HAFTALIK/GECIKMELI bir kaynak; ikisi KARISTIRILMADAN
+        # ayri ayri gosteriliyor. report_date parse edilemezse (format
+        # bozuksa/yoksa) satir SESSIZCE atlanir -- sahte bir gun farkı
+        # UYDURULMAZ (fail-closed).
+        _cftc_ek = ""
+        _rd_ham = p.get("report_date")
+        if _rd_ham:
+            try:
+                _rd = datetime.strptime(_rd_ham, "%Y-%m-%d").date()
+                _gun_farki = (now_utc.date() - _rd).days
+                _cftc_ek = f" | CFTC: {_rd_ham} / {_gun_farki} gün"
+            except (ValueError, TypeError):
+                _cftc_ek = ""
+        lines.append(f"    Kaynak Yaşı: {_ra_str} / {_ta_str}{_cftc_ek}")
 
     # 4) Yorum parçaları -- ilki KALIN, altı alt alta (Reis'in 9. maddesi)
     for i, parca in enumerate(_yorum_parcalari(p, konsensus_dahil=konsensus_dahil)):
@@ -1681,6 +1727,60 @@ def _build_fx_cluster_lines(current: dict) -> list:
     return [f"🧭 <b>FX_MACRO_CLUSTER</b>: {state} ({detay}) | {anchor_str}"]
 
 
+# ============================================================
+# PAKET4_MADDE_1_3_TATIL_REJIM_NOTU_V1 (Reis onayi -- 2026-12-31, Paket
+# 4/Madde 1.3): "Tatil / yıl sonu likidite rejim notu ekle (açık bayrak,
+# Aralık sonu-Ocak başı kesimler için)." YENİ bir takvim kuralı İCAT
+# EDİLMEDİ -- cot_unwind/calendar_resolver.py'deki ZATEN var olan,
+# standart OPM ABD federal tatil kurallarını kullanan
+# us_federal_holidays()/_week_touches_holiday() fonksiyonları TEKRAR
+# KULLANILIYOR (bu modül kendi klasöründen çalıştırılacak şekilde
+# yazıldığı için sys.path'e cot_unwind/ eklenerek import ediliyor --
+# repo dışına çıkılmıyor, yeni bir kopya/yeniden-yazım YOK).
+# ============================================================
+def _build_tatil_rejim_notu_lines(current: dict, now_utc=None) -> list:
+    """Raporun EN GÜNCEL CFTC kesim tarihi VEYA raporun ÜRETİLDİĞİ hafta
+    bir ABD federal tatil haftasına denk geliyorsa açık bir bayrak
+    satırı döner. İkisi de denk gelmiyorsa [] (sessiz) döner. Import
+    başarısız olursa (ortam sorunu) FAIL-CLOSED: [] döner, rapor
+    gönderimi ASLA engellenmez."""
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+    try:
+        import sys as _sys
+        _cr_klasor = str(PROJECT_ROOT / "cot_unwind")
+        if _cr_klasor not in _sys.path:
+            _sys.path.insert(0, _cr_klasor)
+        import calendar_resolver as _cr
+    except Exception:
+        return []
+
+    _tetiklendi = False
+    _cutoff_str = _report_overall_max_cutoff(current)
+    if _cutoff_str:
+        try:
+            _cutoff_d = datetime.strptime(_cutoff_str, "%Y-%m-%d").date()
+            if _cr._week_touches_holiday(_cutoff_d):
+                _tetiklendi = True
+        except (ValueError, TypeError):
+            pass
+    try:
+        if _cr._week_touches_holiday(now_utc.date()):
+            _tetiklendi = True
+    except Exception:
+        pass
+
+    if not _tetiklendi:
+        return []
+    return [
+        "🎄 <b>TATİL / YIL SONU LİKİDİTE REJİMİ</b>: bu rapor bir ABD "
+        "federal tatil haftasına denk geliyor — hacim/OI/spread "
+        "okumaları normalden sapmış olabilir (ABD tatil takvimi — "
+        "roll/likidite ayrıca teyit edilmeli).",
+        "",
+    ]
+
+
 def _append_fx_cluster_telemetry(current: dict, now_utc: datetime) -> None:
     """FAZ_2_FX_MACRO_CLUSTER_TELEMETRY_V1 (Reis onayi -- 2026-12-30):
     esigi OTOMATIK degistirmeden, her rapor calistirmasinda kumesin
@@ -1749,6 +1849,17 @@ def _build_core_legs_status_lines(current: dict) -> list:
     by_code = {p.get("code"): p for p in current.values() if p.get("code")}
     _overall_max_cutoff = _report_overall_max_cutoff(current)
     rows = []
+    # PAKET4_MADDE_2_1_CEKIRDEK7_DIKKAT_SATIRI_V1 (Reis onayi --
+    # 2026-12-31, Paket 4/Madde 2.1): "kilitli/STALE bacağı ayıran ayrı
+    # bir 'Dikkat/Kilitli' satırı ekle" -- her bacak icin ZATEN hesaplanan
+    # direction/tags bilgisi burada AYRICA toplanip tek bir ozet satirinda
+    # gosteriliyor. YENI bir siniflandirma UYDURULMADI -- LOCKED =
+    # _product_direction_info()'nun zaten dondugu "LOCKED" (GÜVEN
+    # KİLİDİ); STALE/KARMA KESİM = zaten var olan STALE_COT etiketi VEYA
+    # _product_cutoff_tag()'in zaten urettigi KARMA KESİM/eski-kesim
+    # rozeti.
+    _kilitli_bacaklar = []
+    _stale_bacaklar = []
     for code in CEKIRDEK_7_BACAK:
         p = current.get(code) or by_code.get(code)
         if p is None:
@@ -1757,6 +1868,7 @@ def _build_core_legs_status_lines(current: dict) -> list:
         direction, _lock_reason, bias_context = _product_direction_info(p)
         if direction == "LOCKED":
             durum = f"\U0001F512 K\u0130L\u0130TL\u0130 ({bias_context})" if bias_context else "\U0001F512 K\u0130L\u0130TL\u0130"
+            _kilitli_bacaklar.append(code)
         else:
             arrow = _direction_arrow(p.get("cot_yon", "NOTR"))
             trend_disp = _trend_display(p.get("trend")) or "Trend: Veri Yok"
@@ -1765,11 +1877,24 @@ def _build_core_legs_status_lines(current: dict) -> list:
         bayrak = " \u26A0\uFE0F STALE_COT" if "STALE_COT" in tags else ""
         cutoff_tags = _product_cutoff_tag(p.get("report_date"), None, _overall_max_cutoff)
         kesim_str = f" [{', '.join(cutoff_tags)}]" if cutoff_tags else ""
+        if "STALE_COT" in tags or cutoff_tags:
+            _stale_bacaklar.append(code)
         yildiz = "\u2B50" * p.get("stars", 0) if p.get("stars") else "\u2606"
         rows.append(f"  \u2022 <b>{_buyuk(code)}</b>: {durum} {yildiz}{bayrak}{kesim_str}")
+
+    dikkat_satiri = []
+    if _kilitli_bacaklar or _stale_bacaklar:
+        parcalar = []
+        if _kilitli_bacaklar:
+            parcalar.append(f"Kilitli (GÜVEN KİLİDİ)={', '.join(_kilitli_bacaklar)}")
+        if _stale_bacaklar:
+            parcalar.append(f"Eski Kesim (STALE/KARMA)={', '.join(_stale_bacaklar)}")
+        dikkat_satiri.append(f"  ⚠️ <b>Dikkat</b>: {' | '.join(parcalar)}")
+
     return [
         "\U0001F3AF <b>\u00c7EK\u0130RDEK-7 DURUMU</b> (ES, NQ, CL, NG, GC, SI, DX \u2014 h\u0131zl\u0131 bak\u0131\u015f):",
         *rows,
+        *dikkat_satiri,
         "",
     ]
 
@@ -1804,6 +1929,62 @@ def _build_one_cikanlar_lines(current: dict) -> list:
         out.append(f"  ℹ️ ({kilitli_haric} ürün KİLİTLİ olduğu için hariç tutuldu)")
     out.append("")
     return out
+
+
+# ============================================================
+# PAKET4_MADDE_2_3_BRUT_LS_ARSIV_V1 (Reis onayi -- 2026-12-31, Paket 4/
+# Madde 2.3): "Brüt Long/Short + CFTC metodoloji ayrımını kodda doğrula;
+# e-postayı şişirmeden ayrı arşiv/dashboard katmanına taşınacak şekilde
+# yapılandır." Reis'in acik talimati geregi bu veri e-posta/Telegram
+# govdesine HIC GIRMEZ -- sadece data/ altina haftalik, ayri bir JSON
+# dosyasi olarak yazilir. Zaten var olan snapshot_id (ayni CFTC kesimi
+# icin kararlilik) dosya adinda kullanilir -- YENI bir kimlik/format
+# UYDURULMADI.
+# ============================================================
+GROSS_LS_ARSIV_DIR = DATA_DIR / "gross_ls_arsiv"
+
+
+def _write_gross_ls_archive(current: dict, snapshot_id: str) -> Path | None:
+    """Her urun icin brut Long/Short (CTA proxy) + CFTC rapor tipini
+    (TFF/DISAGG) data/gross_ls_arsiv/<snapshot_id>.json dosyasina yazar.
+    FAIL-CLOSED: current bossa veya snapshot_id yoksa hicbir sey
+    yazilmaz, hata firlatilmaz (rapor gonderimini ASLA engellemez)."""
+    if not current or not snapshot_id:
+        return None
+    try:
+        GROSS_LS_ARSIV_DIR.mkdir(parents=True, exist_ok=True)
+        kayitlar = {}
+        for root, p in current.items():
+            kayitlar[root] = {
+                "code": p.get("code"),
+                "report_date": p.get("report_date"),
+                "report_type": p.get("report_type"),
+                "cta_long": p.get("cta_long"),
+                "cta_short": p.get("cta_short"),
+                "cta_net": p.get("net"),
+            }
+        payload = {
+            "snapshot_id": snapshot_id,
+            "yazilma_zamani_utc": datetime.now(timezone.utc).isoformat(),
+            "not": (
+                "Bu dosya e-posta/Telegram govdesine GIRMEZ (Reis onayi, "
+                "Paket 4/Madde 2.3). 'report_type' CFTC'nin TFF/Disaggregated "
+                "metodoloji ayrimidir; 'report_variant' (COMBINED/"
+                "FUTURES_ONLY) bu veri katmaninda mevcut DEGILDIR (bkz. "
+                "Paket 3 bulgusu -- merkez_cot_loader.py bu alani baska bir "
+                "kayitta uretir, buraya tasinmaz)."
+            ),
+            "urunler": kayitlar,
+        }
+        dosya = GROSS_LS_ARSIV_DIR / f"{snapshot_id}.json"
+        dosya.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return dosya
+    except OSError as e:
+        print(f"[UYARI] Brüt Long/Short arşivi yazılamadı (rapor gönderimi ETKİLENMEZ): {e}")
+        return None
 
 
 # ============================================================
@@ -1990,6 +2171,7 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
     lines.extend(_build_stale_data_banner_lines(current))
     lines.extend(_build_fx_cluster_lines(current))
     lines.append("")
+    lines.extend(_build_tatil_rejim_notu_lines(current, now_utc))
     # PAKET_2_CEKIRDEK_7_DURUM_V1 (Reis onayi, 2026-12-31): hizli-okuma
     # katmani, degisen urunler ozetinin ve kesim/FX banner'larinin
     # HEMEN ALTINDA -- Ozne Cikanlar'dan ONCE, boylece en kritik 7
@@ -2019,6 +2201,45 @@ def _build_footer_lines(current: dict) -> list:
         " pozisyonlarını çözüp net bir yöne kaydığını — yani kararsız"
         " paranın yönlü hale geldiğini gösterir."
     )
+    # PAKET4_MADDE_3_2_ORTAK_DIPNOT_V1 (Reis onayi -- 2026-12-31, Paket
+    # 4/Madde 3.2): [DUSUK_GUVEN]/[ZAYIF_SKOR]/KİLİTLİ aciklamalari ARTIK
+    # her urun kartinda TEKRARLANMIYOR (bkz. _format_product_lines) --
+    # BURADA, raporda o hafta GERCEKTEN gorulen etiketler icin TEK SEFER
+    # gosteriliyor. Hic bir urun o etiketi tasimiyorsa o dipnot satiri
+    # HIC gosterilmez (gereksiz dipnot UYDURULMAZ). Esik/anlam
+    # DEGISMEDI, sadece TEKRAR konsolide edildi.
+    _hepsi_tags = set()
+    _herhangi_kilitli = False
+    for _p in current.values():
+        _hepsi_tags.update(_p.get("km_status_tags") or [])
+        if _p.get("locked_penalty_applied"):
+            _herhangi_kilitli = True
+    if _hepsi_tags or _herhangi_kilitli:
+        lines.append("")
+        lines.append("ℹ️ <b>Etiket Sözlüğü</b> (bu raporda görülenler):")
+        if "DUSUK_GUVEN" in _hepsi_tags:
+            lines.append(
+                "  • [DUSUK_GUVEN]: Genel güven puanı eşiğin (%55) altında."
+            )
+        if "ZAYIF_SKOR" in _hepsi_tags:
+            lines.append(
+                "  • [ZAYIF_SKOR]: Güven eşiği geçildi ama yön gücü"
+                " (final_score, ham skor) zayıf: |final_score| < 0.25"
+                " (bu, %0-100 güven ölçeğiyle AYNI ölçek DEĞİLDİR —"
+                " birebir yüzde karşılığı yoktur)."
+            )
+        if _herhangi_kilitli:
+            lines.append(
+                "  • GÜVEN KİLİDİ: belirli bir senaryoda (Taze Giriş/Taze"
+                " Kısa Baskısı metin kilidi tetiklendiğinde) rapor güveni"
+                " -15p düşürülür (0'ın altına inmez); canlı karar/eşik"
+                " DEĞİŞMEZ."
+            )
+        if "STALE_COT" in _hepsi_tags:
+            lines.append(
+                "  • STALE_COT: COT verisi 7 günden (168 saat) eski —"
+                " sinyal otomatik BEKLE'ye zorlanır."
+            )
     lines.append("")
     lines.extend(_build_nasil_okunur_lines())
     return lines
@@ -2066,6 +2287,7 @@ def build_weekly_message(current: dict = None) -> str:
             lines.extend(_format_product_lines(
                 p, prev_products.get(p["root"]),
                 report_overall_max_cutoff=_overall_max_cutoff_bwm,
+                now_utc=now_utc,
             ))
             if idx < len(items) - 1:
                 # Her ürünü ayır -- yarım genişlik MAVİ çizgi (Reis'in
@@ -2129,10 +2351,11 @@ def _sentinel_html_cevir(metin: str) -> str:
 # satır (Karar Motoru/COT Raporu/Konsensüs) -- kırpmasız, eksikte "—".
 # ============================================================
 
-def _urun_karti_html(p: dict, prev: dict, report_overall_max_cutoff=None) -> str:
+def _urun_karti_html(p: dict, prev: dict, report_overall_max_cutoff=None, now_utc=None) -> str:
     sol_satirlar = _format_product_lines(
         p, prev, karsilastirma_bloku=False, konsensus_dahil=False,
         report_overall_max_cutoff=report_overall_max_cutoff,
+        now_utc=now_utc,
     )
     sol_html = "<br>".join(_sentinel_html_cevir(s) for s in sol_satirlar)
 
@@ -2282,6 +2505,13 @@ def main() -> int:
     if _telegram_zaten_gonderildi:
         print(f"[IDEMPOTENCY] Telegram bu kesim icin zaten gonderilmis -- SADECE Telegram atlanacak, e-posta denenecek.")
 
+    # PAKET4_MADDE_2_3_BRUT_LS_ARSIV_V1: e-posta/Telegram govdesine hic
+    # girmeyen, ayri data/gross_ls_arsiv/ JSON arsivi -- fail-closed,
+    # rapor gonderimini ASLA engellemez.
+    _arsiv_dosyasi = _write_gross_ls_archive(_guncel_urunler, _guncel_snapshot_id)
+    if _arsiv_dosyasi:
+        print(f"[ARŞİV] Brüt Long/Short + metodoloji arşivi yazıldı: {_arsiv_dosyasi}")
+
     msg = build_weekly_message(_guncel_urunler)
     print("--- Mesaj önizleme ---")
     print(msg[:1500])
@@ -2336,6 +2566,7 @@ def main() -> int:
             _urun_tablolari_html.append(_urun_karti_html(
                 p, _prev_products_email.get(p["root"]),
                 report_overall_max_cutoff=_overall_max_cutoff_email,
+                now_utc=_email_now_utc,
             ))
 
     html_msg = f"""
