@@ -1717,6 +1717,63 @@ def _oi_delta_pct(p: dict):
     return (change / abs(prev)) * 100.0
 
 
+# PAKET_2_CEKIRDEK_7_DURUM_V1 (Reis onayi, 2026-12-31 -- Paket 2/
+# Secenek A, "sikisin, mail uzun olabilir, yeter ki faydali olsun"):
+# Reis'in kendi belirledigi 7 "cekirdek bacak" (ES, NQ, CL, NG, GC,
+# SI, DX) icin TEK SATIRLIK bir durum tablosu -- raporun EN USTUNDE,
+# degisen urunler ozetinin hemen yaninda, hizli okunabilsin diye.
+# YENI bir veri/skor UYDURULMADI -- zaten var olan alanlarin
+# (cot_yon/trend/stars/locked_penalty_applied/km_status_tags/
+# report_date) kisa bir OZETI, _format_product_lines()'in KENDI
+# kullandigi _direction_arrow/_product_direction_info/_trend_display/
+# _product_cutoff_tag yardimcilariyla. Liste Reis'in kendi
+# 2026-12-31 talimatindaki 7 bacagin BIREBIR kopyasidir, yeni bir
+# secim/esik UYDURULMADI. KAYIPSIZ BUDAMA (Secenek A): bu yeni
+# bolum MEVCUT tam 26 urun kartlarinin YERINE GECMEZ, onlara EK
+# olarak en uste eklenir -- hicbir detay kaybolmaz, sadece hizli-
+# okuma katmani eklenir.
+CEKIRDEK_7_BACAK = ["ES", "NQ", "CL", "NG", "GC", "SI", "DX"]
+
+
+def _build_core_legs_status_lines(current: dict) -> list:
+    # NOT: _canonical_products()'ta bu 7 bacagin HER BIRI icin kok
+    # anahtar (current dict'in kendi key'i) ile 'code' alani BIREBIR
+    # AYNIDIR (ES->ES, GC->GC, DX->DX, vb. -- proxy/mikro farklari
+    # sadece MES/MNQ/MCL/MGC gibi AYRI, cekirdek-7'ye DAHIL OLMAYAN
+    # kontratlarda var). Bu yuzden once dogrudan kok-anahtar araniyor
+    # (persisted state'te 'code' alani HER ZAMAN bulunmayabilir --
+    # bkz. data/last_weekly_cot_reported.json semasi), YENI bir
+    # eslesme kurali UYDURULMADI, sadece zaten dogru olan bu esitlik
+    # kullanildi. 'code' alani varsa (canli calisirken) ayrica onu
+    # da yedek olarak kontrol ediyoruz.
+    by_code = {p.get("code"): p for p in current.values() if p.get("code")}
+    _overall_max_cutoff = _report_overall_max_cutoff(current)
+    rows = []
+    for code in CEKIRDEK_7_BACAK:
+        p = current.get(code) or by_code.get(code)
+        if p is None:
+            rows.append(f"  \u2022 <b>{code}</b>: Veri Yok")
+            continue
+        direction, _lock_reason, bias_context = _product_direction_info(p)
+        if direction == "LOCKED":
+            durum = f"\U0001F512 K\u0130L\u0130TL\u0130 ({bias_context})" if bias_context else "\U0001F512 K\u0130L\u0130TL\u0130"
+        else:
+            arrow = _direction_arrow(p.get("cot_yon", "NOTR"))
+            trend_disp = _trend_display(p.get("trend")) or "Trend: Veri Yok"
+            durum = f"{trend_disp} {arrow}"
+        tags = set(p.get("km_status_tags") or [])
+        bayrak = " \u26A0\uFE0F STALE_COT" if "STALE_COT" in tags else ""
+        cutoff_tags = _product_cutoff_tag(p.get("report_date"), None, _overall_max_cutoff)
+        kesim_str = f" [{', '.join(cutoff_tags)}]" if cutoff_tags else ""
+        yildiz = "\u2B50" * p.get("stars", 0) if p.get("stars") else "\u2606"
+        rows.append(f"  \u2022 <b>{_buyuk(code)}</b>: {durum} {yildiz}{bayrak}{kesim_str}")
+    return [
+        "\U0001F3AF <b>\u00c7EK\u0130RDEK-7 DURUMU</b> (ES, NQ, CL, NG, GC, SI, DX \u2014 h\u0131zl\u0131 bak\u0131\u015f):",
+        *rows,
+        "",
+    ]
+
+
 def _build_one_cikanlar_lines(current: dict) -> list:
     adaylar = []
     kilitli_haric = 0
@@ -1932,6 +1989,12 @@ def _build_top_lines(current: dict, prev_state: dict, now_label: str, now_tr: st
     lines.append("")
     lines.extend(_build_stale_data_banner_lines(current))
     lines.extend(_build_fx_cluster_lines(current))
+    lines.append("")
+    # PAKET_2_CEKIRDEK_7_DURUM_V1 (Reis onayi, 2026-12-31): hizli-okuma
+    # katmani, degisen urunler ozetinin ve kesim/FX banner'larinin
+    # HEMEN ALTINDA -- Ozne Cikanlar'dan ONCE, boylece en kritik 7
+    # bacagin durumu ilk bakista gorulur.
+    lines.extend(_build_core_legs_status_lines(current))
     lines.append("")
     lines.extend(_build_one_cikanlar_lines(current))
     return lines

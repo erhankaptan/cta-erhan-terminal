@@ -61,6 +61,9 @@ test_*.py
 # FAZ_1_SSOT_UYELIK_REGRESYONU_V1: Paket 1 Madde 3 -- diff kutusu uyelik
 # testi <-> siniflandirici simetri regresyon testi, bilerek COMMIT ediliyor
 !test_faz1_ssot_uyelik_regresyonu.py
+# PAKET_2_CEKIRDEK_7_DURUM_V1: Paket 2/Secenek A -- cekirdek-7 hizli-bakis
+# durum tablosu birim testi, bilerek COMMIT ediliyor
+!test_paket2_cekirdek7_durum.py
 # FAZ_A3_KOR_NOKTA_LOCK_TEST_V1
 !test_faz_a3_kor_nokta_lock.py
 # P0_2_EVIDENCE_HISTORY_TEST_V1: evidence_history append-only birim testi, bilerek COMMIT ediliyor
