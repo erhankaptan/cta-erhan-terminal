@@ -1317,11 +1317,26 @@ def _build_changes_box(prev_state: dict, current: dict, now_label: str, now_utc=
         # degisiklik sayiliyor -- eskiden sadece stars/trend/cot_yon
         # bakiliyordu, Reis'in Madde 5 talebi "ozellikle Karar Motoru/
         # COT Raporu/Konsensüs degisiklikleri" diyor, Konsensüs eksikti.
+        # FAZ_1_UYELIK_TESTI_GENISLETME_V1 (Reis onayi, 2026-12-31 --
+        # PA/YM/DX gercek-veri incelemesi): uyelik testi SADECE stars/
+        # trend/cot_yon/consensus'a bakiyordu -- PA ornegi bunun en
+        # kritik alani (km_signal: BEKLE->SAT, yani ASIL AL/SAT/BEKLE
+        # KARARININ KENDISI) hic KONTROL ETMEDIGINI gosterdi; ayni
+        # sekilde locked_penalty_applied (REGIME_LOCK, PA'da False->
+        # True) ve km_status_tags (DX'te DUSUK_GUVEN->ZAYIF_SKOR, yani
+        # %55 esigini gecis) da sessizce atlaniyordu. YENI bir esik/
+        # kural UYDURULMADI -- bu 3 alan zaten _classify_change_type()
+        # icinde REGIME_LOCK/CONFIDENCE_CHANGE siniflandirmasinda
+        # kullaniliyor, sadece uyelik testi o fonksiyonun baktigi
+        # alanlarla hizalandi.
         if (
             old.get("stars") == p["stars"]
             and old.get("trend") == p["trend"]
             and old.get("cot_yon") == p["cot_yon"]
             and old.get("consensus") == p.get("consensus")
+            and old.get("km_signal") == p.get("km_signal")
+            and bool(old.get("locked_penalty_applied")) == bool(p.get("locked_penalty_applied"))
+            and set(old.get("km_status_tags") or []) == set(p.get("km_status_tags") or [])
         ):
             continue
 
@@ -1554,6 +1569,26 @@ def _build_stale_data_banner_lines(current: dict) -> list:
             " 48 saatten eski (COT_FRESH_HOURS eşiği) — yön/güven bu ürünlerde"
             " zayıflatılmış ağırlıklarla hesaplandı."
         )
+    # FAZ_1_KARMA_KESIM_OZET_V1 (Reis onayi, 2026-12-31 -- Madde 2):
+    # yukaridaki STALE_DATA satiri SADECE STALE_COT bayragi (48 saat
+    # esigi) tasiyan urunleri yakaliyor -- ES/NQ/CL/GC gibi, raporun
+    # GENELINDEKI en guncel kesimden (report_dates[-1]) GERIDE kalan
+    # ama henuz 48 saat esigini gecmemis urunler bu satirda hic
+    # gorunmuyordu (Reis'in gercek e-posta incelemesinde bulundu).
+    # YENI bir esik UYDURULMADI -- zaten var olan report_date alaninin
+    # raporun kendi max'iyla (report_dates[-1]) karsilastirmasi, tek
+    # satirlik N/toplam ozeti olarak eklendi.
+    if report_dates and len(report_dates) > 1:
+        guncel_kesim = report_dates[-1]
+        karma_urunler = sorted(
+            code for code, p in current.items()
+            if p.get("report_date") and p.get("report_date") != guncel_kesim
+        )
+        if karma_urunler:
+            out.append(
+                f"⚠️ <b>KARMA KESİM</b>: {len(karma_urunler)}/{len(current)} ürün"
+                f" eski kesimde kaldı — {', '.join(karma_urunler)}"
+            )
     return out
 
 
