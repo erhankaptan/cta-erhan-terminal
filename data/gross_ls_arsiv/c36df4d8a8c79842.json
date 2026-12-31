@@ -1,6 +1,6 @@
 {
   "snapshot_id": "c36df4d8a8c79842",
-  "yazilma_zamani_utc": "2026-12-31T10:35:18.966960+00:00",
+  "yazilma_zamani_utc": "2026-12-31T10:41:31.136430+00:00",
   "not": "Bu dosya e-posta/Telegram govdesine GIRMEZ (Reis onayi, Paket 4/Madde 2.3). 'report_type' CFTC'nin TFF/Disaggregated metodoloji ayrimidir; 'report_variant' (COMBINED/FUTURES_ONLY) bu veri katmaninda mevcut DEGILDIR (bkz. Paket 3 bulgusu -- merkez_cot_loader.py bu alani baska bir kayitta uretir, buraya tasinmaz).",
   "urunler": {
     "ES": {
