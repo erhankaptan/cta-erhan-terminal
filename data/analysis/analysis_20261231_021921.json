@@ -1,0 +1,35 @@
+[
+  {
+    "tweet_id": "2138407249794011228",
+    "username": "misterpuertas",
+    "text": "👉 Video YouTube\n\n- La IA genera más dudas y los semis sufren.\n- Tensiones de liquidez para terminar el año, con el dólar en máximos de marzo de 2025.\n- SPX por debajo de niveles clave de nuevo.\n\nhttps://t.co/Uz5JCcOQSm https://t.co/eZ13EY25PL",
+    "images": [],
+    "analyzed_at": "2026-12-31T02:19:21.429156+00:00",
+    "varliklar": [
+      {
+        "sembol": "SMH",
+        "isim": "Semiconductor Sector / Yarı İletkenler",
+        "yon": "AŞAĞI",
+        "gerekce": "AI şüpheleri ve yarı iletken hisselerinde zayıflama, kurumsal para çıkışına işaret ediyor.",
+        "skor": 0.8
+      },
+      {
+        "sembol": "DXY",
+        "isim": "US Dollar Index",
+        "yon": "YUKARI",
+        "gerekce": "Yıl sonu likidite gerilimleri ve doların Mart 2025 zirvelerinde olması güçlü akış gösteriyor.",
+        "skor": 0.85
+      },
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500 Index",
+        "yon": "AŞAĞI",
+        "gerekce": "Fiyatın kritik seviyelerin altına gerilemesi ve zayıf akış baskı yaratıyor.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "AŞAĞI",
+    "ozet": "Yarı iletkenlerdeki zayıflama, yıl sonu likidite gerilimleri ve DXY'nin zirvelerde seyretmesi risk piyasalarında baskı yaratırken, SPX kritik seviyelerin altında kalmaya devam ediyor.",
+    "confidence": 0.82
+  }
+]
