@@ -1,0 +1,215 @@
+{
+  "snapshot_id": "c36df4d8a8c79842",
+  "yazilma_zamani_utc": "2026-12-31T10:35:18.966960+00:00",
+  "not": "Bu dosya e-posta/Telegram govdesine GIRMEZ (Reis onayi, Paket 4/Madde 2.3). 'report_type' CFTC'nin TFF/Disaggregated metodoloji ayrimidir; 'report_variant' (COMBINED/FUTURES_ONLY) bu veri katmaninda mevcut DEGILDIR (bkz. Paket 3 bulgusu -- merkez_cot_loader.py bu alani baska bir kayitta uretir, buraya tasinmaz).",
+  "urunler": {
+    "ES": {
+      "code": "ES",
+      "report_date": "2026-12-16",
+      "report_type": "TFF",
+      "cta_long": 278997.0,
+      "cta_short": 452219.0,
+      "cta_net": -173222.0
+    },
+    "NQ": {
+      "code": "NQ",
+      "report_date": "2026-12-16",
+      "report_type": "TFF",
+      "cta_long": 57549.0,
+      "cta_short": 48233.0,
+      "cta_net": 9316.0
+    },
+    "RTY": {
+      "code": "RTY",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 103953,
+      "cta_short": 140774,
+      "cta_net": -36821
+    },
+    "YM": {
+      "code": "YM",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 13401,
+      "cta_short": 7118,
+      "cta_net": 6283
+    },
+    "CL": {
+      "code": "CL",
+      "report_date": "2026-12-16",
+      "report_type": "DIS",
+      "cta_long": 142987.0,
+      "cta_short": 143632.0,
+      "cta_net": -645.0
+    },
+    "NG": {
+      "code": "NG",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 26482,
+      "cta_short": 17933,
+      "cta_net": 8549
+    },
+    "BZ": {
+      "code": "BZ",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 2601,
+      "cta_short": 1780,
+      "cta_net": 821
+    },
+    "RB": {
+      "code": "RB",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 97713,
+      "cta_short": 12208,
+      "cta_net": 85505
+    },
+    "HO": {
+      "code": "HO",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 28447,
+      "cta_short": 22181,
+      "cta_net": 6266
+    },
+    "GC": {
+      "code": "GC",
+      "report_date": "2026-12-16",
+      "report_type": "DIS",
+      "cta_long": 131231.0,
+      "cta_short": 24321.0,
+      "cta_net": 106910.0
+    },
+    "SI": {
+      "code": "SI",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 15471,
+      "cta_short": 19298,
+      "cta_net": -3827
+    },
+    "HG": {
+      "code": "HG",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 53260,
+      "cta_short": 23692,
+      "cta_net": 29568
+    },
+    "PL": {
+      "code": "PL",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 17592,
+      "cta_short": 26874,
+      "cta_net": -9282
+    },
+    "PA": {
+      "code": "PA",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 5674,
+      "cta_short": 22247,
+      "cta_net": -16573
+    },
+    "6E": {
+      "code": "6E",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 115193,
+      "cta_short": 199547,
+      "cta_net": -84354
+    },
+    "6J": {
+      "code": "6J",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 76495,
+      "cta_short": 117094,
+      "cta_net": -40599
+    },
+    "6B": {
+      "code": "6B",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 49896,
+      "cta_short": 54243,
+      "cta_net": -4347
+    },
+    "6A": {
+      "code": "6A",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 67762,
+      "cta_short": 45148,
+      "cta_net": 22614
+    },
+    "6C": {
+      "code": "6C",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 53299,
+      "cta_short": 111519,
+      "cta_net": -58220
+    },
+    "6S": {
+      "code": "6S",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 6289,
+      "cta_short": 21426,
+      "cta_net": -15137
+    },
+    "DX": {
+      "code": "DX",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 15431,
+      "cta_short": 10546,
+      "cta_net": 4885
+    },
+    "ZC": {
+      "code": "ZC",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 185635,
+      "cta_short": 434939,
+      "cta_net": -249304
+    },
+    "ZS": {
+      "code": "ZS",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 155833,
+      "cta_short": 47468,
+      "cta_net": 108365
+    },
+    "ZW": {
+      "code": "ZW",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 109733,
+      "cta_short": 188728,
+      "cta_net": -78995
+    },
+    "ZL": {
+      "code": "ZL",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 83862,
+      "cta_short": 82586,
+      "cta_net": 1276
+    },
+    "ZM": {
+      "code": "ZM",
+      "report_date": "2026-12-28",
+      "report_type": null,
+      "cta_long": 132150,
+      "cta_short": 25937,
+      "cta_net": 106213
+    }
+  }
+}
