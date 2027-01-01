@@ -1,0 +1,32 @@
+[
+  {
+    "tweet_id": "2138746364439781651",
+    "username": "misterpuertas",
+    "text": "Se acaba un 2026 que, en los mercados financieros, ha parecido una década.\n\nUn año de incertidumbre, de acontecimientos históricos, de grandes oportunidades y, sobre todo, de mucho aprendizaje.\n\nQuiero daros las gracias a todos los que, día tras día, dedicáis un pequeño rato de",
+    "images": [],
+    "analyzed_at": "2027-01-01T00:08:14.137011+00:00",
+    "varliklar": [],
+    "genel_yon": "NÖTR",
+    "ozet": "Tweet metninde herhangi bir finansal varlık veya CTA panosu verisi bulunmamaktadır.",
+    "confidence": 0.9
+  },
+  {
+    "tweet_id": "2138743781125939301",
+    "username": "misterpuertas",
+    "text": "2026: el año en el que el dinero volvió a tener un precio\n\n- S&amp;P 500 histórico. Cierra el año con una subida del 6% pese a registrar ocho meses de caídas, algo nunca visto. Abril (+10,4%) y mayo (+5,1%) sostuvieron prácticamente toda la rentabilidad anual.\n- Fuerte contracción de",
+    "images": [],
+    "analyzed_at": "2027-01-01T00:08:14.137042+00:00",
+    "varliklar": [
+      {
+        "sembol": "SPX",
+        "isim": "S&P 500",
+        "yon": "YUKARI",
+        "gerekce": "Zorlu aylara rağmen tarihi kapanış ve kurumsal para girişi sinyali.",
+        "skor": 0.75
+      }
+    ],
+    "genel_yon": "YUKARI",
+    "ozet": "S&P 500, zorlu geçen aylara rağmen tarihi zirvesiyle güçlü kurumsal para girişini doğruluyor.",
+    "confidence": 0.8
+  }
+]
